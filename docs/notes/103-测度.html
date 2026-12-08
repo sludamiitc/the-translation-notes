@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测度</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 测度</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 103 · Axler 2C</p><h1>测度 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#measure">测度论 · 测度的构造</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §2C Measures and Their Properties, p.41–46</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-1">测度与可测性</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#2c-1-definition-and-examples-of-measures">2C-1 测度的定义与第一批例子 / Definition and Examples of Measures</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#from-length-to-size">动机：从”长度”到”大小” / From length to size</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#countable-additivity-implies-finite-additivity">可数可加蕴涵有限可加 / Countable additivity implies finite additivity</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#255-example-255-five-models-to-remember">例 2.55：五个必须记住的模型 / Example 2.55: five models to remember</a></li><li><a href="#2c-2-properties-of-measures-monotonicity-and-subtractivity">2C-2 测度的基本性质：单调性与可减性 / Properties of Measures: Monotonicity and Subtractivity</a></li><li><a href="#2c-3-countable-subadditivity-and-two-continuity-properties">2C-3 可数次可加性与两种连续性 / Countable Subadditivity and Two Continuity Properties</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#continuity-for-increasing-unions">增并的连续性 / Continuity for increasing unions</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#continuity-for-decreasing-intersections">降交的连续性 / Continuity for decreasing intersections</a></li><li><a href="#2c-4-measure-of-a-union">2C-4 两集合并的测度 / Measure of a Union</a></li><li><a href="#2c-5-2c-exercises-2c">2C-5 习题 2C（原文全译）/ Exercises 2C</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p><a href="101-外测度.html">101 外测度</a> built $|A|$, and built its failure with it: outer measure is not additive (2.18), so on all subsets of $\mathbb{R}$ it is not a &ldquo;measure&rdquo;. This note
+changes direction — instead of asking how to assign a size to every set, it first
+fixes <strong>on which family of sets a size is allowed to live</strong>, calls that family a
+σ-algebra, and then requires the assignment to be <strong>countably additive</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p><a href="101-外测度.html">101 外测度</a> 造出了 $|A|$，也造出了它的失败：外测度不满足可加性（2.18），因此它在 $\mathbb{R}$ 的一切子集上不是&rdquo;测度&rdquo;。本篇换一个方向——不再问&rdquo;怎样给每个集合指派大小&rdquo;，而是先规定<strong>哪些集合族上允许出现大小</strong>，把这个族定为 σ-代数，再要求指派方式满足<strong>可数可加</strong>。
+于是得到测度（measure）的定义 2.54，以及计数测度、Dirac 测度、加权和测度这一批例子（2.55）。接着把测度当成一种&rdquo;连续&rdquo;的量来用：单调性、可减性（2.57）、可数次可加性（2.58）、增并的连续性（2.59）、降交的连续性（2.60）、两集合并的容斥公式（2.61）。
+本篇不构造任何具体的新测度——真正的构造在 <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>：那里要证明外测度限制到 Borel 集上恰好满足可数可加，从而&rdquo;外测度就是测度&rdquo;。所以本篇是纯语法，下一篇才给语义。</p></div></div>
+<p>Thus we reach the definition of a measure (2.54), together with the batch of examples
+consisting of counting measure, Dirac measure, and the weighted-sum measure (2.55).
+Then the measure is used as a &ldquo;continuous&rdquo; quantity: monotonicity, subtractivity
+(2.57), countable subadditivity (2.58), continuity for increasing unions (2.59),
+continuity for decreasing intersections (2.60), and the inclusion–exclusion formula
+for the union of two sets (2.61).</p>
+<p>This note constructs no new concrete measure — the real construction lives in
+<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>: there one proves that outer measure restricted to the Borel sets
+is countably additive, so that &ldquo;outer measure is a measure&rdquo;. This note is therefore
+pure syntax; the next one supplies the semantics.</p>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The tools this section needs come entirely from the two preceding notes, but they are
+used more algebraically than there: most proofs translate a set identity into an
+identity of measures, then add and subtract inequalities. Item by item:</p></div><div class="bi-zh" lang="zh-CN"><p>这一节需要的工具全部来自前两篇，但用法比前两篇更&rdquo;代数化&rdquo;——大部分证明是把集合等式翻译成测度等式，再对不等式做加减。逐条清点：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>σ-algebras and measurable spaces</strong> (<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>). Recall that
+$\mathcal{S}$ is a σ-algebra on $X$ and that $(X,\mathcal{S})$ is called a measurable space. Three closure properties must be remembered: $\varnothing,X\in\mathcal{S}$;
+closure under complements; closure under countable unions (hence under countable
+intersections, by De Morgan). Every &ldquo;this set belongs to $\mathcal{S}$&rdquo; in this note
+uses exactly these three.</li>
+<li><strong>The four properties of outer measure</strong> (<a href="101-外测度.html">101 外测度</a>): monotonicity 2.5,
+countable subadditivity 2.8, translation invariance, and the fact that the outer
+measure of a closed interval equals its length. Section 2C itself hardly quotes them,
+but the whole of 2D consists of combining 2.8 with 2.62–2.66, so they should be at
+one&rsquo;s fingertips now.</li>
+<li><strong>The construction showing that outer measure is not additive</strong>, 2.18: there exist
+disjoint sets $A,B\subset\mathbb{R}$ with $|A\cup B|\neq|A|+|B|$. This is the source of
+all the motivation in this note, and of the item in 2.55 saying that outer measure is
+not a measure on $\mathcal{P}(\mathbb{R})$.</li>
+<li><strong>Arithmetic in $[0,\infty]$.</strong> A measure takes values in $[0,\infty]$, so $\infty$ is allowed while $\infty-\infty$ is not. Two places in this note need care: the subtractivity 2.57(b) assumes $\mu(D)&lt;\infty$, and the continuity for decreasing intersections 2.60 assumes $\mu(E_1)&lt;\infty$. These are not pedantic additions —
+without them one writes expressions that have no value at all.</li>
+<li><strong>Infinite series in $[0,\infty]$.</strong> $\sum_{k=1}^{\infty}t_k$ is defined as the
+supremum of the partial sums (equivalently, the limit of the increasing partial sums).
+Because all terms are nonnegative, the series is insensitive to rearrangement,
+grouping, and insertion of zero terms — the weighted-sum measure of 2.55 and the proof
+of 2.58 both rely on this.</li>
+<li><strong>Notation</strong> (<a href="020-符号与约定.html">020 符号与约定</a>): disjoint union is written $\bigsqcup$; the indicator function is $\mathbf{1}_A$; $\mu$-a.e. means &ldquo;almost everywhere with respect
+to $\mu$&rdquo;. Here $|A|$ still means outer measure, $\mu,\nu$ denote general measures, and $\lambda$ is reserved for Lebesgue measure on $\mathbb{R}$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>σ-代数与可测空间</strong>（<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>）。记 $\mathcal{S}$ 是 $X$ 上的 σ-代数，$(X,\mathcal{S})$ 称为可测空间。需要记住的三条封闭性：$\varnothing,X\in\mathcal{S}$；对补封闭；对可数并封闭（因而对可数交封闭，由 De Morgan 定律）。本篇的每一次&rdquo;这个集合属于 $\mathcal{S}$&rdquo;都只是在用这三条。</li>
+<li><strong>外测度的四条性质</strong>（<a href="101-外测度.html">101 外测度</a>）：单调性 2.5、可数次可加性 2.8、平移不变性、闭区间外测度等于长度。2C 自身几乎不引用它们，但 2D 的全部工作是把 2.8 与 2.62–2.66 拼起来，所以现在就要熟。</li>
+<li><strong>外测度不可加的构造</strong> 2.18：存在不交的 $A,B\subset\mathbb{R}$ 使 $|A\cup B|\neq|A|+|B|$。这是本篇全部动机的来源，也是 2.55 中&rdquo;外测度在 $\mathcal{P}(\mathbb{R})$ 上不是测度&rdquo;这一条的出处。</li>
+<li><strong>$[0,\infty]$ 里的算术</strong>。测度取值在 $[0,\infty]$，因此允许 $\infty$，但<strong>不允许</strong> $\infty-\infty$。本篇有两处必须当心：2.57(b) 的可减性要假设 $\mu(D)&lt;\infty$；2.60 的降交连续性要假设 $\mu(E_1)&lt;\infty$。这两条假设不是技术洁癖，去掉就会产生无定义表达式。</li>
+<li><strong>无穷级数在 $[0,\infty]$ 中的意义</strong>。$\sum_{k=1}^{\infty}t_k$ 定义为部分和的上确界（等价于单调递增部分和的极限）。因为每项非负，级数对重排、分组、插入零项都不敏感——2.55 的加权和测度、2.58 的证明都靠这一点。</li>
+<li><strong>记号约定</strong>（<a href="020-符号与约定.html">020 符号与约定</a>）：不交并记 $\bigsqcup$；指示函数记 $\mathbf{1}_A$；$\mu$-a.e. 表示&rdquo;关于 $\mu$ 几乎处处&rdquo;。本篇中 $|A|$ 仍专指外测度，$\mu,\nu$ 指一般测度，$\lambda$ 留给 $\mathbb{R}$ 上的 Lebesgue 测度。</li>
+</ul></div></div>
+<h2 id="2c-1-definition-and-examples-of-measures">2C-1 测度的定义与第一批例子 / Definition and Examples of Measures</h2>
+<h3 id="from-length-to-size">动机：从&rdquo;长度&rdquo;到&rdquo;大小&rdquo; / From length to size</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>The original motivation for the next definition came from trying to extend the notion
+of the length of an interval. However, the definition below allows us to discuss size
+in many more contexts. For example, we will see later that the area of a set in the
+plane or the volume of a set in higher dimensions fits into this structure. The word
+measure allows us to use a single word instead of repeating theorems for length, area,
+and volume.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个定义最初的动机来自把区间长度的概念推广出去。但下面这个定义允许我们在多得多的场合谈论&rdquo;大小&rdquo;。例如后面会看到，平面上一个集合的<strong>面积</strong>、或更高维空间中一个集合的<strong>体积</strong>，都符合这个结构。&rdquo;测度&rdquo;这个词的好处是：我们不必为长度、面积、体积各写一遍定理，一个词就够了。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This passage deserves a pause. It shows that the definition of a measure is <strong>purely
+structural</strong>: nothing in it mentions intervals, length, or dimension — only closure
+properties of a family of sets together with one countably additive function. Any
+object satisfying those two requirements is automatically a measure, so every theorem
+proved about measures holds at once for length, area, volume, counting, probability,
+and mass distribution. This is abstraction at its most successful: the price is a
+definition that is harder to read at first, the payoff is one theorem doing the work
+of ten.</p></div><div class="bi-zh" lang="zh-CN"><p>这段话值得停下来体会。它说明测度的定义是<strong>纯结构的</strong>：定义里没有任何&rdquo;区间&rdquo;&ldquo;长度&rdquo;&ldquo;维数&rdquo;的影子，只有集合族的封闭性和一个可数可加的函数。凡是能满足这两条的对象都 automatically 是测度，于是关于测度证明的每一条定理，都立刻对长度、面积、体积、计数、概率、质量分布同时成立。这是一种极端成功的抽象：付出的代价是定义变得更难&rdquo;看懂&rdquo;，收益是一条定理顶十条。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.54（测度 / measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $X$ is a set and $\mathcal{S}$ is a σ-algebra on $X$. A <strong>measure</strong> on $(X,\mathcal{S})$ is a function $\mu:\mathcal{S}\to[0,\infty]$ such that $\mu(\varnothing)=0$ and</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是一个集合，$\mathcal{S}$ 是 $X$ 上的一个 σ-代数。$(X,\mathcal{S})$ 上的一个<strong>测度</strong>是一个函数
+$$
+\mu:\mathcal{S}\longrightarrow[0,\infty],
+$$
+使得 $\mu(\varnothing)=0$，且
+$$
+\mu\Big(\bigcup_{k=1}^{\infty}E_k\Big)=\sum_{k=1}^{\infty}\mu(E_k)
+\tag{2.54}
+$$
+对 $\mathcal{S}$ 中每个不交序列 $E_1,E_2,\dots$ 都成立。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">原文旁注（术语 / terminology）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the mathematical literature, sometimes a measure on $(X,\mathcal{S})$ is just called a measure on $X$ if the σ-algebra $\mathcal{S}$ is clear from the context. The concept
+of a measure, as defined here, is sometimes called a <strong>positive measure</strong> (although the
+phrase nonnegative measure would be more accurate).</p></div><div class="bi-zh" lang="zh-CN"><p>在数学文献中，如果 σ-代数 $\mathcal{S}$ 从上下文看是清楚的，那么 $(X,\mathcal{S})$ 上的测度有时就直接称为 $X$ 上的测度。
+这里定义的&rdquo;测度&rdquo;这个概念，有时被称为<strong>正测度</strong>（positive measure）——不过&rdquo;非负测度&rdquo;（nonnegative measure）这个说法其实更准确。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The definition contains only two sentences, and the two sentences divide the labour.
+$\mu(\varnothing)=0$ is <strong>normalization</strong>: the empty set occupies no size. The second
+is <strong>countable additivity</strong>: for a countable disjoint union, the measure of the union
+is the sum of the measures. Note that the right side is a series in $[0,\infty]$ and may equal $\infty$; both sides live in $[0,\infty]$, so &ldquo;$\infty=\infty$&rdquo; is allowed —
+that is a design decision, not a gap.</p></div><div class="bi-zh" lang="zh-CN"><p>定义里只有两句话，但两句话分工明确。$\mu(\varnothing)=0$ 是<strong>归一化</strong>：空集不占大小。第二句是<strong>可数可加性</strong>（countable additivity）：不交的可数并，测度等于测度之和。请注意等号右边是一个 $[0,\infty]$ 中的无穷级数，它可能取 $\infty$；等式两边都在 $[0,\infty]$ 中，所以&rdquo;$\infty=\infty$&rdquo;是允许的，这不是漏洞而是设计。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / Pitfall：为什么必须是&quot;可数&quot;可加</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If 2.54 were weakened to <strong>finite</strong> additivity (additivity demanded only for finitely
+many disjoint sets), the resulting object is called a finitely additive measure, and it
+supports no limit theorem at all: the monotone convergence theorem of Chapter 3 and the
+dominated convergence theorem of Chapter 4 both need the countable version. Conversely,
+if 2.54 were strengthened to additivity over arbitrary (uncountable) disjoint families,
+then on $\mathbb{R}$ no such object with $\lambda([0,1])=1$ and translation invariance
+could exist (this is the direction of Ulam&rsquo;s theorem). <strong>Countable</strong> is the only working
+setting: it is exactly enough to take limits, and exactly not enough to clash with the
+length of intervals.</p></div><div class="bi-zh" lang="zh-CN"><p>若把 2.54 削弱成<strong>有限</strong>可加（只对有限个不交集合要求可加），得到的对象叫&rdquo;有限可加测度&rdquo;，它不足以支撑任何极限定理：第三章的单调收敛定理、第四章的控制收敛定理，全部要在&rdquo;可数&rdquo;这一档才成立。反过来，若把 2.54 加强成&rdquo;对任意（不可数）不交族可加&rdquo;，那么 $\mathbb{R}$ 上就不存在满足 $\lambda([0,1])=1$ 且平移不变的这种对象（这是 Ulam 定理的方向）。<strong>可数</strong>是唯一能工作的档位：它刚好够用来取极限，又刚好不与区间长度冲突。</p></div></div>
+</div>
+<h3 id="countable-additivity-implies-finite-additivity">可数可加蕴涵有限可加 / Countable additivity implies finite additivity</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>The countable additivity that forms the key part of the definition above allows us to
+prove good limit theorems. Note that countable additivity implies <strong>finite additivity</strong>:
+if $\mu$ is a measure on $(X,\mathcal{S})$ and $E_1,\dots,E_n$ are disjoint sets in $\mathcal{S}$, then</p></div><div class="bi-zh" lang="zh-CN"><p>上面定义中的可数可加性正是让我们能证明良好极限定理的关键。注意可数可加性蕴涵<strong>有限可加性</strong>：若 $\mu$ 是 $(X,\mathcal{S})$ 上的测度，$E_1,\dots,E_n$ 是 $\mathcal{S}$ 中不交的集合，则</p></div></div>
+$$
+\mu(E_1\cup\cdots\cup E_n)=\mu(E_1)+\cdots+\mu(E_n),
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>as follows from applying the equation $\mu(\varnothing)=0$ and countable additivity to the disjoint sequence $E_1,\dots,E_n,\varnothing,\varnothing,\dots$ of sets in $\mathcal{S}$.</p></div><div class="bi-zh" lang="zh-CN"><p>这是因为可以把 $\mu(\varnothing)=0$ 与可数可加性用在 $\mathcal{S}$ 中的不交序列 $E_1,\dots,E_n,\varnothing,\varnothing,\dots$ 上。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This derivation takes a single line, yet it is the prototype of every &ldquo;pad with the
+empty set&rdquo; trick in the rest of the note: turn a finite object into an infinite
+sequence, handle it with the countable version, then let the padded $\varnothing$&rsquo;s contribute $0$. The passage from 2.58 to finite subadditivity later uses the same device. It also explains why $\mu(\varnothing)=0$ has to be stated separately: without it, countable additivity applied to $E_1,\varnothing,\varnothing,\dots$ forces $\mu(E_1)=\mu(E_1)+0+0+\cdots$, which looks harmless but loses all force once $\mu(E)=\infty$ is allowed. With $\mu(\varnothing)=0$ in place, $\varnothing$ genuinely
+occupies no size.</p></div><div class="bi-zh" lang="zh-CN"><p>这个推导只有一行，但它是本篇往后所有&rdquo;补空集&rdquo;技巧的原型：把有限对象补成一列无穷对象，用可数版本处理，再让那些补上去的 $\varnothing$ 贡献 $0$。2.58 之后推有限次可加性用的是同一手法。它也解释了为什么定义里要单独写 $\mu(\varnothing)=0$：若没有这一条，可数可加性对 $E_1,\varnothing,\varnothing,\dots$ 会强制 $\mu(E_1)=\mu(E_1)+0+0+\cdots$，看似无害，但配合 $\mu(E)=\infty$ 就失去约束力。加上 $\mu(\varnothing)=0$ 之后，$\varnothing$ 才真正&rdquo;不占大小&rdquo;。</p></div></div>
+<h3 id="255-example-255-five-models-to-remember">例 2.55：五个必须记住的模型 / Example 2.55: five models to remember</h3>
+<div class="callout example"><p class="thm-head">例 2.55（测度的例子 / measures）</p>
+<div class="bi bi-single"></div>
+<ul>
+<li>If $X$ is a set, then <strong>counting measure</strong> is the measure $\mu$ defined on the σ-algebra of all subsets of $X$ by setting $\mu(E)=n$ if $E$ is a finite set containing exactly $n$ elements, and $\mu(E)=\infty$ if $E$ is not a finite set.</li>
+<li>Suppose $X$ is a set, $\mathcal{S}$ is a σ-algebra on $X$, and $c\in X$. Define the
+<strong>Dirac measure</strong> $\delta_c$ on $(X,\mathcal{S})$ by $\delta_c(E)=1$ if $c\in E$ and $\delta_c(E)=0$ if $c\notin E$. This measure is named in honor of mathematician and
+physicist Paul Dirac (1902–1984), who won the Nobel Prize for Physics in 1933 for his
+work combining relativity and quantum mechanics at the atomic level.</li>
+<li>Suppose $X$ is a set, $\mathcal{S}$ is a σ-algebra on $X$, and $w:X\to[0,\infty]$ is a function. Define a measure $\mu$ on $(X,\mathcal{S})$ by $\mu(E)=\sum_{x\in E}w(x)$ for $E\in\mathcal{S}$. [Here the sum is defined as the supremum of all finite subsums $\sum_{x\in D}w(x)$ as $D$ ranges over all finite subsets of $E$.]</li>
+<li>Suppose $X$ is a set and $\mathcal{S}$ is the σ-algebra on $X$ consisting of all subsets of $X$ that are either countable or have a countable complement in $X$. Define a measure $\mu$ on $(X,\mathcal{S})$ by $\mu(E)=0$ if $E$ is countable and $\mu(E)=3$ if $E$ is uncountable.</li>
+<li>Suppose $\mathcal{S}$ is the σ-algebra on $\mathbb{R}$ consisting of all subsets of $\mathbb{R}$. Then the function that takes a set $E\subset\mathbb{R}$ to $|E|$ (the outer measure of $E$) is <strong>not</strong> a measure because it is not finitely additive (see
+2.18).</li>
+<li>Suppose $\mathcal{B}$ is the σ-algebra on $\mathbb{R}$ consisting of all Borel subsets of $\mathbb{R}$. We will see in the next section that outer measure is a measure on $(\mathbb{R},\mathcal{B})$.</li>
+</ul>
+<div class="bi bi-single"></div>
+<ul>
+<li>设 $X$ 是集合。<strong>计数测度</strong>（counting measure）是定义在 $X$ 的一切子集构成的 σ-代数上的测度 $\mu$：若 $E$ 是恰含 $n$ 个元素的有限集，则 $\mu(E)=n$；若 $E$ 不是有限集，则 $\mu(E)=\infty$。</li>
+<li>设 $X$ 是集合，$\mathcal{S}$ 是 $X$ 上的 σ-代数，$c\in X$。定义 $(X,\mathcal{S})$ 上的 <strong>Dirac 测度</strong> $\delta_c$ 为
+$$
+\delta_c(E)=
+\begin{cases}
+1, &amp; c\in E,\\
+0, &amp; c\notin E.
+\end{cases}
+$$
+这个测度以数学家和物理学家 Paul Dirac（1902–1984）命名；他因在原子尺度上把相对论与量子力学结合起来的工作，获得了 1933 年的诺贝尔物理学奖。</li>
+<li>设 $X$ 是集合，$\mathcal{S}$ 是 $X$ 上的 σ-代数，$w:X\to[0,\infty]$ 是函数。定义 $(X,\mathcal{S})$ 上的测度 $\mu$ 为
+$$
+\mu(E)=\sum_{x\in E}w(x),\qquad E\in\mathcal{S}.
+$$
+这里求和定义为：当 $D$ 取遍 $E$ 的一切有限子集时，所有有限部分和 $\sum_{x\in D}w(x)$ 的上确界。</li>
+<li>设 $X$ 是集合，$\mathcal{S}$ 是 $X$ 上由&rdquo;可数或补集可数&rdquo;的子集 $E$ 组成的 σ-代数。定义 $(X,\mathcal{S})$ 上的测度 $\mu$ 为
+$$
+\mu(E)=
+\begin{cases}
+0, &amp; E\ \text{可数},\\
+3, &amp; E\ \text{不可数}.
+\end{cases}
+$$</li>
+<li>设 $\mathcal{S}$ 是 $\mathbb{R}$ 上由 $\mathbb{R}$ 的<strong>一切</strong>子集组成的 σ-代数。那么把集合 $E\subset\mathbb{R}$ 映到 $|E|$（$E$ 的外测度）的函数<strong>不是</strong>测度，因为它不满足有限可加性（见 2.18）。</li>
+<li>设 $\mathcal{B}$ 是 $\mathbb{R}$ 上由全部 Borel 子集组成的 σ-代数。我们将在下一节看到，外测度是 $(\mathbb{R},\mathcal{B})$ 上的测度。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The six items (the source prints them as bullets, and the last one is a promise) each
+carry one job; it is worth checking item by item why they really are measures:</p></div><div class="bi-zh" lang="zh-CN"><p>这六个条目（原文以圆点排列，其中最后一个是一条承诺）各自承担一项任务，值得逐条核对它们为什么真的是测度：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(1) Counting measure.</strong> If $E_1,E_2,\dots$ are disjoint, then the number of elements of $\bigcup_k E_k$ is the sum of the numbers of elements of the $E_k$ — both sides are $\infty$ when some $E_k$ is infinite; it is ordinary addition when all $E_k$ are finite and only finitely many are nonempty; and when all $E_k$ are finite but
+infinitely many are nonempty, the left side is infinite and the right side is
+$\sum_k n_k=\infty$, so they still agree. This exhausts the cases, so countable
+additivity holds. Counting measure is the special case of the next item with
+$w\equiv 1$, i.e. weight $1$ at every point.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(1) 计数测度。</strong> 若 $E_1,E_2,\dots$ 不交，那么 $\bigcup_k E_k$ 中元素的个数等于各 $E_k$ 元素个数之和——当某个 $E_k$ 无限时两边都是 $\infty$；当所有 $E_k$ 有限且只有有限个非空时是普通加法；当所有 $E_k$ 有限但有无穷多个非空时，左边无限、右边 $\sum n_k=\infty$，仍然相等。这条穷尽了所有情形，所以可数可加成立。计数测度是&rdquo;每个点权重为 $1$&rdquo;的特例，也就是下一条加权和测度取 $w\equiv 1$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(2) Dirac measure.</strong> If $E_1,E_2,\dots$ are disjoint then $c$ belongs to at most one of the $E_k$ (disjointness), so both sides are $1$ (when $c$ lies in some $E_k$) or both are $0$ (when $c$ lies in none — in which case $c\notin\bigcup_k E_k$). This is
+the cleanest verification of countable additivity in the whole note: the entire proof
+uses only the fact that a point cannot lie in two disjoint sets. The Dirac measure is
+the rigorous form of a degenerate distribution in probability and of a position
+eigenstate in quantum mechanics; it also shows that a measure need not be &ldquo;continuous&rdquo;
+and need not give single points measure zero — here $\delta_c(\{c\})=1$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(2) Dirac 测度。</strong> 若 $E_1,E_2,\dots$ 不交，那么 $c$ 至多属于其中一个 $E_k$（不交性），所以两边同时为 $1$（当 $c$ 落在某个 $E_k$ 中）或同时为 $0$（当 $c$ 不属于任何 $E_k$——此时 $c\notin\bigcup_k E_k$）。这是可数可加性最干净的一个验证：整个证明只是在用&rdquo;一个点不能同时落在两个不交集合里&rdquo;。Dirac 测度是概率论中&rdquo;退化分布&rdquo;、也是量子力学中&rdquo;位置本征态&rdquo;的严格版本；它同时说明测度不必是&rdquo;连续&rdquo;的，也不必给单点集零测度——这里 $\delta_c(\{c\})=1$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(3) Weighted-sum measure.</strong> This is the only item in 2C that requires real thought.
+The sum $\sum_{x\in E}w(x)$ must be explained: it is the supremum of $\{\sum_{x\in D}w(x):D\subseteq E,\ D\ \text{finite}\}$. Why a supremum instead of &ldquo;adding term by term&rdquo;? Because $E$ may be uncountable, and &ldquo;adding&rdquo; uncountably many
+nonnegative numbers has no usual meaning; the supremum of finite subsums is the only
+definition independent of an enumeration, and when $E$ is countable it coincides with $\sum_n w(x_n)$ (a series of nonnegative terms does not depend on the order). For additivity, if $E=\bigsqcup_k E_k$ then any finite $D\subseteq E$ splits into the sets $D\cap E_k$ (only finitely many nonempty), so</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(3) 加权和测度。</strong> 这条是 2C 里唯一需要真正动脑的例子。要把 $\sum_{x\in E}w(x)$ 说清楚：它是 $\{\sum_{x\in D}w(x):D\subseteq E,\ D\ \text{有限}\}$ 的上确界。为什么要用上确界而不是&rdquo;逐项相加&rdquo;？因为 $E$ 可能不可数，而不可数多个非负数&rdquo;相加&rdquo;没有通常意义；用有限部分和的上确界是唯一不依赖枚举顺序的定义，且当 $E$ 可数时它恰好等于 $\sum_{n}w(x_n)$（非负项级数与枚举顺序无关）。可加性验证：若 $E=\bigsqcup_k E_k$，则 $E$ 的任一有限子集 $D$ 可拆成 $D\cap E_k$（只有有限多个非空），于是</p></div></div>
+$$
+\sum_{x\in D}w(x)=\sum_{k}\sum_{x\in D\cap E_k}w(x)\le\sum_{k}\mu(E_k),
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Taking the supremum gives $\mu(E)\le\sum_k\mu(E_k)$; the reverse inequality comes from choosing, for each $k$, an approximating finite subset of $E_k$ and merging them. This
+measure is the model for discrete probability distributions and, later in 2D, for
+&ldquo;approximating by countably many points&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>取上确界得 $\mu(E)\le\sum_k\mu(E_k)$；反向不等式由&rdquo;各取 $E_k$ 的近似有限子集再合并&rdquo;得到。这条测度是离散概率分布、也是后面 2D 中&rdquo;用可数多个点逼近&rdquo;的模型。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(4) The countable/cocountable measure with values $0$ and $3$.</strong> The only purpose of
+this example is to show that the values of a measure may <strong>jump</strong>. The verification of
+additivity rests on one set-theoretic fact: inside $\mathcal{S}$, <strong>two disjoint sets cannot both be uncountable</strong>. Indeed, if $E_i,E_j\in\mathcal{S}$ are disjoint and $E_i$ is uncountable, then $E_i\in\mathcal{S}$ gives that $X\setminus E_i$ is countable, and $E_j\subset X\setminus E_i$, so $E_j$ is countable. Hence in a disjoint sequence $E_1,E_2,\dots$ in $\mathcal{S}$ either all $E_k$ are countable (the union is then countable and both sides are $0$), or exactly one $E_{k_0}$ is uncountable (the union is then uncountable, the left side is $3$, and the right side is $3$ plus zeros, also $3$). Both cases hold, so $\mu$ is a measure. Note that $\mu(X)$ may be $3$ or $0$ according to whether $X$ is countable; this is not a probability measure, and it
+does not have to be.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(4) 可数/余可数测度取 $0$ 与 $3$。</strong> 这个例子的唯一目的是告诉读者：测度的值可以<strong>跳跃</strong>。可加性验证的关键是一条集合论事实：在 $\mathcal{S}$ 中，<strong>两个不交的集合不可能都不可数</strong>。理由是：若 $E_i,E_j\in\mathcal{S}$ 不交且 $E_i$ 不可数，则由 $E_i\in\mathcal{S}$ 知 $X\setminus E_i$ 可数，而 $E_j\subset X\setminus E_i$，故 $E_j$ 可数。于是对 $\mathcal{S}$ 中的不交序列 $E_1,E_2,\dots$，或者所有 $E_k$ 都可数（此时并集可数，两边都是 $0$），或者恰有一个 $E_{k_0}$ 不可数（此时并集不可数，左边 $=3$；右边是 $3$ 加上若干个 $0$，也 $=3$）。两种情形都成立，故 $\mu$ 是测度。注意 $\mu(X)$ 可能是 $3$ 或 $0$，取决于 $X$ 是否可数；这不是概率测度，也不需要是。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(5) Outer measure is not a measure on $\mathcal{P}(\mathbb{R})$.</strong> This is the counterexample of the note and the source of all its motivation: $\mathcal{P}(\mathbb{R})$ really is a σ-algebra (the largest one), and $|A|$ really does satisfy $|\varnothing|=0$ and countable subadditivity (2.8), yet 2.18 produces disjoint $A,B$ with $|A\cup B|\neq|A|+|B|$. Countable additivity already fails at $n=2$. So the name
+&ldquo;outer measure&rdquo; is misleading: it is <strong>not</strong> a measure.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(5) 外测度在 $\mathcal{P}(\mathbb{R})$ 上不是测度。</strong> 这一条是本篇的&rdquo;反面教材&rdquo;，也是全部动机：$\mathcal{P}(\mathbb{R})$ 确实是 σ-代数（最大的那个），$|A|$ 确实满足 $|\varnothing|=0$ 与可数次可加（2.8），但 2.18 给出了不交的 $A,B$ 使 $|A\cup B|\neq|A|+|B|$。可数可加性对 $n=2$ 就已经崩了。所以&rdquo;外测度&rdquo;这个名字有误导性：它<strong>不是</strong>测度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(6) Outer measure is a measure on $\mathcal{B}$.</strong> This is the main theorem of 2D, 2.68. Its proof route is precisely &ldquo;avoid the counterexample of 2.18&rdquo;: the sets $A,B$ in
+that counterexample are not Borel sets (this is the content of 2.67), so shrinking the
+domain to the Borel sets brings additivity back. <strong>Shrinking the domain in exchange for
+additivity</strong> — that is the central trade-off of the whole theory.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(6) 外测度在 $\mathcal{B}$ 上是测度。</strong> 这是 2D 的主定理 2.68。它的证明路线恰好是&rdquo;避开 2.18 的反例&rdquo;：反例中的集合 $A,B$ 不是 Borel 集（这正是 2.67 的结论），所以只要把定义域缩小到 Borel 集，可加性就回来了。<strong>缩小定义域换取可加性</strong>——这是整个测度论的核心交易（trade-off）。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.56（测度空间 / measure space）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>measure space</strong> is an ordered triple $(X,\mathcal{S},\mu)$, where $X$ is a set, $\mathcal{S}$ is a σ-algebra on $X$, and $\mu$ is a measure on $(X,\mathcal{S})$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>测度空间</strong>是一个有序三元组 $(X,\mathcal{S},\mu)$，其中 $X$ 是集合，$\mathcal{S}$ 是 $X$ 上的 σ-代数，$\mu$ 是 $(X,\mathcal{S})$ 上的测度。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Three layers must be kept apart; every notation from here on rests on this distinction:</p></div><div class="bi-zh" lang="zh-CN"><p>三层结构要分清，后面所有记号都建立在它上面：</p></div></div>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>记号</th>
+<th>含义</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可测空间</td>
+<td>$(X,\mathcal{S})$</td>
+<td>只谈&rdquo;哪些集合可测&rdquo;，不谈大小</td>
+<td>可测量的对象清单</td>
+</tr>
+<tr>
+<td>测度空间</td>
+<td>$(X,\mathcal{S},\mu)$</td>
+<td>清单 + 每项的数值</td>
+<td>带数值的清单</td>
+</tr>
+<tr>
+<td>测度</td>
+<td>$\mu$</td>
+<td>函数 $\mathcal{S}\to[0,\infty]$</td>
+<td>数值规则</td>
+</tr>
+</tbody>
+</table>
+<div class="bi"><div class="bi-en" lang="en"><p>A common mistake is to conflate the three, for instance writing &ldquo;let $\mu$ be a measure space&rdquo;. $\mu$ is only the third coordinate of the triple; $(X,\mathcal{S})$ is all the structure needed in order to define $\mu$. Definition 2.56 earns its own number because from Chapter 3 onward almost every theorem is stated as &ldquo;suppose $(X,\mathcal{S},\mu)$
+is a measure space&rdquo; — seven words that bind the three objects once instead of repeating
+them every time.</p></div><div class="bi-zh" lang="zh-CN"><p>一个常见的错误是把三者混为一谈，例如写&rdquo;设 $\mu$ 是测度空间&rdquo;。$\mu$ 只是三元组的第三个坐标；$(X,\mathcal{S})$ 才是定义 $\mu$ 所需的全部前提。2.56 之所以值得单独立为定义，是因为从第三章起，几乎所有定理的假设都写成&rdquo;设 $(X,\mathcal{S},\mu)$ 是测度空间&rdquo;——这七个字把三个对象一次性绑定，省掉每次重复。</p></div></div>
+<h2 id="2c-2-properties-of-measures-monotonicity-and-subtractivity">2C-2 测度的基本性质：单调性与可减性 / Properties of Measures: Monotonicity and Subtractivity</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Starting from Definition 2.54, the first batch of theorems are all &ldquo;measure-theoretic
+translations of set operations&rdquo;. Their form agrees with intuition exactly, but each one
+needs the closure properties of the σ-algebra as a hypothesis and needs the case split
+over $\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>从定义 2.54 出发，能得到的第一批定理全是&rdquo;集合运算的测度学翻译&rdquo;。它们的形式与直觉完全一致，但每一条都需要 $\sigma$-代数的封闭性做前提、需要对 $\infty$ 做分工处理。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.57（测度保序；集合差的测度 / measure preserves order; measure of a set difference）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $D,E\in\mathcal{S}$ are such that $D\subset E$. Then (a) $\mu(D)\le\mu(E)$; (b) $\mu(E\setminus D)=\mu(E)-\mu(D)$ provided that $\mu(D)&lt;\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$D,E\in\mathcal{S}$ 且 $D\subset E$。则
+<strong>(a)</strong> $\mu(D)\le\mu(E)$；
+<strong>(b)</strong> $\mu(E\setminus D)=\mu(E)-\mu(D)$，只要 $\mu(D)&lt;\infty$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because $E=D\cup(E\setminus D)$ and this is a disjoint union, countable additivity
+(padded with zero terms, which gives finite additivity) yields
+$\mu(E)=\mu(D)+\mu(E\setminus D)\ge\mu(D)$, which proves (a). If $\mu(D)&lt;\infty$, then subtracting $\mu(D)$ from both sides of that equation proves (b).</p></div><div class="bi-zh" lang="zh-CN"><p>因为 $E=D\cup(E\setminus D)$ 且这是不交并，所以由可数可加性（补零项即得有限可加性）
+$$
+\mu(E)=\mu(D)+\mu(E\setminus D)\ge\mu(D),
+$$
+这就证明了 (a)。若 $\mu(D)&lt;\infty$，则在上面这个等式两边同时减去 $\mu(D)$ 就得到 (b)。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The proof takes two lines, but each line has its reasons.</p></div><div class="bi-zh" lang="zh-CN"><p>证明只有两行，但每一行都有讲究。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The first line uses $E=D\cup(E\setminus D)$. That identity requires $D\subset E$ — for otherwise $E\setminus D$ together with $D$ would also contain $D\setminus E$. It also requires $D,E\in\mathcal{S}$, so that $E\setminus D=E\cap D^{\mathrm{c}}$ belongs to $\mathcal{S}$ (closure under complement and intersection). So the hypothesis &ldquo;$\mathcal{S}$
+is a σ-algebra&rdquo; is used in earnest here for the first time.</p></div><div class="bi-zh" lang="zh-CN"><p>第一行用的是 $E=D\cup(E\setminus D)$。这个等式要求 $D\subset E$——若不然，$E\setminus D$ 与 $D$ 的并会多出 $D\setminus E$ 的部分。同时它要求 $D,E\in\mathcal{S}$，这样 $E\setminus D=E\cap D^{\mathrm{c}}$ 才属于 $\mathcal{S}$（补与交的封闭性）。所以&rdquo;$\mathcal{S}$ 是 σ-代数&rdquo;这一条假设在这里第一次真正被使用。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The second line subtracts $\mu(D)$. This is the only place in the note where $\infty$ needs care: if $\mu(D)=\infty$ then $\mu(E)=\infty$, &ldquo;$\infty-\infty$&rdquo; is undefined, and
+(b) cannot mean anything. The remark in the source just before 2.60 says exactly this:
+part (b) of the next result needs the hypothesis $\mu(D)&lt;\infty$ in order to avoid undefined expressions of the form $\infty-\infty$. If $\mu(D)&lt;\infty$ while $\mu(E)=\infty$, the subtraction is $\infty$ minus a finite number, which is $\infty$,
+and the formula remains correct.</p></div><div class="bi-zh" lang="zh-CN"><p>第二行是&rdquo;减去 $\mu(D)$&rdquo;。这一步是本篇唯一需要小心 $\infty$ 的地方：若 $\mu(D)=\infty$，那么 $\mu(E)=\infty$，此时&rdquo;$\infty-\infty$&rdquo;无定义，(b) 就不可能有意义。原文在 2.60 之前的旁注正是这个意思：下一结果 (b) 部分需要假设 $\mu(D)&lt;\infty$，以避免出现形如 $\infty-\infty$ 的无定义表达式。若 $\mu(D)&lt;\infty$ 而 $\mu(E)=\infty$，则减法是 $\infty-\infty_0$（有限数），结果 $\infty$，公式仍然正确。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / Pitfall：$\mu(E\setminus D)\neq\mu(E)-\mu(D)$ 一般情形</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Section 2D opens with an explicit warning: there exist sets $A\subset B\subset\mathbb{R}$ with $|A|&lt;\infty$ but $|B\setminus A|\neq|B|-|A|$ (compare 2.57(b)). The reason is not
+that 2.57 is wrong, but that <strong>outer measure is not a measure</strong>, so the hypothesis
+&ldquo;$\mu$ is a measure&rdquo; of 2.57 fails. Whenever a line of the form $|B\setminus A|=|B|-|A|$ appears, first check that $A$ is a Borel set (or Lebesgue
+measurable); otherwise the step is invalid. This is the trap most easily stepped into
+in all of 2D.</p></div><div class="bi-zh" lang="zh-CN"><p>2D 开头会明确警告：存在 $A\subset B\subset\mathbb{R}$ 使 $|A|&lt;\infty$ 但 $|B\setminus A|\neq|B|-|A|$（与 2.57(b) 对照）。原因不是 2.57 错了，而是<strong>外测度不是测度</strong>，2.57 的前提&rdquo;$\mu$ 是测度&rdquo;不成立。凡是看到 $|B\setminus A|=|B|-|A|$ 这种写法，先确认 $A$ 是否是 Borel 集（或 Lebesgue 可测集）；否则这一步是无效的。这是 2D 全篇最容易踩的坑。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Isolating (a) gives &ldquo;a measure preserves order&rdquo;: $D\subset E$ implies $\mu(D)\le\mu(E)$. Its form is the same as monotonicity of outer measure (2.5), but the
+sources differ — 2.5 comes from &ldquo;a cover of a cover is still a cover&rdquo;, whereas 2.57(a)
+comes from &ldquo;disjoint decomposition plus nonnegativity&rdquo;. The same statement with two
+different proofs is common in measure theory; when reading a theorem it is worth
+recording which one is being used.</p></div><div class="bi-zh" lang="zh-CN"><p>把 (a) 单独取出来，就是&rdquo;测度保序&rdquo;：$D\subset E\Rightarrow\mu(D)\le\mu(E)$。它与外测度的单调性 2.5 形式相同，但来源不同——2.5 来自&rdquo;覆盖的覆盖仍是覆盖&rdquo;，2.57(a) 来自&rdquo;不交分解 + 非负性&rdquo;。这种&rdquo;同名不同源&rdquo;的现象在测度论里很常见，读定理时最好记清楚用的是哪一条。</p></div></div>
+<h2 id="2c-3-countable-subadditivity-and-two-continuity-properties">2C-3 可数次可加性与两种连续性 / Countable Subadditivity and Two Continuity Properties</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Additivity of a measure holds only for <strong>disjoint</strong> countable unions. The next property
+handles countable unions that may overlap: it yields an inequality, in the direction
+&ldquo;$\le$&rdquo;, which matches 2.8 for outer measure.</p></div><div class="bi-zh" lang="zh-CN"><p>测度的可加性只对<strong>不交</strong>的可数并成立。下一个性质处理<strong>可能相交</strong>的可数并：它给出的是不等式，方向是&rdquo;$\le$&rdquo;，这恰好与外测度的 2.8 一致。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.58（可数次可加性 / countable subadditivity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $E_1,E_2,\dots\in\mathcal{S}$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$E_1,E_2,\dots\in\mathcal{S}$。则
+$$
+\mu\Big(\bigcup_{k=1}^{\infty}E_k\Big)\le\sum_{k=1}^{\infty}\mu(E_k).
+$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $D_1=\varnothing$ and $D_k=E_1\cup\cdots\cup E_{k-1}$ for $k\ge 2$. Then $E_1\setminus D_1,\ E_2\setminus D_2,\ E_3\setminus D_3,\ \dots$ is a disjoint sequence of subsets of $X$ whose union equals $\bigcup_{k=1}^{\infty}E_k$. Hence $\mu\big(\bigcup_{k=1}^{\infty}E_k\big)=\mu\big(\bigcup_{k=1}^{\infty}(E_k\setminus D_k)\big)=\sum_{k=1}^{\infty}\mu(E_k\setminus D_k)\le\sum_{k=1}^{\infty}\mu(E_k)$, where the second equality follows from the countable additivity of $\mu$ and the
+inequality from 2.57(a).</p></div><div class="bi-zh" lang="zh-CN"><p>令 $D_1=\varnothing$，并对 $k\ge 2$ 令 $D_k=E_1\cup\cdots\cup E_{k-1}$。则
+$$
+E_1\setminus D_1,\ E_2\setminus D_2,\ E_3\setminus D_3,\ \dots
+$$
+是 $X$ 的一列不交子集，其并等于 $\bigcup_{k=1}^{\infty}E_k$。于是
+$$
+\begin{aligned}
+\mu\Big(\bigcup_{k=1}^{\infty}E_k\Big)
+&amp;=\mu\Big(\bigcup_{k=1}^{\infty}(E_k\setminus D_k)\Big)\\
+&amp;=\sum_{k=1}^{\infty}\mu(E_k\setminus D_k)\\
+&amp;\le\sum_{k=1}^{\infty}\mu(E_k),
+\end{aligned}
+$$
+其中第二行来自 $\mu$ 的可数可加性，最后一行来自 2.57(a)。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This &ldquo;carve away everything earlier&rdquo; device (replacing $E_k$ by $E_k\setminus D_k$)
+deserves its own entry: it is the standard way of turning an <strong>arbitrary</strong> countable
+union into a <strong>disjoint</strong> one, at the price of shrinking the sets, which is exactly why
+an inequality and not an equality comes out. Three steps, all clean:</p></div><div class="bi-zh" lang="zh-CN"><p>这个&rdquo;挖掉前面所有项&rdquo;的手法（把 $E_k$ 换成 $E_k\setminus D_k$）值得单独记：它是把<strong>任意</strong>可数并改造成<strong>不交</strong>可数并的标准手段，代价是集合变小，于是得到不等式而非等式。三步走得极干净：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li>Construct $D_k$ so that the sets $E_k\setminus D_k$ are disjoint (each of them has already excluded every point of $E_1,\dots,E_{k-1}$);</li>
+<li>Use countable additivity to write the measure of the union as a sum;</li>
+<li>Use monotonicity to enlarge $\mu(E_k\setminus D_k)$ to $\mu(E_k)$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>构造 $D_k$ 使 $E_k\setminus D_k$ 不交（因为 $E_k\setminus D_k$ 已经排除了所有 $E_1,\dots,E_{k-1}$ 中的点）；</li>
+<li>用可数可加性把并的测度写成和；</li>
+<li>用单调性把 $\mu(E_k\setminus D_k)$ 放大到 $\mu(E_k)$。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Step 3 is the only place where information is lost, and it is the source of the
+direction &ldquo;$\le$&rdquo;. When the $E_k$ are pairwise disjoint, $D_k\cap E_k=\varnothing$ and
+step 3 is an equality, so 2.58 degenerates to 2.54.</p></div><div class="bi-zh" lang="zh-CN"><p>第 3 步是唯一丢信息的地方，也是不等式方向&rdquo;$\le$&rdquo;的来源。当 $E_k$ 两两不交时 $D_k\cap E_k=\varnothing$，第 3 步取等号，2.58 退化为 2.54。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that countable subadditivity implies <strong>finite subadditivity</strong>: if $\mu$ is a measure on $(X,\mathcal{S})$ and $E_1,\dots,E_n$ are sets in $\mathcal{S}$, then</p></div><div class="bi-zh" lang="zh-CN"><p>注意可数次可加性蕴涵<strong>有限次可加性</strong>：若 $\mu$ 是 $(X,\mathcal{S})$ 上的测度，$E_1,\dots,E_n$ 是 $\mathcal{S}$ 中的集合，则</p></div></div>
+$$
+\mu(E_1\cup\cdots\cup E_n)\le\mu(E_1)+\cdots+\mu(E_n),
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>as follows from applying $\mu(\varnothing)=0$ and countable subadditivity to the sequence $E_1,\dots,E_n,\varnothing,\varnothing,\dots$ of sets in $\mathcal{S}$. The
+structure of the argument is identical to &ldquo;countable additivity implies finite
+additivity&rdquo;: pad with zeros.</p></div><div class="bi-zh" lang="zh-CN"><p>这是因为可以把 $\mu(\varnothing)=0$ 与可数次可加性用在 $\mathcal{S}$ 中的序列 $E_1,\dots,E_n,\varnothing,\varnothing,\dots$ 上。与&rdquo;可数可加 $\Rightarrow$ 有限可加&rdquo;的推导结构完全相同：补零。</p></div></div>
+<div class="callout tip"><p class="thm-head">次可加性的用途 / The use of subadditivity：误差预算</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.58 is the most frequently used inequality in measure theory, because it is the only
+upper bound that requires no knowledge of how the sets are related to one another.
+Given a sequence of bad sets (for instance &ldquo;the set of points where an anomaly appears
+at step $k$&rdquo;), knowing the measure of each one bounds the measure of their union. In
+probability this is called the union bound and is the technical core of the
+Borel–Cantelli lemma; in graphics error analysis it is the legal basis for the entire
+$\varepsilon/2^k$ budget (&ldquo;each step contributes $\varepsilon/2^k$, so the total error is at most $\varepsilon$&rdquo;).</p></div><div class="bi-zh" lang="zh-CN"><p>2.58 是测度论里使用频率最高的一条不等式，因为它是唯一一条&rdquo;不需要知道集合之间关系&rdquo;的上界。给定一列坏集合（例如&rdquo;第 $k$ 步出现异常的点集&rdquo;），只要知道每个的测度，就能上界它们并集的测度。概率论里这条叫 union bound，是 Borel–Cantelli 引理的技术核心；在图形学的误差分析里，它是&rdquo;每一步引入 $\varepsilon/2^k$ 的误差，总误差不超过 $\varepsilon$&rdquo;这一整套 $\varepsilon/2^k$ 预算的合法依据。</p></div></div>
+</div>
+<h3 id="continuity-for-increasing-unions">增并的连续性 / Continuity for increasing unions</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result shows that measures behave well with increasing unions.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果表明，测度与<strong>递增</strong>并相处得很好。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.59（增并的测度 / measure of an increasing union）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $E_1\subset E_2\subset\cdots$ is an increasing sequence of sets in $\mathcal{S}$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$E_1\subset E_2\subset\cdots$ 是 $\mathcal{S}$ 中集合的递增序列。则
+$$
+\mu\Big(\bigcup_{k=1}^{\infty}E_k\Big)=\lim_{k\to\infty}\mu(E_k).
+$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\mu(E_k)=\infty$ for some $k\in\mathbb{Z}^{+}$, then the identity holds because both sides equal $\infty$ (the left side by monotonicity 2.57(a), the right side because an increasing sequence with an infinite term has limit $\infty$). Hence we can consider only the case where $\mu(E_k)&lt;\infty$ for all $k\in\mathbb{Z}^{+}$.</p></div><div class="bi-zh" lang="zh-CN"><p>若对某个 $k\in\mathbb{Z}^{+}$ 有 $\mu(E_k)=\infty$，则上式成立，因为两边都等于 $\infty$（左边由单调性 2.57(a) 也等于 $\infty$，右边由递增性极限为 $\infty$）。因此只需考虑对所有 $k\in\mathbb{Z}^{+}$ 都有 $\mu(E_k)&lt;\infty$ 的情形。 为方便起见，令 $E_0=\varnothing$。则
+$$
+\bigcup_{k=1}^{\infty}E_k=\bigcup_{j=1}^{\infty}(E_j\setminus E_{j-1}),
+$$
+其中右边的并是不交并。于是
+$$
+\begin{aligned}
+\mu\Big(\bigcup_{k=1}^{\infty}E_k\Big)
+&amp;=\sum_{j=1}^{\infty}\mu(E_j\setminus E_{j-1})\\
+&amp;=\lim_{k\to\infty}\sum_{j=1}^{k}\mu(E_j\setminus E_{j-1})\\
+&amp;=\lim_{k\to\infty}\sum_{j=1}^{k}\big(\mu(E_j)-\mu(E_{j-1})\big)\\
+&amp;=\lim_{k\to\infty}\mu(E_k),
+\end{aligned}
+$$
+其中第三个等号用了 2.57(b)（对每个 $j$ 都有 $E_{j-1}\subset E_j$ 且 $\mu(E_{j-1})&lt;\infty$），最后一个等号是<strong>裂项相消</strong>：$\sum_{j=1}^{k}\big(\mu(E_j)-\mu(E_{j-1})\big)=\mu(E_k)-\mu(E_0)=\mu(E_k)$。证毕。 $\blacksquare$</p></div></div>
+<p>For convenience, let $E_0=\varnothing$. Then $\bigcup_{k=1}^{\infty}E_k=\bigcup_{j=1}^{\infty}(E_j\setminus E_{j-1})$, where the union
+on the right side is a disjoint union. Thus
+$\mu\big(\bigcup_{k=1}^{\infty}E_k\big)=\sum_{j=1}^{\infty}\mu(E_j\setminus E_{j-1})=\lim_{k\to\infty}\sum_{j=1}^{k}\mu(E_j\setminus E_{j-1})=\lim_{k\to\infty}\sum_{j=1}^{k}\big(\mu(E_j)-\mu(E_{j-1})\big)=\lim_{k\to\infty}\mu(E_k)$, where the third equality uses 2.57(b) (for each $j$ we have $E_{j-1}\subset E_j$ and $\mu(E_{j-1})&lt;\infty$) and the last equality is a <strong>telescoping sum</strong>: $\sum_{j=1}^{k}\big(\mu(E_j)-\mu(E_{j-1})\big)=\mu(E_k)-\mu(E_0)=\mu(E_k)$, as desired.</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Three details have to be pointed out, or the proof reads as &ldquo;obvious&rdquo;:</p></div><div class="bi-zh" lang="zh-CN"><p>三处细节必须点明，否则这个证明会被读成&rdquo;显然&rdquo;：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>First, the division of labour over $\infty$.</strong> If $\mu(E_k)=\infty$ for some $k$, then monotonicity gives $\mu(E_j)=\infty$ for every $j\ge k$, hence $\lim_j\mu(E_j)=\infty$, while the union on the left contains $E_k$, so the left side is $\infty$ as well. Both sides are $\infty$ and the identity holds. This step works precisely because the range of a measure is $[0,\infty]$ and not $[0,\infty)$: with finite-valued measures only, 2.59 would need an extra hypothesis. Putting $\infty$ into the range buys one fewer
+hypothesis.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一处是 $\infty$ 的分工。</strong> 若某个 $\mu(E_k)=\infty$，则由单调性 $\mu(E_j)=\infty$ 对所有 $j\ge k$ 成立，于是 $\lim_j\mu(E_j)=\infty$，而左边的并也含 $E_k$，故左边 $=\infty$。两边同时为 $\infty$，等式成立。<strong>这一步之所以能过，是因为测度值域是 $[0,\infty]$ 而非 $[0,\infty)$</strong>：若限制测度只能取有限值，2.59 就需要额外假设。把 $\infty$ 收进值域，换来的是少一条假设。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Second, why $\mu(E_k)=\infty$ must be excluded first.</strong> Because the third step subtracts $\mu(E_{j-1})$, and 2.57(b) requires the quantity being subtracted to be finite. So &ldquo;$\mu(E_k)&lt;\infty$ for all $k$&rdquo; is a technical necessity, not caution. Note that it points the opposite way from the hypothesis of 2.60 ($\mu(E_1)&lt;\infty$):
+increasing unions are controlled at the tail, decreasing intersections at the head.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第二处是为什么要先排除 $\mu(E_k)=\infty$。</strong> 因为第三步要减去 $\mu(E_{j-1})$，而 2.57(b) 要求被减数有限。所以&rdquo;所有 $\mu(E_k)&lt;\infty$&rdquo;这个假设是<strong>技术必需</strong>，不是保守。请注意它与 2.60 的对应假设（$\mu(E_1)&lt;\infty$）方向相反：增并用&rdquo;每一项有限&rdquo;，降交用&rdquo;第一项有限&rdquo;，因为增并的极限靠末尾、降交的极限靠开头。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Third, the telescoping.</strong> A finite telescoping sum is elementary; the infinite one is
+legitimate because we first take $\lim_k$ of the partial sums, and every term of those
+partial sums has been subtracted legitimately (finitely). The order cannot be reversed:
+one cannot write $\sum_{j=1}^{\infty}\big(\mu(E_j)-\mu(E_{j-1})\big)$ first and telescope
+afterwards, because that series may diverge.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第三处是裂项。</strong> 有限的裂项和是初等的；无穷裂项之所以合法，是因为我们<strong>先</strong>对部分和取 $\lim_{k}$，而部分和的每项都做了合法减法（有限）。次序不能颠倒：不能先写 $\sum_{j=1}^{\infty}(\mu(E_j)-\mu(E_{j-1}))$ 再裂项，因为那是一个可能发散的级数。</p></div></div>
+<h3 id="continuity-for-decreasing-intersections">降交的连续性 / Continuity for decreasing intersections</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>Measures also behave well with respect to decreasing intersections (but see Exercise
+10, which shows that the hypothesis $\mu(E_1)&lt;\infty$ below cannot be deleted).</p></div><div class="bi-zh" lang="zh-CN"><p>测度对<strong>递减</strong>交也同样表现良好（但请看习题 10，它说明下面假设 $\mu(E_1)&lt;\infty$ 不能被删掉）。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.60（降交的测度 / measure of a decreasing intersection）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $E_1\supset E_2\supset\cdots$ is a decreasing sequence of sets in $\mathcal{S}$, with $\mu(E_1)&lt;\infty$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$E_1\supset E_2\supset\cdots$ 是 $\mathcal{S}$ 中集合的递减序列，且 $\mu(E_1)&lt;\infty$。则
+$$
+\mu\Big(\bigcap_{k=1}^{\infty}E_k\Big)=\lim_{k\to\infty}\mu(E_k).
+$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>One of De Morgan&rsquo;s laws tells us that
+$E_1\setminus\bigcap_{k=1}^{\infty}E_k=\bigcup_{k=1}^{\infty}(E_1\setminus E_k)$. Now $E_1\setminus E_1\subset E_1\setminus E_2\subset E_1\setminus E_3\subset\cdots$ is an increasing sequence of sets in $\mathcal{S}$. Thus 2.59, applied to the equation above, implies that $\mu\big(E_1\setminus\bigcap_{k=1}^{\infty}E_k\big)=\lim_{k\to\infty}\mu(E_1\setminus E_k)$.
+Use 2.57(b) to rewrite the equation above as
+$\mu(E_1)-\mu\big(\bigcap_{k=1}^{\infty}E_k\big)=\mu(E_1)-\lim_{k\to\infty}\mu(E_k)$,
+which implies the desired result.</p></div><div class="bi-zh" lang="zh-CN"><p>De Morgan 定律之一告诉我们
+$$
+E_1\setminus\bigcap_{k=1}^{\infty}E_k=\bigcup_{k=1}^{\infty}(E_1\setminus E_k).
+$$
+现在 $E_1\setminus E_1\subset E_1\setminus E_2\subset E_1\setminus E_3\subset\cdots$ 是 $\mathcal{S}$ 中的递增序列。于是把 2.59 用在上式上，得到
+$$
+\mu\Big(E_1\setminus\bigcap_{k=1}^{\infty}E_k\Big)=\lim_{k\to\infty}\mu(E_1\setminus E_k).
+$$
+用 2.57(b) 把上式改写为
+$$
+\mu(E_1)-\mu\Big(\bigcap_{k=1}^{\infty}E_k\Big)=\mu(E_1)-\lim_{k\to\infty}\mu(E_k),
+$$
+这就蕴涵了我们要的结论。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This proof is the archetype of &ldquo;take complements, then use increasing unions&rdquo;: a
+decreasing intersection is awkward to handle directly, so it is turned into an
+increasing union inside $E_1$. Two hidden hypotheses are used in the translation:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明是&rdquo;取补 + 用增并&rdquo;的典型：降交不好直接处理，就把它翻成 $E_1$ 内部的增并。翻的时候有两个隐蔽前提：</p></div></div>
+<ol>
+<li><strong>$E_1\setminus E_k$ 递增。</strong> 若 $E_k\supset E_{k+1}$，则 $E_1\setminus E_k\subset E_1\setminus E_{k+1}$，这正是&rdquo;$E_1$ 里被挖掉的部分越来越大&rdquo;。这个方向容易记反。</li>
+<li><strong>两次用 2.57(b) 都要 $\mu(\cdot)&lt;\infty$。</strong> 第一处是 $\mu(E_1)&lt;\infty$（假设给了）；第二处是 $\mu(E_1\setminus E_k)\le\mu(E_1)&lt;\infty$（由单调性），也够。所以整个证明只需要 $\mu(E_1)&lt;\infty$ 这一个有限性假设。</li>
+</ol>
+<div class="callout warning"><p class="thm-head">易错点 / Pitfall：$\mu(E_1)=\infty$ 时 2.60 会失败</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X=\mathbb{Z}^{+}$, let $\mu$ be counting measure and $E_k=\{k,k+1,k+2,\dots\}$. Then $E_1\supset E_2\supset\cdots$ and $\bigcap_k E_k=\varnothing$, so the left side is $\mu(\varnothing)=0$; but $\mu(E_k)=\infty$ for every $k$, so the right side is $\infty$. Since $0\neq\infty$, 2.60 collapses. This is not a gap in the proof but the necessity of
+the hypothesis: Exercise 10 asks the reader to build exactly this counterexample.
+Intuitively, a decreasing intersection whittles an &ldquo;$\infty$-sized&rdquo; set all the way down
+to the empty set, and $\infty$ cannot be tracked by subtraction — just as $\infty-\infty$ cannot be written at all.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $X=\mathbb{Z}^{+}$、$\mu$ 为计数测度、$E_k=\{k,k+1,k+2,\dots\}$。则 $E_1\supset E_2\supset\cdots$，且 $\bigcap_k E_k=\varnothing$，故左边 $\mu(\varnothing)=0$；但 $\mu(E_k)=\infty$ 对每个 $k$ 成立，故右边 $=\infty$。$0\neq\infty$，2.60 崩掉。这不是证明的漏洞，而是假设的必要性：习题 10 要求读者自己造出这个反例。直觉上，降交把&rdquo;$\infty$ 大&rdquo;的集合一路削成空集，而 $\infty$ 无法做减法来追踪损失——正如不能写 $\infty-\infty$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Together, 2.59 and 2.60 say that a measure is <strong>continuous</strong> as a function of sets: it
+is continuous along increasing sequences and along decreasing ones. Both are used
+repeatedly in Chapter 3, in particular to exchange $\lim$ and $\mu$. They are the
+set-theoretic rehearsal for the monotone convergence theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>2.59 与 2.60 合起来，就是测度作为集合函数的<strong>连续性</strong>：沿递增序列与递减序列都连续。这两条在第三章会被反复使用，尤其是用来把&rdquo;$\lim$ 与 $\mu$ 交换次序&rdquo;。它们是单调收敛定理在集合层面的预演。</p></div></div>
+<h2 id="2c-4-measure-of-a-union">2C-4 两集合并的测度 / Measure of a Union</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result is intuitively plausible — we expect that the measure of the union of
+two sets equals the measure of the first set plus the measure of the second set minus
+the measure of the set that has been counted twice.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果在直觉上完全说得过去：两个集合并的测度，等于第一个的测度加第二个的测度，再减去被重复计算的那部分的测度。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.61（并的测度 / measure of a union）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $D,E\in\mathcal{S}$, with $\mu(D\cap E)&lt;\infty$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$D,E\in\mathcal{S}$，且 $\mu(D\cap E)&lt;\infty$。则
+$$
+\mu(D\cup E)=\mu(D)+\mu(E)-\mu(D\cap E).
+$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have
+$D\cup E=\big(D\setminus(D\cap E)\big)\cup\big(E\setminus(D\cap E)\big)\cup\big(D\cap E\big)$.
+The right side of the equation above is a disjoint union. Thus
+$\mu(D\cup E)=\mu\big(D\setminus(D\cap E)\big)+\mu\big(E\setminus(D\cap E)\big)+\mu\big(D\cap E\big)=\big(\mu(D)-\mu(D\cap E)\big)+\big(\mu(E)-\mu(D\cap E)\big)+\mu(D\cap E)=\mu(D)+\mu(E)-\mu(D\cap E)$,
+as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>我们有
+$$
+D\cup E=\big(D\setminus(D\cap E)\big)\cup\big(E\setminus(D\cap E)\big)\cup\big(D\cap E\big).
+$$
+上式右边是不交并。于是
+$$
+\begin{aligned}
+\mu(D\cup E)
+&amp;=\mu\big(D\setminus(D\cap E)\big)+\mu\big(E\setminus(D\cap E)\big)+\mu\big(D\cap E\big)\\
+&amp;=\big(\mu(D)-\mu(D\cap E)\big)+\big(\mu(E)-\mu(D\cap E)\big)+\mu(D\cap E)\\
+&amp;=\mu(D)+\mu(E)-\mu(D\cap E),
+\end{aligned}
+$$
+证毕。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The entire content of the proof is to cut $D\cup E$ into three pairwise disjoint pieces: the part only in $D$, the part only in $E$, and the part in both. The cut can be checked pointwise: if $x\in D\cup E$ then $x$ lies in $D$ or in $E$; if it lies in both it falls into the third piece; if it lies only in $D$ it falls into the first ($x\in D$ and $x\notin D\cap E$ is the same as $x\in D$ and $x\notin E$). The three
+cases are mutually exclusive and exhaustive.</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明的全部内容是把 $D\cup E$ 切成三块互不相交的部分：只在 $D$ 里的、只在 $E$ 里的、两者共有的。切法正确性可以逐点验证：若 $x\in D\cup E$，则 $x$ 属于 $D$ 或 $E$；若同时属于两者，它落在第三块；若只属于 $D$，它落在第一块（$x\in D$ 且 $x\notin D\cap E$ 等价于 $x\in D$ 且 $x\notin E$）。三种情形互斥且穷尽。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The hypothesis $\mu(D\cap E)&lt;\infty$ plays exactly the same role as in 2.57(b): it makes the two subtractions meaningful. If $\mu(D\cap E)=\infty$ then the right side is $\infty+\infty-\infty$, which is undefined; the left side may also be $\infty$, but &ldquo;$\infty=\infty$&rdquo; is not a legitimate identity. So the hypothesis cannot be dropped.</p></div><div class="bi-zh" lang="zh-CN"><p>假设 $\mu(D\cap E)&lt;\infty$ 的作用与 2.57(b) 完全相同：它让两次减法有意义。若 $\mu(D\cap E)=\infty$，右边是 $\infty+\infty-\infty$，无定义；此时左边也可能是 $\infty$，但&rdquo;$\infty=\infty$&rdquo;不是合法等式。所以这个假设不能省。</p></div></div>
+<div class="callout tip"><p class="thm-head">容斥的推广 / Generalizing inclusion–exclusion</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.61 is the inclusion–exclusion principle (inclusion–exclusion) in the case $n=2$. The case $n=3$ is exactly Exercise 11, which asks the reader to write down and prove $\mu(C\cup D\cup E)=\mu(C)+\mu(D)+\mu(E)-\mu(C\cap D)-\mu(C\cap E)-\mu(D\cap E)+\mu(C\cap D\cap E)$. The general $n$-fold case alternates signs $(-1)^{k-1}$ over the measures of all $k$-fold
+intersections. Note that in measure theory inclusion–exclusion holds <strong>only for finitely
+many sets</strong>; for countably many sets there is no analogue of the identity (only the
+inequality 2.58). This is yet another place where &ldquo;countable&rdquo; and &ldquo;finite&rdquo; part ways.</p></div><div class="bi-zh" lang="zh-CN"><p>2.61 是容斥原理（inclusion–exclusion）在 $n=2$ 的情形。$n=3$ 的版本正是习题 11 要求读者自己写出并证明的：
+$$
+\mu(C\cup D\cup E)=\mu(C)+\mu(D)+\mu(E)-\mu(C\cap D)-\mu(C\cap E)-\mu(D\cap E)+\mu(C\cap D\cap E).
+$$
+一般的 $n$ 情形按 $(-1)^{k-1}$ 交替加减所有 $k$ 重交的测度之和。请注意：容斥公式在测度论里<strong>只在有限个集合</strong>上成立；对可数多个集合并无对应的等式（只有 2.58 的不等式）。这是&rdquo;可数&rdquo;与&rdquo;有限&rdquo;在本篇中又一次分道扬镳。</p></div></div>
+</div>
+<h2 id="2c-5-2c-exercises-2c">2C-5 习题 2C（原文全译）/ Exercises 2C</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The twelve problems below are a complete translation of Exercises 2C of the source.
+They are not decoration: Exercises 2, 5, 8, 10 and 12 respectively reveal &ldquo;a measure on
+$\mathbb{Z}^{+}$ is a weighted sum&rdquo;, &ldquo;with finite total measure a disjoint family of
+sets of positive measure is countable&rdquo;, &ldquo;two measures agreeing on a generating family
+need not agree&rdquo;, &ldquo;continuity for decreasing intersections can fail&rdquo;, and &ldquo;a complete
+classification of the measures on the countable/cocountable σ-algebra&rdquo; — all of them
+necessary complements to the theorems of the text.</p></div><div class="bi-zh" lang="zh-CN"><p>以下 12 道题是原书 Exercises 2C 的完整翻译。它们不是装饰：习题 2、5、8、10、12 分别揭示&rdquo;$\mathbb{Z}^{+}$ 上测度即加权和&rdquo;、&rdquo;有限测度下不交正测度族可数&rdquo;、&rdquo;$\sigma$-代数上两测度相等不能靠生成元&rdquo;、&rdquo;降交连续性可失败&rdquo;、&rdquo;可数/余可数 $\sigma$-代数上测度的完整分类&rdquo;这五件事，都是正文定理的必要补充。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The exercises of the source, verbatim: 1. Explain why there does not exist a measure
+space $(X,\mathcal{S},\mu)$ with the property that $\{\mu(E):E\in\mathcal{S}\}=[0,1)$.
+2. Let $2^{\mathbb{Z}^{+}}$ denote the σ-algebra on $\mathbb{Z}^{+}$ consisting of all subsets of $\mathbb{Z}^{+}$. Suppose $\mu$ is a measure on $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$. Prove that there is a sequence $w_1,w_2,\dots$ in $[0,\infty]$ such that $\mu(E)=\sum_{k\in E}w_k$ for every set $E\subset\mathbb{Z}^{+}$. 3. Give an example of a measure $\mu$ on $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ such that $\{\mu(E):E\subset\mathbb{Z}^{+}\}=[0,1]$.</p>
+<ol start="4">
+<li>Give an example of a measure space $(X,\mathcal{S},\mu)$ such that $\{\mu(E):E\in\mathcal{S}\}=\{\infty\}\cup\bigcup_{k=0}^{\infty}[3k,3k+1]$.</li>
+<li>Suppose $(X,\mathcal{S},\mu)$ is a measure space such that $\mu(X)&lt;\infty$. Prove that if $\mathcal{A}$ is a set of disjoint sets in $\mathcal{S}$ such that $\mu(A)&gt;0$ for every $A\in\mathcal{A}$, then $\mathcal{A}$ is a countable set.</li>
+<li>
+<p>Find all $c\in[3,\infty)$ such that there exists a measure space $(X,\mathcal{S},\mu)$ with $\{\mu(E):E\in\mathcal{S}\}=[0,1]\cup[3,c]$. 7. Give an example of a measure space $(X,\mathcal{S},\mu)$ such that $\{\mu(E):E\in\mathcal{S}\}=[0,1]\cup[3,\infty]$.</p>
+</li>
+<li>
+<p>Give an example of a set $X$, a σ-algebra $\mathcal{S}$ of subsets of $X$, a set $\mathcal{A}$ of subsets of $X$ such that the smallest σ-algebra on $X$ containing $\mathcal{A}$ is $\mathcal{S}$, and two measures $\mu$ and $\nu$ on $(X,\mathcal{S})$ such that $\mu(A)=\nu(A)$ for all $A\in\mathcal{A}$ and $\mu(X)=\nu(X)&lt;\infty$, but $\mu\neq\nu$. 9. Suppose $\mu$ and $\nu$ are measures on a measurable space $(X,\mathcal{S})$. Prove that $\mu+\nu$ is a measure on $(X,\mathcal{S})$. [Here $\mu+\nu$ is the usual sum of two functions: if $E\in\mathcal{S}$, then $(\mu+\nu)(E)=\mu(E)+\nu(E)$.] 10. Give an example of a measure space $(X,\mathcal{S},\mu)$ and a decreasing sequence $E_1\supset E_2\supset\cdots$ of sets in $\mathcal{S}$ such that $\mu(\bigcap_{k=1}^{\infty}E_k)\neq\lim_{k\to\infty}\mu(E_k)$.</p>
+</li>
+<li>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $C,D,E\in\mathcal{S}$ are such that $\mu(C\cap D)&lt;\infty$, $\mu(C\cap E)&lt;\infty$, and $\mu(D\cap E)&lt;\infty$. Find and prove a formula for $\mu(C\cup D\cup E)$ in terms of $\mu(C)$, $\mu(D)$, $\mu(E)$, $\mu(C\cap D)$, $\mu(C\cap E)$, $\mu(D\cap E)$, and $\mu(C\cap D\cap E)$.</li>
+<li>Suppose $X$ is a set and $\mathcal{S}$ is the σ-algebra of all subsets $E$ of $X$ such that $E$ is countable or $X\setminus E$ is countable. Give a complete description of the set of all measures on $(X,\mathcal{S})$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>解释为什么不存在具有下述性质的测度空间 $(X,\mathcal{S},\mu)$：$\{\mu(E):E\in\mathcal{S}\}=[0,1)$。</li>
+<li>记 $2^{\mathbb{Z}^{+}}$ 为 $\mathbb{Z}^{+}$ 上由全部子集组成的 $\sigma$-代数。设 $\mu$ 是 $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ 上的测度。证明存在 $[0,\infty]$ 中的序列 $w_1,w_2,\dots$，使得对每个集合 $E\subset\mathbb{Z}^{+}$ 都有
+$$
+\mu(E)=\sum_{k\in E}w_k .
+$$</li>
+<li>给出 $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ 上的一个测度 $\mu$ 的例子，使得
+$$
+\{\mu(E):E\subset\mathbb{Z}^{+}\}=[0,1].
+$$</li>
+<li>给出一个测度空间 $(X,\mathcal{S},\mu)$ 的例子，使得
+$$
+\{\mu(E):E\in\mathcal{S}\}=\{\infty\}\cup\bigcup_{k=0}^{\infty}[3k,3k+1].
+$$</li>
+<li>设 $(X,\mathcal{S},\mu)$ 是满足 $\mu(X)&lt;\infty$ 的测度空间。证明：若 $\mathcal{A}$ 是 $\mathcal{S}$ 中一族两两不交的集合，且对每个 $A\in\mathcal{A}$ 都有 $\mu(A)&gt;0$，则 $\mathcal{A}$ 是可数族。</li>
+<li>求出所有 $c\in[3,\infty)$，使得存在测度空间 $(X,\mathcal{S},\mu)$ 满足
+$$
+\{\mu(E):E\in\mathcal{S}\}=[0,1]\cup[3,c].
+$$</li>
+<li>给出一个测度空间 $(X,\mathcal{S},\mu)$ 的例子，使得
+$$
+\{\mu(E):E\in\mathcal{S}\}=[0,1]\cup[3,\infty].
+$$</li>
+<li>给出一个集合 $X$、$X$ 的子集构成的 $\sigma$-代数 $\mathcal{S}$、以及 $X$ 的一族子集 $\mathcal{A}$ 的例子，使得：包含 $\mathcal{A}$ 的 $X$ 上最小 $\sigma$-代数就是 $\mathcal{S}$；存在 $(X,\mathcal{S})$ 上的两个测度 $\mu$ 与 $\nu$，使得对一切 $A\in\mathcal{A}$ 有 $\mu(A)=\nu(A)$，且 $\mu(X)=\nu(X)&lt;\infty$，但 $\mu\neq\nu$。</li>
+<li>设 $\mu$ 与 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的测度。证明 $\mu+\nu$ 是 $(X,\mathcal{S})$ 上的测度。这里 $\mu+\nu$ 是两个函数的通常和：若 $E\in\mathcal{S}$，则 $(\mu+\nu)(E)=\mu(E)+\nu(E)$。</li>
+<li>给出一个测度空间 $(X,\mathcal{S},\mu)$ 与 $\mathcal{S}$ 中递减序列 $E_1\supset E_2\supset\cdots$ 的例子，使得
+$$
+\mu\Big(\bigcap_{k=1}^{\infty}E_k\Big)\neq\lim_{k\to\infty}\mu(E_k).
+$$</li>
+<li>设 $(X,\mathcal{S},\mu)$ 是测度空间，$C,D,E\in\mathcal{S}$，且
+$$
+\mu(C\cap D)&lt;\infty,\qquad \mu(C\cap E)&lt;\infty,\qquad \mu(D\cap E)&lt;\infty .
+$$
+用 $\mu(C)$、$\mu(D)$、$\mu(E)$、$\mu(C\cap D)$、$\mu(C\cap E)$、$\mu(D\cap E)$ 与 $\mu(C\cap D\cap E)$ 表示 $\mu(C\cup D\cup E)$，找出并证明一个公式。</li>
+<li>设 $X$ 是集合，$\mathcal{S}$ 是由 $X$ 的全部满足&rdquo;$E$ 可数或 $X\setminus E$ 可数&rdquo;的子集 $E$ 组成的 $\sigma$-代数。完整描述 $(X,\mathcal{S})$ 上一切测度构成的集合。</li>
+</ol></div></div>
+<div class="callout example"><p class="thm-head">习题 5 与习题 10 的答案要点（供自查）/ Answer keys for Exercises 5 and 10</p>
+<p><strong>习题 5。</strong> 若 $\mathcal{A}$ 不可数，令 $\mathcal{A}_n=\{A\in\mathcal{A}:\mu(A)&gt;1/n\}$。由 $\mu(X)&lt;\infty$ 与 2.58，$\mathcal{A}_n$ 中至多 $n\mu(X)$ 个元素（若有无穷多个，其并的测度已经超过 $\mu(X)$）。于是 $\mathcal{A}=\bigcup_{n=1}^{\infty}\mathcal{A}_n$ 是可数个有限集之并，故可数。矛盾。
+<strong>习题 10。</strong> $X=\mathbb{Z}^{+}$，$\mu$ 为计数测度，$E_k=\{k,k+1,\dots\}$。则 $\bigcap_k E_k=\varnothing$ 而 $\mu(E_k)=\infty$ 恒成立，故左边 $0$、右边 $\infty$。见 2.60 后的易错点。
+<strong>习题 11。</strong> 对 $C\cup D$ 用 2.61 得 $\mu(C\cup D)=\mu(C)+\mu(D)-\mu(C\cap D)$，再对 $(C\cup D)$ 与 $E$ 用一次 2.61，并用 $(C\cup D)\cap E=(C\cap E)\cup(D\cap E)$ 再展开一次即可；三个有限性假设保证每一步减法合法。</p>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">图形学视角：测度就是&quot;权重怎么分配&quot; / Why it matters for graphics: a measure is how weights are allocated</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>A measure is what makes the $d\omega$ in the rendering equation legitimate.</strong> When the rendering equation is written as $\int_{\Omega}L_i(\omega)f(\omega)\,d\omega$, what exactly is that $d\omega$? On the sphere it is the area measure; on the space of
+directions it is the solid-angle measure (see <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>).
+<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> supplies only one standard measure, on $\mathbb{R}$, and
+integration over an arbitrary manifold has to carry that measure over by <strong>pullback</strong>.
+The object obtained after carrying it over still satisfies the two clauses of Definition
+2.54 — which is why &ldquo;changing the measure&rdquo; (change of measure) is a safe operation in
+mathematics, and is the entire basis of <a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> in implementation.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>测度是渲染方程里那个 $d\omega$ 的合法化。</strong> 渲染方程写成 $\int_{\Omega}L_i(\omega)f(\omega)\,d\omega$ 时，那个 $d\omega$ 到底是什么？在球面上它是面积测度；在方向空间里它是立体角测度（见 <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>）。<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> 只给出 $\mathbb{R}$ 上的一个标准测度，而任意流形上的积分要靠<strong>拉回</strong>把这个测度搬过去。搬过去之后得到的对象仍然满足定义 2.54 的两条——这就是为什么&rdquo;换测度&rdquo;（change of measure）在数学上是安全的操作，而在实现上是 <a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> 的全部依据。</p></div></div>
+<p><strong>All six models of Example 2.55 have counterparts in a semi-realistic renderer:</strong>
+- Counting measure = how many texels a texture has. It answers &ldquo;how many samples&rdquo;, not
+&ldquo;how important&rdquo;.
+- The Dirac measure $\delta_c$ = sampling a point light, or the term in a Monte Carlo
+estimator where &ldquo;this sample happens to hit the light&rdquo;. It gives the singleton measure
+$1$, a reminder that &ldquo;null sets do not affect the integral&rdquo; depends on the measure: for $\delta_c$ the set $\{c\}$ is not null.
+- The weighted-sum measure $\mu(E)=\sum_{x\in E}w(x)$ = a discrete importance-sampling table (alias table, CDF table). Here $w$ is the probability mass of each sample and $\mu(X)=\sum_x w(x)$ is the normalizing constant; a probability measure demands that it equal $1$, and when it is not normalized it is the &ldquo;total energy&rdquo;.
+- The example with values $0$ and $3$ = a two-tier &ldquo;hit / miss&rdquo; accounting model for a
+rendering pass. It shows that a measure may jump: a scene can contain regions that
+either contribute nothing at all or contribute a fixed amount.
+- Outer measure is not a measure on $\mathcal{P}(\mathbb{R})$ (2.18) = the fantasy of
+&ldquo;defining a volume for every subset&rdquo; goes bankrupt in mathematics. The engineering
+counterpart: do not try to assign an additive contribution to &ldquo;an arbitrary subset of
+pixels&rdquo;; additivity holds only on a measurable structure.</p>
+<p><strong>2.59 and 2.60 are the set-theoretic version of &ldquo;exchanging a limit and an
+integral&rdquo;.</strong> In progressive rendering, let $E_k$ be the set of pixels that have converged to within $\varepsilon$ after the first $k$ rounds. The $E_k$ increase, and 2.59 says $\mu(\bigcup_k E_k)=\lim_k\mu(E_k)$ — the fraction of pixels that eventually
+converge is the limit of the fractions, with nothing quietly left out. Conversely, if
+one starts from &ldquo;the whole image&rdquo; and progressively removes converged pixels (so $E_k$ decreases), 2.60 requires $\mu(E_1)&lt;\infty$, i.e. a <strong>finite total sample budget</strong>. If the budget is infinite ($E_1$ of measure $\infty$), the removal can &ldquo;shave a piece off
+infinity and leave nothing behind&rdquo;, and the limit decouples from the intersection —
+exactly the counterexample of Exercise 10. Engineering consequence: any &ldquo;progressive
+removal&rdquo; convergence criterion must rest on a finite total, or the criterion is
+meaningless.</p>
+<p><strong>2.58 is the legality proof for an error budget.</strong> If a pass has $k$ independent error sources, each contributing $\varepsilon/2^k$, then the total error is $\le\varepsilon$.
+This union bound is what graphics uses to argue that &ldquo;stacking several levels of
+approximation still converges&rdquo;, and its rigorous basis is the countable subadditivity of
+a measure.</p>
+<p><strong>例 2.55 的六个模型，在半渲染器里全都能找到对应物：</strong>
+- 计数测度 = 一张纹理上有多少个 texel。它回答&rdquo;多少个样本&rdquo;，不回答&rdquo;多重要&rdquo;。
+- Dirac 测度 $\delta_c$ = 单点光源的采样、或蒙特卡洛估计里&rdquo;这个样本恰好命中光源&rdquo;的那一项。它给单点集测度 $1$，提醒我们&rdquo;零测集不影响积分&rdquo;这句话依赖测度：对 $\delta_c$ 而言 $\{c\}$ 不是零测集。
+- 加权和测度 $\mu(E)=\sum_{x\in E}w(x)$ = 离散重要性采样表（alias table、CDF 表）。$w$ 就是每个样本的概率质量，$\mu(X)=\sum_x w(x)$ 是归一化常数；概率测度要求它等于 $1$，非归一化时它就是&rdquo;总能量&rdquo;。
+- 测度取 $0$ 与 $3$ 的那个例子 = 一个渲染 pass 的&rdquo;命中/未命中&rdquo;两档计费模型。它说明测度可以跳跃：场景里可以有&rdquo;这一块要么完全不贡献、要么贡献固定值&rdquo;的区域。
+- 外测度在 $\mathcal{P}(\mathbb{R})$ 上不是测度（2.18）= &ldquo;对所有子集都能定义体积&rdquo;这个幻想在数学上破产。工程上的对应物是：不要试图给&rdquo;任意像素子集&rdquo;分配一个可加的贡献，可加性只在可测结构上成立。</p>
+<p><strong>2.59 与 2.60 是&rdquo;极限与积分交换&rdquo;的集合版。</strong> 渐进式渲染（progressive rendering）里，$E_k$ 表示&rdquo;前 $k$ 轮已经收敛到 $\varepsilon$ 以内的像素集&rdquo;。$E_k$ 递增，2.59 说 $\mu(\bigcup_k E_k)=\lim_k\mu(E_k)$——最终收敛的像素比例就是比例的极限，不会有&rdquo;偷偷漏掉一部分&rdquo;的情形。反过来，若从&rdquo;全图&rdquo;开始逐步剔除已收敛像素（$E_k$ 递减），2.60 要求 $\mu(E_1)&lt;\infty$，即<strong>总样本预算有限</strong>。若预算是无限的（$E_1$ 测度 $\infty$），剔除过程可以&rdquo;削掉无穷大的一部分却什么都没剩下&rdquo;，极限与交集脱钩——这正是习题 10 的反例。工程含义：任何&rdquo;逐步剔除&rdquo;的收敛判据都必须建立在一个有限总量上，否则判据无意义。</p>
+<p><strong>2.58 是误差预算的合法性证明。</strong> 一个 pass 里有 $k$ 个独立误差源，每个贡献 $\varepsilon/2^k$，则总误差 $\le\varepsilon$。这条 union bound 在图形学里被用来论证&rdquo;多级近似叠加后仍然收敛&rdquo;，其严格依据就是测度的可数次可加性。</p>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：为什么 $\mu(\varnothing)=0$ 不能由可数可加性推出？</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 1. Why can $\mu(\varnothing)=0$ not be derived from countable additivity?</strong> Hint: take $E_1=\varnothing$, $E_2=\varnothing,\dots$, write down the identity that countable additivity gives, and show that it is satisfied by $\mu(\varnothing)=0$ and by $\mu(\varnothing)=\infty$ <strong>simultaneously</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：考虑 $E_1=\varnothing$，$E_2=\varnothing,\dots$，写出可数可加性给出的等式，说明它被 $\mu(\varnothing)=0$ 与 $\mu(\varnothing)=\infty$ <strong>同时</strong>满足。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>取全部 $E_k=\varnothing$（它们当然两两不交）。可数可加性给 $\mu(\varnothing)=\sum_{k=1}^{\infty}\mu(\varnothing)$。若记 $a=\mu(\varnothing)\in[0,\infty]$，则要求 $a=\sum_{k=1}^{\infty}a$。这个方程在 $a=0$ 与 $a=\infty$ 时都成立，在 $0&lt;a&lt;\infty$ 时不成立。所以可数可加性只排除了&rdquo;$0&lt;\mu(\varnothing)&lt;\infty$&rdquo;，没有排除 $\mu(\varnothing)=\infty$。必须单独规定 $\mu(\varnothing)=0$。这也说明定义 2.54 的两条要求是彼此独立的。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：验证&quot;可数/余可数&quot;测度（取值 $0$ 或 $3$）满足可数可加性。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 2. Verify that the countable/cocountable measure with values $0$ and $3$ is countably additive.</strong> Hint: first prove that two disjoint sets in $\mathcal{S}$ cannot
+both be uncountable.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：先证明 $\mathcal{S}$ 中两个不交的集合不能都不可数。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>设 $E_1,E_2,\dots\in\mathcal{S}$ 两两不交。
+<strong>第一步（关键引理）。</strong> 若 $E,F\in\mathcal{S}$ 不交且 $E$ 不可数，则 $F$ 可数：因为 $E\in\mathcal{S}$ 且不可数，所以 $X\setminus E$ 可数；又 $F\subset X\setminus E$，故 $F$ 可数。于是不交族中<strong>至多一个</strong>集合不可数。
+<strong>第二步（分情形）。</strong>
+- 若所有 $E_k$ 都可数，则可数个可数集之并 $\bigcup_k E_k$ 可数，故左边 $=0$，右边 $=\sum_k 0=0$。
+- 若恰有一个 $E_{k_0}$ 不可数，则 $\bigcup_k E_k$ 不可数（含不可数子集），左边 $=3$；右边 $=3+\sum_{k\neq k_0}0=3$。 两种情形等式都成立，故 $\mu$ 是测度。这个例子还说明：$\sigma$-代数的选取会实质性限制哪些集合能同时出现（这里禁止了两个不交的不可数集），从而让看似&rdquo;跳跃&rdquo;的赋值重新变得可加。若把定义域换成 $\mathcal{P}(X)$，同样的赋值立刻不再是测度：取 $X=\mathbb{R}$、$E_1=(0,1)$、$E_2=(2,3)$ 就不交且都不可数，可加性给 $3=6$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：若 $\mu(E_1)&lt;\infty$ 且 $E_1\supset E_2\supset\cdots$，证明 $\lim_k\mu(E_k)$ 存在且等于 $\mu(\bigcap_k E_k)$；再说明为什么 $\mu(E_1)=\infty$ 时极限仍存在但可能不等于交集测度。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 3. If $\mu(E_1)&lt;\infty$ and $E_1\supset E_2\supset\cdots$, prove that $\lim_k\mu(E_k)$ exists and equals $\mu(\bigcap_k E_k)$; then explain why for $\mu(E_1)=\infty$ the limit still exists but may differ from the measure of the
+intersection.</strong> Hint: use 2.59 and 2.60; existence of the limit comes from monotonicity.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：用 2.59 与 2.60；极限存在性来自单调性。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>由单调性 2.57(a)，$\mu(E_k)$ 是 $[0,\infty]$ 中的递减序列，故极限 $\lim_k\mu(E_k)=\inf_k\mu(E_k)$ 总存在（在 $[0,\infty]$ 中）。当 $\mu(E_1)&lt;\infty$ 时 2.60 给出该极限等于 $\mu(\bigcap_k E_k)$。当 $\mu(E_1)=\infty$ 时，极限仍存在（可能为 $\infty$），但 2.60 的证明失效：它需要在 $\mu(E_1)-\mu(E_k)$ 中做减法，而 $\infty-\infty$ 无定义。反例见习题 10：$X=\mathbb{Z}^{+}$、计数测度、$E_k=\{k,k+1,\dots\}$，则 $\lim_k\mu(E_k)=\infty$ 而 $\mu(\bigcap_k E_k)=0$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：设 $\mu$ 是 $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ 上的测度。证明 $\mu$ 必为某个 $w:\mathbb{Z}^{+}\to[0,\infty]$ 的加权和（习题 2）。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 4. Let $\mu$ be a measure on $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$. Prove that $\mu$ must be a weighted sum for some $w:\mathbb{Z}^{+}\to[0,\infty]$ (Exercise 2).</strong> Hint: set $w_k=\mu(\{k\})$ and assemble an arbitrary $E$ from singleton sets
+countably disjointly.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：令 $w_k=\mu(\{k\})$，用单点集的可数不交并拼出任意 $E$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>令 $w_k=\mu(\{k\})\in[0,\infty]$。对任意 $E\subset\mathbb{Z}^{+}$，把 $E$ 写成可数不交并 $E=\bigsqcup_{k\in E}\{k\}$（若 $E$ 有限则补 $\varnothing$ 使之成为序列）。由可数可加性（配合 $\mu(\varnothing)=0$），
+$$
+\mu(E)=\sum_{k\in E}\mu(\{k\})=\sum_{k\in E}w_k .
+$$
+反之，任意给定 $w$，这样定义的 $\mu$ 是测度（这正是例 2.55 第三条在 $X=\mathbb{Z}^{+}$ 上的特例）。所以 $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ 上的测度与 $[0,\infty]^{\mathbb{Z}^{+}}$ 中的序列一一对应。这条结论说明：<strong>离散空间上的测度论就是级数论</strong>，没有更多内容；真正的困难全部来自不可数空间。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：证明 2.61 中若去掉 $\mu(D\cap E)&lt;\infty$，等式可能失败。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 5. Show that dropping $\mu(D\cap E)&lt;\infty$ from 2.61 can make the identity fail.</strong> Hint: let $D\cap E$ have infinite measure while $D\setminus E$ and $E\setminus D$
+each have positive finite measure.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：让 $D\cap E$ 有无限测度而 $D\setminus E$、$E\setminus D$ 各有正有限测度。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>取 $X=\mathbb{R}$、$\mu=\lambda$（<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>）、$D=(0,\infty)$、$E=(-\infty,1)$。则 $D\cap E=(0,1)$，$\mu(D\cap E)=1&lt;\infty$，公式正常。要造反例须让交集无限：取 $D=(0,\infty)$、$E=\mathbb{R}$，此时 $D\cup E=\mathbb{R}$，$\mu(D\cup E)=\infty$；$\mu(D)=\infty$、$\mu(E)=\infty$、$\mu(D\cap E)=\mu(D)=\infty$，右边是 $\infty+\infty-\infty$，<strong>无定义</strong>。所以失败的方式不是&rdquo;等式不成立&rdquo;，而是&rdquo;右边根本没有值&rdquo;——这正是假设的作用：它保证表达式有定义。若坚持要给右边赋值，任何取值都会与某些例子冲突，故 2.61 的正确表述必须带这个假设。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6：为什么 2.59 不需要 $\mu(E_1)&lt;\infty$，而 2.60 需要？</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 6. Why does 2.59 need no hypothesis $\mu(E_1)&lt;\infty$ while 2.60 does?</strong>
+Hint: look at where the subtraction sits in the two proofs.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：看两个证明里减法的位置。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>2.59 的证明里，减法只出现在 $\sum_{j=1}^{k}(\mu(E_j)-\mu(E_{j-1}))$，其中每一项的减数是 $\mu(E_{j-1})$；若某项为 $\infty$，则从该项起所有项都是 $\infty$，证明开头已经单独处理了这种情形并直接得到&rdquo;两边都是 $\infty$&rdquo;。也就是说，2.59 把 $\infty$ 情形<strong>分流</strong>掉了，剩下的情形里所有 $\mu(E_j)$ 有限，减法合法。而 2.60 无法分流：即使 $\mu(E_k)&lt;\infty$ 对一切 $k$ 成立，只要 $\mu(E_1)=\infty$ 就矛盾——所以 2.60 的有限性只能加在 $E_1$ 上，而 $\mu(E_1)&lt;\infty$ 自动蕴涵所有 $\mu(E_k)&lt;\infty$。两条件看似不同，实质相同：都需要&rdquo;参与减法的量有限&rdquo;，只是 2.59 能靠分流绕开，2.60 不能。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="101-外测度.html">101 外测度</a> —— 本篇的反面教材出处：2.18 证明外测度不可加，2.55 里&rdquo;外测度在 $\mathcal{P}(\mathbb{R})$ 上不是测度&rdquo;直接引用它；2.5、2.8 则是 2.58 与 2D 全部不等式的基础。</li>
+<li><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> —— 定义 2.54 的第一坐标；σ-代数的三条封闭性在本篇每个证明里都被用来保证&rdquo;$E\setminus D$ 仍在 $\mathcal{S}$ 中&rdquo;。</li>
+<li><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> —— 本篇承诺的兑现处：2.68 证明外测度限制在 Borel 集上是测度，于是 2.55 最后一条成立；2.71 则把定义域进一步扩到 Lebesgue 可测集。</li>
+<li><a href="105-收敛模式.html">105 收敛模式</a> —— 2.59 与 2.60 是&rdquo;极限与测度交换&rdquo;的集合版本，Egorov 定理（2.85）的证明第一步就是对本篇 2.59 的一次直接调用。</li>
+<li><a href="201-非负函数积分.html">201 非负函数积分</a> —— 积分的定义要从简单函数的加权和出发，而&rdquo;加权和&rdquo;正是例 2.55 第三条；没有测度的可加性，$\int$ 的线性性无从谈起。</li>
+<li><a href="601-概率空间与独立性.html">601 概率空间与独立性</a> —— 概率测度就是满足 $\mu(X)=1$ 的测度；本篇 2.57–2.61 在概率语言里分别叫单调性、减法公式、次可加性（union bound）、以及连续性定理。</li>
+<li><a href="803-定理速查.html">803 定理速查</a> —— 按编号查 2.54–2.61 的速查条目。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="102-σ-代数与可测函数.html">← 102 σ-代数与可测函数</a></span><span><a href="104-Lebesgue-测度.html">104 Lebesgue 测度 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="101-外测度.html">101</a><a class="chip" href="102-σ-代数与可测函数.html">102</a><a class="chip" href="104-Lebesgue-测度.html">104</a><a class="chip" href="105-收敛模式.html">105</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

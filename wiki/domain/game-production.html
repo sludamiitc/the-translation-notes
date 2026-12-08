@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏引擎与工业实践 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>游戏引擎与工业实践</span></div>
+<p class="kicker">感知、交互与工程 · Game Engine &amp; Production Practice</p>
+<h1>游戏引擎与工业实践</h1>
+<p class="lede">游戏引擎与工业实践关心的是「能上线的渲染」：在 16.7ms 的帧预算内，把光照、阴影、后处理、流式加载与带宽组织成可维护的管线，并在 PC、主机与移动端做出各自正确的取舍。这个领域最珍贵的知识来自 GDC/SIGGRAPH 的引擎复盘与厂商白皮书——延迟渲染、分块光照、PBR 迁移、多线程架构、光追混合渲染等方案在真实项目中的成败细节，都记录在这里。</p>
+<p class="meta-line">225 篇论文 · 29 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>225</b><span>本领域论文（库内）</span></div><div class="fig"><b>29</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">实时渲染管线</span><span class="chip">GPU 架构基础</span><span class="chip">引擎与工具链使用经验</span></div>
+<div class="callout quote">不要把清单当论文读：每篇先抓「问题—方案—代价」三要素，画出该引擎的管线框图，再对照自己熟悉的引擎。建议挑一个开源引擎或自写 mini renderer 逐项复现：先延迟渲染，再分块光照剔除，最后 compute 驱动管线。判断掌握的标准是能对同一需求给出两套成本不同的工程方案，并说清取舍。</div>
+<div class="callout warn"><b class="t">领域说明</b>工业实践文献以 GDC 2018 及以前为主；精通阶段的 2019+ 条目选用已在工业界落地的研究论文（ReSTIR、生产级天空、微多边形 LOD 等）作为补充。</div>
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2007%20-%20SIGGRAPH%20Advanced%20Real-Time%20Rendering%20in%203D%20Graphics%20and%20Games%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Advanced Real-Time Rendering in 3D Graphics and Games course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 游戏渲染课程，覆盖当时的管线、光照与阴影技术，适合建立「一款游戏如何被渲染出来」的全貌。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%203D%20Game%20Engine%20Design-%20A%20Practical%20Approach%20to%20Real-Time%20Computer%20Graphics%2C%20Second%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">3D Game Engine Design- A Practical Approach to Real-Time Computer Graphics, Second Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2006</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Eberly 的引擎架构教材，从场景图、剔除到渲染队列，补上引擎全局结构这块拼图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Practical%20Rendering%20%26%20Computation%20with%20Direct3D%2011%20%28Book%29.pdf" target="_blank" rel="noopener">Practical Rendering &amp; Computation with Direct3D 11</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">以 D3D11 为主线讲现代渲染器实现，计算着色器与资源管理部分对工程实践帮助最大。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20Designing%20a%20PC%20Game%20Engine%20%28IEEE%29.pdf" target="_blank" rel="noopener">Designing a PC Game Engine</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">早期引擎设计复盘，理解引擎为什么要分成资源、渲染、工具几层，以及这些边界如何演化至今。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20Batch%2C%20Batch%2C%20Batch-%20What%20Does%20It%20Really%20Mean%20%28GDC%29.pdf" target="_blank" rel="noopener">Batch, Batch, Batch- What Does It Really Mean</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">NVIDIA 的经典性能讲座，讲清 draw call 与状态切换的真实代价，是优化意识的起点。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20Half-Life%202-Valve%20Source%20Shading%20%28GDC%29.pdf" target="_blank" rel="noopener">Half-Life 2-Valve Source Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">Source 引擎的着色与材质管线案例，早期让美术可编辑材质系统的范本，看工程如何服务内容生产。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Finding%20Next%20Gen--CryEngine%202%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Finding Next Gen--CryEngine 2</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">CryEngine 2 的实时渲染全貌，延迟渲染、后处理与大规模植被的工业级组合，适合作为总体参照。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20Deferred%20Shading%20%28GDC%29.pdf" target="_blank" rel="noopener">Deferred Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">延迟渲染的奠基演讲，理解 G-buffer 的收益与带宽、透明度的代价，这是现代管线的分水岭。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20The%20Technology%20of%20Uncharted-%20Drake%27s%20Fortune%20%28GDC%29.pdf" target="_blank" rel="noopener">The Technology of Uncharted- Drake&#x27;s Fortune</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">PS3 时代的完整管线复盘：SPU 分工、后处理与流式加载，主机工程权衡的经典案例。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Rendering%20Techniques%20in%20Gears%20of%20War%202%20%28GDC%29.pdf" target="_blank" rel="noopener">Rendering Techniques in Gears of War 2</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">UE3 时代的渲染技巧合集，含阴影、粒子与性能预算管理，工业经验密度很高。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Culling%20the%20Battlefield%20%28GDC%29.pdf" target="_blank" rel="noopener">Culling the Battlefield</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">大规模战场的剔除与 LOD 体系，理解可见性剔除如何直接决定开放世界的帧率上限。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Terrain%20in%20Battlefield%203-%20A%20Modern%2C%20Complete%20and%20Scalable%20System%20%28GDC%29.pdf" target="_blank" rel="noopener">Terrain in Battlefield 3- A Modern, Complete and Scalable System</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">Battlefield 3 地形系统，讲清分层地形、贴花与流式数据的工程结构，可迁移到任何开放世界。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Moving%20Frostbite%20to%20Physically%20Based%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Moving Frostbite to Physically Based Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Frostbite 迁往 PBR 的完整记录，从材质规范到光照校准，是 PBR 工业化最实用的教科书。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Destiny%27s%20Multithreaded%20Rendering%20Architecture%20%28GDC%29.pdf" target="_blank" rel="noopener">Destiny&#x27;s Multithreaded Rendering Architecture</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">多线程渲染架构：把渲染拆成 job 图并跨平台调度，是主机/PC 通吃的工程范本。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Learning%20from%20Failure-%20A%20Survey%20of%20Promising%2C%20Unconventional%20and%20Mostly%20Abandoned%20Renderers%20for%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Learning from Failure- A Survey of Promising, Unconventional and Mostly Abandoned Renderers for &#x27;Dreams PS4&#x27;, a Geometrically Dense, Painterly UGC Game</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Dreams 引擎的失败路线复盘，价值在于展示「为什么有些漂亮方案无法量产」，逆向学习的最佳材料。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Optimizing%20the%20Graphics%20Pipeline%20with%20Compute%20%28GDC%29.pdf" target="_blank" rel="noopener">Optimizing the Graphics Pipeline with Compute</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">用 compute 替代部分固定管线做可见性与三角形剔除，是 GPU-driven 渲染的转折点，必读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Tiled%20Shading-%20Light%20Culling--Reaching%20the%20Speed%20of%20Light%20%28GDC%29.pdf" target="_blank" rel="noopener">Tiled Shading- Light Culling--Reaching the Speed of Light</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">分块光照剔除的原理与实现，理解 tile/cluster 光照如何支撑上百动态光源而不爆掉带宽。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%204K%20Checkerboard%20in%20Battlefield%201%20and%20Mass%20Effect%20Andromeda%20%28GDC%29.pdf" target="_blank" rel="noopener">4K Checkerboard in Battlefield 1 and Mass Effect Andromeda</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">棋盘格渲染与时间重建，理解主机为什么敢用一半像素换分辨率，以及重建伪影如何控制。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Ray%20Tracing%20in%20Games%20with%20NVIDIA%20RTX%20%28GDC%29.pdf" target="_blank" rel="noopener">Ray Tracing in Games with NVIDIA RTX</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">实时光追落地路线，讲清 BVH、降噪与混合管线的工程约束，是理解 RTX 时代的第一步。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Real-Time%20Raytracing%20for%20Interactive%20Global%20Illumination%20Workflows%20in%20Frostbite%20%28GDC%29.pdf" target="_blank" rel="noopener">Real-Time Raytracing for Interactive Global Illumination Workflows in Frostbite</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">Frostbite 把光追接入 GI 工作流，展示离线与实时资产、渲染器之间接口如何设计。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Stochastic%20All%20the%20Things%20-%20Raytracing%20in%20Hybrid%20Real-Time%20Rendering%20%28Digital%20Dragons%29.pdf" target="_blank" rel="noopener">Stochastic All the Things - Raytracing in Hybrid Real-Time Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>Digital Dragons</span></p>
+    <p class="entry-note">混合光追的采样与降噪取舍，理解「随机化」如何一步步替换传统光栅技巧。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2019%20-%20Texture%20Level-of-Detail%20Strategies%20for%20Real-Time%20Ray%20Tracing%20%28Ray%20Tracing%20Gems%29.pdf" target="_blank" rel="noopener">Texture Level-of-Detail Strategies for Real-Time Ray Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>Ray Tracing Gems</span></p>
+    <p class="entry-note">光追下的纹理 LOD 与导数问题，Ray Tracing Gems 中的实战章节，引擎接入光追必读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20A%20Scalable%20and%20Production%20Ready%20Sky%20and%20Atmosphere%20Rendering%20Technique%20%28EGSR%29.pdf" target="_blank" rel="noopener">A Scalable and Production Ready Sky and Atmosphere Rendering Technique</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">生产可用的天空与大气方案，已被多家引擎采用，重点看查找表参数化与性能取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Spatiotemporal%20Reservoir%20Resampling%20for%20Real-Time%20Ray%20Tracing%20With%20Dyn%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Spatiotemporal Reservoir Resampling for Real-Time Ray Tracing With Dyn</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">ReSTIR 直接光照的里程碑，已成为实时 GI 的事实标准，务必吃透 reservoir 与时间复用。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20Rearchitecting%20Spatiotemporal%20Resampling%20for%20Production%20%28HPG%29.pdf" target="_blank" rel="noopener">Rearchitecting Spatiotemporal Resampling for Production</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">把 ReSTIR 重写为生产级实现，讲清工程上如何控制偏差、内存与闪烁，研究到落地的桥梁。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20R2E2%20Low-Latency%20Path%20Tracing%20of%20Terabyte-Scale%20Scenes%20using%20Thousands%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">R2E2 Low-Latency Path Tracing of Terabyte-Scale Scenes using Thousands</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">云端大规模路径追踪与海量资产流式，面向低延迟与高吞吐的工程方案，管线设计的另一极。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Real-Time%20Ray%20Tracing%20of%20Micro-Poly%20Geometry%20with%20Hierarchical%20Level%20o%20%28HPG%29.pdf" target="_blank" rel="noopener">Real-Time Ray Tracing of Micro-Poly Geometry with Hierarchical Level o</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">微多边形几何的层次 LOD 与光追求交，对应 Nanite 式几何管线，是下一代引擎几何方向。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Real-Time%20Decompression%20and%20Rasterization%20of%20Massive%20Point%20Clouds%20%28HPG%29.pdf" target="_blank" rel="noopener">Real-Time Decompression and Rasterization of Massive Point Clouds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">海量点云的实时解压与光栅化，理解压缩、LOD 与 GPU 调度如何配合，可直接借鉴到资产管线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20Reshadable%20Impostors%20with%20Level-of-Detail%20for%20Real-Time%20Distant%20Object%20%28EGSR%29.pdf" target="_blank" rel="noopener">Reshadable Impostors with Level-of-Detail for Real-Time Distant Object</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">可重着色的 LOD impostor，远景物件的现代做法，是开放世界优化中容易落地的一类技术。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/17-game-practice.html">
+  <span class="card-num">Category</span>
+  <h3>游戏引擎与生产实践</h3>
+  <p class="card-en">01-real-time-rendering/17-game-practice</p>
+  <p class="card-desc">GDC 等游戏行业实践、引擎内渲染方案、主机/移动端优化、厂商白皮书与架构文档。</p>
+  <p class="card-meta"><span><b>225</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=game-production">在论文库中检索本领域全部 225 篇论文</a></p>
+<div class="entry-nav"><a href="gpu-architecture.html"><span class="dir">上一领域</span>← GPU 架构与图形管线</a><span></span></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书单与章节映射</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 书单与章节映射</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1903 · 参考</p><h1>书单与章节映射 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#reference">测度论 · 参考</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-19">参考</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1-core-texts">1. 主教材 / Core texts</a></li><li><a href="#2-supplementary">2. 补充与查用 / Supplementary</a></li><li><a href="#3-page-anchors">3. 页码速查 / Page anchors</a></li><li><a href="#4-not-covered-here">4. 未收入本库但值得读 / Not covered here</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">这张表怎么用</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For each source book: what it is for, which chapters this vault covers, and where the PDF lives on this machine. Page numbers refer to the PDF files as stored; printed page numbers may differ by a few pages.</p></div><div class="bi-zh" lang="zh-CN"><p>每本原书：用途、本库覆盖的章节、PDF 在本机的位置。页码指本机 PDF 的页序，与书的印刷页码可能差几页。</p></div></div>
+</div>
+<h2 id="1-core-texts">1. 主教材 / Core texts</h2>
+<table>
+<thead>
+<tr>
+<th>书</th>
+<th>用途</th>
+<th>本库笔记</th>
+<th>覆盖章节</th>
+<th>本地文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rudin, <em>Principles of Mathematical Analysis</em> (3rd)</td>
+<td>分析严格化</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>、<a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>、<a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a>、<a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a></td>
+<td>Ch.1–4, 7, 9</td>
+<td><code>raw_library\downloads\Principles of Mathematical Analysis...pdf</code></td>
+</tr>
+<tr>
+<td>Axler, <em>Linear Algebra Done Right</em> (4th)</td>
+<td>线代主干</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>、<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>、<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+<td>Ch.1–3, 5–8</td>
+<td><code>raw_library\downloads\Linear Algebra Done Right, 4th Edition...pdf</code></td>
+</tr>
+<tr>
+<td>Trefethen &amp; Bau, <em>Numerical Linear Algebra</em></td>
+<td>数值线代</td>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></td>
+<td>Lectures 1–15</td>
+<td><code>raw_library\downloads\Numerical Linear Algebra...pdf</code></td>
+</tr>
+<tr>
+<td>Axler, <em>Measure, Integration &amp; Real Analysis</em></td>
+<td>测度论</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a>、<a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>、<a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+<td>§2, §3, §5, §9</td>
+<td><code>raw_library\downloads\Measure, Integration &amp; Real Analysis.pdf</code></td>
+</tr>
+<tr>
+<td>Owen, <em>Monte Carlo Theory, Methods and Examples</em></td>
+<td>蒙特卡洛</td>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a>、<a href="1303-方差缩减.html">1303 方差缩减</a>、<a href="1304-重要性采样.html">1304 重要性采样</a></td>
+<td>Ch.2–4, 8–9</td>
+<td><code>raw_library\books\probability\Art B. Owen - Monte Carlo...pdf</code></td>
+</tr>
+<tr>
+<td>Stein &amp; Shakarchi, <em>Fourier Analysis</em></td>
+<td>傅里叶</td>
+<td><a href="1501-傅里叶级数.html">1501 傅里叶级数</a>、<a href="1502-傅里叶变换.html">1502 傅里叶变换</a></td>
+<td>Ch.1–2, 5</td>
+<td><code>raw_library\downloads\Fourier Analysis An Introduction...pdf</code></td>
+</tr>
+<tr>
+<td>Oppenheim &amp; Schafer, <em>Discrete-Time Signal Processing</em></td>
+<td>采样与 DFT</td>
+<td><a href="1503-采样定理与重建.html">1503 采样定理与重建</a>、<a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></td>
+<td>Ch.4, 8–9</td>
+<td><code>raw_library\downloads\Discrete-Time Signal Processing...pdf</code></td>
+</tr>
+<tr>
+<td>do Carmo, <em>Differential Geometry of Curves and Surfaces</em></td>
+<td>曲线曲面</td>
+<td><a href="1601-曲线与曲面.html">1601 曲线与曲面</a>、<a href="1602-曲率.html">1602 曲率</a></td>
+<td>Ch.1–3</td>
+<td><code>raw_library\downloads\Differential Geometry of Curves and Surfaces...pdf</code></td>
+</tr>
+<tr>
+<td>Lee, <em>Introduction to Smooth Manifolds</em> (2nd)</td>
+<td>流形</td>
+<td><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>、<a href="1604-微分形式与积分.html">1604 微分形式与积分</a></td>
+<td>Ch.1–3, 14–16</td>
+<td><code>raw_library\downloads\Introduction to Smooth Manifolds...pdf</code></td>
+</tr>
+<tr>
+<td>Crane, <em>Discrete Differential Geometry</em></td>
+<td>离散几何</td>
+<td><a href="1605-离散微分几何.html">1605 离散微分几何</a></td>
+<td>Ch.2–6</td>
+<td><code>raw_library\books\geometry\Keenan Crane - DDG...pdf</code></td>
+</tr>
+<tr>
+<td>Edelsbrunner &amp; Harer, <em>Computational Topology</em></td>
+<td>拓扑</td>
+<td><a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+<td>Ch.1–3</td>
+<td><code>raw_library\downloads\Computational Topology...pdf</code></td>
+</tr>
+<tr>
+<td>Boyd &amp; Vandenberghe, <em>Convex Optimization</em></td>
+<td>凸优化</td>
+<td><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a></td>
+<td>Ch.2–3</td>
+<td><code>raw_library\books\optimization\S. Boyd...pdf</code></td>
+</tr>
+<tr>
+<td>Nocedal &amp; Wright, <em>Numerical Optimization</em> (2nd)</td>
+<td>无约束优化</td>
+<td><a href="1702-无约束优化.html">1702 无约束优化</a></td>
+<td>Ch.1–3</td>
+<td><code>raw_library\downloads\Numerical Optimization...pdf</code></td>
+</tr>
+<tr>
+<td>Heath, <em>Scientific Computing</em></td>
+<td>数值方法</td>
+<td><a href="1703-数值积分与快速变换.html">1703 数值积分与快速变换</a></td>
+<td>Ch.8, 12</td>
+<td><code>raw_library\downloads\Scientific Computing...pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-supplementary">2. 补充与查用 / Supplementary</h2>
+<table>
+<thead>
+<tr>
+<th>书</th>
+<th>用途</th>
+<th>关联笔记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petersen &amp; Pedersen, <em>The Matrix Cookbook</em></td>
+<td>矩阵求导速查</td>
+<td><a href="1205-矩阵微积分.html">1205 矩阵微积分</a></td>
+</tr>
+<tr>
+<td>Folland, <em>Real Analysis</em> (2nd)</td>
+<td>测度论第二遍</td>
+<td><a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+</tr>
+<tr>
+<td>Capinski &amp; Kopp, <em>Measure, Integral and Probability</em></td>
+<td>概率味的测度论</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a></td>
+</tr>
+<tr>
+<td>Bartle, <em>The Elements of Integration and Lebesgue Measure</em></td>
+<td>速通测度论</td>
+<td><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a></td>
+</tr>
+<tr>
+<td>Williams, <em>Probability with Martingales</em></td>
+<td>测度论概率</td>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+</tr>
+<tr>
+<td>Daubechies, <em>Ten Lectures on Wavelets</em></td>
+<td>小波</td>
+<td><a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></td>
+</tr>
+<tr>
+<td>Deisenroth et al., <em>Mathematics for Machine Learning</em></td>
+<td>线代/概率/优化的现代讲法</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>、<a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+</tr>
+<tr>
+<td>Carter, <em>Visual Group Theory</em></td>
+<td>群论直观</td>
+<td><a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+</tr>
+<tr>
+<td>Veach, <em>Robust Monte Carlo Methods for Light Transport</em></td>
+<td>光传输理论源头</td>
+<td><a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a></td>
+</tr>
+<tr>
+<td>Ramamoorthi &amp; Hanrahan 2001</td>
+<td>SH 辐照度</td>
+<td><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a></td>
+</tr>
+<tr>
+<td>Heitz 2014 / 2018</td>
+<td>微表面与 VNDF</td>
+<td><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a>、<a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-page-anchors">3. 页码速查 / Page anchors</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>PDF 页范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101–102</td>
+<td>Rudin p.13–105</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Rudin p.144–170</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Rudin p.202–241</td>
+</tr>
+<tr>
+<td>201–202</td>
+<td>LADR p.19–136, p.150–349</td>
+</tr>
+<tr>
+<td>201–203</td>
+<td>LADR（同上）</td>
+</tr>
+<tr>
+<td>204</td>
+<td>Trefethen p.16–159</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Axler MIRA p.399–418</td>
+</tr>
+<tr>
+<td>302</td>
+<td>Owen p.15–45, 76–121</td>
+</tr>
+<tr>
+<td>303–304</td>
+<td>Owen p.306–398</td>
+</tr>
+<tr>
+<td>401–403</td>
+<td>Axler MIRA p.33–164, 275–298</td>
+</tr>
+<tr>
+<td>501–502</td>
+<td>Stein p.18–85, 146–191</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Oppenheim p.182–302</td>
+</tr>
+<tr>
+<td>504</td>
+<td>Oppenheim p.652–820</td>
+</tr>
+<tr>
+<td>601–602</td>
+<td>do Carmo p.17–235</td>
+</tr>
+<tr>
+<td>603–604</td>
+<td>Lee p.16–91, 364–454</td>
+</tr>
+<tr>
+<td>605</td>
+<td>Crane p.8–121</td>
+</tr>
+<tr>
+<td>606</td>
+<td>Edelsbrunner p.15–90</td>
+</tr>
+<tr>
+<td>701</td>
+<td>Boyd p.33–240</td>
+</tr>
+<tr>
+<td>702</td>
+<td>Nocedal p.1–110</td>
+</tr>
+<tr>
+<td>703</td>
+<td>Heath p.359–401, 515–530</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-not-covered-here">4. 未收入本库但值得读 / Not covered here</h2>
+<ul>
+<li>Born &amp; Wolf, <em>Principles of Optics</em> —— 波动光学，微表面理论的物理上游</li>
+<li>Chandrasekhar, <em>Radiative Transfer</em> —— 传输方程的原始推导</li>
+<li>Spivak, <em>Calculus on Manifolds</em> —— 流形上的微积分速成（Lee 的替代）</li>
+<li>Strang, <em>Linear Algebra and Its Applications</em> —— 更工程化的线代讲法</li>
+</ul>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1010-学习路线.html">1010 学习路线</a></li>
+<li><a href="1000-首页.html">1000 首页</a></li>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1902-定理速查.html">← 1902 定理速查</a></span><span><a href="1904-符号-公式索引.html">1904 符号-公式索引 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="801-Folland-对照.html">801</a><a class="chip" href="802-Capinski-与-Bartle-对照.html">802</a><a class="chip" href="803-定理速查.html">803</a><a class="chip" href="804-术语表.html">804</a><a class="chip" href="1901-术语表.html">1901</a><a class="chip" href="1902-定理速查.html">1902</a><a class="chip" href="1904-符号-公式索引.html">1904</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

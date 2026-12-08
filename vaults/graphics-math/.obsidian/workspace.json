@@ -1,0 +1,278 @@
+{
+  "main": {
+    "id": "1d59718fd63685c9",
+    "type": "split",
+    "children": [
+      {
+        "id": "7d22293ea4bd8c32",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e366a1a3f2a4069f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/GroupTheory/Documents/剩余价值理论的现代价值/手稿/剩余价值理论.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "剩余价值理论"
+            }
+          },
+          {
+            "id": "3c14c811e048bc87",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/GroupTheory/Source/PlayGround/cpp4renderer/03-模板与concepts.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "03-模板与concepts"
+            }
+          },
+          {
+            "id": "56083f68f99a64fc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/GroupTheory/Source/PlayGround/cpp4renderer/03-模板与concepts.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "03-模板与concepts"
+            }
+          },
+          {
+            "id": "9e56322d0121a28a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/GroupTheory/Paper/AGENTS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AGENTS"
+            }
+          },
+          {
+            "id": "e9020ab563166000",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/GroupTheory/Paper/AGENTS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AGENTS"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "cf23e23578cd5b8a",
+    "type": "split",
+    "children": [
+      {
+        "id": "5e104fd000afcad7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "06640f22b13c9753",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "0da1304eb95e6a0b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "af58ed10bb65c3f4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "473ddf2f8271c00a",
+    "type": "split",
+    "children": [
+      {
+        "id": "7eb06346630c8d2c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "403665ba61f504ff",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "020 符号与约定.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "d751cbcffa86b202",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "020 符号与约定.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "7332ffaf5163c3d3",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "6b247473576808e4",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "2a3537e491c9de8f",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "020 符号与约定.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "e9020ab563166000",
+  "lastOpenFiles": [
+    "file:C:/Users/GroupTheory/Source/CERenderer/AGENTS.md",
+    "file:C:/Users/GroupTheory/Paper/AGENTS.md",
+    "file:C:/Users/GroupTheory/Source/PlayGround/cpp4renderer/02-类与RAII.md",
+    "file:C:/Users/GroupTheory/Source/PlayGround/cpp4renderer/01-头文件与构建模型.md",
+    "file:C:/Users/GroupTheory/Source/PlayGround/cpp4renderer/03-模板与concepts.md",
+    "file:C:/Users/GroupTheory/Source/PlayGround/cpp4renderer/README.md",
+    "file:C:/Users/GroupTheory/Documents/剩余价值理论的现代价值/手稿/剩余价值理论.md",
+    "file:C:/Users/GroupTheory/Downloads/普林斯顿概率论读本 (Steven J. Miller(史蒂文.J.米勒)) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "file:C:/Users/GroupTheory/Documents/talk/中文稿.md",
+    "file:C:/Users/GroupTheory/Source/PlayGround/week10-oral-reflection-draft.md",
+    "40 测度论/401 测度与可测函数.md",
+    "file:C:/Users/GroupTheory/Source/Olorua/dist/olorua-windows-x64/docs/人体系统格式化规范.md",
+    "80 渲染数学/801 辐射度量学.md",
+    "80 渲染数学/802 BRDF 与微表面.md",
+    "50 信号与频域/501 傅里叶级数.md",
+    "50 信号与频域/503 采样定理与重建.md",
+    "50 信号与频域/504 DFT 与 FFT.md",
+    "60 几何/603 光滑流形与切空间.md",
+    "60 几何/604 微分形式与积分.md",
+    "60 几何/601 曲线与曲面.md",
+    "60 几何/606 计算拓扑.md",
+    "file:C:/Users/GroupTheory/Documents/剩余价值理论的现代价值/手稿/原始半成稿_资料补充版.md",
+    "10 分析/101 实数完备性与数列.md",
+    "file:C:/Users/GroupTheory/Documents/剩余价值理论的现代价值/资料/原著全文/01_雇佣劳动与资本.md",
+    "file:C:/Users/GroupTheory/Documents/剩余价值理论的现代价值/手稿/原始半成稿.md",
+    "70 优化与数值/703 数值积分与快速变换.md",
+    "70 优化与数值/702 无约束优化.md"
+  ]
+}

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紧集与连通：Rudin §2.31–2.47 对照读</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 紧集与连通：Rudin §2.31–2.47 对照读</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1105 · 分析</p><h1>紧集与连通：Rudin §2.31–2.47 对照读 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#analysis">数学分析 / 实分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Rudin《Principles of Mathematical Analysis》3rd §2.31–§2.47（书页 33–39）</span><span class="chip">中文版对照：机械工业出版社《数学分析原理》（译文问题见 §7）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-11">分析</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-numbering-check-and-prerequisites">0. 编号核对与前置 / Numbering check and prerequisites</a></li><li><a href="#05-conventions-and-page-map">0.5 体例与页码对照 / Conventions and page map</a></li><li><a href="#1-intuition">1. 一句话直觉 / Intuition</a></li><li><a href="#2-231232-the-definitions">2. 定义层（2.31–2.32）/ The definitions</a></li><li><a href="#3-233238-the-six-theorems">3. 六个定理（2.33–2.38）/ The six theorems</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#31-233-compactness-is-intrinsic">3.1 定理 2.33：紧性不看环境 / Compactness is intrinsic</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#32-234-compact-sets-are-closed">3.2 定理 2.34：紧的集合是闭的 / Compact sets are closed</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#33-235-closed-subsets-of-compact-sets">3.3 定理 2.35：紧集里的闭块还是紧的 / Closed subsets of compact sets</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#34-236-the-finite-intersection-property">3.4 定理 2.36：有限交性质 / The finite intersection property</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#35-237-an-infinite-subset-has-a-limit-point-inside">3.5 定理 2.37：无限子集必有极限点 / An infinite subset has a limit point inside</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#36-238math487-nested-intervals-in-the-line">3.6 定理 2.38：$R^{1}$ 中的递减区间 / Nested intervals in the line</a></li><li><a href="#4-heineborel-weierstrass239242-heineborel-and-weierstrass">4. Heine–Borel 与 Weierstrass（2.39–2.42）/ Heine–Borel and Weierstrass</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#41-239-math564-nested-math565-cells">4.1 定理 2.39：嵌套 $k$-方体 / Nested $k$-cells</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#42-240math606-every-math607-cell-is-compact">4.2 定理 2.40：$k$-方体是紧的 / Every $k$-cell is compact</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#43-241heineborel-heineborel">4.3 定理 2.41：Heine–Borel / Heine–Borel</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#44-242weierstrass-weierstrass">4.4 定理 2.42：Weierstrass / Weierstrass</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#45-math831-rudin-414416-4-forward-compactness-gives-extreme-values">4.5 前瞻：紧 $\Rightarrow$ 取到极值（Rudin 4.14–4.16，第 4 章）/ Forward: compactness gives extreme values</a></li><li><a href="#5-cantor-243244-perfect-sets-the-cantor-set-and-distance-attainment">5. 完全集、Cantor 集与距离可达（2.43–2.44）/ Perfect sets, the Cantor set, and distance attainment</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#51-243-perfect-sets-are-uncountable">5.1 定理 2.43：完全集不可数 / Perfect sets are uncountable</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#52-244cantor-the-cantor-set">5.2 2.44：Cantor 集 / The Cantor set</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#53-distance-attainment-compact-not-merely-closed">5.3 距离可达：为什么这里必须是”紧”而不是”闭” / Distance attainment: compact, not merely closed</a></li><li><a href="#6-245247-connected-sets-the-other-pillar">6. 连通集：紧之外的另一根柱子（2.45–2.47）/ Connected sets, the other pillar</a></li><li><a href="#7-why-the-chinese-edition-grates">7. 中文版为什么难读 / Why the Chinese edition grates</a></li><li><a href="#8-counterexamples">8. 反例清单 / Counterexamples</a></li><li><a href="#9-where-it-gets-used">9. 和后面的东西怎么接 / Where it gets used</a></li><li><a href="#10-self-check">10. 自测 / Self-check</a></li><li><a href="#11-see-also">11. 关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Rudin §2.31–§2.44 is where Chapter 2 stops describing topology and starts using it. Fourteen numbered items carry compactness from a definition (&ldquo;every open cover contains a finite subcover&rdquo;) to the two theorems the rest of the book runs on: Heine–Borel (in $\mathbb{R}^{k}$, compact $=$ closed and bounded) and Weierstrass (a bounded infinite set in $\mathbb{R}^{k}$ has a limit point). In between sit the four lemmas every later proof quotes: compact sets are closed (2.34), closed subsets of compact sets are compact (2.35), a family of compact sets whose finite subfamilies all have nonempty intersection has nonempty intersection (2.36), and an infinite subset of a compact set has a limit point inside it (2.37). Chapter 2 ends with perfect sets and the Cantor set (2.43–2.44), and then with the chapter&rsquo;s other half: connected sets (2.45–2.47), read in §6. This note reads all of it side by side, records what breaks when each hypothesis is dropped, and ties the finiteness to what comes later: extreme values, uniform continuity, tightness, and uniform convergence on compacta.</p></div><div class="bi-zh" lang="zh-CN"><p>Rudin 的 §2.31–§2.44 是第 2 章从&rdquo;描述拓扑&rdquo;转向&rdquo;使用拓扑&rdquo;的地方。十四个编号条目把紧性从一条定义（&rdquo;每个开覆盖都含有一个有限子覆盖&rdquo;）推到全书后面都要用的两条定理：Heine–Borel（在 $\mathbb{R}^{k}$ 中，紧 $=$ 有界且闭）与 Weierstrass（$\mathbb{R}^{k}$ 中的有界无限集必有极限点）。夹在中间的是四条被后来每一个证明反复引用的引理：紧集是闭的（2.34）；紧集的闭子集是紧的（2.35）；一族紧集若任意有限子族之交非空，则全族之交非空（2.36）；紧集的无限子集在紧集内部有极限点（2.37）。第 2 章以完全集与 Cantor 集收尾（2.43–2.44），再往后的半章是连通集（2.45–2.47），收在 §6。本篇逐条对照，记下&rdquo;每条假设去掉会怎样&rdquo;，并把这种有限性与后面的东西接起来：取极值、一致连续、胎紧、以及在紧集上的一致收敛。</p></div></div>
+</div>
+<h2 id="0-numbering-check-and-prerequisites">0. 编号核对与前置 / Numbering check and prerequisites</h2>
+<div class="callout warning"><p class="thm-head">编号勘误：2.42、2.43、2.44 到底是什么 / Erratum: what 2.42–2.44 actually say</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A widely circulated outline of this section labels 2.42 as &ldquo;a continuous function on a compact set attains its extrema&rdquo; and 2.43–2.44 as &ldquo;the distance from a point to a compact set, and between two compact sets, is attained&rdquo;. Checked against the PDF (PDF pages 45–49, book pages 33–37), that is not what the text says. <strong>2.42</strong> is Weierstrass&rsquo; limit-point theorem (every bounded infinite subset of $\mathbb{R}^{k}$ has a limit point in $\mathbb{R}^{k}$). <strong>2.43</strong> says every nonempty perfect set in $\mathbb{R}^{k}$ is uncountable. <strong>2.44</strong> constructs the Cantor set. The extreme-value theorem is <strong>Theorem 4.16</strong>, and distance attainment is a corollary of 4.16 that this chapter never states separately.</p>
+<p>This note follows the original numbering, and adds the downstream results where they belong: 4.14–4.16 in §4.5, together with the two Chapter-4 definitions they rest on (4.5 continuity, 4.8 open preimages); distance attainment in §5.3. It also reads one section past the brief — 2.45–2.47 on connectedness, in §6 — because the outline stopped at 2.44 and left the other half of the chapter unread.</p></div><div class="bi-zh" lang="zh-CN"><p>流传的提纲把 2.42 记成&rdquo;紧集上连续函数取到极值&rdquo;，把 2.43–2.44 记成&rdquo;点到紧集、两紧集之间的距离可达&rdquo;。核对 PDF（PDF 第 45–49 页，书页 33–37）后，原文不是这样：<strong>2.42</strong> 是 Weierstrass 极限点定理（$\mathbb{R}^{k}$ 中每个有界无限子集在 $\mathbb{R}^{k}$ 中有极限点）；<strong>2.43</strong> 说 $\mathbb{R}^{k}$ 中非空完全集不可数；<strong>2.44</strong> 构造 Cantor 集。取极值定理是<strong>定理 4.16</strong>；距离可达是 4.16 的推论，本章并没有单列。</p>
+<p>本篇按原文编号走，再把下游结论放到该放的位置：4.14–4.16 放在 §4.5，连同它们依赖的两条第 4 章定义（4.5 连续、4.8 开集原像）一并给出；距离可达放在 §5.3。此外多读了一节——2.45–2.47 的连通集，放在 §6——因为提纲停在 2.44，把这一章的另一半留在外面了。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">前置 / Prerequisites</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>: $\sup/\inf$, the least-upper-bound property, Cauchy sequences. Theorem 2.38 and hence 2.39–2.41 rest on the existence of $\sup$; nothing else in this note uses completeness.</li>
+<li><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>: open and closed sets, closures, limit points, and the first pass over 2.31–2.41. This note is the close reading of that section; 1102 is the survey.</li>
+<li>Continuity is a Chapter-4 notion, defined at 4.5 and recast at 4.8. Both are quoted in the prerequisite box of §4.5, so that 4.14–4.16 and the distance argument of §5.3 do not arrive out of nowhere.</li>
+<li>Reading order: §2 (definitions) → §3 (2.33–2.38) → §4.1–4.4 (2.39–2.42) in one sitting; §4.5 is a forward reference and can be skipped on the first pass; §5 stands alone; §6 (connectedness) also stands alone and needs nothing from §3–§5; §7–§8 are for when the Chinese edition starts to grate; §9 is the bridge to probability and rendering.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>：$\sup/\inf$、上确界性质、Cauchy 列。定理 2.38 以及由它推出的 2.39–2.41 全靠 $\sup$ 的存在性；本篇别处不再用完备性。</li>
+<li><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>：开集与闭集、闭包、极限点，以及 2.31–2.41 的第一遍通读。那一篇是巡视，本篇是逐句精读。</li>
+<li>连续是第 4 章的概念，定义在 4.5、改写成开集原像在 4.8。两条都抄在 §4.5 的前置框里，好让 4.14–4.16 与 §5.3 的距离论证不至于凭空冒出来。</li>
+<li>读法：§2（定义）→ §3（2.33–2.38）→ §4.1–4.4（2.39–2.42）一口气读完；§4.5 是前瞻，第一遍可以跳过；§5 可以独立读；§6（连通集）也可以独立读，不依赖 §3–§5；§7–§8 是&rdquo;中译本开始硌人&rdquo;时用的；§9 是通往概率与渲染的桥。</li>
+</ul></div></div>
+</div>
+<h2 id="05-conventions-and-page-map">0.5 体例与页码对照 / Conventions and page map</h2>
+<div class="callout note"><p class="thm-head">体例：四种文字，一眼分清 / Four kinds of text, and how to tell them apart</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>① Rudin&rsquo;s text.</strong> A callout of type <code>.theorem</code> <code>.definition</code> or <code>.example</code> whose head <strong>begins with a Rudin number</strong> ($2.31$, $4.16$, $\dots$) contains the book&rsquo;s statement and proof. The English side is Rudin&rsquo;s wording, normalised only typographically ($\tfrac12$, $\cup\cdots\cup$, ``the complement of $K$&rsquo;&rsquo; in place of $K^{c}$); nothing is added to a statement.</p>
+<p><strong>② My translation.</strong> The right-hand column of every side-by-side block is mine — even where the content is Rudin&rsquo;s. A translation is not a second original: if a sentence there reads oddly, compare it with the left column before blaming Rudin.</p>
+<p><strong>③ My commentary.</strong> Callout heads that begin with 阐释 · 译注 · 反例 · 问题一–五 · 自测 · 命题（自建）· 8.x are written by me. Inside them, bold lead-ins (<strong>机制</strong>, <strong>去掉紧性</strong>, <strong>用在哪</strong>, <strong>更好的写法</strong>, <strong>This is the part that matters</strong>) mark my claims.</p>
+<p><strong>④ Editorial glosses.</strong> In a book-headed callout, whatever sits inside （$\dots$ / $\dots$） <strong>after</strong> the number is my one-line gloss, not Rudin&rsquo;s title: in ``2.34 定理（紧 $\Rightarrow$ 闭）&rsquo;&rsquo; the words &ldquo;Compact subsets of metric spaces are closed&rdquo; are his, the arrow is mine.</p>
+<p>Anything I constructed myself carries （自建） in its head; at present that is one item, the distance-attainment proposition in §5.3.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>① Rudin 的原文。</strong> 类型为 <code>.theorem</code> <code>.definition</code> <code>.example</code>、且标题<strong>以 Rudin 的编号开头</strong>（$2.31$、$4.16$……）的框，装的是书上的陈述与证明。英文侧是 Rudin 的措辞，只做过排版性规范化（$\tfrac12$、$\cup\cdots\cup$、用&rdquo;$K$ 的余集&rdquo;代替 $K^{c}$），陈述本身没有加料。</p>
+<p><strong>② 我的译文。</strong> 每个并排块右边那一栏都是我写的——即使内容属于 Rudin。译文不是第二份原文：那里读着别扭时，先对照左栏，再决定是不是 Rudin 的问题。</p>
+<p><strong>③ 我的评注。</strong> 标题以 阐释 · 译注 · 反例 · 问题一–五 · 自测 · 命题（自建）· 8.x 开头的框，是我写的。框内的粗体小标题（<strong>机制</strong>、<strong>去掉紧性</strong>、<strong>用在哪</strong>、<strong>更好的写法</strong>）标出我的论断。</p>
+<p><strong>④ 括号副题。</strong> 书稿框里，编号<strong>之后</strong>括号（$\dots$ / $\dots$）中的内容是我加的提要，不是 Rudin 的标题：``2.34 定理（紧 $\Rightarrow$ 闭）&rsquo;&rsquo; 里，&rdquo;度量空间的紧子集是闭集&rdquo;是他的，那个箭头是我的。</p>
+<p>凡我自己构造的内容，标题一律写（自建）；目前只有 §5.3 的距离可达命题一条。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">逐条回原文核：编号 → PDF 页 → 本篇节号 / Check every claim against the PDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Nothing here asks to be taken on faith. The PDF in <code>library/books/</code> (the retyped third edition) carries 2.31–2.44 on <strong>PDF pages 45–49</strong>, book pages 33–37; the correspondence is fixed and can be checked line by line.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇不要求任何&rdquo;信我&rdquo;。<code>library/books/</code> 里那本重排第三版，2.31–2.44 落在 <strong>PDF 第 45–49 页</strong>（书页 33–37）；对应关系是固定的，可以逐行回核。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>编号 / Item</th>
+<th>PDF 页</th>
+<th>本篇节号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.18 极限点、孤立点、闭、完全（定义层）</td>
+<td>p41（书 29）</td>
+<td>§5 开头</td>
+</tr>
+<tr>
+<td>2.31 开覆盖、2.32 紧</td>
+<td>p45</td>
+<td>§2</td>
+</tr>
+<tr>
+<td>2.33 相对紧</td>
+<td>p45</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td>2.34 紧 $\Rightarrow$ 闭、2.35 闭子集、2.36 有限交性质</td>
+<td>p46</td>
+<td>§3.2–§3.4</td>
+</tr>
+<tr>
+<td>2.37 极限点、2.38 递减区间、2.39 嵌套 $k$-方体、2.40 方体紧</td>
+<td>p47</td>
+<td>§3.5–§3.6、§4.1–§4.2</td>
+</tr>
+<tr>
+<td>2.41 Heine–Borel</td>
+<td>p48</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td>2.42 Weierstrass、2.43 完全集不可数、2.44 Cantor 集</td>
+<td>p49–50（书 37–38）</td>
+<td>§4.4、§5.1–§5.2</td>
+</tr>
+<tr>
+<td>2.45 分离与连通、2.46 注</td>
+<td>p50–51（书 38–39）</td>
+<td>§6</td>
+</tr>
+<tr>
+<td>2.47 连通的实轴子集恰是区间</td>
+<td>p51（书 39）</td>
+<td>§6</td>
+</tr>
+<tr>
+<td>4.5 连续的定义、4.8 开集原像（Ch.4，本节外）</td>
+<td>p90–91（书 78–79）</td>
+<td>§4.5 前置</td>
+</tr>
+<tr>
+<td>4.14 连续像紧、4.15 有界闭、4.16 取极值（Ch.4，本节外）</td>
+<td>p93–94（书 81–82）</td>
+<td>§4.5、§5.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="1-intuition">1. 一句话直觉 / Intuition</h2>
+<div class="callout remark"><p class="thm-head">紧 = 一种伪装成拓扑条件的有限性 / Compactness is a finiteness condition in disguise</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An open cover records only local information: every point of $K$ sits inside some member of the family, and each member knows nothing about the points far away. Compactness says that finitely many of those local witnesses already suffice for all of $K$. Everything compactness is good for comes from that single word <strong>finite</strong>. A minimum of finitely many positive numbers is positive; a maximum over finitely many indices exists; finitely many $\varepsilon$&rsquo;s can be minimized. Every &ldquo;uniform&rdquo; statement in analysis is a statement obtained this way: local data, finitely many witnesses, one global constant.</p></div><div class="bi-zh" lang="zh-CN"><p>开覆盖记的只是局部信息：$K$ 的每个点落在族中某个成员里，而每个成员对远处的点一无所知。紧性说的是：这些局部见证里，<strong>有限多个</strong>就已经够覆盖整个 $K$ 了。紧性的一切用处都来自&rdquo;有限&rdquo;这两个字：有限多个正数的最小值还是正的；有限多个指标上的最大值存在；有限多个 $\varepsilon$ 可以取最小。分析里每一条&rdquo;一致&rdquo;的结论都是这样得来的——局部数据、有限个见证、一个整体常数。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The counterintuitive part is the equivalence in $\mathbb{R}^{k}$. There, compact $=$ closed and bounded (2.41), so one is tempted to read &ldquo;compact&rdquo; as a complicated name for &ldquo;closed and bounded&rdquo;. That equivalence is a luxury of finite dimension plus completeness, and it fails the moment either is missing: $\mathbb{Q}\cap[0,1]$ is closed and bounded inside $\mathbb{Q}$ and is not compact; the closed unit ball of an infinite-dimensional Hilbert space is closed and bounded and is not compact. Compactness itself, unlike boundedness, survives a change of ambient space (2.33) — which is precisely why it can be exported to function spaces, where &ldquo;bounded&rdquo; means nothing until a metric is chosen.</p></div><div class="bi-zh" lang="zh-CN"><p>反直觉的地方在 $\mathbb{R}^{k}$ 里那条等价上。在那里紧 $=$ 有界且闭（2.41），于是很容易把&rdquo;紧&rdquo;读成&rdquo;有界闭&rdquo;的一个复杂别名。这条等价是&rdquo;有限维 $+$ 完备&rdquo;给的福气，缺一样就崩：$\mathbb{Q}\cap[0,1]$ 在 $\mathbb{Q}$ 里既闭又有界，却不紧；无限维 Hilbert 空间的闭单位球既闭又有界，也不紧。而紧性本身——不像有界性——在换环境空间时保持不变（2.33），这正是它能被搬到函数空间去的原因：在那里，不选定度量，&rdquo;有界&rdquo;根本没有意义。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For a reader coming from Durrett, keep one slogan: compactness is what turns &ldquo;for each $n$ there is an $\varepsilon_{n}$&rdquo; into &ldquo;one $\varepsilon$ works for all&rdquo;. That is uniform continuity (4.19), it is the extraction of a convergent subsequence from a bounded sequence, and, after mass is prevented from escaping to infinity, it is tightness of a family of probability measures.</p></div><div class="bi-zh" lang="zh-CN"><p>对从 Durrett 过来的人，记住一句口号：紧性就是把&rdquo;对每个 $n$ 存在一个 $\varepsilon_{n}$&rdquo;变成&rdquo;一个 $\varepsilon$ 对所有情形都管用&rdquo;的那件东西。它是一致连续（4.19），是从有界序列里抽出收敛子列，也是——在阻止质量逃向无穷之后——一族概率测度的胎紧性。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">三种说法在度量空间里等价 / Three equivalent readings in a metric space</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In a metric space the following are equivalent, and each proof direction has its own use: (i) $K$ is compact in the sense of 2.32 (open covers); (ii) every infinite subset of $K$ has a limit point in $K$ (2.41(c), the form used by 2.37 and 2.42); (iii) every sequence in $K$ has a subsequence converging to a point of $K$ (sequentially compact). (i) $\Rightarrow$ (ii) is 2.37; (ii) $\Rightarrow$ (i) is Exercise 2.26 and is the only one that needs work; (ii) $\Leftrightarrow$ (iii) is the usual Bolzano–Weierstrass argument. Probability uses (iii): tightness produces convergent subsequences, not finite subcovers.</p></div><div class="bi-zh" lang="zh-CN"><p>在度量空间里下面三件事等价，每个方向各有各的用处：(i) 2.32 意义下的紧（开覆盖）；(ii) $K$ 的每个无限子集在 $K$ 中有极限点（即 2.41(c)，2.37 与 2.42 用的就是这种形式）；(iii) $K$ 中每个序列都有收敛到 $K$ 中某点的子列（列紧）。(i) $\Rightarrow$ (ii) 是 2.37；(ii) $\Rightarrow$ (i) 是习题 2.26，也是唯一需要费力气的一步；(ii) $\Leftrightarrow$ (iii) 就是通常的 Bolzano–Weierstrass 论证。概率论用的是 (iii)：胎紧给出的是收敛子列，而不是有限子覆盖。</p></div></div>
+</div>
+<h2 id="2-231232-the-definitions">2. 定义层（2.31–2.32）/ The definitions</h2>
+<div class="callout note"><p class="thm-head">记号与术语 / Notation and terms</p>
+<table>
+<thead>
+<tr>
+<th>符号 / Notation</th>
+<th>读法 / Reading</th>
+<th>容易踩的坑 / Trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$E\subset Y$</td>
+<td>$E$ 包含于 $Y$</td>
+<td>Rudin 的 $\subset$ 是&rdquo;包含于或等于&rdquo;，全书不用 $\subseteq$；不要读成真包含</td>
+</tr>
+<tr>
+<td>$\{G_{\alpha}\}$</td>
+<td>一族开集，$\alpha$ 跑遍某个指标集 $A$</td>
+<td>花括号在这里是&rdquo;族&rdquo;，不是&rdquo;把元素列出来&rdquo;；$A$ 可以不可数</td>
+</tr>
+<tr>
+<td>$E\subset\bigcup_{\alpha}G_{\alpha}$</td>
+<td>全族之并盖住 $E$</td>
+<td>并集指标集可以不可数，要紧的是<strong>子</strong>族能取有限</td>
+</tr>
+<tr>
+<td>$K$</td>
+<td>一个集合</td>
+<td>2.33 之后，才可以把它当成度量空间本身</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout definition"><p class="thm-head">2.31 定义（开覆盖 / Open cover）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.31 Definition.</strong> By an open cover of a set $E$ in a metric space $X$ we mean a collection $\{G_{\alpha}\}$ of open subsets of $X$ such that $E\subset\bigcup_{\alpha}G_{\alpha}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.31 定义.</strong> 设 $E$ 是度量空间 $X$ 中的一个集合。$E$ 的一个<strong>开覆盖</strong>指的是 $X$ 的一族开子集 $\{G_{\alpha}\}$，满足
+$$E\subset\bigcup_{\alpha}G_{\alpha}.$$</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注一：开集是“$X$ 的”，不是“$E$ 的” / Where the open sets live</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The words &ldquo;open subsets of $X$&rdquo; carry real weight. The family is not required to consist of sets that are open relative to $E$; it is a family drawn from the topology of the ambient space. This is exactly the point that 2.33 will neutralize: whether you test covers by sets open in $X$ or by sets open in a subspace $Y\supset K$ gives the same answer. Until 2.33 is proved, do not silently switch.</p></div><div class="bi-zh" lang="zh-CN"><p>&rdquo;$X$ 的开子集&rdquo;这几个字是有分量的：族里的成员不要求相对于 $E$ 开，而是从环境空间的拓扑里取的。这正是 2.33 要消掉的那个差别：用 $X$ 中的开集去检验覆盖，和用子空间 $Y\supset K$ 中的开集去检验，结论一样。在 2.33 证完之前，别悄悄把两者换掉。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Also note the direction of the inclusion, $E\subset\bigcup_{\alpha}G_{\alpha}$, and not the other way round: a cover may be far larger than $E$. Covering is a one-sided relation, which is why &ldquo;subcover&rdquo; is about throwing members away, not about shrinking sets.</p></div><div class="bi-zh" lang="zh-CN"><p>还要注意包含的方向是 $E\subset\bigcup_{\alpha}G_{\alpha}$，不是反过来：覆盖可以比 $E$ 大得多。&rdquo;覆盖&rdquo;是单向关系，所以&rdquo;子覆盖&rdquo;说的是<strong>扔掉成员</strong>，而不是把集合缩小。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">2.32 定义（紧 / Compact）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.32 Definition.</strong> A subset $K$ of a metric space $X$ is said to be <strong>compact</strong> if every open cover of $K$ contains a finite subcover.</p>
+<p>More explicitly, this requirement is that if $\{G_{\alpha}\}$ is an open cover of $K$, then there are finitely many indices $\alpha_{1},\dots,\alpha_{n}$ such that
+$$K\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}.$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.32 定义.</strong> 度量空间 $X$ 的子集 $K$ 叫做<strong>紧的</strong>，如果 $K$ 的每个开覆盖都含有一个有限子覆盖。</p>
+<p>说得更明确一些：对 $K$ 的任意开覆盖 $\{G_{\alpha}\}$，都存在有限多个指标 $\alpha_{1},\dots,\alpha_{n}$，使得
+$$K\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}.$$</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注二：证明不紧只需一个覆盖，证明紧要处理所有覆盖 / One cover to refute, all covers to prove</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The quantifier structure is the whole definition, so write it out once and keep it:</p>
+$$K\ \text{compact}\iff \forall\{G_{\alpha}\}\ \text{open cover of } K\ \ \exists\,\alpha_{1},\dots,\alpha_{n}:\ K\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}.$$
+<p>To <strong>refute</strong> compactness you exhibit one cover with no finite subcover — that is the only technique §8 uses. To <strong>prove</strong> compactness you must start from an arbitrary cover, which is why every proof in §3 and §4 begins with &ldquo;let $\{G_{\alpha}\}$ be an open cover of $K$&rdquo; and then manufactures finitely many indices out of the hypotheses.</p></div><div class="bi-zh" lang="zh-CN"><p>整个定义就是它的量词结构，写一次记住：</p>
+$$K\ \text{紧}\iff \text{对 } K \text{ 的任意开覆盖 } \{G_{\alpha}\},\ \text{存在 } \alpha_{1},\dots,\alpha_{n} \text{ 使 } K\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}.$$
+<p>要<strong>推翻</strong>紧性，只需拿出一个没有有限子覆盖的覆盖——§8 的反例全是这么造的。要<strong>证明</strong>紧性，必须从任意给定的覆盖出发，所以 §3、§4 里每个证明都以&rdquo;设 $\{G_{\alpha}\}$ 是 $K$ 的开覆盖&rdquo;开头，再用假设造出有限多个指标。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">2.32 之后的三句话 / The three remarks Rudin attaches to 2.32</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Rudin adds three comments, and each one is load-bearing. (i) &ldquo;It is clear that every finite set is compact&rdquo; — a finite set needs at most one member per point. (ii) &ldquo;The existence of a large class of infinite compact sets in $\mathbb{R}^{k}$ will follow from Theorem 2.41&rdquo; — this is the promise that 2.41 pays off; the whole difficulty of §4 is that producing infinite compact sets <em>from the definition</em> is hopeless. (iii) Openness and closedness depend on the ambient space, but compactness does not — that is Theorem 2.33.</p></div><div class="bi-zh" lang="zh-CN"><p>Rudin 在 2.32 后面加了三句话，每一句都承重。(i)&rdquo;每个有限集显然紧&rdquo;——每个点配一个成员就够了。(ii)&rdquo;$\mathbb{R}^{k}$ 中存在很大一类无限紧集，这一点将见于定理 2.41&rdquo;——这是 2.41 要兑现的承诺；§4 的全部困难就在于：想<strong>从定义出发</strong>造出无限紧集是没有指望的。(iii) 开与闭依赖于环境空间，紧性不依赖——这就是定理 2.33。</p></div></div>
+</div>
+<h2 id="3-233238-the-six-theorems">3. 六个定理（2.33–2.38）/ The six theorems</h2>
+<h3 id="31-233-compactness-is-intrinsic">3.1 定理 2.33：紧性不看环境 / Compactness is intrinsic</h3>
+<div class="callout theorem"><p class="thm-head">2.33 定理（相对紧性 / Compact relative to a subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.33 Theorem.</strong> Suppose $K\subset Y\subset X$. Then $K$ is compact relative to $X$ if and only if $K$ is compact relative to $Y$.</p>
+<p>By virtue of this theorem we are able, in many situations, to regard compact sets as metric spaces in their own right, without paying any attention to any embedding space. In particular, although it makes little sense to talk of open spaces, or of closed spaces (every metric space $X$ is an open subset of itself, and is a closed subset of itself), it does make sense to talk of compact metric spaces.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.33 定理.</strong> 设 $K\subset Y\subset X$。则 $K$ 相对于 $X$ 紧，当且仅当 $K$ 相对于 $Y$ 紧。</p>
+<p>靠这条定理，很多场合下我们可以把紧集<strong>本身</strong>当成度量空间来看，完全不必管它被放在哪个环境里。具体说：谈&rdquo;开空间&rdquo;或&rdquo;闭空间&rdquo;没什么意思（每个度量空间 $X$ 都是自己的开子集，也是自己的闭子集），但谈&rdquo;紧度量空间&rdquo;是有意思的。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：证明只用了一步，但那一步是 2.30 / Hypothesis check and counterexample</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Proof in one line.</strong> Sets open relative to $Y$ are exactly traces $Y\cap G$ of sets $G$ open in $X$ (Theorem 2.30). Replace each member of a $Y$-cover by its $X$-witness, extract finitely many by compactness in $X$, intersect back with $Y$: done. The converse is the same computation read right to left.</p>
+<p><strong>Drop what?</strong> Drop &ldquo;$K\subset Y$&rdquo; and the phrase &ldquo;compact relative to $Y$&rdquo; has no meaning; but the substantive requirement is that $Y$ carries the <strong>restricted metric</strong>. Same set, different metric, different answer: $\mathbb{R}$ with the discrete metric has $[0,1]$ closed and bounded and <em>not</em> compact, whereas with the euclidean metric it is compact by 2.41.</p>
+<p><strong>Why it matters.</strong> &ldquo;Open relative to $Y$ but not open in $X$&rdquo; really happens (in $Y=[0,1]$, the set $(1/2,1]$), and &ldquo;closed in $Y$ but not in $X$&rdquo; happens too ($\mathbb{Q}\cap[0,1]$ is closed in $\mathbb{Q}$, not in $\mathbb{R}$). Compactness is the one of the three that never changes. That is what licenses the phrase &ldquo;compact metric space&rdquo; in Chapters 3, 4, 7 and 11.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>证明一行.</strong> 相对于 $Y$ 开的集，恰好是 $X$ 中开集 $G$ 的迹 $Y\cap G$（定理 2.30）。把 $Y$-覆盖的每个成员换成它在 $X$ 中的见证，用 $X$ 中的紧性取出有限个，再与 $Y$ 取交：完事。反方向是同一个算式倒着读。</p>
+<p><strong>去掉什么会坏？</strong> 去掉&rdquo;$K\subset Y$&rdquo;，&rdquo;相对于 $Y$ 紧&rdquo;这句话就没有意义了；但实质条件是 $Y$ 带的是<strong>限制度量</strong>。同一个集合、换一个度量、答案就变：$\mathbb{R}$ 配离散度量时，$[0,1]$ 既闭又有界却<strong>不</strong>紧；配欧氏度量时按 2.41 是紧的。</p>
+<p><strong>为什么重要.</strong> &ldquo;相对于 $Y$ 开而在 $X$ 中不开&rdquo;是真会发生的（在 $Y=[0,1]$ 里，$(1/2,1]$ 就是），&rdquo;在 $Y$ 中闭而在 $X$ 中不闭&rdquo;也会发生（$\mathbb{Q}\cap[0,1]$ 在 $\mathbb{Q}$ 中闭，在 $\mathbb{R}$ 中不闭）。三者之中只有紧性永远不变。正是这一点，让第 3、4、7、11 章可以放心地说&rdquo;紧度量空间&rdquo;。</p></div></div>
+</div>
+<h3 id="32-234-compact-sets-are-closed">3.2 定理 2.34：紧的集合是闭的 / Compact sets are closed</h3>
+<div class="callout theorem"><p class="thm-head">2.34 定理（紧 $\Rightarrow$ 闭 / Compact subsets are closed）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.34 Theorem.</strong> Compact subsets of metric spaces are closed.</p>
+<p><em>Proof.</em> Let $K$ be a compact subset of a metric space $X$. We shall prove that the complement of $K$ is open. Suppose $p\in X$, $p\notin K$. If $q\in K$, let $V_{q}$ and $W_{q}$ be neighborhoods of $p$ and $q$, respectively, of radius less than $\tfrac12 d(p,q)$. Since $K$ is compact, there are finitely many points $q_{1},\dots,q_{n}$ in $K$ such that
+$$K\subset W_{q_{1}}\cup\cdots\cup W_{q_{n}}=W.$$
+If $V=V_{q_{1}}\cap\cdots\cap V_{q_{n}}$, then $V$ is a neighborhood of $p$ which does not intersect $W$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.34 定理.</strong> 度量空间的紧子集是闭集。</p>
+<p><em>证明.</em> 设 $K$ 是度量空间 $X$ 的紧子集，要证 $K$ 的余集是开集。取 $p\in X$，$p\notin K$。对每个 $q\in K$，取 $V_{q}$、$W_{q}$ 分别为 $p$、$q$ 的邻域，半径都小于 $\tfrac12 d(p,q)$。因 $K$ 紧，$K$ 中有有限多个点 $q_{1},\dots,q_{n}$ 使
+$$K\subset W_{q_{1}}\cup\cdots\cup W_{q_{n}}=W.$$
+令 $V=V_{q_{1}}\cap\cdots\cap V_{q_{n}}$，则 $V$ 是 $p$ 的邻域，且与 $W$ 不相交。于是 $V\subset K^{c}$，$p$ 是 $K^{c}$ 的内点，定理得证。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：证明里藏着 Hausdorff，去掉紧只剩单向 / What the proof really uses</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The mechanism.</strong> For each $q$ you split the distance $d(p,q)$ in half; compactness then lets you do this splitting for <strong>all</strong> $q$ at once, and the finite intersection $V$ of the $p$-neighbourhoods is still a neighbourhood of $p$. Two ingredients: a metric (so that $\tfrac12 d(p,q)&gt;0$) and finiteness (so that a finite intersection of open balls is open and nonempty).</p>
+<p><strong>Drop compactness.</strong> The implication reverses nowhere: $[0,\infty)$ is closed in $\mathbb{R}$ and not compact; $\mathbb{R}$ itself is closed and not compact. Closedness of $K$ says nothing about covers.</p>
+<p><strong>Drop the metric.</strong> In a general topological space 2.34 is false. In the cofinite topology on an infinite set, every subset is compact, while the closed sets are only the finite sets and the whole space: an infinite proper subset is compact and not closed. The metric is doing the work of the Hausdorff separation axiom. Rudin never leaves metric spaces, so 2.34 is safe — but the reason it is safe is worth knowing before you meet non-Hausdorff quotients.</p>
+<p><strong>Where it is used.</strong> 2.41(b) $\Rightarrow$ (a), 4.17 (a continuous bijection on a compact space has continuous inverse), and every &ldquo;compact $\Rightarrow$ closed&rdquo; step in the weak-convergence arguments of Chapter 11.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>机制.</strong> 对每个 $q$ 把距离 $d(p,q)$ 对半分；紧性让你能<strong>一次性</strong>对所有 $q$ 完成这次对半分，而 $p$ 的邻域的<strong>有限</strong>交仍是 $p$ 的邻域。两个部件：度量（保证 $\tfrac12 d(p,q)&gt;0$）与有限性（保证有限个开球的交仍开且非空）。</p>
+<p><strong>去掉紧性.</strong> 反方向一处也不成立：$[0,\infty)$ 在 $\mathbb{R}$ 中闭而不紧；$\mathbb{R}$ 本身闭而不紧。&rdquo;$K$ 闭&rdquo;对覆盖什么都没说。</p>
+<p><strong>去掉度量.</strong> 在一般拓扑空间里 2.34 是假的。无限集上的余有限拓扑中每个子集都紧，而闭集只有有限集与全集：一个无限的真正子集紧而不闭。度量的作用等价于 Hausdorff 分离公理。Rudin 不离开度量空间，所以 2.34 安全——但&rdquo;为什么安全&rdquo;值得在遇到非 Hausdorff 商空间之前就想清楚。</p>
+<p><strong>用在哪.</strong> 2.41 的 (b) $\Rightarrow$ (a)、4.17（紧空间上的连续双射其逆连续），以及第 11 章弱收敛论证里每一步&rdquo;紧 $\Rightarrow$ 闭&rdquo;。</p></div></div>
+</div>
+<h3 id="33-235-closed-subsets-of-compact-sets">3.3 定理 2.35：紧集里的闭块还是紧的 / Closed subsets of compact sets</h3>
+<div class="callout theorem"><p class="thm-head">2.35 定理与推论（把余集加进覆盖再扔掉 / Adjoin the complement, then discard it）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.35 Theorem.</strong> Closed subsets of compact sets are compact.</p>
+<p><em>Proof.</em> Suppose $F\subset K\subset X$, $F$ is closed (relative to $X$), and $K$ is compact. Let $\{V_{\alpha}\}$ be an open cover of $F$. If $F^{c}$ is adjoined to $\{V_{\alpha}\}$, we obtain an open cover $\Omega$ of $K$. Since $K$ is compact, there is a finite subcollection $\Phi$ of $\Omega$ which covers $K$, and hence $F$. If $F^{c}$ is a member of $\Phi$, we may remove it from $\Phi$ and still retain an open cover of $F$.</p>
+<p><strong>Corollary.</strong> If $F$ is closed and $K$ is compact, then $F\cap K$ is compact.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.35 定理.</strong> 紧集的闭子集是紧集。</p>
+<p><em>证明.</em> 设 $F\subset K\subset X$，$F$（相对于 $X$）闭，$K$ 紧。取 $F$ 的任一开覆盖 $\{V_{\alpha}\}$。把 $F^{c}$ 添进 $\{V_{\alpha}\}$，得到 $K$ 的一个开覆盖 $\Omega$。因 $K$ 紧，$\Omega$ 有有限子族 $\Phi$ 覆盖 $K$，从而覆盖 $F$。若 $F^{c}$ 是 $\Phi$ 的成员，把它从 $\Phi$ 里去掉，剩下的仍然覆盖 $F$。于是 $\{V_{\alpha}\}$ 的有限子族覆盖 $F$。</p>
+<p><strong>推论.</strong> 若 $F$ 闭、$K$ 紧，则 $F\cap K$ 紧。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：三个反例各去掉一条 / Three counterexamples, one per hypothesis</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Why the trick works.</strong> $F^{c}$ is open precisely because $F$ is closed, and it costs nothing: if the finite subcover happens to use it, throw it away, because $F$ never needed it in the first place. The proof is a template for &ldquo;adjoin the complement, then discard&rdquo;: 2.36 uses the same move on the family $\{K_{\alpha}^{c}\}$.</p>
+<p><strong>Drop &ldquo;closed&rdquo;.</strong> Take $F=(0,1)\subset K=[0,1]$: $K$ is compact, $F$ is not. The single cover $\{(1/n,1):n\ge2\}$ of $F$ has no finite subcover.</p>
+<p><strong>Drop &ldquo;compact&rdquo; in the ambient set.</strong> Take $F=[0,\infty)\subset\mathbb{R}$: $F$ is closed in $\mathbb{R}$ and not compact. Closedness is inherited by subsets and says nothing about covers.</p>
+<p><strong>Drop either hypothesis in the corollary.</strong> $F=\mathbb{Q}\cap[0,1]$ is closed in $\mathbb{Q}$ but not compact, so the corollary fails with $K=\mathbb{Q}\cap[0,1]$. With $F$ closed and $K$ non-compact, take $F=K=[0,\infty)$.</p>
+<p><strong>Where it is used.</strong> 2.41: if $E$ is closed and bounded then $E$ lies in a $k$-cell $I$, which is compact by 2.40, so $E$ is compact by 2.35. This is the entire proof of Heine–Borel in one line.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>为什么这个技巧成立.</strong> $F^{c}$ 开，正因为 $F$ 闭；而且它不要钱：如果有限子覆盖恰好用到了它，扔掉即可，因为 $F$ 本来就不需要它。这个&rdquo;添余集、再扔掉&rdquo;的模板在 2.36 里又用了一次（对族 $\{K_{\alpha}^{c}\}$）。</p>
+<p><strong>去掉&rdquo;闭&rdquo;.</strong> 取 $F=(0,1)\subset K=[0,1]$：$K$ 紧，$F$ 不紧。覆盖 $\{(1/n,1):n\ge2\}$ 就没有有限子覆盖。</p>
+<p><strong>去掉环境集的紧性.</strong> 取 $F=[0,\infty)\subset\mathbb{R}$：$F$ 在 $\mathbb{R}$ 中闭，却不紧。闭性对子集可继承，对覆盖什么也没说。</p>
+<p><strong>推论里去掉任一条.</strong> $F=\mathbb{Q}\cap[0,1]$ 在 $\mathbb{Q}$ 中闭而不紧，取 $K=\mathbb{Q}\cap[0,1]$ 即见推论失效；若 $F$ 闭、$K$ 不紧，取 $F=K=[0,\infty)$。</p>
+<p><strong>用在哪.</strong> 2.41：若 $E$ 闭且有界，则 $E$ 落在某个 $k$-方体 $I$ 内，而 $I$ 由 2.40 紧，故 $E$ 由 2.35 紧。Heine–Borel 的证明就是这一行。</p></div></div>
+</div>
+<h3 id="34-236-the-finite-intersection-property">3.4 定理 2.36：有限交性质 / The finite intersection property</h3>
+<div class="callout theorem"><p class="thm-head">2.36 定理与推论（递减紧集之交非空 / Nested compact sets）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.36 Theorem.</strong> If $\{K_{\alpha}\}$ is a collection of compact subsets of a metric space $X$ such that the intersection of every finite subcollection of $\{K_{\alpha}\}$ is nonempty, then $\bigcap_{\alpha}K_{\alpha}$ is nonempty.</p>
+<p><em>Proof.</em> Fix a member $K_{1}$ of $\{K_{\alpha}\}$ and put $G_{\alpha}=K_{\alpha}^{c}$. Assume that no point of $K_{1}$ belongs to every $K_{\alpha}$. Then the sets $G_{\alpha}$ form an open cover of $K_{1}$; since $K_{1}$ is compact, there are finitely many indices $\alpha_{1},\dots,\alpha_{n}$ such that $K_{1}\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}$. But this means that $K_{1}\cap K_{\alpha_{1}}\cap\cdots\cap K_{\alpha_{n}}$ is empty, in contradiction to our hypothesis.</p>
+<p><strong>Corollary.</strong> If $\{K_{n}\}$ is a countable collection of nonempty compact sets such that $K_{n}\supset K_{n+1}$ $(n=1,2,3,\dots)$, then $\bigcap_{n=1}^{\infty}K_{n}$ is not empty.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.36 定理.</strong> 若 $\{K_{\alpha}\}$ 是度量空间 $X$ 的一族紧子集，且其中任意有限个成员之交非空，则 $\bigcap_{\alpha}K_{\alpha}$ 非空。</p>
+<p><em>证明.</em> 取定族中一个成员 $K_{1}$，令 $G_{\alpha}=K_{\alpha}^{c}$。假定 $K_{1}$ 中没有点同时属于每个 $K_{\alpha}$，则诸 $G_{\alpha}$ 构成 $K_{1}$ 的开覆盖；因 $K_{1}$ 紧，有有限多个指标 $\alpha_{1},\dots,\alpha_{n}$ 使 $K_{1}\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}$。但这意味着 $K_{1}\cap K_{\alpha_{1}}\cap\cdots\cap K_{\alpha_{n}}$ 为空，与假设矛盾。</p>
+<p><strong>推论.</strong> 若 $\{K_{n}\}$ 是一列非空紧集，且 $K_{n}\supset K_{n+1}$（$n=1,2,3,\dots$），则 $\bigcap_{n=1}^{\infty}K_{n}$ 非空。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：紧换成闭或有界都会垮 / Replace compact by closed or bounded and it dies</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Read it as a compactness test.</strong> The finite intersection property is the contrapositive of the covering axiom, and it is the form in which compactness is actually used in existence proofs: you build a nested family of nonempty compact sets (each one the set of candidates surviving one more constraint) and conclude that a point survives all constraints at once. 2.43 below is exactly this, and so is every compactness argument in functional analysis.</p>
+<p><strong>Drop &ldquo;compact&rdquo; for &ldquo;closed&rdquo;.</strong> $K_{n}=[n,\infty)$ is closed in $\mathbb{R}$, nested, every finite intersection is nonempty, and $\bigcap_{n}K_{n}=\varnothing$. This is Exercise 2.15.</p>
+<p><strong>Drop &ldquo;compact&rdquo; for &ldquo;bounded&rdquo;.</strong> $K_{n}=(0,1/n)$ is bounded and nested with empty intersection; no amount of boundedness replaces compactness.</p>
+<p><strong>What the hypothesis does not say.</strong> It says <em>every finite subcollection</em>, which is strictly stronger than <em>every pair</em>: the three sets $\{1,2\}$, $\{2,3\}$, $\{1,3\}$ are pairwise intersecting and have empty total intersection, so pairwise intersection would not suffice. The corollary additionally needs each $K_{n}$ nonempty and needs the nesting; drop the nesting and it dies again (take $K_{n}=\{1/n\}$, compact and nonempty, with empty intersection).</p>
+<p><strong>Where it is used.</strong> 2.43 (perfect sets are uncountable), 2.44 (the Cantor set is nonempty), and the standard &ldquo;descending compact exhaustion&rdquo; arguments behind Prokhorov-type compactness.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>把它当成紧性的检验法.</strong> 有限交性质就是覆盖公理的逆否形式，也是存在性证明里真正用到的形态：你造出一族嵌套的非空紧集（每个都是&rdquo;多通过一条约束后仍存活的候选点&rdquo;之集），结论是有一个点同时通过所有约束。下面的 2.43 正是这个套路，泛函分析里每一个紧性论证也是。</p>
+<p><strong>把&rdquo;紧&rdquo;换成&rdquo;闭&rdquo;.</strong> $K_{n}=[n,\infty)$ 在 $\mathbb{R}$ 中闭、嵌套、任意有限交非空，而 $\bigcap_{n}K_{n}=\varnothing$。这就是习题 2.15。</p>
+<p><strong>把&rdquo;紧&rdquo;换成&rdquo;有界&rdquo;.</strong> $K_{n}=(0,1/n)$ 有界、嵌套、交为空；再多的有界性也替代不了紧性。</p>
+<p><strong>假设说的不是“两两相交”.</strong> 它说的是<strong>任意有限子族</strong>，这比“两两相交”严格更强：三个集合 $\{1,2\}$、$\{2,3\}$、$\{1,3\}$ 两两相交，全交却是空，所以“两两相交”不够用。推论还额外要求每个 $K_{n}$ 非空、且族递减；去掉递减同样垮（取 $K_{n}=\{1/n\}$，每个都紧、非空，全交为空）。</p>
+<p><strong>用在哪.</strong> 2.43（完全集不可数）、2.44（Cantor 集非空），以及 Prokhorov 型紧性背后那套&rdquo;递减紧集穷竭&rdquo;的论证。</p></div></div>
+</div>
+<h3 id="35-237-an-infinite-subset-has-a-limit-point-inside">3.5 定理 2.37：无限子集必有极限点 / An infinite subset has a limit point inside</h3>
+<div class="callout theorem"><p class="thm-head">2.37 定理（极限点在 $K$ 里 / A limit point in $K$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.37 Theorem.</strong> If $E$ is an infinite subset of a compact set $K$, then $E$ has a limit point in $K$.</p>
+<p><em>Proof.</em> If no point of $K$ were a limit point of $E$, then each $q\in K$ would have a neighborhood $V_{q}$ which contains at most one point of $E$ (namely, $q$, if $q\in E$). It is clear that no finite subcollection of $\{V_{q}\}$ can cover $E$; and the same is true of $K$, since $E\subset K$. This contradicts the compactness of $K$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.37 定理.</strong> 若 $E$ 是紧集 $K$ 的无限子集，则 $E$ 在 $K$ 中有极限点。</p>
+<p><em>证明.</em> 若 $K$ 中没有 $E$ 的极限点，则每个 $q\in K$ 有一个邻域 $V_{q}$，其中至多含 $E$ 的一个点（当 $q\in E$ 时就是 $q$ 自己）。显然 $\{V_{q}\}$ 的任何有限子族都盖不住 $E$；由于 $E\subset K$，它更盖不住 $K$。这与 $K$ 的紧性矛盾。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：结论里“在 $K$ 中”不能省 / The words “in $K$” are the content</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The mechanism.</strong> Compactness forbids an infinite set from being &ldquo;spread out with a little room around each point&rdquo;. Each $V_{q}$ is allowed to be generous — up to one point of $E$ — and the contradiction is quantitative: infinitely many points cannot be covered by finitely many sets each holding at most one.</p>
+<p><strong>Drop compactness.</strong> $E=\mathbb{N}\subset\mathbb{R}$ is infinite, bounded below, closed, and has no limit point at all. So the hypothesis cannot be weakened to &ldquo;closed&rdquo; or to &ldquo;bounded&rdquo;.</p>
+<p><strong>The conclusion is relative to $K$.</strong> Let $K=\{1/n:n\ge1\}$. This $K$ is infinite, bounded, not closed and not compact, and $E=K$ has no limit point in $K$; the only limit point in $\mathbb{R}$ is $0\notin K$. Adjoin $0$ and the new set $\{0\}\cup\{1/n\}$ is compact, and now $0$ is a limit point <em>in</em> $K$. The difference between the two cases is exactly 2.37.</p>
+<p><strong>Where it is used.</strong> 2.41(b) $\Rightarrow$ (c), then 2.42, then the Bolzano–Weierstrass theorem of Chapter 3. Note that 2.37 gives a limit point in the <em>compact</em> set; the limit point is not claimed to lie in $E$, and in general it does not.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>机制.</strong> 紧性禁止一个无限集&rdquo;在每一点周围都留出余量地摊开&rdquo;。每个 $V_{q}$ 都允许很宽——可含 $E$ 的一个点——而矛盾是定量的：无限多个点不能被有限多个&rdquo;至多含一个点&rdquo;的集盖住。</p>
+<p><strong>去掉紧性.</strong> $E=\mathbb{N}\subset\mathbb{R}$ 无限、有下界、闭，却根本没有极限点。所以假设既不能弱化成&rdquo;闭&rdquo;，也不能弱化成&rdquo;有界&rdquo;。</p>
+<p><strong>结论是相对于 $K$ 的.</strong> 取 $K=\{1/n:n\ge1\}$。这 $K$ 无限、有界、不闭、不紧，而 $E=K$ 在 $K$ 中没有极限点；它在 $\mathbb{R}$ 中唯一的极限点是 $0\notin K$。把 $0$ 添进去，新集合 $\{0\}\cup\{1/n\}$ 是紧的，此时 $0$ 就是<strong>在 $K$ 中</strong>的极限点。两种情形的差别正好就是 2.37。</p>
+<p><strong>用在哪.</strong> 2.41 的 (b) $\Rightarrow$ (c)，再由 2.42 到第 3 章的 Bolzano–Weierstrass 定理。注意 2.37 给的极限点在<strong>紧集</strong>里，并没有说它在 $E$ 里——一般也确实不在。</p></div></div>
+</div>
+<h3 id="36-238math487-nested-intervals-in-the-line">3.6 定理 2.38：$R^{1}$ 中的递减区间 / Nested intervals in the line</h3>
+<div class="callout theorem"><p class="thm-head">2.38 定理（递减闭区间列 / A nested sequence of intervals）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.38 Theorem.</strong> If $\{I_{n}\}$ is a sequence of intervals in $R^{1}$ such that $I_{n}\supset I_{n+1}$ $(n=1,2,3,\dots)$, then $\bigcap_{n=1}^{\infty}I_{n}$ is not empty.</p>
+<p><em>Proof.</em> If $I_{n}=[a_{n},b_{n}]$, let $E$ be the set of all $a_{n}$. Then $E$ is nonempty and bounded above (by $b_{1}$). Let $x$ be the sup of $E$. If $m$ and $n$ are positive integers, then $a_{n}\le a_{m+n}\le b_{m+n}\le b_{m}$, so that $x\le b_{m}$ for each $m$. Since it is obvious that $a_{m}\le x$, we see that $x\in I_{m}$ for $m=1,2,3,\dots$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.38 定理.</strong> 若 $\{I_{n}\}$ 是 $R^{1}$ 中的一列区间，且 $I_{n}\supset I_{n+1}$（$n=1,2,3,\dots$），则 $\bigcap_{n=1}^{\infty}I_{n}$ 非空。</p>
+<p><em>证明.</em> 设 $I_{n}=[a_{n},b_{n}]$，令 $E$ 是全体 $a_{n}$ 之集。$E$ 非空且有上界（$b_{1}$ 就是一个上界）。令 $x=\sup E$。若 $m,n$ 是正整数，则 $a_{n}\le a_{m+n}\le b_{m+n}\le b_{m}$，故对每个 $m$ 有 $x\le b_{m}$。又显然 $a_{m}\le x$，所以 $x\in I_{m}$（$m=1,2,3,\dots$）。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">译注三：这里的 intervals 只能读成闭区间 / Intervals here must be read as closed</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The statement as printed says &ldquo;intervals&rdquo;, not &ldquo;closed intervals&rdquo;; the proof begins &ldquo;If $I_{n}=[a_{n},b_{n}]$&rdquo;, which silently narrows the hypothesis. It has to: for the nested open intervals $I_{n}=(0,1/n)$ the intersection is empty. So the theorem is true for closed intervals (and for any nested family of intervals whose endpoints are monotone in the right way), and false for arbitrary intervals. Read the statement with $I_{n}=[a_{n},b_{n}]$ and everything is consistent — Rudin&rsquo;s own proof does exactly that. The Chinese edition translates it as 闭区间, which is the right repair.</p></div><div class="bi-zh" lang="zh-CN"><p>原文印的是 &ldquo;intervals&rdquo;（区间），不是 &ldquo;closed intervals&rdquo;（闭区间）；而证明一开口就是 &ldquo;If $I_{n}=[a_{n},b_{n}]$&rdquo;，悄悄把假设收窄了。非收窄不可：对递减的开区间列 $I_{n}=(0,1/n)$，交是空的。所以这条定理对闭区间成立（更一般地，对端点单调得对劲的区间族成立），对任意区间不成立。按 $I_{n}=[a_{n},b_{n}]$ 去读，一切自洽——Rudin 自己的证明就是这么用的。中译本把它译成&rdquo;闭区间&rdquo;，这个修补是对的。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：这条定理只用 $\sup$，不用紧性 / Only $\sup$ is used</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The mechanism.</strong> $x=\sup\{a_{n}\}$ is squeezed between $a_{m}$ and $b_{m}$ for every $m$ at once: the left endpoints increase, the right endpoints decrease, and the gap cannot open up. Nothing here mentions covers; the only ingredient is that $\mathbb{R}$ is complete, i.e. that $\sup$ exists. That is why 2.38 can be used to <em>prove</em> that $k$-cells are compact (2.39 → 2.40) without circularity.</p>
+<p><strong>Drop closedness.</strong> $I_{n}=(0,1/n)$: nested, intersection empty.</p>
+<p><strong>Drop nesting.</strong> $I_{n}=[n,n+1]$: each $I_{n}$ is a nonempty closed interval, the intersection of any two is empty. Nesting is not cosmetic.</p>
+<p><strong>Why the line $R^{1}$ matters.</strong> In $\mathbb{R}$ the sup of the left endpoints is a real number. In $\mathbb{Q}$ it need not be, and the theorem fails: $I_{n}=\{q\in\mathbb{Q}: \sqrt2-1/n&lt;q&lt;\sqrt2+1/n\}$ are nested $\mathbb{Q}$-intervals with empty intersection. This is the same failure that makes $\mathbb{Q}\cap[0,1]$ non-compact in §8.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>机制.</strong> $x=\sup\{a_{n}\}$ 被同时夹在每个 $a_{m}$ 与 $b_{m}$ 之间：左端点上升、右端点下降，缝张不开。这里没有覆盖什么事，唯一的原料是 $\mathbb{R}$ 完备，即 $\sup$ 存在。也正因如此，2.38 才能用来<strong>证明</strong> $k$-方体紧（2.39 → 2.40），而不至于循环。</p>
+<p><strong>去掉闭性.</strong> $I_{n}=(0,1/n)$：递减，交空。</p>
+<p><strong>去掉递减.</strong> $I_{n}=[n,n+1]$：每个都是非空闭区间，任意两个的交却是空。递减不是装饰。</p>
+<p><strong>为什么必须是 $R^{1}$.</strong> 在 $\mathbb{R}$ 里左端点的 sup 是实数；在 $\mathbb{Q}$ 里不一定，定理就失败：$I_{n}=\{q\in\mathbb{Q}:\sqrt2-1/n&lt;q&lt;\sqrt2+1/n\}$ 是递减的 $\mathbb{Q}$-区间列，交为空。这和 §8 里 $\mathbb{Q}\cap[0,1]$ 不紧是同一个病。</p></div></div>
+</div>
+<h2 id="4-heineborel-weierstrass239242-heineborel-and-weierstrass">4. Heine–Borel 与 Weierstrass（2.39–2.42）/ Heine–Borel and Weierstrass</h2>
+<h3 id="41-239-math564-nested-math565-cells">4.1 定理 2.39：嵌套 $k$-方体 / Nested $k$-cells</h3>
+<div class="callout theorem"><p class="thm-head">2.39 定理（逐坐标用 2.38 / Apply 2.38 coordinatewise）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.39 Theorem.</strong> Let $k$ be a positive integer. If $\{I_{n}\}$ is a sequence of $k$-cells such that $I_{n}\supset I_{n+1}$ $(n=1,2,3,\dots)$, then $\bigcap_{n=1}^{\infty}I_{n}$ is not empty.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.39 定理.</strong> 设 $k$ 是正整数。若 $\{I_{n}\}$ 是一列 $k$-方体，且 $I_{n}\supset I_{n+1}$（$n=1,2,3,\dots$），则 $\bigcap_{n=1}^{\infty}I_{n}$ 非空。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：$k$-方体就是区间之积 / A $k$-cell is a product of intervals</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $I_{n}=\{x=(x_{1},\dots,x_{k}): a_{n,j}\le x_{j}\le b_{n,j},\ 1\le j\le k\}$ and put $I_{n,j}=[a_{n,j},b_{n,j}]$. For each fixed $j$ the family $\{I_{n,j}\}$ satisfies 2.38, giving $x_{j}^{*}$ in every $I_{n,j}$; then $x^{*}=(x_{1}^{*},\dots,x_{k}^{*})$ lies in every $I_{n}$. Nothing multi-dimensional happens: the proof runs 2.38 $k$ times and reassembles. The &ldquo;cell&rdquo; is an axis-aligned box, not a cube and not a grid square — its sides may have different lengths, and $k$ may be larger than $2$.</p>
+<p><strong>Drop &ldquo;$k$-cells&rdquo;.</strong> For nested closed sets that are not boxes the statement fails: $F_{n}=\{x\in\mathbb{R}^{2}: |x|\ge n\}$ are closed, nested, with empty intersection. Boxes are what makes the coordinatewise argument possible; and compactness, not box-ness, is what makes it true in general (2.36).</p></div><div class="bi-zh" lang="zh-CN"><p>记 $I_{n}=\{x=(x_{1},\dots,x_{k}): a_{n,j}\le x_{j}\le b_{n,j},\ 1\le j\le k\}$，并令 $I_{n,j}=[a_{n,j},b_{n,j}]$。对每个固定的 $j$，族 $\{I_{n,j}\}$ 满足 2.38，给出落在所有 $I_{n,j}$ 中的 $x_{j}^{*}$；于是 $x^{*}=(x_{1}^{*},\dots,x_{k}^{*})$ 落在每个 $I_{n}$ 里。这里没有任何多维的事情发生：证明就是把 2.38 跑 $k$ 遍再拼起来。&rdquo;方体&rdquo;是各边平行于坐标轴的盒子，不是立方体，也不是网格里的小方格——各边长度可以不同，$k$ 也可以大于 $2$。</p>
+<p><strong>换掉&rdquo;$k$-方体&rdquo;.</strong> 对嵌套的非盒子闭集，命题就失败：$F_{n}=\{x\in\mathbb{R}^{2}: |x|\ge n\}$ 闭、递减、交为空。盒子是&rdquo;逐坐标论证&rdquo;能进行的原因；而让命题在一般情形下成立的，是紧性（2.36），不是盒子形状。</p></div></div>
+</div>
+<h3 id="42-240math606-every-math607-cell-is-compact">4.2 定理 2.40：$k$-方体是紧的 / Every $k$-cell is compact</h3>
+<div class="callout theorem"><p class="thm-head">2.40 定理（二分法 / Bisection）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.40 Theorem.</strong> Every $k$-cell is compact.</p>
+<p><em>Sketch of proof.</em> Let $I$ be a $k$-cell, and put $\delta=\Big(\sum_{j=1}^{k}(b_{j}-a_{j})^{2}\Big)^{1/2}$, so that $|x-y|\le\delta$ for $x,y\in I$. Suppose, to get a contradiction, that there is an open cover $\{G_{\alpha}\}$ of $I$ containing no finite subcover. Bisect each side: the $2^{k}$ sub-cells $Q_{i}$ have union $I$, so at least one of them, call it $I_{1}$, is still not covered by any finite subcollection of $\{G_{\alpha}\}$; otherwise $I$ would be. Iterate. This produces $I\supset I_{1}\supset I_{2}\supset\cdots$ with (a) $I_{n}\supset I_{n+1}$, (b) $I_{n}$ is not covered by any finite subcollection of $\{G_{\alpha}\}$, (c) $x,y\in I_{n}$ implies $|x-y|\le 2^{-n}\delta$. By 2.39 there is a point $x^{*}$ in every $I_{n}$; for some $\alpha$, $x^{*}\in G_{\alpha}$, and since $G_{\alpha}$ is open there is $r&gt;0$ with $|y-x^{*}|&lt;r$ implying $y\in G_{\alpha}$. For $n$ so large that $2^{-n}\delta&lt;r$ — such an $n$ exists by the archimedean property — (c) gives $I_{n}\subset G_{\alpha}$, contradicting (b).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.40 定理.</strong> 每个 $k$-方体都是紧的。</p>
+<p><em>证明梗概.</em> 设 $I$ 是 $k$-方体，令 $\delta=\Big(\sum_{j=1}^{k}(b_{j}-a_{j})^{2}\Big)^{1/2}$，于是 $x,y\in I$ 时 $|x-y|\le\delta$。反设存在 $I$ 的一个开覆盖 $\{G_{\alpha}\}$，它不含 $I$ 的任何有限子覆盖。把每条边二等分：$2^{k}$ 个子方体 $Q_{i}$ 之并是 $I$，故其中至少有一个——记为 $I_{1}$——仍不能被 $\{G_{\alpha}\}$ 的任何有限子族覆盖，否则 $I$ 就能被覆盖了。如此迭代，得到 $I\supset I_{1}\supset I_{2}\supset\cdots$，满足 (a) $I_{n}\supset I_{n+1}$；(b) $I_{n}$ 不能被 $\{G_{\alpha}\}$ 的任何有限子族覆盖；(c) $x,y\in I_{n}$ 蕴含 $|x-y|\le 2^{-n}\delta$。由 2.39，有点 $x^{*}$ 属于每个 $I_{n}$；对某个 $\alpha$ 有 $x^{*}\in G_{\alpha}$，而 $G_{\alpha}$ 开，故存在 $r&gt;0$ 使 $|y-x^{*}|&lt;r$ 时 $y\in G_{\alpha}$。取 $n$ 足够大使 $2^{-n}\delta&lt;r$（由阿基米德性质这样的 $n$ 存在），(c) 便给出 $I_{n}\subset G_{\alpha}$，与 (b) 矛盾。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：二分法里“至少有一个”靠的是有限并 / Why at least one works</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The finite step, again.</strong> $I$ is the union of $2^{k}$ sub-cells — finitely many. If each $Q_{i}$ were covered by finitely many members of $\{G_{\alpha}\}$, their union (still finite) would cover $I$, contradicting the choice of $\{G_{\alpha}\}$. So one child inherits the bad property. Compactness of the <em>cover</em> is replaced by finiteness of the <em>splitting</em>; the two are the same idea at different scales. The same trick gives the nested-interval proof of Bolzano–Weierstrass in Chapter 3.</p>
+<p><strong>Where each hypothesis enters.</strong> Closed sides: needed for 2.39. Bounded sides: needed for $\delta&lt;\infty$ and for $2^{-n}\delta\to0$. The archimedean property is what turns &ldquo;$2^{-n}\delta$ eventually smaller than any fixed $r$&rdquo; into a statement about integers.</p>
+<p><strong>Drop closedness.</strong> $(0,1)^{k}$ is a bounded box with open sides and is not compact: $\{(1/n,1)^{k}:n\ge2\}$ has no finite subcover.</p>
+<p><strong>Drop boundedness.</strong> $[0,\infty)$ is a closed &ldquo;box&rdquo; and is not compact: $\{(-1,n):n\ge1\}$ has no finite subcover.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>又是那一手有限性.</strong> $I$ 是 $2^{k}$ 个子方体之并——有限个。若每个 $Q_{i}$ 都能被 $\{G_{\alpha}\}$ 中有限多个成员覆盖，则它们的并（仍是有限个）会覆盖 $I$，与 $\{G_{\alpha}\}$ 的取法矛盾。于是必有一个孩子继承了这个坏性质。这里用<strong>划分的有限性</strong>替代了<strong>覆盖的紧性</strong>；两者是同一个想法在不同尺度上的样子。第 3 章 Bolzano–Weierstrass 的嵌套区间证明用的是同一招。</p>
+<p><strong>每条假设用在哪.</strong> 边闭：2.39 要用。边有界：$\delta&lt;\infty$ 与 $2^{-n}\delta\to0$ 要用。阿基米德性质负责把&rdquo;$2^{-n}\delta$ 终将小于任意固定的 $r$&rdquo;翻译成关于整数的陈述。</p>
+<p><strong>去掉闭.</strong> $(0,1)^{k}$ 是有界的开边盒子，不紧：$\{(1/n,1)^{k}:n\ge2\}$ 没有有限子覆盖。</p>
+<p><strong>去掉有界.</strong> $[0,\infty)$ 是闭的&rdquo;盒子&rdquo;，不紧：$\{(-1,n):n\ge1\}$ 没有有限子覆盖。</p></div></div>
+</div>
+<h3 id="43-241heineborel-heineborel">4.3 定理 2.41：Heine–Borel / Heine–Borel</h3>
+<div class="callout theorem"><p class="thm-head">2.41 定理（三条性质等价 / Three equivalent properties）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.41 Theorem.</strong> If a set $E$ in $\mathbb{R}^{k}$ has one of the following three properties, then it has the other two:</p>
+<p>(a) $E$ is closed and bounded. (b) $E$ is compact. (c) Every infinite subset of $E$ has a limit point in $E$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.41 定理.</strong> 若 $\mathbb{R}^{k}$ 中的集合 $E$ 具有下列三条性质之一，则它同时具有另外两条：</p>
+<p>(a) $E$ 有界且闭； (b) $E$ 紧； (c) $E$ 的每个无限子集在 $E$ 中有极限点。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：这是全篇最该记的一条 / The one theorem to remember from this section</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Proof skeleton.</strong> (a) $\Rightarrow$ (b): $E$ lies in a $k$-cell $I$ (boundedness), $I$ is compact (2.40), and $E$ is a closed subset of $I$ (2.35). (b) $\Rightarrow$ (c): 2.37. (c) $\Rightarrow$ (a): if $E$ is unbounded, pick $x_{n}\in E$ with $|x_{n}|&gt;n$; the set $S$ of these points is infinite and has no limit point in $\mathbb{R}^{k}$, hence none in $E$. If $E$ is not closed, take a limit point $x_{0}\notin E$ and points $x_{n}\in E$ with $|x_{n}-x_{0}|&lt;1/n$; then $S=\{x_{n}\}$ is infinite, has $x_{0}$ as a limit point, has no other limit point in $\mathbb{R}^{k}$ (because $|x_{n}-y|\ge|x_{0}-y|-1/n\ge\tfrac12|x_{0}-y|$ eventually), and has no limit point in $E$.</p>
+<p>Note what the three properties are <em>not</em>: they are not equivalent in a general metric space, and (a) is not even a topological property, since &ldquo;bounded&rdquo; depends on the metric. Compactness, by 2.33, does not.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>证明骨架.</strong> (a) $\Rightarrow$ (b)：由有界性 $E$ 落在某个 $k$-方体 $I$ 里；$I$ 紧（2.40）；$E$ 是 $I$ 的闭子集（2.35）。(b) $\Rightarrow$ (c)：2.37。(c) $\Rightarrow$ (a)：若 $E$ 无界，取 $x_{n}\in E$ 使 $|x_{n}|&gt;n$，这些点构成的 $S$ 无限且在 $\mathbb{R}^{k}$ 中没有极限点，从而在 $E$ 中也没有。若 $E$ 不闭，取极限点 $x_{0}\notin E$ 与点 $x_{n}\in E$ 使 $|x_{n}-x_{0}|&lt;1/n$；则 $S=\{x_{n}\}$ 无限，以 $x_{0}$ 为极限点，在 $\mathbb{R}^{k}$ 中没有别的极限点（因为最终 $|x_{n}-y|\ge|x_{0}-y|-1/n\ge\tfrac12|x_{0}-y|$），于是在 $E$ 中也没有极限点。</p>
+<p>注意这三条<strong>不</strong>是什么：在一般度量空间里它们并不等价；而 (a) 甚至不是拓扑性质，因为&rdquo;有界&rdquo;依赖度量。紧性按 2.33 则不依赖。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">三条性质在哪一层成立 / Which implication survives where</p>
+<table>
+<thead>
+<tr>
+<th>蕴含 / Implication</th>
+<th>$\mathbb{R}^{k}$ 中 / In $\mathbb{R}^{k}$</th>
+<th>一般度量空间 / General metric space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) $\Rightarrow$ (b)</td>
+<td>成立：2.40 $+$ 2.35</td>
+<td>不成立：$\mathbb{Q}\cap[0,1]$、无限离散空间、$\ell^{2}$ 单位球</td>
+</tr>
+<tr>
+<td>(b) $\Rightarrow$ (a)</td>
+<td>成立：2.34 $+$ 单位球覆盖</td>
+<td>成立：同样两步，无需 $\mathbb{R}^{k}$</td>
+</tr>
+<tr>
+<td>(b) $\Rightarrow$ (c)</td>
+<td>成立：2.37</td>
+<td>成立：2.37</td>
+</tr>
+<tr>
+<td>(c) $\Rightarrow$ (b)</td>
+<td>成立</td>
+<td>成立：习题 2.26（唯一的费力方向）</td>
+</tr>
+<tr>
+<td>(c) $\Rightarrow$ (a)</td>
+<td>成立</td>
+<td>不成立：$\mathbb{Q}\cap[0,1]$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout remark"><p class="thm-head">两处容易读错的地方 / Two misreadings to avoid</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>&ldquo;One of the three, then the other two&rdquo; is not &ldquo;each implies each&rdquo;.</strong> The theorem is a single three-way equivalence; the compact form is the economical way to say it. If you need a direction, use the proof, not the statement.</p>
+<p><strong>2.41(c) holds the limit point in $E$; 2.42 does not.</strong> Compare: &ldquo;every infinite subset of $E$ has a limit point in $E$&rdquo; versus &ldquo;every bounded infinite subset of $\mathbb{R}^{k}$ has a limit point in $\mathbb{R}^{k}$&rdquo;. The second is weaker exactly where it matters: $E=\{1/n\}$ is bounded and infinite, its only limit point is $0\notin E$, so $E$ fails 2.41(c) and $\{1/n\}$ is not compact. This is why 2.41(a) $\Rightarrow$ (c) cannot be proved from 2.42 alone.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>&ldquo;三者之一则其余两个&rdquo;不是&rdquo;两两互推&rdquo;.</strong> 定理是一句三向等价；合成一句是最省字的写法。要某个方向，看证明，别盯陈述。</p>
+<p><strong>2.41(c) 把极限点留在 $E$ 里，2.42 没有.</strong> 对比：&rdquo;$E$ 的每个无限子集在 $E$ 中有极限点&rdquo;与&rdquo;$\mathbb{R}^{k}$ 中每个有界无限子集在 $\mathbb{R}^{k}$ 中有极限点&rdquo;。后者恰在要害处更弱：$E=\{1/n\}$ 有界且无限，唯一的极限点是 $0\notin E$，所以 $E$ 不满足 2.41(c)，$\{1/n\}$ 不紧。这就是为什么 2.41 的 (a) $\Rightarrow$ (c) 不能只由 2.42 得到。</p></div></div>
+</div>
+<h3 id="44-242weierstrass-weierstrass">4.4 定理 2.42：Weierstrass / Weierstrass</h3>
+<div class="callout theorem"><p class="thm-head">2.42 定理（Weierstrass / Bolzano–Weierstrass in R^k）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.42 Theorem (Weierstrass).</strong> Every bounded infinite subset of $\mathbb{R}^{k}$ has a limit point in $\mathbb{R}^{k}$.</p>
+<p><em>Proof.</em> Being bounded, the set $E$ in question is a subset of a $k$-cell $I\subset\mathbb{R}^{k}$. By Theorem 2.40, $I$ is compact, and so $E$ has a limit point in $I$, by Theorem 2.37.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.42 定理（Weierstrass）.</strong> $\mathbb{R}^{k}$ 的每个有界无限子集在 $\mathbb{R}^{k}$ 中有极限点。</p>
+<p><em>证明.</em> 所论的集 $E$ 有界，故是某个 $k$-方体 $I\subset\mathbb{R}^{k}$ 的子集。由定理 2.40，$I$ 紧；于是由定理 2.37，$E$ 在 $I$ 中有极限点。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：有界是全部假设，方体是全部工具 / Boundedness in, cells out</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>What the proof spends.</strong> Boundedness buys a $k$-cell; 2.40 buys compactness of that cell; 2.37 buys the limit point. There is no epsilon in the proof. This is the pattern to imitate: whenever a compactness claim is needed in $\mathbb{R}^{k}$, find the box first.</p>
+<p><strong>Drop boundedness.</strong> $E=\mathbb{N}$: infinite, no limit point. <strong>Drop infinitude.</strong> A finite set has no limit point by definition. <strong>Move the target.</strong> In a general metric space the conclusion can fail even for bounded infinite sets: in $\mathbb{Q}$ take $q_{n}\in\mathbb{Q}$ with $q_{n}\uparrow\sqrt2$ and $E=\{q_{n}:n\ge1\}$; it is infinite and bounded, and its only limit point in $\mathbb{R}$ is $\sqrt2\notin\mathbb{Q}$.</p>
+<p><strong>Name.</strong> Rudin attributes this to Weierstrass; the statement &ldquo;every bounded sequence in $\mathbb{R}^{k}$ has a convergent subsequence&rdquo; is usually called Bolzano–Weierstrass, and the two are the same statement read sequentially.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>证明花了什么.</strong> 有界买来一个 $k$-方体；2.40 买来这个方体的紧性；2.37 买来极限点。整个证明里没有 $\varepsilon$。要模仿的正是这个套路：在 $\mathbb{R}^{k}$ 里需要紧性时，先找盒子。</p>
+<p><strong>去掉有界.</strong> $E=\mathbb{N}$：无限、无极限点。<strong>去掉无限.</strong> 有限集按定义没有极限点。<strong>换空间.</strong> 在一般度量空间里，即使有界无限也可能失败：在 $\mathbb{Q}$ 中取 $q_{n}\in\mathbb{Q}$ 使 $q_{n}\uparrow\sqrt2$，令 $E=\{q_{n}:n\ge1\}$，它无限且有界，而在 $\mathbb{R}$ 中唯一的极限点是 $\sqrt2\notin\mathbb{Q}$。</p>
+<p><strong>名字.</strong> Rudin 把它挂在 Weierstrass 名下；&rdquo;$\mathbb{R}^{k}$ 中每个有界序列都有收敛子列&rdquo;通常叫 Bolzano–Weierstrass，两者是同一句话的顺序版。</p></div></div>
+</div>
+<h3 id="45-math831-rudin-414416-4-forward-compactness-gives-extreme-values">4.5 前瞻：紧 $\Rightarrow$ 取到极值（Rudin 4.14–4.16，第 4 章）/ Forward: compactness gives extreme values</h3>
+<div class="callout warning"><p class="thm-head">前置：这里借用了第 4 章的两个定义 / This block borrows two definitions from Chapter 4</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Why they are here at all.</strong> Everything above is Chapter 2. These three theorems are §4.4 of the book, &ldquo;Continuity and Compactness&rdquo; (PDF p93–94, book p81–82), and they answer one question: what does compactness actually buy? They sit at this point for a bookkeeping reason — a widely circulated outline files the extreme-value theorem under 2.42/2.43, §0 says where it really lives, and this block is the receipt. Everything numbered 4.x below belongs to Chapter 4.</p>
+<p><strong>Borrowed: continuity (4.5 Definition, book p78).</strong> $f$ is continuous at $p\in E$ if for every $\varepsilon&gt;0$ there is a $\delta&gt;0$ such that $d_{Y}(f(x),f(p))&lt;\varepsilon$ for all $x\in E$ with $d_{X}(x,p)&lt;\delta$; continuous on $E$ if continuous at every point of $E$.</p>
+<p><strong>Borrowed: open preimages (4.8 Theorem, book p79).</strong> $f:X\to Y$ is continuous on $X$ if and only if $f^{-1}(V)$ is open in $X$ for every open $V\subset Y$; equivalently, $f^{-1}(C)$ is closed in $X$ for every closed $C\subset Y$.</p>
+<p><strong>What 4.14 costs, in one line.</strong> An open cover $\{V_{\alpha}\}$ of $f(X)$ pulls back, by 4.8, to an open cover $\{f^{-1}(V_{\alpha})\}$ of $X$; compactness leaves finitely many; push them forward with $f(f^{-1}(E))\subset E$. No $\varepsilon$ anywhere.</p>
+<p><strong>Two numbering systems.</strong> &ldquo;§4.5&rdquo; is this note&rsquo;s section number; &ldquo;4.5 Definition&rdquo; is the book&rsquo;s item number. Same page, two coordinates: a § mark means mine.</p>
+<p><strong>Reading order.</strong> On a first pass through Chapter 2, read only &ldquo;证明一行&rdquo; below and skip the three statements. After 4.5 and 4.8, they are the whole point of §2.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>为什么它在这里.</strong> 到这里为止讲的都是第 2 章。这三条属于书里的 §4.4「连续性与紧性」（PDF 第 93–94 页，书页 81–82），它们回答的是一个很实际的问题：紧性到底买到了什么？之所以摆在这个位置，是记帐上的原因——流传的提纲把取极值定理记在 2.42/2.43 名下，§0 说明它真正的出处，这一段就是收据。下面凡是编号 4.x 的，都属于第 4 章。</p>
+<p><strong>借来的定义：连续性（4.5 Definition，书页 78）.</strong> 若对每个 $\varepsilon&gt;0$ 都存在 $\delta&gt;0$，使得对一切满足 $d_{X}(x,p)&lt;\delta$ 的 $x\in E$ 有 $d_{Y}(f(x),f(p))&lt;\varepsilon$，则称 $f$ 在 $p\in E$ 处连续；在 $E$ 的每一点都连续，就称 $f$ 在 $E$ 上连续。</p>
+<p><strong>借来的定理：开集的原像（4.8 Theorem，书页 79）.</strong> $f:X\to Y$ 在 $X$ 上连续，当且仅当对每个开集 $V\subset Y$，$f^{-1}(V)$ 在 $X$ 中开；等价地，对每个闭集 $C\subset Y$，$f^{-1}(C)$ 在 $X$ 中闭。</p>
+<p><strong>4.14 的代价，一行.</strong> $f(X)$ 的开覆盖 $\{V_{\alpha}\}$ 由 4.8 拉回成 $X$ 的开覆盖 $\{f^{-1}(V_{\alpha})\}$；紧性只留有限个；再用 $f(f^{-1}(E))\subset E$ 推回去。全程没有 $\varepsilon$。</p>
+<p><strong>两套编号.</strong> 「§4.5」是本篇的节号，「4.5 Definition」是书里的条目号。同一页上两套坐标并存：带 § 的是我编的。</p>
+<p><strong>读法.</strong> 第一遍读第 2 章时，只读下面的「证明一行」，三条陈述整段跳过；等读过 4.5 与 4.8 再回来，它们才是 §2 的正题。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">4.14–4.16 定理（第 4 章的三连 / The chain that makes compactness pay）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>4.14 Theorem.</strong> Suppose $f$ is a continuous mapping of a compact metric space $X$ into a metric space $Y$. Then $f(X)$ is compact.</p>
+<p><strong>4.15 Theorem.</strong> If $f$ is a continuous mapping of a compact metric space $X$ into $\mathbb{R}^{k}$, then $f(X)$ is closed and bounded.</p>
+<p><strong>4.16 Theorem.</strong> Suppose $f$ is a continuous real function on a compact metric space $X$, and
+$$M=\sup_{p\in X}f(p),\qquad m=\inf_{p\in X}f(p).$$
+Then there exist points $p,q\in X$ such that $f(p)=M$ and $f(q)=m$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>4.14 定理.</strong> 设 $f$ 是从紧度量空间 $X$ 到度量空间 $Y$ 的连续映射，则 $f(X)$ 紧。</p>
+<p><strong>4.15 定理.</strong> 设 $f$ 是从紧度量空间 $X$ 到 $\mathbb{R}^{k}$ 的连续映射，则 $f(X)$ 有界且闭。</p>
+<p><strong>4.16 定理.</strong> 设 $f$ 是紧度量空间 $X$ 上的连续实函数，令
+$$M=\sup_{p\in X}f(p),\qquad m=\inf_{p\in X}f(p).$$
+则存在 $p,q\in X$ 使 $f(p)=M$、$f(q)=m$。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">为什么这条值得单独记 / Why this is the one to keep</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Proof line.</strong> $f(X)$ is compact (4.14), hence closed and bounded in $\mathbb{R}$ (4.15, using 2.41); a nonempty closed bounded set of reals contains its $\sup$ and $\inf$ (2.28). So $M,m$ are attained, not merely approached.</p>
+<p><strong>Compactness cannot be dropped.</strong> 4.20: for any noncompact $E\subset\mathbb{R}^{1}$ there is a continuous function on $E$ which is unbounded, and a continuous bounded function on $E$ which has no maximum. On $E=(0,1)$: $f(x)=1/x$ is continuous and unbounded; $f(x)=x$ is continuous, bounded, and has no maximum. On $E=\mathbb{R}$: $f(x)=x$ is unbounded, $f(x)=\arctan x$ is bounded with no maximum.</p>
+<p><strong>What this buys downstream.</strong> &ldquo;The infimum is attained&rdquo; is the difference between an estimator that exists and a sequence of estimators that only converges; between a minimum-energy configuration and an infimum that is approached at infinity; between a best approximation and a limit of approximations. Every existence statement in optimisation and in KKT-type arguments spends 4.16 somewhere.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>证明一行.</strong> $f(X)$ 紧（4.14），故在 $\mathbb{R}$ 中有界且闭（4.15，用 2.41）；非空有界闭的实数集含自己的 $\sup$ 与 $\inf$（2.28）。所以 $M,m$ 是<strong>取到</strong>的，不只是逼近。</p>
+<p><strong>紧性丢不得.</strong> 4.20：对 $\mathbb{R}^{1}$ 中任一非紧集 $E$，都存在 $E$ 上连续而无界的函数，也都存在 $E$ 上连续有界但无最大值的函数。在 $E=(0,1)$ 上：$f(x)=1/x$ 连续无界；$f(x)=x$ 连续有界而无最大值。在 $E=\mathbb{R}$ 上：$f(x)=x$ 无界，$f(x)=\arctan x$ 有界而无最大值。</p>
+<p><strong>它换来了什么.</strong> &ldquo;下确界取到&rdquo;与&rdquo;下确界只在无穷远处被逼近&rdquo;是两件事：前者是一个真的存在的最小值，后者只是一列越来越好的近似。优化里的每个存在性陈述、KKT 型论证的每一步，都在某处花掉了 4.16。</p></div></div>
+</div>
+<h2 id="5-cantor-243244-perfect-sets-the-cantor-set-and-distance-attainment">5. 完全集、Cantor 集与距离可达（2.43–2.44）/ Perfect sets, the Cantor set, and distance attainment</h2>
+<div class="callout warning"><p class="thm-head">本节与流传提纲的差别 / How this section differs from the circulating outline</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The outline this note was commissioned from puts the two distance theorems at 2.43–2.44. In the book, 2.43–2.44 are perfect sets and the Cantor set; distance attainment is not a numbered theorem of Chapter 2 at all. Both topics are worth having, so §5.1–5.2 give the original text and §5.3 gives the distance statement as a corollary of 4.16, with the counterexample that shows why &ldquo;closed&rdquo; is not enough there.</p></div><div class="bi-zh" lang="zh-CN"><p>约稿时给的提纲把两条距离定理放在 2.43–2.44。书里 2.43–2.44 是完全集与 Cantor 集；距离可达在第 2 章根本不是编号定理。两件事都值得有，所以 §5.1–5.2 给原文，§5.3 把距离陈述作为 4.16 的推论给出，并给出&rdquo;为什么只有闭不够&rdquo;的反例。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">2.18 定义（极限点 / 孤立点 / 闭 / 完全集）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.18 Definition (the parts this section uses).</strong> All points and sets are understood to lie in a metric space $X$.</p>
+<p><strong>(b)</strong> A point $p$ is a <em>limit point</em> of the set $E$ if every neighborhood of $p$ contains a point $q\neq p$ such that $q\in E$.</p>
+<p><strong>(c)</strong> If $p\in E$ and $p$ is not a limit point of $E$, then $p$ is called an <em>isolated point</em> of $E$.</p>
+<p><strong>(d)</strong> $E$ is <em>closed</em> if every limit point of $E$ is a point of $E$.</p>
+<p><strong>(h)</strong> $E$ is <em>perfect</em> if $E$ is closed and if every point of $E$ is a limit point of $E$.</p>
+<p><strong>(2.26, recorded here so that it is never used undefined)</strong> $E'$ denotes the set of all limit points of $E$ <em>in</em> $X$ — the derived set; the closure is $\overline{E}=E\cup E'$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.18 定义（本书第 29 页；这里只抄本节要用的四项）.</strong> 所论点与集都取在度量空间 $X$ 中。</p>
+<p><strong>(b)</strong> 若 $p$ 的每个邻域都含有 $E$ 中一个 $q\neq p$ 的点，则称 $p$ 是集 $E$ 的<strong>极限点</strong>。</p>
+<p><strong>(c)</strong> 若 $p\in E$ 而 $p$ 不是 $E$ 的极限点，则称 $p$ 是 $E$ 的<strong>孤立点</strong>。</p>
+<p><strong>(d)</strong> 若 $E$ 的每个极限点都是 $E$ 的点，则称 $E$ <strong>闭</strong>。</p>
+<p><strong>(h)</strong> 若 $E$ 闭，且 $E$ 的每一点都是 $E$ 的极限点，则称 $E$ <strong>完全</strong>（perfect）。</p>
+<p><strong>（2.26，一并记下，免得后面凭空用它）</strong> $E'$ 表示 $E$ 在 $X$ 中的<strong>全体极限点之集</strong>，即导集；闭包为 $\overline{E}=E\cup E'$。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：完全 = 闭 且 无孤立点 / Perfect = closed and no isolated point</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Two inclusions.</strong> &ldquo;Closed&rdquo; says every limit point is already in $E$, i.e. $E'\subset E$ where $E'$ is the derived set. &ldquo;Every point of $E$ is a limit point&rdquo; says the reverse, $E\subset E'$. Together they read $E=E'$: the set is exactly its own derived set, with no lonely points left over.</p>
+<p><strong>Both clauses do work.</strong> $\{0\}$ is closed, but $0$ is not a limit point of itself. $\{1/n:n\ge1\}\cup\{0\}$ is closed and infinite, and every $1/n$ is isolated. $\mathbb{Q}$ has no isolated points but is not closed. A nonempty perfect set is therefore automatically infinite (2.43 opens with exactly this remark).</p>
+<p><strong>Why the hypothesis is exactly what 2.43 spends.</strong> At stage $n$ the proof must fit a small ball inside $V_{n}$, avoid $x_{n}$, and still meet $P$. &ldquo;No isolated points&rdquo; is what makes such a ball exist; &ldquo;closed&rdquo; is what keeps the remnant $K_{n}=\overline{V_{n}}\cap P$ a closed bounded — hence compact — piece of $P$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>两个包含.</strong> &ldquo;闭&rdquo;说的是极限点都已收进 $E$，即 $E'\subset E$（$E'$ 是导集）；&rdquo;每点都是极限点&rdquo;说的是反方向，$E\subset E'$。合起来就是 $E=E'$：集合恰是自己的导集，一个落单的点都不剩。</p>
+<p><strong>两个条件都在干活.</strong> $\{0\}$ 闭，但 $0$ 不是 $\{0\}$ 的极限点。$\{1/n:n\ge1\}\cup\{0\}$ 闭、无限，而每个 $1/n$ 都是孤立点。$\mathbb{Q}$ 没有孤立点，却不闭。所以非空完全集自动无限——2.43 的证明正是从这句话开场的。</p>
+<p><strong>为什么 2.43 恰好花这条假设.</strong> 第 $n$ 步要在一个小球里扎下去：球含在 $V_{n}$ 内、避开 $x_{n}$、还得与 $P$ 相交。&rdquo;没有孤立点&rdquo;保证这样的球存在；&rdquo;闭&rdquo;保证残余 $K_{n}=\overline{V_{n}}\cap P$ 是 $P$ 的一块闭且有界、因而紧的部分。</p></div></div>
+</div>
+<h3 id="51-243-perfect-sets-are-uncountable">5.1 定理 2.43：完全集不可数 / Perfect sets are uncountable</h3>
+<div class="callout theorem"><p class="thm-head">2.43 定理（非空完全集不可数 / A nonempty perfect set is uncountable）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.43 Theorem.</strong> Let $P$ be a nonempty perfect set in $\mathbb{R}^{k}$. Then $P$ is uncountable.</p>
+<p><em>Proof.</em> Since $P$ has limit points, $P$ must be infinite. Suppose $P$ is countable, and denote the points of $P$ by $x_{1},x_{2},x_{3},\dots$. We construct a countable collection $\{V_{n}\}$ of neighborhoods as follows. Let $V_{1}$ be any neighborhood of $x_{1}$. Suppose $V_{n}$ has been constructed, so that $V_{n}\cap P$ is not empty. Since every point of $P$ is a limit point of $P$, there is a neighborhood $V_{n+1}$ such that (i) $\overline{V}_{n+1}\subset V_{n}$, (ii) $x_{n}\notin\overline{V}_{n+1}$, (iii) $V_{n+1}\cap P$ is not empty. Put $K_{n}=\overline{V}_{n}\cap P$. Since $\overline{V}_{n}$ is closed and bounded, $\overline{V}_{n}$ is compact. Since $x_{n}\notin K_{n+1}$, no point of $P$ lies in $\bigcap_{n}K_{n}$; since $K_{n}\subset P$, this means $\bigcap_{n}K_{n}$ is empty. But each $K_{n}$ is nonempty and $K_{n}\supset K_{n+1}$, contradicting the corollary to 2.36.</p>
+<p><strong>Corollary.</strong> Every interval $[a,b]$ $(a&lt;b)$ is uncountable. In particular, the set of all real numbers is uncountable.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.43 定理.</strong> 设 $P$ 是 $\mathbb{R}^{k}$ 中的非空完全集，则 $P$ 不可数。</p>
+<p><em>证明.</em> 因 $P$ 有极限点，$P$ 必无限。设 $P$ 可数，把 $P$ 的点记作 $x_{1},x_{2},x_{3},\dots$。按如下方式构造一列邻域 $\{V_{n}\}$：取 $V_{1}$ 为 $x_{1}$ 的任一邻域。设 $V_{n}$ 已造好且 $V_{n}\cap P$ 非空。因 $P$ 的每点都是 $P$ 的极限点，存在邻域 $V_{n+1}$ 使 (i) $\overline{V}_{n+1}\subset V_{n}$；(ii) $x_{n}\notin\overline{V}_{n+1}$；(iii) $V_{n+1}\cap P$ 非空。令 $K_{n}=\overline{V}_{n}\cap P$。因 $\overline{V}_{n}$ 有界且闭，$\overline{V}_{n}$ 紧。因 $x_{n}\notin K_{n+1}$，$P$ 中没有点属于 $\bigcap_{n}K_{n}$；又 $K_{n}\subset P$，故 $\bigcap_{n}K_{n}$ 为空。但每个 $K_{n}$ 非空且 $K_{n}\supset K_{n+1}$，与 2.36 的推论矛盾。</p>
+<p><strong>推论.</strong> 每个区间 $[a,b]$（$a&lt;b$）都不可数。特别地，全体实数之集不可数。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：这条定理是 2.36 的一次使用 / A single use of 2.36</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The shape of the argument.</strong> Assume countable, enumerate, and kill the $n$-th point at step $n$ while keeping a nonempty compact remnant. The remnant family $\{K_{n}\}$ is nested and compact with each $K_{n}$ nonempty, so 2.36 says the total intersection is nonempty; but the construction arranged for every $x_{n}$ to be excluded, and there is nothing else in $P$. Contradiction. Note the two separate jobs: &ldquo;closed and bounded $\Rightarrow$ compact&rdquo; is 2.41, applied to $\overline{V}_{n}$; &ldquo;nested nonempty compact $\Rightarrow$ nonempty intersection&rdquo; is 2.36.</p>
+<p><strong>Drop perfectness.</strong> $P=\{0\}$ is closed and countable, so the conclusion needs &ldquo;no isolated points&rdquo;. More interesting: $P=\{0\}\cup\{1/n:n\ge1\}$ is closed, infinite and countable, and every point except $0$ is isolated — again the hypothesis fails at the isolated points. Perfectness is exactly the property that lets you &ldquo;step inside&rdquo; at every stage without ever being trapped.</p>
+<p><strong>Compactness of the remnants is not optional.</strong> It is what upgrades &ldquo;every finite stage survives&rdquo; to &ldquo;all stages survive at once&rdquo;. Drop it and you get the nested closed sets of §3.4 with empty intersection.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>论证的形状.</strong> 反设可数，排成一列，在第 $n$ 步杀掉第 $n$ 个点，同时保留一块非空的紧残余。残余族 $\{K_{n}\}$ 递减、紧、每个非空，于是 2.36 说全交非空；但构造已让每个 $x_{n}$ 都被排除，而 $P$ 中没有别的点。矛盾。注意这里有两件不同的活：&rdquo;有界闭 $\Rightarrow$ 紧&rdquo;是 2.41，用在 $\overline{V}_{n}$ 上；&rdquo;递减非空紧 $\Rightarrow$ 交非空&rdquo;是 2.36。</p>
+<p><strong>去掉完全性.</strong> $P=\{0\}$ 闭而可数，所以结论需要&rdquo;没有孤立点&rdquo;。更有意思的是 $P=\{0\}\cup\{1/n:n\ge1\}$：闭、无限、可数，除 $0$ 外每点都是孤立点——假设同样在孤立点处失效。完全性恰恰是&rdquo;每一步都能往里再走一步、且永远不会被逼死&rdquo;的那条性质。</p>
+<p><strong>残余的紧性不能省.</strong> 它负责把&rdquo;每个有限阶段都活得下去&rdquo;升格为&rdquo;所有阶段同时活得下去&rdquo;。省掉它，得到的就是 §3.4 里交为空的递减闭集。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注：上划线是闭包，不是补集；以及第 n 步那个球怎么选 / The bar is a closure, and how the ball is picked</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>$\overline{V}_{n+1}$ is a closure, not a complement.</strong> The bar means closure (2.26: $\overline{E}=E\cup E'$); the complement is written $E^{c}$ (2.18(g)). So (i) says the <em>closed</em> ball generated by $V_{n+1}$ still sits inside the <em>open</em> ball $V_{n}$. Read as a complement, the line would say $V_{n+1}^{c}\subset V_{n}$, which is not merely false but never wanted. In Chinese printings the bar is often set as $V_{n+1}$ with an overline that reads like a bar of negation; that misreading is the single most common place this proof is lost.</p>
+<p><strong>Why a closure and not just $V_{n+1}\subset V_{n}$.</strong> Because the remnant is defined as $K_{n}=\overline{V_{n}}\cap P$: nesting and compactness both live at the level of closures. Asking for $\overline{V}_{n+1}\subset V_{n}$ buys one extra thing for free — since $\overline{V}_{m}\subset\overline{V}_{n+1}$ for every $m&gt;n$, the point $x_{n}$ stays excluded from every later remnant, which is what makes $\bigcap_{n}K_{n}$ miss every $x_{n}$.</p>
+<p><strong>Why such a ball exists.</strong> Write $V_{n}=B(a,r)$ and pick $q\in V_{n}\cap P$ with $q\neq x_{n}$; perfectness is what allows the second half of that choice, since if $x_{n}$ were the only point of $P$ in $V_{n}$ it would be an isolated point of $P$. Set $h=r-d(a,q)&gt;0$ and $\rho=\tfrac12\min\{h,d(q,x_{n})\}&gt;0$, then $V_{n+1}=B(q,\rho)$. Now $\overline{V}_{n+1}$ lies in the closed ball of radius $\rho$ about $q$, and every point of that ball is within $d(a,q)+\rho&lt;r$ of $a$ (so (i) holds) and within $\rho&lt;d(q,x_{n})$ of $q$ (so $x_{n}$ is outside it, (ii)); and $q\in V_{n+1}\cap P$ gives (iii).</p>
+<p><strong>A numerical check.</strong> $V_{n}=(0.2,0.4)$, $q=0.35$, $x_{n}=0.25$: $h=0.05$, $d(q,x_{n})=0.1$, $\rho=0.025$, so $\overline{V}_{n+1}=[0.325,0.375]\subset(0.2,0.4)$ and $0.25$ is outside it.</p>
+<p><strong>The three clauses are three different jobs.</strong> (i) keeps the remnants nested and inside a bounded closed set; (ii) is the kill; (iii) keeps $K_{n+1}$ nonempty so that 2.36 has something to say.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>$\overline{V}_{n+1}$ 是闭包，不是补集.</strong> 上划线表示闭包（2.26：$\overline{E}=E\cup E'$），补集写作 $E^{c}$（2.18(g)）。所以 (i) 说的是：由 $V_{n+1}$ 生成的<strong>闭</strong>球仍落在<strong>开</strong>球 $V_{n}$ 之内。若读成补集，这一行就变成 $V_{n+1}^{c}\subset V_{n}$——不但不成立，而且整个论证从不需要它。中译本里这条上划线常常印得像个&rdquo;否&rdquo;号，这条证明最容易折在这一处。</p>
+<p><strong>为什么要闭包，而不只是 $V_{n+1}\subset V_{n}$.</strong> 因为残余定义为 $K_{n}=\overline{V_{n}}\cap P$：嵌套与紧性都住在闭包这一层。而要求 $\overline{V}_{n+1}\subset V_{n}$ 顺便白送一件事——对每个 $m&gt;n$ 都有 $\overline{V}_{m}\subset\overline{V}_{n+1}$，于是 $x_{n}$ 从这一步起在<strong>所有</strong>后来的残余里都被排除，这正是 $\bigcap_{n}K_{n}$ 能漏掉每一个 $x_{n}$ 的原因。</p>
+<p><strong>这样的球为什么存在.</strong> 记 $V_{n}=B(a,r)$，先取 $q\in V_{n}\cap P$ 且 $q\neq x_{n}$——后半句靠完全性：若 $V_{n}$ 里只有 $x_{n}$ 一个 $P$ 的点，它就是 $P$ 的孤立点。令 $h=r-d(a,q)&gt;0$，取 $\rho=\tfrac12\min\{h,d(q,x_{n})\}&gt;0$，令 $V_{n+1}=B(q,\rho)$。此时 $\overline{V}_{n+1}$ 含在以 $q$ 为心、半径 $\rho$ 的闭球里；该闭球上的点到 $a$ 的距离 $\le d(a,q)+\rho&lt;r$，故含于 $V_{n}$，(i) 成立；到 $q$ 的距离 $\le\rho&lt;d(q,x_{n})$，故 $x_{n}$ 不在其中，(ii) 成立；又 $q\in V_{n+1}\cap P$，(iii) 成立。</p>
+<p><strong>一个数值验算.</strong> $V_{n}=(0.2,0.4)$、$q=0.35$、$x_{n}=0.25$：$h=0.05$、$d(q,x_{n})=0.1$，取 $\rho=0.025$，于是 $\overline{V}_{n+1}=[0.325,0.375]\subset(0.2,0.4)$，而 $0.25$ 在其外。</p>
+<p><strong>三条各管一件事.</strong> (i) 保证残余递减且始终待在一个有界闭集里；(ii) 是&rdquo;杀点&rdquo;；(iii) 保证 $K_{n+1}$ 非空，使 2.36 有话说。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">示例：把 2.43 的构造在 [0,1] 上走三步 / The construction, executed once</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>What is being built.</strong> A sequence of open balls $V_{1},V_{2},\dots$ with $\overline{V}_{n+1}\subset V_{n}$, each still meeting $P$, and with $x_{n}\notin\overline{V}_{n+1}$. Nothing else is produced. The survivor is whatever lies in $\bigcap_{n}\overline{V}_{n}$ — obtained at the end, never at any finite stage.</p>
+<p><strong>The move at step $n$ has only two branches.</strong> If $x_{n}$ is already outside $V_{n}$, shrink freely: pick any $q\in P\cap V_{n}$ and a small radius. If $x_{n}$ is inside, dodge: pick $q\in P\cap V_{n}$ with $q\neq x_{n}$, then take $\rho=\tfrac12\min\{r-d(a,q),\,d(q,x_{n})\}$ and set $V_{n+1}=B(q,\rho)$, where $V_{n}=B(a,r)$.</p>
+<p><strong>Executed on $P=[0,1]$, with the imaginary list $0.5,\,0.25,\,0.75,\dots$.</strong>
+1. $V_{1}=(0.4,0.6)$; $x_{1}=0.5$ sits inside, so dodge with $q=0.45$: $\rho=\tfrac12\min\{0.05,0.05\}=0.025$, $V_{2}=(0.425,0.475)$.
+2. $x_{2}=0.25$ is already outside $V_{2}$; just shrink to $V_{3}=(0.44,0.46)$.
+3. $x_{3}=0.75$ is again outside; shrink to $V_{4}=(0.449,0.451)$.</p>
+<p><strong>What the sequence delivers.</strong> $\bigcap_{n}\overline{V}_{n}=\{0.45\}$, and $0.45$ is not on the list. The point was never computed at a finite stage — it is the residue of an infinite shrinking, and 2.36 is the only reason it exists at all.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>造的是什么.</strong> 一列开球 $V_{1},V_{2},\dots$，满足 $\overline{V}_{n+1}\subset V_{n}$、每个都与 $P$ 相交、且 $x_{n}\notin\overline{V}_{n+1}$。构造只产出这一列球，不产出别的。幸存者是 $\bigcap_{n}\overline{V}_{n}$ 里的东西——在末尾才拿到，任何有限步都拿不到。</p>
+<p><strong>第 $n$ 步只有两个分支.</strong> 若 $x_{n}$ 已经在 $V_{n}$ 之外，随便缩：在 $P\cap V_{n}$ 任取一点、给一个小半径即可。若 $x_{n}$ 在里面，就躲：取 $q\in P\cap V_{n}$、$q\neq x_{n}$，令 $\rho=\tfrac12\min\{r-d(a,q),\,d(q,x_{n})\}$，取 $V_{n+1}=B(q,\rho)$，其中 $V_{n}=B(a,r)$。</p>
+<p><strong>在 $P=[0,1]$ 上真走一遍，名单取 $0.5,\,0.25,\,0.75,\dots$。</strong>
+1. $V_{1}=(0.4,0.6)$；$x_{1}=0.5$ 就在里面，躲：$q=0.45$，$\rho=\tfrac12\min\{0.05,0.05\}=0.025$，得 $V_{2}=(0.425,0.475)$。
+2. $x_{2}=0.25$ 本来就在 $V_{2}$ 外，直接缩到 $V_{3}=(0.44,0.46)$。
+3. $x_{3}=0.75$ 也在外，缩到 $V_{4}=(0.449,0.451)$。</p>
+<p><strong>这列球交出什么.</strong> $\bigcap_{n}\overline{V}_{n}=\{0.45\}$，而 $0.45$ 不在名单上。这个点从来不是某一步算出来的，它是无穷次缩小的残渣；它之所以存在，唯一的依据就是 2.36。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：这个构造的设计说明书 / How the construction was designed</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The task, stated before any epsilon.</strong> We have assumed $P=\{x_{1},x_{2},\dots\}$ and must produce a point of $P$ that is not on the list. The plan is to keep a shrinking piece of $P$ that has, at stage $n$, already repudiated $x_{1},\dots,x_{n}$; the survivor is whatever is left after infinitely many repudiations. Two separate questions follow, and they are answered by two different hypotheses: <strong>can each single step be taken?</strong> (perfectness) and <strong>does an infinite sequence of steps leave anything?</strong> (compactness). Everything else is bookkeeping.</p>
+<p><strong>Deriving (i)–(iii) from the goal, not the other way round.</strong> The survivor is $\bigcap_{n}K_{n}$, and the only tool that turns &ldquo;every finite stage survives&rdquo; into &ldquo;all stages survive&rdquo; is 2.36. So 2.36 dictates the shape of $K_{n}$: compact, nonempty, nested. Define $K_{n}=\overline{V_{n}}\cap P$ and each requirement becomes one clause —
+- compact: $\overline{V_{n}}$ is closed and bounded, hence compact (2.41), and $K_{n}$ is a closed subset of it (2.35);
+- nonempty: witnessed by (iii), since $V_{n}\subset\overline{V_{n}}$;
+- nested: witnessed by (i), because closures nest;
+and the requirement &ldquo;the survivor is nobody on the list&rdquo; becomes (ii): if $x_{n}\notin\overline{V}_{n+1}$, then $x_{n}\notin K_{m}$ for every $m&gt;n$, so $x_{n}\notin\bigcap_{n}K_{n}$.</p>
+<p>So the three clauses are not inventions. They are the translation of &ldquo;nonempty intersection&rdquo; and &ldquo;avoid every $x_{n}$&rdquo; into the language of closed balls.</p>
+<p><strong>The same theorem, proved by growing instead of evicting.</strong> Assume only that $P$ is nonempty and perfect. Attach to each finite word $s$ over $\{0,1\}$ an open ball $B_{s}$ with $P\cap B_{s}\neq\varnothing$ and $B_{s0},B_{s1}$ disjoint inside $B_{s}$. Inductively: given $p\in P\cap B_{s}$, perfectness supplies $q\in P\cap B_{s}$ with $q\neq p$; shrink about both until the two balls are disjoint and still inside $B_{s}$. Each infinite word $\omega$ then gives a nested family $B_{\omega|1}\supset B_{\omega|2}\supset\cdots$ of nonempty pieces of $P$ with radii tending to $0$; compactness makes the intersection a single point $x_{\omega}\in P$, and distinct words give distinct points. Hence $P$ has at least $2^{\aleph_{0}}$ points. Nothing is enumerated, nothing is evicted: the uncountability comes from infinitely many binary decisions, and it is this tree that the Cantor set of 2.44 makes visible.</p>
+<p><strong>What each hypothesis buys, in one table.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Spent on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P$ perfect (no isolated point)</td>
+<td>the next ball can always be found — both (i)(ii) in the eviction proof and the split in the growth proof</td>
+</tr>
+<tr>
+<td>$P$ closed</td>
+<td>$K_{n}=\overline{V_{n}}\cap P$ stays inside $P$ and is compact</td>
+</tr>
+<tr>
+<td>$P\subset\mathbb{R}^{k}$ bounded (bounded closed balls)</td>
+<td>2.41, hence 2.36 applies</td>
+</tr>
+<tr>
+<td>$P$ countable (assumption)</td>
+<td>gives the list of targets — the only place countability is used</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drop any one and watch it fail.</strong> Without perfectness the $1/n$ are isolated and step $n$ may have no room to move: in $\{1/n\}\cup\{0\}$ the ball around $1/n$ contains no other point of the set. Without compactness the infinite step is the one that breaks: in $\mathbb{Q}$ take $F_{n}=\mathbb{Q}\cap[\sqrt2,\sqrt2+1/n]$ — closed in $\mathbb{Q}$, nested, nonempty, empty intersection. Each single step is fine; the limit is not there.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>先立任务书，再谈 $\varepsilon$.</strong> 我们已假设 $P=\{x_{1},x_{2},\dots\}$，要造出 $P$ 中一个不在名单上的点。办法是守住 $P$ 的一块越缩越小的残余，使它在第 $n$ 步已经否认了 $x_{1},\dots,x_{n}$；无穷多次否认之后剩下的就是幸存者。于是有两个分开的问题，分别由两条不同的假设回答：<strong>每一步走得动吗</strong>（完全性）；<strong>走无穷多步之后还剩东西吗</strong>（紧性）。其余都是记账。</p>
+<p><strong>三条是从目标反推出来的.</strong> 幸存者是 $\bigcap_{n}K_{n}$，而把&rdquo;每个有限阶段都活着&rdquo;升格成&rdquo;所有阶段同时活着&rdquo;的唯一工具是 2.36。所以 2.36 反过来规定了 $K_{n}$ 的形状：紧、非空、递减。取 $K_{n}=\overline{V_{n}}\cap P$，三条要求各自变成一句：
+- 紧：$\overline{V_{n}}$ 闭且有界故紧（2.41），$K_{n}$ 是它的闭子集（2.35）；
+- 非空：(iii) 保证，因为 $V_{n}\subset\overline{V_{n}}$；
+- 递减：(i) 保证，因为闭包会嵌套；
+而&rdquo;幸存者不在名单上&rdquo;变成 (ii)：若 $x_{n}\notin\overline{V}_{n+1}$，则对每个 $m&gt;n$ 都有 $x_{n}\notin K_{m}$，故 $x_{n}\notin\bigcap_{n}K_{n}$。</p>
+<p>所以那三条不是凭空开出的条件，而是把&rdquo;交非空&rdquo;与&rdquo;躲开每个 $x_{n}$&rdquo;翻译成闭球的语言。</p>
+<p><strong>同一个定理，换成&rdquo;生长&rdquo;来证.</strong> 只假设 $P$ 非空且完全。对每个 $\{0,1\}$ 上的有限词 $s$ 配一个开球 $B_{s}$，使 $P\cap B_{s}\neq\varnothing$，且 $B_{s0},B_{s1}$ 在 $B_{s}$ 内互不相交。归纳一步：给定 $p\in P\cap B_{s}$，完全性给出 $q\in P\cap B_{s}$、$q\neq p$；以这两点为心各缩一个小球，使之不交且仍在 $B_{s}$ 内。于是每条无穷词 $\omega$ 给出一族嵌套的非空 $B_{\omega|1}\supset B_{\omega|2}\supset\cdots$，半径趋于 $0$，由紧性交于唯一一点 $x_{\omega}\in P$；不同的词给出不同的点。故 $P$ 至少有 $2^{\aleph_{0}}$ 个点。这里没有枚举、没有驱逐：不可数来自无穷多次二选一，而 2.44 的 Cantor 集正是这棵树显形的样子。</p>
+<p><strong>每条假设花在哪，一张表.</strong></p>
+<table>
+<thead>
+<tr>
+<th>假设</th>
+<th>花在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P$ 完全（无孤立点）</td>
+<td>永远找得到下一个球——驱逐版里的 (i)(ii)，生长版里的那次二分</td>
+</tr>
+<tr>
+<td>$P$ 闭</td>
+<td>$K_{n}=\overline{V_{n}}\cap P$ 留在 $P$ 里，且紧</td>
+</tr>
+<tr>
+<td>$P\subset\mathbb{R}^{k}$ 有界（闭球有界）</td>
+<td>2.41，从而 2.36 可用</td>
+</tr>
+<tr>
+<td>$P$ 可数（反证假设）</td>
+<td>提供名单——可数性只用在这一处</td>
+</tr>
+</tbody>
+</table>
+<p><strong>少一条就崩.</strong> 没有完全性，$1/n$ 是孤立点，第 $n$ 步可能无处可动：在 $\{1/n\}\cup\{0\}$ 里，$1/n$ 附近的小球不含集合的别的点。没有紧性，崩在无穷那一步：在 $\mathbb{Q}$ 中取 $F_{n}=\mathbb{Q}\cap[\sqrt2,\sqrt2+1/n]$——在 $\mathbb{Q}$ 中闭、递减、非空，交却是空。每一步都走得动，极限不在那儿。</p></div></div>
+</div>
+<h3 id="52-244cantor-the-cantor-set">5.2 2.44：Cantor 集 / The Cantor set</h3>
+<div class="callout example"><p class="thm-head">2.44 Cantor 集（紧、完全、零测、不可数 / Compact, perfect, null, uncountable）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.44 The Cantor Set.</strong> Let $E_{0}$ be the interval $[0,1]$. Remove the segment $(1/3,2/3)$, and let $E_{1}$ be the union of the intervals $[0,1/3]$, $[2/3,1]$. Remove the middle thirds of these intervals, and let $E_{2}$ be the union of $[0,1/9]$, $[2/9,3/9]$, $[6/9,7/9]$, $[8/9,1]$. Continuing in this way, we obtain a sequence of compact sets $E_{n}$ such that (a) $E_{1}\supset E_{2}\supset E_{3}\supset\cdots$; (b) $E_{n}$ is the union of $2^{n}$ intervals, each of length $3^{-n}$. The set
+$$P=\bigcap_{n=1}^{\infty}E_{n}$$
+is called the Cantor set. $P$ is clearly compact, and Theorem 2.36 shows that $P$ is not empty. No segment of the form $((3k+1)/3^{m},(3k+2)/3^{m})$ has a point in common with $P$. To show that $P$ is perfect, it is enough to show that $P$ contains no isolated point. Let $x\in P$, and let $S$ be any segment containing $x$. Let $I_{n}$ be that interval of $E_{n}$ which contains $x$. Choose $n$ large enough so that $I_{n}\subset S$. Let $x_{n}$ be an endpoint of $I_{n}$ with $x_{n}\neq x$. Then $x_{n}\in P$, so $x$ is a limit point of $P$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.44 Cantor 集.</strong> 令 $E_{0}$ 为区间 $[0,1]$。去掉线段 $(1/3,2/3)$，令 $E_{1}$ 为区间 $[0,1/3]$、$[2/3,1]$ 之并。再去掉这两个区间中间的三分之一，令 $E_{2}$ 为 $[0,1/9]$、$[2/9,3/9]$、$[6/9,7/9]$、$[8/9,1]$ 之并。如此继续，得到一列紧集 $E_{n}$，满足 (a) $E_{1}\supset E_{2}\supset E_{3}\supset\cdots$；(b) $E_{n}$ 是 $2^{n}$ 个区间之并，每个区间长为 $3^{-n}$。集合
+$$P=\bigcap_{n=1}^{\infty}E_{n}$$
+叫做 <strong>Cantor 集</strong>。$P$ 显然紧，且由定理 2.36 知 $P$ 非空。形如 $((3k+1)/3^{m},(3k+2)/3^{m})$ 的线段与 $P$ 没有公共点。要证 $P$ 是完全集，只需证 $P$ 不含孤立点：取 $x\in P$，任取含 $x$ 的线段 $S$，令 $I_{n}$ 为 $E_{n}$ 中含 $x$ 的那个区间；取 $n$ 足够大使 $I_{n}\subset S$，再取 $I_{n}$ 的一个端点 $x_{n}\neq x$。由构造 $x_{n}\in P$，故 $x$ 是 $P$ 的极限点。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：它是反例机器 / Why this set keeps getting used</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Four properties at once.</strong> $P$ is compact (closed and bounded, or 2.36 applied to the nested $E_{n}$), perfect (no isolated points), has empty interior (no segment survives), and has measure zero: the total length left at stage $n$ is $2^{n}3^{-n}=(2/3)^{n}\to0$. By 2.43 it is uncountable. So $P$ is an uncountable set of measure zero, and its cardinality is that of $\mathbb{R}$ — the standard example showing that &ldquo;uncountable&rdquo; and &ldquo;positive measure&rdquo; are independent notions.</p>
+<p><strong>What it is used for later.</strong> Every function with a pathological behaviour is either built on $P$ or tested against it: the Cantor function (continuous, nondecreasing, derivative $0$ off $P$, yet not constant), indicator functions of fat Cantor sets (measurable, Riemann-integrable answers differ), and counterexamples about uniform convergence. Expect to meet it again in <a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>.</p>
+<p><strong>One reading tip.</strong> $P$ is the set of points in $[0,1]$ whose base-3 expansion uses only the digits $0$ and $2$ (with the usual convention about expansions ending in all $2$&rsquo;s). This makes &ldquo;remove the middle third&rdquo; and &ldquo;forbid the digit $1$&rdquo; obviously the same operation, and makes the product structure $P\cong\{0,2\}^{\mathbb{N}}$ visible — which is the shortest proof that $P$ is uncountable.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>四个性质同时到手.</strong> $P$ 紧（闭且有界，或直接对递减的 $E_{n}$ 用 2.36）、完全（无孤立点）、内部为空（没有线段活下来）、测度为零：第 $n$ 步剩下的总长是 $2^{n}3^{-n}=(2/3)^{n}\to0$。由 2.43 它不可数。于是 $P$ 是一个零测的不可数集，其基数与 $\mathbb{R}$ 相同——这是&rdquo;不可数&rdquo;与&rdquo;正测度&rdquo;互相独立的标准例子。</p>
+<p><strong>后面拿它干什么.</strong> 每个病态函数要么以 $P$ 为底造，要么拿 $P$ 去检验：Cantor 函数（连续、不减、在 $P$ 外导数为 $0$，却不常值）、胖 Cantor 集的示性函数（可测，但 Riemann 可积性随构造而变）、以及关于一致收敛的种种反例。在 <a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a> 里还会再见。</p>
+<p><strong>一个读法提示.</strong> $P$ 就是 $[0,1]$ 中三进制展开只含数字 $0$ 与 $2$ 的点之集（约定不以全 $2$ 结尾）。这让&rdquo;去掉中间三分之一&rdquo;与&rdquo;禁止数字 $1$&rdquo;显然是同一个操作，也让乘积结构 $P\cong\{0,2\}^{\mathbb{N}}$ 直接可见——这是 $P$ 不可数的最短证明。</p></div></div>
+</div>
+<h3 id="53-distance-attainment-compact-not-merely-closed">5.3 距离可达：为什么这里必须是&rdquo;紧&rdquo;而不是&rdquo;闭&rdquo; / Distance attainment: compact, not merely closed</h3>
+<div class="callout proposition"><p class="thm-head">命题（自建）：点到紧集的距离取到 / Distance to a compact set is attained</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Proposition.</strong> Let $X$ be a metric space, $K\subset X$ nonempty and compact, $p\in X$. Put
+$$\operatorname{dist}(p,K)=\inf_{q\in K}d(p,q).$$
+Then there is $q_{0}\in K$ with $d(p,q_{0})=\operatorname{dist}(p,K)$.</p>
+<p><em>Proof.</em> The function $f(q)=d(p,q)$ is continuous on $K$, since $|d(p,q)-d(p,q')|\le d(q,q')$. By 4.16 applied to the compact metric space $K$, $f$ attains its infimum at some $q_{0}\in K$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>命题.</strong> 设 $X$ 是度量空间，$K\subset X$ 非空且紧，$p\in X$。令
+$$\operatorname{dist}(p,K)=\inf_{q\in K}d(p,q).$$
+则存在 $q_{0}\in K$ 使 $d(p,q_{0})=\operatorname{dist}(p,K)$。</p>
+<p><em>证明.</em> 函数 $f(q)=d(p,q)$ 在 $K$ 上连续，因为 $|d(p,q)-d(p,q')|\le d(q,q')$。对紧度量空间 $K$ 用 4.16，$f$ 在某个 $q_{0}\in K$ 处取到下确界。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">反例：两端都闭，距离却取不到 / Two closed sets, distance zero, no nearest pair</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The counterexample.</strong> In $\mathbb{R}^{2}$ take
+$$F=\{(x,0):x\in\mathbb{R}\},\qquad G=\{(x,1/x):x&gt;0\}.$$
+Both are closed in $\mathbb{R}^{2}$: $F$ is a line, and $G$ is the graph of a continuous function on the closed-in-itself set $(0,\infty)$ which escapes to infinity as $x\to0^{+}$, so it contains all its limit points. They are disjoint. And
+$$\operatorname{dist}(F,G)=\inf_{t&gt;0}\Big|\Big(t,0\Big)-\Big(t,\frac1t\Big)\Big|=\inf_{t&gt;0}\frac1t=0,$$
+approached along the vertical pairs $(t,0)$ and $(t,1/t)$ as $t\to\infty$. Yet no pair $(p,q)\in F\times G$ has $d(p,q)=0$, since $G$ never meets the $x$-axis. So the infimum is not attained. Neither set is compact ($F$ is unbounded; $G$ is unbounded and, one checks, not contained in any compact set).</p>
+<p><strong>Where compactness enters.</strong> In the proof above, compactness of $K$ is exactly what turns &ldquo;inf&rdquo; into &ldquo;min&rdquo;. With only closedness, the minimising sequence may drift to infinity, and that is precisely what happens here.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>反例.</strong> 在 $\mathbb{R}^{2}$ 中取
+$$F=\{(x,0):x\in\mathbb{R}\},\qquad G=\{(x,1/x):x&gt;0\}.$$
+两者在 $\mathbb{R}^{2}$ 中都闭：$F$ 是直线；$G$ 是连续函数在 $(0,\infty)$ 上的图像，$x\to0^{+}$ 时函数值逃向无穷，所以 $G$ 含自己所有的极限点。两者不交。而
+$$\operatorname{dist}(F,G)=\inf_{t&gt;0}\Big|\Big(t,0\Big)-\Big(t,\frac1t\Big)\Big|=\inf_{t&gt;0}\frac1t=0,$$
+沿竖直线对 $(t,0)$ 与 $(t,1/t)$ 在 $t\to\infty$ 时逼近 $0$。但没有一对 $(p,q)\in F\times G$ 使 $d(p,q)=0$，因为 $G$ 从不与 $x$ 轴相交。所以下确界取不到。两个集合都不紧（$F$ 无界；$G$ 无界，且容易看出不含于任何紧集）。</p>
+<p><strong>紧性在哪里起作用.</strong> 上面证明里，$K$ 的紧性正是把&rdquo;inf&rdquo;变成&rdquo;min&rdquo;的那一步。只有闭性时，极小化序列可以漂向无穷——这里就漂了。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">单点对闭集：看起来“闭就够”，其实还是紧在干活 / Point versus closed set: compactness in disguise</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In $\mathbb{R}^{k}$ the point-to-closed-set version does hold with only &ldquo;closed&rdquo;: given closed nonempty $F$ and $p$, the set $F\cap\overline{B}(p,\operatorname{dist}(p,F)+1)$ is closed and bounded, hence compact by 2.41, and 4.16 applies to it. So &ldquo;closed&rdquo; alone looks sufficient — but the step that makes it sufficient <strong>is</strong> Heine–Borel. The honest statement is: in $\mathbb{R}^{k}$, compactness of the bounded closed shell does the work; in a general metric space, even point-to-closed-set can fail, and in infinite-dimensional spaces it does (certain closed hyperplanes in $C[0,1]$ have no nearest point). Nothing here is a special virtue of closedness.</p>
+<p><strong>This is the practical answer to &ldquo;why compact, not closed&rdquo;.</strong> A closed set only promises that limits of <em>convergent</em> sequences stay inside. A compact set promises that the minimising sequence has a convergent subsequence at all — which is what an infimum needs.</p></div><div class="bi-zh" lang="zh-CN"><p>在 $\mathbb{R}^{k}$ 里，&rdquo;点对闭集&rdquo;确实只用&rdquo;闭&rdquo;就成立：给定闭的非空 $F$ 与点 $p$，集合 $F\cap\overline{B}(p,\operatorname{dist}(p,F)+1)$ 闭且有界，由 2.41 紧，再对它用 4.16。于是&rdquo;闭&rdquo;看起来够了——但让&rdquo;闭&rdquo;够用的那一步<strong>就是</strong> Heine–Borel。诚实的说法是：在 $\mathbb{R}^{k}$ 里是那块有界闭壳的紧性在干活；在一般度量空间里连&rdquo;点对闭集&rdquo;都可能失败，在无限维空间里确实会失败（$C[0,1]$ 中某些闭超平面没有最近点）。这里没有哪一步是&rdquo;闭&rdquo;本身的功劳。</p>
+<p><strong>这就是&rdquo;为什么是紧不是闭&rdquo;的实用回答.</strong> 闭集只保证<strong>收敛</strong>序列的极限留在里面；紧集保证极小化序列<strong>存在收敛子列</strong>——而下确界要的正是这个。</p></div></div>
+</div>
+<h2 id="6-245247-connected-sets-the-other-pillar">6. 连通集：紧之外的另一根柱子（2.45–2.47）/ Connected sets, the other pillar</h2>
+<div class="callout note"><p class="thm-head">为什么这一节也被收了进来 / Why connectedness is here at all</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The commissioned outline stopped at 2.44, and so did §2–§5 of this note. But 2.45–2.47 are the other half of Chapter 2&rsquo;s topological vocabulary: compactness says a cover can be cut down to finitely many sets, connectedness says a set cannot be cut into two. Neither implies the other — the Cantor set is compact, perfect and totally disconnected, while $(0,1)$ is connected and not compact — and almost every &ldquo;tame versus pathological&rdquo; verdict later in the book spends one of the two. So they are read here, in the book&rsquo;s order, under the same conventions.</p>
+<p><strong>A note on the text layer.</strong> In the retyped PDF used throughout, the overlines in 2.45 and in the proof of 2.47 are lost: it prints &ldquo;$A\cap B$ and $A\cap B$&rdquo; where the page reads $A\cap\overline{B}$ and $\overline{A}\cap B$, and it prints &ldquo;A ad B&rdquo; for &ldquo;A and B&rdquo;. The quotations below restore them; both fixes are checked against the printed page (PDF p50–51, book p38–39).</p></div><div class="bi-zh" lang="zh-CN"><p>约稿提纲到 2.44 为止，本篇 §2–§5 也停在那里。但 2.45–2.47 是第 2 章拓扑词汇的另一半：紧性说覆盖可以砍到有限多个，连通性说集合没法被切成两块。两者谁也不推谁——Cantor 集紧、完全、却完全不连通；$(0,1)$ 连通却不紧——而全书后面几乎每一条&rdquo;温顺还是病态&rdquo;的判断，都要花掉其中一条。所以按原文顺序也读一遍，体例不变。</p>
+<p><strong>关于文字层的一点说明.</strong> 本篇一直用的那本重排 PDF 里，2.45 与 2.47 证明中的上划线丢了：它把 $A\cap\overline{B}$ 与 $\overline{A}\cap B$ 都印成 $A\cap B$，还把 &ldquo;A and B&rdquo; 印成 &ldquo;A ad B&rdquo;。下面引文把上划线补回，两处都与纸面核对过（PDF 第 50–51 页，书页 38–39）。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">2.45 定义（分离 / separated）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.45 Definition.</strong> Two subsets $A$ and $B$ of a metric space $X$ are said to be <em>separated</em> if both $A\cap\overline{B}$ and $\overline{A}\cap B$ are empty, i.e., if no point of $A$ lies in the closure of $B$ and no point of $B$ lies in the closure of $A$.</p>
+<p><strong>(The unnumbered sentence that follows.)</strong> A set $E\subset X$ is said to be <em>connected</em> if $E$ is not a union of two nonempty separated sets.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.45 定义.</strong> 度量空间 $X$ 的两个子集 $A,B$ 称为<strong>分离的</strong>，若 $A\cap\overline{B}$ 与 $\overline{A}\cap B$ 都空，即 $A$ 中没有点落在 $B$ 的闭包里，$B$ 中也没有点落在 $A$ 的闭包里。</p>
+<p><strong>（紧接定义的一句，原文未编号）</strong> 若 $E$ 不是两个非空分离集之并，则称 $E$ <strong>连通</strong>。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">2.46 注（分离强于不交 / separated is stronger than disjoint）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.46 Remark.</strong> Separated sets are of course disjoint, but disjoint sets need not be separated. For example, the interval $[0,1]$ and the segment $(1,2)$ are <em>not</em> separated, since $1$ is a limit point of $(1,2)$. However, the segments $(0,1)$ and $(1,2)$ <em>are</em> separated.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.46 注.</strong> 分离的集合当然不交，但不交的集合未必分离。例如区间 $[0,1]$ 与线段 $(1,2)$ <strong>不</strong>分离，因为 $1$ 是 $(1,2)$ 的极限点；而线段 $(0,1)$ 与 $(1,2)$ 是分离的。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">2.47 定理（实轴的连通子集恰是区间 / connected iff it has the interval property）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.47 Theorem.</strong> A subset $E$ of the real line $\mathbb{R}^{1}$ is connected if and only if it has the following property: If $x\in E$, $y\in E$, and $x&lt;z&lt;y$, then $z\in E$.</p>
+<p><em>Proof.</em> If there exist $x\in E$, $y\in E$, and some $z\in(x,y)$ such that $z\notin E$, then $E=A_{z}\cup B_{z}$ where
+$$A_{z}=E\cap(-\infty,z),\qquad B_{z}=E\cap(z,\infty).$$
+Since $x\in A_{z}$ and $y\in B_{z}$, $A$ and $B$ are nonempty. Since $A_{z}\subset(-\infty,z)$ and $B_{z}\subset(z,\infty)$, they are separated. Hence $E$ is not connected.</p>
+<p>To prove the converse, suppose $E$ is not connected. Then there are nonempty separated sets $A$ and $B$ such that $A\cup B=E$. Pick $x\in A$, $y\in B$, and assume (without loss of generality) that $x&lt;y$. Define
+$$z=\sup\,(A\cap[x,y]).$$
+By Theorem 2.28, $z\in\overline{A}$; hence $z\notin B$. In particular, $x\le z&lt;y$.</p>
+<p>If $z\notin A$, it follows that $x&lt;z&lt;y$ and $z\notin E$.</p>
+<p>If $z\in A$, then $z\notin\overline{B}$, hence there exists $z_{1}$ such that $z&lt;z_{1}&lt;y$ and $z_{1}\notin B$. Then $x&lt;z_{1}&lt;y$ and $z_{1}\notin E$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.47 定理.</strong> 实轴 $\mathbb{R}^{1}$ 的子集 $E$ 连通，当且仅当它具有下述性质：若 $x\in E$、$y\in E$ 且 $x&lt;z&lt;y$，则 $z\in E$。</p>
+<p><em>证明.</em> 若存在 $x\in E$、$y\in E$ 与某个 $z\in(x,y)$ 使 $z\notin E$，则 $E=A_{z}\cup B_{z}$，其中
+$$A_{z}=E\cap(-\infty,z),\qquad B_{z}=E\cap(z,\infty).$$
+因 $x\in A_{z}$、$y\in B_{z}$，故二者非空。又 $A_{z}\subset(-\infty,z)$、$B_{z}\subset(z,\infty)$，故它们分离。于是 $E$ 不连通。</p>
+<p>反之，设 $E$ 不连通。则有非空的分离集 $A,B$ 使 $A\cup B=E$。取 $x\in A$、$y\in B$，不妨设 $x&lt;y$。令
+$$z=\sup\,(A\cap[x,y]).$$
+由定理 2.28，$z\in\overline{A}$；故 $z\notin B$。特别地 $x\le z&lt;y$。</p>
+<p>若 $z\notin A$，则 $x&lt;z&lt;y$ 且 $z\notin E$。</p>
+<p>若 $z\in A$，则 $z\notin\overline{B}$，于是存在 $z_{1}$ 使 $z&lt;z_{1}&lt;y$ 且 $z_{1}\notin B$。此时 $x&lt;z_{1}&lt;y$ 且 $z_{1}\notin E$。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：两种「分不开」的写法，以及它们与紧的关系 / Two ways of saying it, and the relation to compactness</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Topological versus order-theoretic.</strong> Separatedness is topological: two pieces that never touch each other&rsquo;s closure — no metric, no order, nothing but closures. The interval property is arithmetic: between any two points of $E$ nothing is missing. 2.47 says that on the line these are the same condition, which is why &ldquo;connected&rdquo; on $\mathbb{R}$ can simply be read as &ldquo;interval&rdquo;, and why the theorem needs no picture at all.</p>
+<p><strong>Why closures, and not merely &ldquo;no shared limit points&rdquo;.</strong> Since $\overline{B}=B\cup B'$, the condition splits in two: $A\cap\overline{B}=(A\cap B)\cup(A\cap B')$ is empty exactly when $A$ misses $B$ <em>and</em> $A$ misses every limit point of $B$. Disjointness is therefore one half of the definition, not a theorem about it — a point of $A\cap B$ would already be a point of $\overline{B}$. Read instead as the weaker &ldquo;neither set contains a limit point of the other&rdquo;, the condition fails: $A=B=\{0\}$ has no limit points at all, so the weak version would call $\{0\}$ and $\{0\}$ separated, hence $\{0\}$ disconnected. Sharing a point is exactly what &ldquo;not split&rdquo; means.</p>
+<p><strong>A corollary worth keeping.</strong> If $A$ and $B$ are both closed, then $\overline{B}=B$, so $A\cap\overline{B}=A\cap B$ and separated $\iff$ disjoint. The two notions part company exactly when one of the sets is not closed — which is what 2.46 exhibits: $[0,1]$ is closed, $(1,2)$ is not, and $1$ is where the two closures meet.</p>
+<p><strong>Where 2.28 does the work.</strong> The converse half assumes a cut and hunts for a hole. It takes $z=\sup(A\cap[x,y])$ — the rightmost position at which the cut is still glued to $A$ — then splits into two cases: either $z$ fell out of $E$, and the hole is $z$ itself; or $z\in A$, and then the fact that $z\notin\overline{B}$ leaves a gap $(z,z_{1})$ containing no point of $B$, which is again a hole. Closure gives $z\in\overline{A}$; separatedness gives $z\notin B$; 2.28 gives the sup inside the closure. It is the same 2.28 that 4.16 spends later.</p>
+<p><strong>The second case, line by line — and why the closure is not decoration.</strong> Suppose $z\in A$. First, $z\notin\overline{B}$: separatedness says $A\cap\overline{B}=\varnothing$ and $z\in A$. Second, $z&lt;y$: we have $z\le y$ because $z$ is the sup of a subset of $[x,y]$, and $z\neq y$ because $y\in B$ while $z\notin B$. So there is room strictly to the right of $z$. Third, &ldquo;not in the closure&rdquo; is a statement about a <em>neighbourhood</em>, not a point: $z\notin\overline{B}$ means some ball $B(z,r)$ misses $B$, so every $z_{1}\in(z,\min\{y,z+r\})$ satisfies $z_{1}\notin B$. Fourth, such a $z_{1}$ is not in $A$ either: $z_{1}&gt;z=\sup(A\cap[x,y])$ while $z_{1}&lt;y$, so $z_{1}\in[x,y]$, and an element of $A\cap[x,y]$ above the sup is impossible. Hence $z_{1}\notin A\cup B=E$ — the hole is just to the right of $z$.</p>
+<p>Note what this step would look like with mere disjointness instead of separatedness: $z\notin B$ would be all we know, and $B$ could accumulate at $z$ from the right, leaving no room to pick $z_{1}$. That is precisely the gap between 2.46&rsquo;s two notions, and the reason 2.45 is stated with closures.</p>
+<p><strong>Compactness and connectedness are independent.</strong> $(0,1)$ is connected and not compact. The Cantor set is compact, perfect, and <em>totally</em> disconnected: split it into $P\cap(-\infty,1/3]$ and $P\cap[2/3,\infty)$, and both halves are closed, nonempty and separated — indeed every point of $P$ has arbitrarily small neighborhoods that are again disconnected. What the two properties give together is sharper: in $\mathbb{R}$, a nonempty set is compact and connected exactly when it is a closed interval $[a,b]$ (a single point included); in $\mathbb{R}^{k}$, connected open sets are path connected, while connected sets need not be — the topologist&rsquo;s sine curve is the standard witness, and that distinction only shows up from dimension two onwards.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>拓扑的与序的.</strong> 分离是纯拓扑的说法：两块互不落在对方的闭包里，不涉及度量、不涉及次序。区间性质是算术说法：<code>E</code> 里任意两点之间不缺东西。2.47 说在实轴上这两件事是同一个条件——这就是为什么在直线上&rdquo;连通&rdquo;可以直接读成&rdquo;区间&rdquo;，也是为什么这条定理全程不需要画图。</p>
+<p><strong>为什么用闭包，而不是只写「互不含对方的极限点」.</strong> 因 $\overline{B}=B\cup B'$，条件正好拆成两半：$A\cap\overline{B}=(A\cap B)\cup(A\cap B')$ 为空，等价于 $A$ 不含 $B$ 的点<strong>且</strong>不含 $B$ 的极限点。所以「不交」是定义的一半，不是关于定义的定理——$A\cap B$ 里若有点，那个点本来就落在 $\overline{B}$ 里。若改写成弱版「互不含对方的极限点」，会立即失效：$A=B=\{0\}$ 根本没有极限点，弱版就会判 $\{0\}$ 与 $\{0\}$ 分离，从而判 $\{0\}$ 不连通。共享一个点，恰恰就是「没被切开」的意思。</p>
+<p><strong>一条值得记住的推论.</strong> 若 $A,B$ 都闭，则 $\overline{B}=B$，于是 $A\cap\overline{B}=A\cap B$，分离 $\iff$ 不交。两个概念只在有一方不闭时才分家——2.46 的例子正是这个结构：$[0,1]$ 闭、$(1,2)$ 不闭，而 $1$ 正是两个闭包相接的地方。</p>
+<p><strong>出力的是 2.28.</strong> 反方向假设 <code>E</code> 被切开，然后去找洞。它取 <code>z = sup(A ∩ [x,y])</code>——切口上仍然粘着 <code>A</code> 的最右位置——再分两种情形：<code>z</code> 掉出了 <code>E</code>，那 <code>z</code> 本身就是洞；或者 <code>z</code> 仍在 <code>A</code> 里，此时 <code>z ∉ closure B</code> 意味着 <code>(z, z₁)</code> 这段里没有 <code>B</code> 的点，也是洞。闭包给出 <code>z ∈ closure A</code>，分离性给出 <code>z ∉ B</code>，2.28 给出那个 sup 落在闭包里。这正是后来 4.16 花掉的同一条 2.28。</p>
+<p><strong>第二种情形，逐句拆开——以及为什么闭包不是装饰.</strong> 设 <code>z ∈ A</code>。其一，<code>z ∉ closure B</code>：分离性说 <code>A ∩ closure B = ∅</code>，而 <code>z ∈ A</code>。其二，<code>z &lt; y</code>：因 <code>z</code> 是 <code>[x,y]</code> 某子集的上确界，故 <code>z ≤ y</code>；又 <code>y ∈ B</code> 而 <code>z ∉ B</code>，故 <code>z ≠ y</code>。于是 <code>z</code> 右边确有空间。其三，&rdquo;不在闭包里&rdquo;是关于<strong>邻域</strong>的判断，不是关于一个点的判断：<code>z ∉ closure B</code> 意味着存在球 <code>B(z,r)</code> 与 <code>B</code> 不交，于是任何 <code>z₁ ∈ (z, min{y, z+r})</code> 都满足 <code>z₁ ∉ B</code>。其四，这样的 <code>z₁</code> 也不在 <code>A</code> 里：<code>z₁ &gt; z = sup(A ∩ [x,y])</code> 而 <code>z₁ &lt; y</code>，故 <code>z₁ ∈ [x,y]</code>，而 <code>A ∩ [x,y]</code> 里不可能有高于上确界的元素。因此 <code>z₁ ∉ A ∪ B = E</code>——洞就在 <code>z</code> 右边一点。</p>
+<p>注意这一步若换成&rdquo;只是不交&rdquo;会怎样：那时只知道 <code>z ∉ B</code>，而 <code>B</code> 完全可以从右侧向 <code>z</code> 聚集，取不到 <code>z₁</code>。这正是 2.46 那两个概念的落差，也是 2.45 必须用闭包陈述的原因。</p>
+<p><strong>紧与连通互不包含.</strong> <code>(0,1)</code> 连通、不紧。Cantor 集紧、完全、却<strong>完全不连通</strong>：把它切成 <code>P ∩ (-∞, 1/3]</code> 与 <code>P ∩ [2/3, ∞)</code>，两半都闭、非空、分离；而且 <code>P</code> 的每一点都有任意小的邻域仍然不连通。两条合起来才有更硬的结论：在 <code>ℝ</code> 里，非空集合既紧又连通，当且仅当它是闭区间 <code>[a,b]</code>（退化为一点也算）；在 <code>ℝ^k</code> 里，连通的开集必道路连通，而连通集不必——拓扑正弦曲线是标准反例，这个区别要到二维以上才出现。</p></div></div>
+</div>
+<h2 id="7-why-the-chinese-edition-grates">7. 中文版为什么难读 / Why the Chinese edition grates</h2>
+<div class="callout note"><p class="thm-head">说明 / Scope of this section</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The quotations below are from the Chinese edition of Rudin in <code>library/books/</code> (book pages 31–35, the section 紧集 / 完全集). Only rendering choices are discussed, not the translator&rsquo;s competence: every item below is a place where a different wording would cost the reader less. Each item ends with a suggested rendering.</p></div><div class="bi-zh" lang="zh-CN"><p>下面引的都是 <code>library/books/</code> 里那本中译本的原文（书页 31–35，&rdquo;紧集 / 完全集&rdquo;两节）。只谈译法，不谈译者水平：每一条都是&rdquo;换一种写法读者能少费点力&rdquo;的地方。每条末尾给出建议写法。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">问题一：紧的 / 紧集 / 紧空间，三层没有分开 / Three levels of compact collapsed</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The edition writes 2.32 as &ldquo;子集 $K$ 叫做紧的&rdquo; (adjective), 2.34 as &ldquo;紧子集&rdquo;, but 2.35 as &ldquo;凡紧集的闭子集都是紧集&rdquo; — where the conclusion is about $F$, a <em>subset</em>, and calling it 紧集 invites the reader to hear &ldquo;compact space&rdquo;. Then 2.33 introduces &ldquo;紧度量空间&rdquo;, a third thing again. The English has the same three levels but marks them with prepositions: compact, compact subset, compact relative to $X$, compact metric space.</p>
+<p><strong>Better.</strong> Fix 紧 as the adjective, and write the relativised form explicitly: &ldquo;$K$ 作为 $X$ 的子集是紧的（compact relative to $X$）&rdquo;; after 2.33, add one sentence: &ldquo;由 2.33，此后不再区分&rsquo;紧子集&rsquo;与&rsquo;紧空间&rsquo;——$K$ 紧即指 $K$ 自身作为度量空间紧。&rdquo;</p></div><div class="bi-zh" lang="zh-CN"><p>中译本 2.32 写&rdquo;子集 $K$ 叫做紧的&rdquo;（形容词），2.34 写&rdquo;紧子集&rdquo;，到 2.35 却写&rdquo;凡紧集的闭子集都是紧集&rdquo;——这里的结论说的是 $F$，一个<strong>子集</strong>，叫它&rdquo;紧集&rdquo;会让读者听成&rdquo;紧空间&rdquo;。接着 2.33 又引入&rdquo;紧度量空间&rdquo;，那是第三层。英文同样有三层，但用介词标住了：compact、compact subset、compact relative to $X$、compact metric space。</p>
+<p><strong>更好的写法.</strong> 把&rdquo;紧&rdquo;固定为形容词，相对紧写全：&rdquo;$K$ 作为 $X$ 的子集是紧的（compact relative to $X$）&rdquo;；在 2.33 之后补一句：&rdquo;由 2.33，此后不再区分&rsquo;紧子集&rsquo;与&rsquo;紧空间&rsquo;——说 $K$ 紧，即指 $K$ 自身作为度量空间紧。&rdquo;</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">问题二：'含有'一个'子覆盖'，族包含族被读成元素包含 / A family containing a family</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.32 reads &ldquo;如果 $K$ 的每个开覆盖总含有一个有限子覆盖&rdquo;. The verb 含有 suggests &ldquo;contains some members&rdquo;, but what is claimed is that one <strong>family</strong> is contained in another family. A reader who parses 含有 element-wise will think a finite subcover is a finite subset of $K$, and 2.33 will then be unreadable.</p>
+<p><strong>Better.</strong> &ldquo;对 $K$ 的任意开覆盖 $\{G_{\alpha}\}$，都可从其中挑出有限多个成员 $G_{\alpha_{1}},\dots,G_{\alpha_{n}}$，使 $K\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}$。&rdquo; Putting 挑出 in place of 含有 makes the operation concrete, and the displayed formula says what &ldquo;covers&rdquo; means without relying on the word.</p></div><div class="bi-zh" lang="zh-CN"><p>2.32 写&rdquo;如果 $K$ 的每个开覆盖总含有一个有限子覆盖&rdquo;。&rdquo;含有&rdquo;这个动词听起来是&rdquo;包含若干成员&rdquo;，而命题说的是一个<strong>族</strong>包含于另一个族。按元素方式理解&rdquo;含有&rdquo;的读者，会以为有限子覆盖是 $K$ 的有限子集，接着 2.33 就读不下去了。</p>
+<p><strong>更好的写法.</strong> &ldquo;对 $K$ 的任意开覆盖 $\{G_{\alpha}\}$，都可从其中挑出有限多个成员 $G_{\alpha_{1}},\dots,G_{\alpha_{n}}$，使 $K\subset G_{\alpha_{1}}\cup\cdots\cup G_{\alpha_{n}}$。&rdquo;用&rdquo;挑出&rdquo;替掉&rdquo;含有&rdquo;，操作就具体了；再让式子自己说明&rdquo;覆盖&rdquo;是什么意思，不必依赖这个词。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">问题三：子覆盖 / 子组 / 盖住，同一个东西三个名字 / Three names for one object</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The edition says 有限子覆盖 in 2.32, &ldquo;$\Omega$ 的一个有限子组 $\Phi$&rdquo; in the proof of 2.35, and &ldquo;不能被 $\{G_{\alpha}\}$ 的任何子组盖住&rdquo; in 2.40. The reader has to guess that 子组 $=$ 子覆盖, and 盖住 $=$ 覆盖. Worse, 组 (group) collides with the algebraic meaning in a book that will later discuss groups of transformations.</p>
+<p><strong>Better.</strong> Pick 子族 for &ldquo;subcollection&rdquo; and 有限子覆盖 for the property, and define once: &ldquo;覆盖 $\{G_{\alpha}\}$ 的一个<strong>子族</strong>，若它仍然覆盖 $K$，就称为 $K$ 的一个<strong>子覆盖</strong>；成员只有有限多个时叫<strong>有限子覆盖</strong>。&rdquo; Thereafter use 覆盖 as the only verb, and drop 盖住.</p></div><div class="bi-zh" lang="zh-CN"><p>中译本 2.32 用&rdquo;有限子覆盖&rdquo;，2.35 的证明里用&rdquo;$\Omega$ 的一个有限子组 $\Phi$&rdquo;，2.40 里又用&rdquo;不能被 $\{G_{\alpha}\}$ 的任何子组盖住&rdquo;。读者得自己猜出 子组 $=$ 子覆盖、盖住 $=$ 覆盖。更麻烦的是&rdquo;组&rdquo;（group）会与代数里的群撞车，而这本书后面真要讨论变换群。</p>
+<p><strong>更好的写法.</strong> 用&rdquo;子族&rdquo;对译 subcollection，&rdquo;有限子覆盖&rdquo;留给性质本身，并定义一次：&rdquo;覆盖 $\{G_{\alpha}\}$ 的一个<strong>子族</strong>若仍然覆盖 $K$，就称为 $K$ 的一个<strong>子覆盖</strong>；成员只有有限多个时叫<strong>有限子覆盖</strong>。&rdquo;此后动词只用&rdquo;覆盖&rdquo;，不要&rdquo;盖住&rdquo;。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">问题四：完全集 vs 完备，一字之差两件事 / Perfect versus complete</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.43 reads &ldquo;令 $P$ 是 $\mathbb{R}^{k}$ 中的非空完全集&rdquo;, while Chapter 3 renders &ldquo;complete&rdquo; as 完备. 完全 (perfect: closed with no isolated points) and 完备 (complete: every Cauchy sequence converges) are orthogonal notions, and 2.43&rsquo;s proof uses compactness, which in $\mathbb{R}^{k}$ does imply both — so the two words sit one line apart in the reader&rsquo;s mind with no warning. This is the single most expensive collision in the section.</p>
+<p><strong>Better.</strong> Translate perfect set as 完全集 and add, at first occurrence, &ldquo;（perfect；与第 3 章的&rsquo;完备&rsquo;（complete）无关：完全集说的是&rsquo;闭且无孤立点&rsquo;，完备说的是&rsquo;Cauchy 列收敛&rsquo;）&rdquo;. If a different word is acceptable, 无孤立点的闭集 is unambiguous, at the cost of length.</p></div><div class="bi-zh" lang="zh-CN"><p>2.43 写&rdquo;令 $P$ 是 $\mathbb{R}^{k}$ 中的非空完全集&rdquo;，而第 3 章把 complete 译作&rdquo;完备&rdquo;。完全（perfect：闭且无孤立点）与完备（complete：Cauchy 列收敛）是两件正交的事，而 2.43 的证明用的紧性在 $\mathbb{R}^{k}$ 里恰好蕴含这两者——于是两个词在读者脑里只隔一行，却没有任何提醒。这是全节里最贵的一处撞车。</p>
+<p><strong>更好的写法.</strong> perfect set 译&rdquo;完全集&rdquo;，首次出现处补一句：&rdquo;（perfect；与第 3 章的&rsquo;完备&rsquo;（complete）无关：完全集说的是&rsquo;闭且无孤立点&rsquo;，完备说的是&rsquo;Cauchy 列收敛&rsquo;）。&rdquo;若能换词，&rdquo;无孤立点的闭集&rdquo;没有歧义，代价是长。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">问题五：$k$-方格不是方格 / A $k$-cell is a box, not a grid square</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.40 reads &ldquo;每个 $k$-方格是紧集&rdquo;. A cell is a product of intervals, $[a_{1},b_{1}]\times\cdots\times[a_{k},b_{k}]$: its sides may have different lengths, and $k$ may be any positive integer. 方格 suggests a square in a grid — two-dimensional, unit-sized, part of a tessellation — and none of that is intended. For the record, this repository already renders $k$-cell two ways: 1102 uses 胞腔, and this note follows the agreed term 方体; they denote the same object.</p>
+<p><strong>Better.</strong> &ldquo;K-方体（$k$-cell）：$[a_{1},b_{1}]\times\cdots\times[a_{k},b_{k}]$&rdquo;，与术语表统一。若要保留&rdquo;格&rdquo;字，至少写明&rdquo;各边不必等长，$k$ 为任意正整数&rdquo;。</p></div><div class="bi-zh" lang="zh-CN"><p>2.40 写&rdquo;每个 $k$-方格是紧集&rdquo;。cell 是区间之积 $[a_{1},b_{1}]\times\cdots\times[a_{k},b_{k}]$：各边长度可以不同，$k$ 可以是任意正整数。&rdquo;方格&rdquo;暗示网格里的小正方形——二维、单位大小、属于某个剖分——这些都不是原意。顺便记一笔：本库里 $k$-cell 已有两种译法——<a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>用“胞腔”，本篇按约定用“方体”，两者指同一个对象。</p>
+<p><strong>更好的写法.</strong> &ldquo;K-方体（$k$-cell）：$[a_{1},b_{1}]\times\cdots\times[a_{k},b_{k}]$&rdquo;，与术语表统一。若一定要保留&rdquo;格&rdquo;字，至少注明&rdquo;各边不必等长，$k$ 为任意正整数&rdquo;。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">一处好译法值得记 / One good decision worth recording</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.38 in English says &ldquo;intervals&rdquo;; the Chinese edition says 闭区间. That is a repair, not a literal rendering: as §3.6 shows, the statement is false for nested open intervals, and the printed proof only handles $[a_{n},b_{n}]$. The translator closed a hole in the original. This note follows that reading.</p></div><div class="bi-zh" lang="zh-CN"><p>2.38 的英文只说 &ldquo;intervals&rdquo;，中译本写&rdquo;闭区间&rdquo;。这是修补，不是直译：如 §3.6 所示，命题对递减开区间是假的，而印出来的证明只处理 $[a_{n},b_{n}]$。译者替原文堵了一个洞。本篇沿用这个读法。</p></div></div>
+</div>
+<h2 id="8-counterexamples">8. 反例清单 / Counterexamples</h2>
+<div class="callout note"><p class="thm-head">怎么用这张表 / How to use the table</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every row is an open cover with no finite subcover — that is the only way to disprove compactness. Read the table as a checklist: when a proof seems to need only &ldquo;closed&rdquo; or only &ldquo;bounded&rdquo;, find the row where that hypothesis alone fails.</p></div><div class="bi-zh" lang="zh-CN"><p>每一行都是一个没有有限子覆盖的开覆盖——这是推翻紧性的唯一办法。把这张表当检查清单用：当某个证明看起来只需要&rdquo;闭&rdquo;或只需要&rdquo;有界&rdquo;时，就到表里找那一行，看单靠这条假设是怎么垮的。</p></div></div>
+</div>
+<table>
+<thead>
+<tr>
+<th>反例 / Counterexample</th>
+<th>所处空间 / Space</th>
+<th>有界？闭？ / Bounded, closed</th>
+<th>打穿它的开覆盖 / The cover that kills it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$(0,1)$</td>
+<td>$\mathbb{R}$</td>
+<td>有界、不闭</td>
+<td>$\{(1/n,1):n\ge2\}$，无有限子覆盖</td>
+</tr>
+<tr>
+<td>$[0,\infty)$</td>
+<td>$\mathbb{R}$</td>
+<td>闭、无界</td>
+<td>$\{(-1,n):n\ge1\}$</td>
+</tr>
+<tr>
+<td>$\mathbb{R}$</td>
+<td>$\mathbb{R}$</td>
+<td>闭、无界</td>
+<td>$\{(-n,n):n\ge1\}$</td>
+</tr>
+<tr>
+<td>$(0,1]$</td>
+<td>$\mathbb{R}$</td>
+<td>有界、不闭</td>
+<td>$\{(1/n,2):n\ge2\}$</td>
+</tr>
+<tr>
+<td>$\{1/n:n\ge1\}$</td>
+<td>$\mathbb{R}$</td>
+<td>有界、不闭</td>
+<td>$\{B_{r_{n}}(1/n)\}$，$r_{n}=\frac{1}{2n(n+1)}$，每个球只含一个点；亦可由 2.37 反证</td>
+</tr>
+<tr>
+<td>$\mathbb{N}$</td>
+<td>$\mathbb{R}$</td>
+<td>闭、无界</td>
+<td>$\{(-1,n):n\ge1\}$；也无极限点，故 2.37、2.42 同时失效</td>
+</tr>
+<tr>
+<td>$\mathbb{Q}\cap[0,1]$</td>
+<td>$\mathbb{Q}$</td>
+<td>有界、在 $\mathbb{Q}$ 中闭</td>
+<td>$\{G_{n}\}$，$G_{n}=\{p:|p-1/\sqrt2|&gt;1/n\}$，见下</td>
+</tr>
+<tr>
+<td>无限集 + 离散度量</td>
+<td>自身</td>
+<td>有界（$d\le1$）、闭</td>
+<td>单点集族 $\{\{x\}\}$</td>
+</tr>
+<tr>
+<td>单位球 $\{x:\|x\|\le1\}$</td>
+<td>无限维 Hilbert 空间</td>
+<td>有界、闭</td>
+<td>半径 $1/2$ 的全体开球（直径 $1&lt;\sqrt2$，每个至多含一个正交基元 $e_n$）</td>
+</tr>
+</tbody>
+</table>
+<div class="callout warning"><p class="thm-head">最重要的一行：有理数撞上无理数 / The row that matters</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Inside $\mathbb{Q}$ with $d(p,q)=|p-q|$, let $E=\mathbb{Q}\cap[0,1]$. It is closed in $\mathbb{Q}$ and bounded. It is not compact. The cover is
+$$G_{n}=\Big\{p\in E:\Big|p-\frac{1}{\sqrt2}\Big|&gt;\frac1n\Big\},\qquad n=1,2,3,\dots$$
+Each $G_{n}$ is open in $\mathbb{Q}$ (it is $E$ minus a closed-in-$\mathbb{Q}$ piece, and $1/\sqrt2\notin\mathbb{Q}$). The family covers $E$, because no rational equals $1/\sqrt2$, so each $p$ is at positive distance from it. But a finite subfamily has a largest index $N$, and misses every rational $p$ with $|p-1/\sqrt2|&lt;1/N$ — and such rationals exist by density. So no finite subcover.</p>
+<p>Where does it break? Exactly at the missing point. Pass to $\mathbb{R}$ and the same family $\{G_{n}\}$ stops being a cover: the point $1/\sqrt2$ itself now belongs to the set $[0,1]$, and it lies in no $G_{n}$. The set $[0,1]$ is closed and bounded, hence compact by 2.41 — note that 2.41 is <strong>not contradicted</strong> by what follows: $[0,1]$ satisfies its hypotheses, $E=\mathbb{Q}\cap[0,1]$ does not (it is not closed in $\mathbb{R}$), and the proposition that actually fails is the extension &ldquo;closed and bounded $\Rightarrow$ compact in any metric space&rdquo;. What $\mathbb{R}$ has and $\mathbb{Q}$ lacks is <strong>completeness, not closedness</strong>. Equivalently, $E$ is not complete as a metric space, and compact spaces are complete (a Cauchy sequence with no convergent subsequence would produce an infinite set with no limit point, contradicting 2.37).</p></div><div class="bi-zh" lang="zh-CN"><p>在 $\mathbb{Q}$ 中取 $d(p,q)=|p-q|$，令 $E=\mathbb{Q}\cap[0,1]$。它在 $\mathbb{Q}$ 中闭且有界，却不紧。覆盖取
+$$G_{n}=\Big\{p\in E:\Big|p-\frac{1}{\sqrt2}\Big|&gt;\frac1n\Big\},\qquad n=1,2,3,\dots$$
+每个 $G_{n}$ 在 $\mathbb{Q}$ 中开（它是 $E$ 挖掉一块在 $\mathbb{Q}$ 中闭的部分，而 $1/\sqrt2\notin\mathbb{Q}$）。这族覆盖 $E$：没有有理数等于 $1/\sqrt2$，故每个 $p$ 与它都有正距离。但任一有限子族有最大指标 $N$，它漏掉所有满足 $|p-1/\sqrt2|&lt;1/N$ 的有理数 $p$——由稠密性这样的 $p$ 存在。所以没有有限子覆盖。</p>
+<p>断层在哪？正好在那个缺失的点上。换到 $\mathbb{R}$ 里，同一族 $\{G_{n}\}$ 就不再是覆盖了：点 $1/\sqrt2$ 本身属于集合 $[0,1]$，而它不在任何 $G_{n}$ 里。$[0,1]$ 闭且有界，按 2.41 紧——注意下面这件事<strong>并不与 2.41 冲突</strong>：$[0,1]$ 满足它的假设，$E=\mathbb{Q}\cap[0,1]$ 不满足（它在 $\mathbb{R}$ 中不闭），真正失效的是那个推广&rdquo;在任意度量空间中闭且有界 $\Rightarrow$ 紧&rdquo;。$\mathbb{R}$ 有而 $\mathbb{Q}$ 没有的是<strong>完备性，不是闭性</strong>。等价地说，$E$ 作为度量空间不完备，而紧空间必完备（若有 Cauchy 列无收敛子列，就会造出一个没有极限点的无限集，与 2.37 矛盾）。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">两句话把这张表收起来 / The table in two sentences</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In $\mathbb{R}^{k}$: closed and bounded is exactly compact, so all failures are failures of closedness or of boundedness — rows 1–6. Outside $\mathbb{R}^{k}$: closed and bounded stops implying compact as soon as the space is incomplete ($\mathbb{Q}$), discretely metric, or infinite-dimensional (the Hilbert ball) — rows 7–9. Compactness is never a consequence of set-theoretic size or of a shape drawn on paper; it is a property of the pair (set, ambient metric).</p></div><div class="bi-zh" lang="zh-CN"><p>在 $\mathbb{R}^{k}$ 中：有界闭恰好就是紧，所以一切失败都是闭性或是有界性失败——第 1–6 行。出了 $\mathbb{R}^{k}$：只要空间不完备（$\mathbb{Q}$）、度量离散、或维数无限（Hilbert 球），&rdquo;有界闭&rdquo;就不再蕴含紧——第 7–9 行。紧性从来不是集合大小或纸上形状的推论，它是（集合，环境度量）这一对的属性。</p></div></div>
+</div>
+<h2 id="9-where-it-gets-used">9. 和后面的东西怎么接 / Where it gets used</h2>
+<div class="callout abstract"><p class="thm-head">一条链条 / One chain</p>
+<div class="bi"><div class="bi-en" lang="en"><p>compactness $\Rightarrow$ continuous image is compact (4.14) $\Rightarrow$ a continuous real function attains its extrema (4.16) $\Rightarrow$ uniform continuity on compact sets (4.19, Heine–Cantor) $\Rightarrow$ uniform convergence on compacta for series of functions (Chapter 7) $\Rightarrow$ in probability, tightness: the compact $K$ of §8 become the compact sets that must hold the mass uniformly in $n$.</p></div><div class="bi-zh" lang="zh-CN"><p>紧性 $\Rightarrow$ 连续像紧（4.14）$\Rightarrow$ 连续实函数取到极值（4.16）$\Rightarrow$ 紧集上一致连续（4.19，Heine–Cantor）$\Rightarrow$ 函数级数在紧集上一致收敛（第 7 章）$\Rightarrow$ 概率里：胎紧——§8 里那些紧集 $K$，正是必须一致地关住全部质量的紧集。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">8.1 一致连续：有限性的第一次兑现 / Uniform continuity: the first payoff</p>
+<div class="bi"><div class="bi-en" lang="en"><p>4.19 (Heine–Cantor): a continuous map on a compact metric space is uniformly continuous. The proof is the purest illustration of §1&rsquo;s slogan. Continuity hands you, for each $p$, a radius $\phi(p)&gt;0$ that works near $p$; the balls of radius $\phi(p)/2$ cover $X$; compactness extracts finitely many centres $p_{1},\dots,p_{n}$; then $\delta=\tfrac12\min\{\phi(p_{1}),\dots,\phi(p_{n})\}$ is positive <strong>because the minimum is over finitely many positive numbers</strong>. Replace &ldquo;compact&rdquo; by &ldquo;closed bounded&rdquo; in a non-complete space and the minimum may be over infinitely many numbers tending to $0$: on $(0,1)$, $f(x)=1/x$ is continuous and not uniformly continuous.</p>
+<p>This is the step that makes &ldquo;uniform on compacta&rdquo; the right notion of convergence for power series and for characteristic functions: on each compact set you get one $\varepsilon$ for all points.</p></div><div class="bi-zh" lang="zh-CN"><p>4.19（Heine–Cantor）：紧度量空间上的连续映射一致连续。这个证明是 §1 那句口号最纯的示范。连续性对每个 $p$ 给你一个在 $p$ 附近管用的半径 $\phi(p)&gt;0$；半径 $\phi(p)/2$ 的球覆盖 $X$；紧性抽出有限多个中心 $p_{1},\dots,p_{n}$；于是 $\delta=\tfrac12\min\{\phi(p_{1}),\dots,\phi(p_{n})\}$ 是正的，<strong>因为最小值取自有限多个正数</strong>。把&rdquo;紧&rdquo;换成非完备空间里的&rdquo;有界闭&rdquo;，最小值就可能取自一列趋于 $0$ 的数：在 $(0,1)$ 上，$f(x)=1/x$ 连续却不一致连续。</p>
+<p>正是这一步，让&rdquo;在紧集上一致&rdquo;成为幂级数与特征函数正确的收敛口径：在每个紧集上，一个 $\varepsilon$ 对所有点同时管用。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">8.2 紧支撑与卷积 / Compact support and convolution</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For functions on $\mathbb{R}^{k}$, $\operatorname{supp}f=\overline{\{x:f(x)\neq0\}}$, and &ldquo;compact support&rdquo; means that closure is compact — which by 2.41 means closed and bounded, i.e. the function vanishes outside a large box. Two payoffs. First, convolution: if $f$ and $g$ have compact support then
+$$\operatorname{supp}(f*g)\subset\overline{\operatorname{supp}f+\operatorname{supp}g},$$
+a compact set, so $f*g$ is again compactly supported and the integral defining it is over a bounded region. Second, smoothness: differentiating under the integral sign is legitimate when the integration variable ranges over a compact set and the integrand is continuously differentiable there, which is why $f*\rho_{\varepsilon}$ is smooth for a smooth compactly supported mollifier $\rho_{\varepsilon}$. Compactness is what turns &ldquo;the integral is over all of $\mathbb{R}^{k}$&rdquo; into &ldquo;the integral is over a compact set&rdquo;, and finiteness of that set is what makes the bounds uniform.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $\mathbb{R}^{k}$ 上的函数，$\operatorname{supp}f=\overline{\{x:f(x)\neq0\}}$，&rdquo;紧支撑&rdquo;是说这个闭包紧——由 2.41 即闭且有界，也就是函数在一个大盒子外为零。两处收益。其一，卷积：若 $f,g$ 紧支撑，则
+$$\operatorname{supp}(f*g)\subset\overline{\operatorname{supp}f+\operatorname{supp}g},$$
+仍是紧集，故 $f*g$ 也紧支撑，定义它的积分只在一个有界区域上进行。其二，光滑性：当积分变量跑在紧集上、被积函数在该紧集上连续可微时，积分号下求导是合法的——这正是 $f*\rho_{\varepsilon}$ 对光滑紧支撑的磨光核 $\rho_{\varepsilon}$ 光滑的原因。紧性把&rdquo;积分跑遍整个 $\mathbb{R}^{k}$&rdquo;变成&rdquo;积分跑在一个紧集上&rdquo;，而这个集的有限性让估计一致成立。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">8.3 生成函数、特征函数、胎紧 / Generating functions, characteristic functions, tightness</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Power series and generating functions.</strong> A power series converges uniformly on every compact subset of its disc of convergence; that is the hypothesis under which you may differentiate and integrate term by term. When the reader meets probability generating functions $G(z)=\sum p_{n}z^{n}$ and their analytic continuation, &ldquo;uniform on compacta&rdquo; is the working notion, and it comes from Weierstrass&rsquo; M-test plus compactness of the closed subdisc.</p>
+<p><strong>Characteristic functions.</strong> $\varphi(t)=E[e^{itX}]$ is uniformly continuous on $\mathbb{R}$ (dominated convergence, no compactness needed), but the compactness enters elsewhere: in Lévy&rsquo;s continuity theorem. If $\varphi_{n}\to\varphi$ pointwise and $\varphi$ is continuous at $0$, then $\{\mu_{n}\}$ is <strong>tight</strong> — for every $\varepsilon&gt;0$ there is a compact $K$ with $\sup_{n}\mu_{n}(K^{c})&lt;\varepsilon$ — and on a Polish space tightness is exactly relative compactness of the family of measures (Prokhorov). Then every subsequence has a weakly convergent sub-subsequence; uniqueness of the characteristic function identifies the limit; hence $\mu_{n}\Rightarrow\mu$. The compact sets $K$ here are the closed bounded intervals of §8, produced by 2.41.</p>
+<p><strong>The translation table.</strong> compact subset of $\mathbb{R}^{k}$ $\leftrightarrow$ closed bounded set; tightness $\leftrightarrow$ &ldquo;no mass escapes to infinity&rdquo;, i.e. mass can be trapped in one compact set uniformly in $n$. In both cases the content is a finite amount of information controlling everything.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>幂级数与生成函数.</strong> 幂级数在收敛圆盘的每个紧子集上一致收敛；这正是可以逐项求导、逐项积分的假设。读到概率生成函数 $G(z)=\sum p_{n}z^{n}$ 及其解析延拓时，&rdquo;在紧集上一致&rdquo;就是工作口径，它来自 Weierstrass 判别法加上闭子圆盘的紧性。</p>
+<p><strong>特征函数.</strong> $\varphi(t)=E[e^{itX}]$ 在 $\mathbb{R}$ 上一致连续（控制收敛，不用紧性），但紧性在别处登场：Lévy 连续性定理。若 $\varphi_{n}\to\varphi$ 逐点且 $\varphi$ 在 $0$ 连续，则 $\{\mu_{n}\}$ <strong>胎紧</strong>——对每个 $\varepsilon&gt;0$ 存在紧集 $K$ 使 $\sup_{n}\mu_{n}(K^{c})&lt;\varepsilon$——而在 Polish 空间上胎紧恰好就是测度族的相对紧性（Prokhorov）。于是每个子列都有弱收敛的子子列；特征函数的唯一性认出极限；故 $\mu_{n}\Rightarrow\mu$。这里的紧集 $K$ 就是 §8 里的有界闭区间，由 2.41 产出。</p>
+<p><strong>对照表.</strong> $\mathbb{R}^{k}$ 的紧子集 $\leftrightarrow$ 有界闭集；胎紧 $\leftrightarrow$ &ldquo;质量不逃向无穷&rdquo;，即质量能被一致地关进一个紧集。两处的内容都是：有限的信息控制住全部。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">8.4 渲染那边 / On the rendering side</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Three places where this section is spent directly. (i) Arzelà–Ascoli: a family of continuous functions on a compact set is relatively compact in $C(K)$ iff it is uniformly bounded and equicontinuous — the theorem behind &ldquo;fit a BRDF by a compact family of basis functions and a convergent subsequence exists&rdquo;. (ii) Partitions of unity: subordinate to a locally finite open cover of a compact manifold, finitely many functions suffice, and the finiteness is again compactness. (iii) Spherical harmonics and Fourier series: convergence is asserted uniformly on compact subsets, never uniformly on the whole domain, and 4.19 is what makes that statement usable.</p></div><div class="bi-zh" lang="zh-CN"><p>三个直接花掉本节的地方。(i) Arzelà–Ascoli：紧集上的一族连续函数在 $C(K)$ 中相对紧，当且仅当它一致有界且等度连续——&ldquo;用一族紧的基函数拟合 BRDF，且存在收敛子列&rdquo;背后的定理就是它。(ii) 单位分解：从属于紧流形的局部有限开覆盖，有限多个函数就够，这里的有限性又是紧性。(iii) 球谐与 Fourier 级数：收敛性总是断言在紧子集上一致，而不是在整个定义域上一致，而让这句话可用的是 4.19。</p></div></div>
+</div>
+<h2 id="10-self-check">10. 自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1（3 分钟）/ Check 1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using only Definition 2.32, prove that $K=\{0\}\cup\{1/n:n\ge1\}$ is compact in $\mathbb{R}$. Say exactly where the finiteness of the subcover comes from.</p></div><div class="bi-zh" lang="zh-CN"><p>只用定义 2.32 证明 $K=\{0\}\cup\{1/n:n\ge1\}$ 在 $\mathbb{R}$ 中紧。并确切指出：子覆盖的有限性是从哪里来的？</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">自测 1 答案 / Answer 1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\{G_{\alpha}\}$ be an open cover of $K$. Choose $\alpha_{0}$ with $0\in G_{\alpha_{0}}$; since $G_{\alpha_{0}}$ is open there is $r&gt;0$ with $(-r,r)\subset G_{\alpha_{0}}$. For $n&gt;1/r$ we have $1/n&lt;r$, so all those points of $K$ lie in $G_{\alpha_{0}}$ — infinitely many points handled by <strong>one</strong> member. Only the finitely many indices $n\le1/r$ remain; each is in $K$, hence in some $G_{\alpha_{n}}$. So $G_{\alpha_{0}},G_{\alpha_{1}},\dots,G_{\alpha_{N}}$ with $N=\lfloor1/r\rfloor$ cover $K$.</p>
+<p>The finiteness has two sources, and both matter: one open set swallows a whole tail (this is where the geometry of $K$ is used — it is the point $0$ that pulls the tail in), and what is left is finite (this is arithmetic: $\{n:n\le1/r\}$ is finite). The same argument fails for $K'=\{1/n:n\ge1\}$, which is not compact: the isolated balls $B_{r_{n}}(1/n)$, $r_{n}=1/(2n(n+1))$, cover $K'$ and no finite subfamily does.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\{G_{\alpha}\}$ 是 $K$ 的开覆盖。取 $\alpha_{0}$ 使 $0\in G_{\alpha_{0}}$；$G_{\alpha_{0}}$ 开，故存在 $r&gt;0$ 使 $(-r,r)\subset G_{\alpha_{0}}$。当 $n&gt;1/r$ 时 $1/n&lt;r$，于是这些 $K$ 中的点全落在 $G_{\alpha_{0}}$ 里——无限多个点由<strong>一个</strong>成员解决。只剩有限多个指标 $n\le1/r$；每个都在 $K$ 中，故各属于某个 $G_{\alpha_{n}}$。于是 $G_{\alpha_{0}},G_{\alpha_{1}},\dots,G_{\alpha_{N}}$（$N=\lfloor1/r\rfloor$）覆盖 $K$。</p>
+<p>有限性有两个来源，两者都要紧：一个开集吞掉整条尾巴（这里用了 $K$ 的几何——是 $0$ 把尾巴拉住了），剩下的部分有限（这里是算术：$\{n:n\le1/r\}$ 有限）。同样的论证对 $K'=\{1/n:n\ge1\}$ 失效，它不紧：把每个点用孤立小球 $B_{r_{n}}(1/n)$（$r_{n}=1/(2n(n+1))$）隔开，这族覆盖 $K'$，而没有有限子族覆盖它。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2（5 分钟）/ Check 2</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Give a set that is closed and bounded but not compact, and say which <strong>hypothesis</strong> of 2.41 it violates. (The theorem itself is not in question.)</p></div><div class="bi-zh" lang="zh-CN"><p>举出一个闭且有界但不紧的集合，并指出 2.41 的哪条<strong>假设</strong>对它不成立。（定理本身不在被质疑之列。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">自测 2 答案 / Answer 2</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>One line.</strong> $E=\mathbb{Q}\cap[0,1]$ is closed and bounded in $\mathbb{Q}$ but not compact, and the shortest reason does not mention covers at all: compactness does not depend on the ambient space (2.33), so a compact $E$ would be compact in $\mathbb{R}$ and hence closed in $\mathbb{R}$ (2.34) — but $\overline{E}^{\,\mathbb{R}}=[0,1]\neq E$. So $E$ fails to be compact in $\mathbb{Q}$ for the same reason it fails in $\mathbb{R}$: its closure adds the irrational point it is missing.</p>
+<p><strong>Which hypothesis of 2.41 fails — not the theorem.</strong> 2.41 is true on its own domain, $K\subset\mathbb{R}^{k}$ closed and bounded. It is simply <strong>not applicable</strong> here, and one checks this by testing the hypotheses, never by doubting the proof. As a subset of $\mathbb{R}^{1}$ the set $E$ is bounded but <strong>not closed</strong> ($\overline{E}^{\,\mathbb{R}}=[0,1]$), so the hypothesis fails outright. If instead the ambient space is taken to be $\mathbb{Q}$, then no $k$-cell exists inside that space at all: $\mathbb{Q}$ contains no compact interval, and the proof of that fact would end at 2.40 → 2.38 with $x=\sup\{a_{n}\}$, a real number that need not lie in $\mathbb{Q}$. What the example refutes is only the <em>extension</em> &ldquo;closed and bounded $\Rightarrow$ compact in any metric space&rdquo; — a sentence nobody proved.</p>
+<p><strong>The cover, if one wants it visible.</strong> $G_{n}=\{p\in E:|p-1/\sqrt2|&gt;1/n\}$ is open in $\mathbb{Q}$ and covers $E$ (no rational equals $1/\sqrt2$), while any finite subfamily has a largest index $N$ and misses the rationals within $1/N$ of $1/\sqrt2$ — which exist by density. In $\mathbb{R}$ the same family stops covering, because $1/\sqrt2$ now belongs to the set.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>一行.</strong> $E=\mathbb{Q}\cap[0,1]$ 在 $\mathbb{Q}$ 中闭且有界，却不紧；最短的理由根本不提覆盖：紧性不看环境（2.33），所以 $E$ 若紧，在 $\mathbb{R}$ 中也紧，从而在 $\mathbb{R}$ 中闭（2.34）——但 $\overline{E}^{\,\mathbb{R}}=[0,1]\neq E$。也就是说，它在 $\mathbb{Q}$ 里不紧和在 $\mathbb{R}$ 里不紧是同一个原因：<strong>闭包多出了它缺的那个无理点。</strong></p>
+<p><strong>2.41 哪条假设不成立（定理本身没错）.</strong> 2.41 在自己的论域上是对的：$K\subset\mathbb{R}^{k}$ 闭且有界。它对 $E$ 只是<strong>不适用</strong>，而检验不适用只能去核假设，不能去怀疑证明。$E$ 作为 $\mathbb{R}^{1}$ 的子集有界却<strong>不闭</strong>（$\overline{E}^{\,\mathbb{R}}=[0,1]$），假设当场不成立。若改把环境空间取成 $\mathbb{Q}$，则那个空间里根本不存在 $k$-方体：$\mathbb{Q}$ 不含任何紧区间，而这件事的证明会终结在 2.40 → 2.38，取到的 $x=\sup\{a_{n}\}$ 是实数，未必落在 $\mathbb{Q}$ 里。这个例子驳倒的只是<strong>推广</strong>&ldquo;在任意度量空间中闭且有界 $\Rightarrow$ 紧&rdquo;——一句谁也没证过的命题。</p>
+<p><strong>想要看得见的覆盖.</strong> $G_{n}=\{p\in E:|p-1/\sqrt2|&gt;1/n\}$ 在 $\mathbb{Q}$ 中开、覆盖 $E$（没有有理数等于 $1/\sqrt2$）；而任一有限子族有最大指标 $N$，漏掉与 $1/\sqrt2$ 距离小于 $1/N$ 的有理数——由稠密性这样的数存在。换到 $\mathbb{R}$ 里同一族就不再覆盖，因为 $1/\sqrt2$ 现在属于集合。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3（8 分钟）/ Check 3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $K$ be compact and $F$ closed in a metric space $X$, with $K\cap F=\varnothing$. Prove $d(K,F)&gt;0$. Then show that &ldquo;compact&rdquo; cannot be weakened to &ldquo;closed&rdquo; by giving two disjoint closed sets in $\mathbb{R}^{2}$ at distance $0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是度量空间，$K$ 紧、$F$ 闭，且 $K\cap F=\varnothing$。证明 $d(K,F)&gt;0$。再说明&rdquo;紧&rdquo;不能弱化成&rdquo;闭&rdquo;：在 $\mathbb{R}^{2}$ 中给出两个距离为 $0$ 的不交闭集。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">自测 3 答案 / Answer 3</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>First part.</strong> The function $f(x)=d(x,F)=\inf_{y\in F}d(x,y)$ is continuous ($|d(x,F)-d(x',F)|\le d(x,x')$), and positive on $K$: if $f(x)=0$ for some $x\in K$, then $x$ is a limit point of $F$, so $x\in\overline{F}=F$, contradicting $K\cap F=\varnothing$. By 4.16 on the compact set $K$, $f$ attains its infimum at some $x_{0}\in K$, and $d(K,F)=f(x_{0})&gt;0$. So the two sets are separated by a positive gap — which is why a compact set and a disjoint closed set can be separated by open sets, the step behind Urysohn-type arguments.</p>
+<p><strong>Second part.</strong> $F=\{(x,0):x\in\mathbb{R}\}$ and $G=\{(x,1/x):x&gt;0\}$ from §5.3: both closed, disjoint, distance $0$, not attained. Neither is compact. A single compact set on either side would force the distance to be positive by the first part, so at least one side must be non-compact — consistent with both being non-compact here.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一部分.</strong> 函数 $f(x)=d(x,F)=\inf_{y\in F}d(x,y)$ 连续（$|d(x,F)-d(x',F)|\le d(x,x')$），且在 $K$ 上恒正：若某个 $x\in K$ 有 $f(x)=0$，则 $x$ 是 $F$ 的极限点，故 $x\in\overline{F}=F$，与 $K\cap F=\varnothing$ 矛盾。对紧集 $K$ 用 4.16，$f$ 在某个 $x_{0}\in K$ 处取到下确界，于是 $d(K,F)=f(x_{0})&gt;0$。所以两个集合之间有一条正宽度的缝——这正是&rdquo;紧集与不交闭集可被开集分离&rdquo;的来源，也是 Urysohn 型论证背后的那一步。</p>
+<p><strong>第二部分.</strong> 取 §5.3 的 $F=\{(x,0):x\in\mathbb{R}\}$ 与 $G=\{(x,1/x):x&gt;0\}$：都闭、不交、距离为 $0$ 且取不到。两者都不紧。由第一部分，只要有一边紧，距离就必须为正，所以至少一边非紧——与这里两边都非紧相容。</p></div></div>
+</div>
+<h2 id="11-see-also">11. 关联 / See also</h2>
+<div class="callout note"><p class="thm-head">紧接着读 / Read next</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>: the least-upper-bound property behind 2.38, and the Bolzano–Weierstrass theorem that 2.42 feeds.</li>
+<li><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>: the survey this note reads closely; its Chapter 4 half contains 4.14–4.19 used in §4.5 and §9.1.</li>
+<li><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>: where the Cantor set of §5.2 reappears as a measure-zero set, and where compactness turns into &ldquo;uniform on compacta&rdquo; for the convergence theorems.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>：2.38 背后的上确界性质，以及 2.42 所喂养的 Bolzano–Weierstrass 定理。</li>
+<li><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>：本篇精读的那篇综述；它的第 4 章部分含 §4.5 与 §9.1 用到的 4.14–4.19。</li>
+<li><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>：§5.2 的 Cantor 集在那里以零测集的身份再出现；紧性在那里变成收敛定理里的&rdquo;在紧集上一致&rdquo;。</li>
+</ul></div></div>
+</div><div class="note-foot"><div class="pager"><span><a href="1104-多元微分与反函数定理.html">← 1104 多元微分与反函数定理</a></span><span><a href="1106-闭包与开闭运算-Rudin-对照读.html">1106 闭包与开闭运算：Rudin §2.19–2.30 对照读 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1101-实数完备性与数列.html">1101</a><a class="chip" href="1102-度量空间与紧致性.html">1102</a><a class="chip" href="1103-连续性与一致收敛.html">1103</a><a class="chip" href="1104-多元微分与反函数定理.html">1104</a><a class="chip" href="1106-闭包与开闭运算-Rudin-对照读.html">1106</a><a class="chip" href="1107-连续-Rudin-对照读.html">1107</a><a class="chip" href="1108-数列与级数-Rudin-对照读.html">1108</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

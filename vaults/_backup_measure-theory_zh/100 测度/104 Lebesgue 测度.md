@@ -1,0 +1,844 @@
+---
+title: Lebesgue 测度
+chapter: Axler 2D
+source: "Axler, Measure, Integration & Real Analysis, §2D Lebesgue Measure, p.47–61"
+tags:
+  - 测度论
+  - Lebesgue 测度
+  - 卷一/测度
+prereq:
+  - "[[020 符号与约定]]"
+  - "[[101 外测度]]"
+  - "[[103 测度]]"
+next:
+  - "[[105 收敛模式]]"
+status: 译完
+---
+
+# 104 Lebesgue 测度
+
+> [!abstract] 本篇讲什么
+> [[103 测度]] 给了测度的定义却一个具体测度也没造出来。本篇完成第二章的主定理：**外测度限制在 Borel 集上是测度**（2.68），这个测度就叫 Lebesgue 测度（2.69）。路线是四步逼近：先证"一集是开集"时可加（2.62），再证"一集是闭集"时可加（2.63），用"闭集从下方逼近 Borel 集"（2.65）把可加性推到"一集是 Borel 集"（2.66），最后对不交 Borel 序列取极限（2.68）。
+> 顺手得到两个副产品：存在非 Borel 的可测度有限集（2.67），以及外测度在更大的 **Lebesgue 可测集**族 $\mathcal{L}$ 上仍是测度（2.72），判据是"与 Borel 集差一个零测集"（2.70），并有七条等价刻画（2.71）。
+> 最后一节造出 **Cantor 集**与 **Cantor–Lebesgue 函数**：前者是闭集、测度为 $0$、不含任何非平凡区间，却不可数（2.74–2.80）；后者连续、递增、把 Cantor 集映满 $[0,1]$，并给出"连续函数可以把零测集映成不可测集"的著名反例（2.81）。
+
+## 0. 读前准备
+
+这一节的技术密度是第二章最高的。开工前必须握稳五件工具，缺一件就会在 2.65 的证明里搁浅：
+
+- **外测度与它的四条性质**（[[101 外测度]]）：定义 2.2、单调性 2.5、可数次可加性 2.8。本篇**每一次**不等式几乎都是 2.8 的应用；2.65 的整个证明结构就是"用 2.8 把误差按 $\varepsilon/2^k$ 摊掉"。
+- **不可加性的构造** 2.18：存在不交 $A,B\subset\mathbb{R}$ 使 $|A\cup B|\neq|A|+|B|$。它在本篇出现两次——作为动机（说明定义域必须缩小）和作为工具（2.67 用它造出非 Borel 集）。
+- **Borel $\sigma$-代数 $\mathcal{B}$**（[[102 σ-代数与可测函数]]）：$\mathbb{R}$ 上包含一切开集的最小 $\sigma$-代数。等价说法：包含一切开集、对补与可数并封闭的最小族。本篇反复用同一句话："因为开集的补是闭集，所以含一切闭集的 $\sigma$-代数必含一切开集"。这句话是 2.65 与 2.71 的枢纽。
+- **测度的五条性质**（[[103 测度]]）：2.57（单调与可减）、2.58（次可加）、2.59（增并连续）、2.60（降交连续）、2.61（容斥）。本篇只把它们用在真正的测度上（Borel 集或 Lebesgue 可测集），**不能**用在外测度上——这是全篇最容易犯的错。
+- **$\sigma$-代数的判定套路**：要证某族 $\mathcal{L}$ 是 $\sigma$-代数，通常只需证三件事——$\varnothing\in\mathcal{L}$（或含某个已知集）、对可数交（或可数并）封闭、对补封闭。2.65 与 2.71 都是这个套路的标准范例。注意"对可数交封闭 + 对补封闭"就够，因为可数并由 De Morgan 得到。
+
+> [!warning] 本篇最重要的一句话
+> **外测度不是测度，所以 2.57(b) 对它无效。** 具体地：存在 $A\subset B\subset\mathbb{R}$ 使 $|A|<\infty$ 但
+> $$
+> |B\setminus A|\neq|B|-|A|.
+> $$
+> 对照 2.57(b) 的假设"$\mu$ 是测度、$\mu(A)<\infty$"，这里两条都不满足（$|\cdot|$ 不是测度）。凡是推导中出现 $|B|-|A|$，必须先确认 $A$ 是 Borel 集或 Lebesgue 可测集。原文在本节开头专门提醒：不要为了简化证明而把测度的性质套到外测度上，哪怕那些性质看起来天经地义。
+
+## 2D-1 Borel 集上外测度的可加性
+
+### 起点：为什么必须缩小定义域
+
+回忆存在不交的 $A,B\subset\mathbb{R}$ 使 $|A\cup B|\neq|A|+|B|$（见 2.18）。所以外测度虽然名字里带"测度"，它在 $\mathbb{R}$ 的**一切**子集构成的 $\sigma$-代数上并不是测度。
+
+本节的主要目标就是证明：外测度限制在 $\mathbb{R}$ 的 Borel 子集上时，是一个测度。这里的关键词是"限制"——同一个函数 $|\cdot|$，定义域从 $\mathcal{P}(\mathbb{R})$ 缩到 $\mathcal{B}$，可加性就从失败变成成立。这在逻辑上完全可能，因为 2.18 给出的反例集合 $A,B$ 本来就不是 Borel 集（这一点将由 2.67 正式证明）。**缩小定义域以换取可加性**是测度论最核心的一次交易，值得反复咀嚼：不是"找到了更好的测量方式"，而是"承认有些集合不允许被测量"。
+
+在本节全文中，要小心一种简化证明的诱惑：把测度的性质应用到外测度上，即使这些性质看起来在直觉上显然成立。例如，存在子集 $A\subset B\subset\mathbb{R}$ 使 $|A|<\infty$ 但 $|B\setminus A|\neq|B|-|A|$（与 2.57(b) 对照）。
+
+### 第一步：一集为开集时可加
+
+下一个结果是朝"外测度限制在 Borel 集上是测度"这一目标迈出的第一步。
+
+> [!theorem] 2.62（其中一个集合是开集时外测度的可加性）
+> 设 $A$ 与 $G$ 是 $\mathbb{R}$ 的不交子集，且 $G$ 是开集。则
+> $$
+> |A\cup G|=|A|+|G|.
+> $$
+
+> [!proof]- 证明
+> 我们可以假设 $|G|<\infty$，否则 $|A\cup G|$ 与 $|A|+|G|$ 都等于 $\infty$。
+>
+> 次可加性（见 2.8）给出 $|A\cup G|\le|A|+|G|$。因此只需证明反方向的不等式。
+>
+> 先考虑 $G=(a,b)$（$a,b\in\mathbb{R}$，$a<b$）的情形。我们可以假设 $a,b\notin A$（因为把一个集合改变至多两个点不改变它的外测度）。设 $I_1,I_2,\dots$ 是一列开区间，其并包含 $A\cup G$。对每个 $n\in\mathbb{Z}^{+}$，令
+> $$
+> J_n=I_n\cap(-\infty,a),\qquad K_n=I_n\cap(a,b),\qquad L_n=I_n\cap(b,\infty).
+> $$
+> 则
+> $$
+> \ell(I_n)=\ell(J_n)+\ell(K_n)+\ell(L_n).
+> $$
+> <!-- 原文抽取有损，公式按上下文重建 -->
+> 现在 $J_1,L_1,J_2,L_2,\dots$ 是一列开区间，其并包含 $A$；而 $K_1,K_2,\dots$ 是一列开区间，其并包含 $G$。于是
+> $$
+> \begin{aligned}
+> \sum_{n=1}^{\infty}\ell(I_n)
+> &=\sum_{n=1}^{\infty}\big(\ell(J_n)+\ell(L_n)\big)+\sum_{n=1}^{\infty}\ell(K_n)\\
+> &\ge|A|+|G|.
+> \end{aligned}
+> $$
+> 上式蕴涵 $|A\cup G|\ge|A|+|G|$，从而在这个特殊情形下证明了 $|A\cup G|=|A|+|G|$。
+>
+> 用对 $m$ 的归纳，现在可以断言：若 $m\in\mathbb{Z}^{+}$ 且 $G$ 是 $m$ 个两两不交的、都与 $A$ 不交的开区间之并，则 $|A\cup G|=|A|+|G|$。
+>
+> 最后设 $G$ 是 $\mathbb{R}$ 的任意开子集，且与 $A$ 不交。则 $G=\bigcup_{n=1}^{\infty}I_n$，其中 $I_1,I_2,\dots$ 是一列两两不交的开区间，每个都与 $A$ 不交。现在对每个 $m\in\mathbb{Z}^{+}$ 有
+> $$
+> |A\cup G|\ge\Big|A\cup\bigcup_{n=1}^{m}I_n\Big|=|A|+\sum_{n=1}^{m}\ell(I_n).
+> $$
+> <!-- 原文抽取有损，公式按上下文重建 -->
+> 于是
+> $$
+> |A\cup G|\ge|A|+\sum_{n=1}^{\infty}\ell(I_n)\ge|A|+|G|,
+> $$
+> 从而证明了 $|A\cup G|=|A|+|G|$。 $\blacksquare$
+
+这个证明有四层结构，逐层拆开看：
+
+**第 0 层：$\infty$ 的分流。** 若 $|G|=\infty$，由 2.5 与 $G\subset A\cup G$ 得 $|A\cup G|=\infty$，而 $|A|+|G|=\infty$，两边相等。所以只需处理 $|G|<\infty$。这一步让后面所有减法/加法都在有限范围里进行。
+
+**第 1 层：单个区间。** 这是证明的心脏。给定覆盖 $I_1,I_2,\dots$（覆盖 $A\cup G$，而 $G=(a,b)$），把每个 $I_n$ 按 $a,b$ 两个切点切成三段 $J_n,K_n,L_n$。因为 $I_n$ 是开区间、$a<b$，三段仍是开区间（可能为空），且长度严格相加。关键观察是：
+$$
+\bigcup_n J_n\cup\bigcup_n L_n\supseteq A,\qquad \bigcup_n K_n\supseteq G=(a,b).
+$$
+第一个包含关系用了假设 $a,b\notin A$：$A$ 中不含 $a,b$，而 $(a,b)$ 中的点都被 $K_n$ 覆盖，所以 $A$ 中的点只能落在 $(-\infty,a)$ 或 $(b,\infty)$ 部分。第二个包含关系是明显的。于是同一组 $I_n$ 被拆成两个覆盖：一个盖 $A$，一个盖 $G$。把长度和拆成 $\sum(\ell(J_n)+\ell(L_n))+\sum\ell(K_n)$，前一项 $\ge|A|$、后一项 $\ge|G|$，得到 $\sum\ell(I_n)\ge|A|+|G|$。因为这对**每个**覆盖成立，取下确界得 $|A\cup G|\ge|A|+|G|$。
+
+> [!warning] 易错点：为什么可以假设 $a,b\notin A$
+> 因为单点集外测度为 $0$（2.3），而改变一个集合至多两个点不改变外测度：若 $A'=A\setminus\{a,b\}$，则 $A=A'\cup(\text{至多两个点})$，由 2.8 得 $|A|\le|A'|+0=|A'|$，又 $A'\subset A$ 给 $|A'|\le|A|$，故 $|A|=|A'|$。同理 $|A'\cup G|=|A\cup G|$（因为 $A\cup G$ 与 $A'\cup G$ 也只差那两个点，而 $a,b\in G$ 的闭包之外……更简单地说：$A\cup G$ 与 $A'\cup G$ 的对称差含于 $\{a,b\}$，故外测度相同）。这个"改有限个点不影响外测度"的技巧在实分析里到处使用，值得记住。
+
+**第 2 层：有限个不交区间。** 对 $m$ 归纳：$m=1$ 是第 1 层；$m\to m+1$ 时把 $G$ 拆成 $G'=$ 前 $m$ 个区间之并、$G''=$ 第 $m+1$ 个区间，注意 $A\cup G'$ 与 $G''$ 仍不交，用第 1 层再对 $A\cup G'$ 用归纳假设。这里"$G$ 的各区间两两不交且都与 $A$ 不交"是必需的，否则无法保证 $A\cup G'$ 与 $G''$ 不交。
+
+**第 3 层：任意开集。** 任意开集 $G\subset\mathbb{R}$ 可唯一写成可数个两两不交开区间之并（这是 $\mathbb{R}$ 上开集的结构定理：取 $G$ 的全部构成区间）。此时对每个 $m$，$\bigcup_{n=1}^m I_n$ 是有限个不交区间之并，用第 2 层得 $|A\cup\bigcup_{n\le m}I_n|=|A|+\sum_{n\le m}\ell(I_n)$。再由单调性 2.5（$\bigcup_{n\le m}I_n\subset G$，故 $A\cup\bigcup_{n\le m}I_n\subset A\cup G$）得
+$$
+|A\cup G|\ge|A|+\sum_{n=1}^{m}\ell(I_n),
+$$
+让 $m\to\infty$ 并用 $|G|=\sum_n\ell(I_n)$（开集分解的长度和等于外测度；这是 2A 中的一个结果，也是"开集的外测度等于其构成区间长度之和"的直接推论）即得 $|A\cup G|\ge|A|+|G|$。
+
+注意最后一步的不等式方向：我们得到的是 $|A\cup G|\ge|A|+|G|$ 对**一切** $m$ 成立，所以对 $m$ 的上确界也成立。这里没有用到任何测度性质，纯靠外测度的定义。
+
+### 第二步：一集为闭集时可加
+
+下一个结果说明：两个不交集合的并的外测度，只要其中至少一个是闭集，就等于我们所期待的值。
+
+> [!theorem] 2.63（其中一个集合是闭集时外测度的可加性）
+> 设 $A$ 与 $F$ 是 $\mathbb{R}$ 的不交子集，且 $F$ 是闭集。则
+> $$
+> |A\cup F|=|A|+|F|.
+> $$
+
+> [!proof]- 证明
+> 设 $I_1,I_2,\dots$ 是一列开区间，其并包含 $A\cup F$。令 $G=\bigcup_{k=1}^{\infty}I_k$。于是 $G$ 是开集且 $A\cup F\subset G$。因此 $A\subset G\setminus F$，这蕴涵
+> $$
+> |A|\le|G\setminus F|.
+> \tag{2.64}
+> $$
+> 因为 $G\setminus F=G\cap(\mathbb{R}\setminus F)$，我们知道 $G\setminus F$ 是开集。于是可以把 2.62 用在**不交并** $G=F\cup(G\setminus F)$ 上，得到
+> $$
+> |G|=|F|+|G\setminus F|.
+> $$
+> 在 2.64 两边加上 $|F|$，再用上式，得到
+> $$
+> |A|+|F|\le|G|\le\sum_{k=1}^{\infty}\ell(I_k).
+> $$
+> 于是 $|A|+|F|\le|A\cup F|$，这蕴涵 $|A|+|F|=|A\cup F|$。 $\blacksquare$
+
+这个证明的思路非常漂亮，值得单独总结成一句话：**把"闭集"换成"开集的补"，就能用 2.62。** 具体地：
+
+1. 任取一个覆盖 $A\cup F$ 的开集 $G$（由开区间序列拼成，故 $\sum\ell(I_k)$ 可以任意接近 $|A\cup F|$ 的上界）；
+2. $G\setminus F$ 是**开**集（开集交开集），且它盖住了 $A$；
+3. 对不交并 $G=F\cup(G\setminus F)$ 用 2.62 得 $|G|=|F|+|G\setminus F|$，从而 $|G\setminus F|=|G|-|F|$；
+4. 把所有不等式串起来：$|A|+|F|\le|G\setminus F|+|F|=|G|\le\sum\ell(I_k)$；
+5. 让覆盖的总长度下确界逼近 $|A\cup F|$。
+
+这里最隐蔽的一步是第 3 步的**减法**：$|G\setminus F|=|G|-|F|$ 是把 2.62 的等式移项得来的，而不是"用 2.57(b) 于外测度"。移项是合法的，因为 2.62 给出的是一个有限的等式（$|G|<\infty$ 的情形；若 $|G|=\infty$ 则两边都 $\infty$，此时待证等式也显然成立——但请自行验证覆盖可取成有限总长，故可假设 $|G|<\infty$）。
+
+> [!warning] 易错点：$F$ 闭、$A$ 任意，所以"$|A|$"仍可能出现问题
+> 2.63 的结论只涉及三个外测度之间的等式，全部是 2.62 的直接推论，没有用到 $A$ 的任何正则性。这就是它的威力：$A$ 可以是任意"病态"集合，只要另一个因子是闭的，可加性就成立。等到 2.66 我们只需把"闭"换成"Borel"，而这一步靠的是 2.65 的逼近定理。
+
+### 第三步：用闭集从下方逼近 Borel 集
+
+回忆 Borel 集族是 $\mathbb{R}$ 上包含一切开子集的最小 $\sigma$-代数。下一个结果提供了一个极有用的工具：用闭集逼近 Borel 集。
+
+> [!theorem] 2.65（用闭集从下方逼近 Borel 集）
+> 设 $B\subset\mathbb{R}$ 是 Borel 集。则对每个 $\varepsilon>0$，存在闭集 $F\subset B$ 使
+> $$
+> |B\setminus F|<\varepsilon .
+> $$
+
+> [!proof]- 证明
+> 令
+> $$
+> \mathcal{L}=\Big\{D\subset\mathbb{R}:\ \text{对每个}\ \varepsilon>0,\ \text{存在闭集}\ F\subset D\ \text{使}\ |D\setminus F|<\varepsilon\Big\}.
+> $$
+> 证明的策略是说明 $\mathcal{L}$ 是一个 $\sigma$-代数。于是，因为 $\mathcal{L}$ 包含 $\mathbb{R}$ 的每个闭子集（若 $D\subset\mathbb{R}$ 是闭集，在 $\mathcal{L}$ 的定义中取 $F=D$ 即可），通过取补集我们可以断言 $\mathcal{L}$ 包含 $\mathbb{R}$ 的每个开子集，从而包含 $\mathbb{R}$ 的每个 Borel 子集。
+>
+> 为了开始证明 $\mathcal{L}$ 是 $\sigma$-代数，我们想证明 $\mathcal{L}$ 对可数交封闭。于是设 $D_1,D_2,\dots$ 是 $\mathcal{L}$ 中的序列。令 $\varepsilon>0$。对每个 $k\in\mathbb{Z}^{+}$，存在闭集 $F_k$ 使得
+> $$
+> F_k\subset D_k
+> \qquad\text{且}\qquad
+> |D_k\setminus F_k|<\frac{\varepsilon}{2^{k}} .
+> $$
+> <!-- 原文抽取有损，公式按上下文重建 -->
+> 于是 $\bigcap_{k=1}^{\infty}F_k$ 是闭集，且
+> $$
+> \bigcap_{k=1}^{\infty}F_k\subset\bigcap_{k=1}^{\infty}D_k,
+> \qquad
+> \Big(\bigcap_{k=1}^{\infty}D_k\Big)\setminus\Big(\bigcap_{k=1}^{\infty}F_k\Big)\subset\bigcup_{k=1}^{\infty}(D_k\setminus F_k).
+> $$
+> 最后一个集合包含关系与外测度的可数次可加性（见 2.8）蕴涵
+> $$
+> \Big|\Big(\bigcap_{k=1}^{\infty}D_k\Big)\setminus\Big(\bigcap_{k=1}^{\infty}F_k\Big)\Big|<\varepsilon .
+> $$
+> 于是 $\bigcap_{k=1}^{\infty}D_k\in\mathcal{L}$，这证明了 $\mathcal{L}$ 对可数交封闭。
+>
+> 现在我们要证明 $\mathcal{L}$ 对取补封闭。设 $D\in\mathcal{L}$，$\varepsilon>0$。我们想说明存在 $\mathbb{R}\setminus D$ 的闭子集，它与 $\mathbb{R}\setminus D$ 的集合差的外测度小于 $\varepsilon$；这将让我们断言 $\mathbb{R}\setminus D\in\mathcal{L}$。
+>
+> 先考虑 $|D|<\infty$ 的情形。取闭集 $F\subset D$ 使 $|D\setminus F|<\frac{\varepsilon}{2}$。外测度的定义蕴涵存在开集 $G$ 使 $D\subset G$ 且 $|G|<|D|+\frac{\varepsilon}{2}$。现在 $\mathbb{R}\setminus G$ 是闭集，且 $\mathbb{R}\setminus G\subset\mathbb{R}\setminus D$。又有
+> $$
+> (\mathbb{R}\setminus D)\setminus(\mathbb{R}\setminus G)=G\setminus D\subset G\setminus F .
+> $$
+> 于是
+> $$
+> \begin{aligned}
+> \big|(\mathbb{R}\setminus D)\setminus(\mathbb{R}\setminus G)\big|
+> &\le|G\setminus F|\\
+> &=|G|-|F|\\
+> &=\big(|G|-|D|\big)+\big(|D|-|F|\big)\\
+> &<\frac{\varepsilon}{2}+|D\setminus F|\\
+> &<\varepsilon,
+> \end{aligned}
+> $$
+> <!-- 原文抽取有损，公式按上下文重建 -->
+> 其中第二行的等式来自把 2.63 用在**不交并** $G=(G\setminus F)\cup F$ 上，第四行用了次可加性于并 $D=(D\setminus F)\cup F$（给出 $|D|\le|D\setminus F|+|F|$，移项即 $|D|-|F|\le|D\setminus F|$）。最后一个不等式说明 $\mathbb{R}\setminus D\in\mathcal{L}$，正如所愿。
+>
+> 现在，仍然假设 $D\in\mathcal{L}$、$\varepsilon>0$，考虑 $|D|=\infty$ 的情形。对 $k\in\mathbb{Z}^{+}$ 令 $D_k=D\cap[-k,k]$。因为 $D_k\in\mathcal{L}$ 且 $|D_k|<\infty$，前一情形蕴涵 $\mathbb{R}\setminus D_k\in\mathcal{L}$。显然 $D=\bigcup_{k=1}^{\infty}D_k$。于是
+> $$
+> \mathbb{R}\setminus D=\bigcap_{k=1}^{\infty}(\mathbb{R}\setminus D_k).
+> $$
+> 因为 $\mathcal{L}$ 对可数交封闭，上式蕴涵 $\mathbb{R}\setminus D\in\mathcal{L}$，这就完成了 $\mathcal{L}$ 是 $\sigma$-代数的证明。 $\blacksquare$
+
+这是本节最长、也最值得逐句读的证明。以下六点必须落实，否则整段会读成"显然"：
+
+**(1) 为什么"$\mathcal{L}$ 含闭集"就够。** 定义 $\mathcal{L}$ 时把 $F=D$ 代入：闭集 $D$ 与自身的差是 $\varnothing$，外测度 $0<\varepsilon$。所以一切闭集属于 $\mathcal{L}$。若 $\mathcal{L}$ 是 $\sigma$-代数，则它对补封闭，故含一切开集（开集是闭集的补）。再因 $\mathcal{B}$ 是包含一切开集的**最小** $\sigma$-代数，且 $\mathcal{L}$ 本身是 $\sigma$-代数，得 $\mathcal{B}\subset\mathcal{L}$。这就是全部逻辑：**极小性 + 封闭性**。
+
+**(2) 可数交的 $\varepsilon/2^k$ 预算。** 每个 $D_k$ 的逼近误差按 $2^{-k}$ 衰减，是因为要用 2.58 把无穷多个误差加起来：$\sum_k\varepsilon/2^k=\varepsilon$。若用等大的 $\varepsilon$，和会发散。这个"几何衰减预算"是实分析里最常见的技巧之一，[[101 外测度]] 的 2.4（可数集测度为零）用的是同一招。
+
+**(3) 集合包含关系为什么成立。** 要证 $(\bigcap_k D_k)\setminus(\bigcap_k F_k)\subset\bigcup_k(D_k\setminus F_k)$。取 $x$ 在左边：$x\in D_k$ 对所有 $k$，但 $x\notin\bigcap_k F_k$，故存在某个 $k_0$ 使 $x\notin F_{k_0}$。于是 $x\in D_{k_0}\setminus F_{k_0}$，落在右边。这个"否定一个全称量词得到一个存在量词"的推理是本节反复出现的模式。
+
+**(4) $|G|$ 的取法。** 这里用了外测度定义的下确界性质：$|D|=\inf\{\sum\ell(I_k)\}$，故存在开集（开区间序列之并）$G\supset D$ 使 $|G|<|D|+\varepsilon/2$。注意 $G$ 是开集这一点至关重要——只有这样 $\mathbb{R}\setminus G$ 才是闭集，才能当 $\mathcal{L}$ 定义里的那个"闭集"。
+
+**(5) $|D|-|F|$ 的合法性。** 这一步是本证明唯一的"移项"，而它靠的是 2.8（次可加）而不是 2.57(b)：由 $D=(D\setminus F)\cup F$ 得 $|D|\le|D\setminus F|+|F|$，移项（在有限量之间）得 $|D|-|F|\le|D\setminus F|$。注意这里 $|D|<\infty$ 且 $|F|\le|D|<\infty$（单调性），所以减法合法。同理 $|G|-|D|<\varepsilon/2$ 来自 $|G|<|D|+\varepsilon/2$。
+
+**(6) $|D|=\infty$ 的分块。** 用 $D_k=D\cap[-k,k]$ 把无界情形切成有界块。$|D_k|\le 2k<\infty$，故前一情形适用；$D=\bigcup_k D_k$（每个点 $x\in D$ 落在某个 $[-k,k]$ 里）；取补把并变成交，用第 (2) 步证得的可数交封闭性收尾。**注意这里没有对 $k$ 做 $\varepsilon$ 预算**——因为每一块都用同一个 $\varepsilon$，而可数交封闭性本身已经内置了预算。
+
+> [!tip] 2.65 的三种等价位形
+> 后面会反复用到 2.65，但形式会变。记住这三个等价的说法，可以省掉每次重推：
+> 1. 对 Borel 集 $B$ 与 $\varepsilon>0$，存在闭 $F\subset B$ 使 $|B\setminus F|<\varepsilon$（这是 2.65 原文）。
+> 2. 对 Borel 集 $B$，存在可数多个闭集 $F_1,F_2,\dots\subset B$ 使 $|B\setminus\bigcup_k F_k|=0$（取 $\varepsilon=1/n$ 得一列，再用 2.58）。
+> 3. 对 Borel 集 $B$ 与 $\varepsilon>0$，存在开 $G\supset B$ 使 $|G\setminus B|<\varepsilon$（对 $\mathbb{R}\setminus B$ 用形式 1，再取补）。
+> 这三条在 2.71 里分别成为 (b)、(c)、(e)，而 (d)、(f)、(g) 是把"闭"换成"Borel"、把"$\varepsilon$"换成"$=0$"的版本。
+
+### 第四步：一集为 Borel 集时可加
+
+现在可以证明：两个不交集合的并的外测度，只要其中至少一个是 Borel 集，就等于我们所期待的值。
+
+> [!theorem] 2.66（其中一个集合是 Borel 集时外测度的可加性）
+> 设 $A$ 与 $B$ 是 $\mathbb{R}$ 的不交子集，且 $B$ 是 Borel 集。则
+> $$
+> |A\cup B|=|A|+|B|.
+> $$
+
+> [!proof]- 证明
+> 设 $\varepsilon>0$。取闭集 $F$ 使 $F\subset B$ 且 $|B\setminus F|<\varepsilon$（见 2.65）。于是
+> $$
+> \begin{aligned}
+> |A\cup B|
+> &\ge|A\cup F|\\
+> &=|A|+|F|\\
+> &=|A|+|B|-|B\setminus F|\\
+> &\ge|A|+|B|-\varepsilon,
+> \end{aligned}
+> $$
+> 其中第二行与第三行来自 2.63（第三行用 $B=(B\setminus F)\cup F$）。因为上式对一切 $\varepsilon>0$ 成立，我们有 $|A\cup B|\ge|A|+|B|$，这蕴涵 $|A\cup B|=|A|+|B|$。 $\blacksquare$
+
+四行不等式，每一行都有明确出处：
+
+- **第一行** $|A\cup B|\ge|A\cup F|$ 是单调性 2.5，用 $A\cup F\subset A\cup B$。
+- **第二行**是 2.63 的直接应用：$A$ 与 $F$ 不交（$F\subset B$ 且 $A\cap B=\varnothing$），$F$ 闭。
+- **第三行**用的是 $B=(B\setminus F)\cup F$ 这个不交并下的 2.63：$|B|=|B\setminus F|+|F|$，移项得 $|F|=|B|-|B\setminus F|$。**注意这一步的移项方向**：我们把 $|F|$ 换成了 $|B|$ 减去误差，于是 $|A|+|F|$ 变成 $|A|+|B|-\varepsilon$。误差被"扣掉"，得到的仍是下界——这正是我们需要的方向。
+- **第四行**用 $|B\setminus F|<\varepsilon$。
+
+最后"对一切 $\varepsilon>0$ 成立故 $\ge$"这一步：若实数 $c$ 满足 $c\ge d-\varepsilon$ 对一切 $\varepsilon>0$，则 $c\ge d$（否则取 $\varepsilon<(d-c)/2$ 矛盾）。这个"$\varepsilon$ 任意小"的收尾在本节出现多次，是实分析的基本语法。
+
+反方向 $|A\cup B|\le|A|+|B|$ 由次可加性 2.8 给出，无需任何假设。所以 2.66 的等式成立。
+
+> [!warning] 易错点：2.66 的"不交"不能删
+> 若 $A,B$ 相交，2.66 的等式显然不成立（取 $A=B=\{0\}$：左边 $0$，右边 $0$，看似没事；取 $A=B=[0,1]$：左边 $1$，右边 $2$）。一般情形必须用容斥（[[103 测度]] 的 2.61），而那要求"$A\cap B$ 的测度有限"。所以在 2D 的语境下，"不交"是必需假设，不是可以靠容斥绕过的技术条件。
+
+### 一个推论：存在非 Borel 集
+
+你可能早就怀疑 $\mathbb{R}$ 的每个子集未必都是 Borel 集。现在我们可以证明这个怀疑。
+
+> [!theorem] 2.67（存在非 Borel 的 $\mathbb{R}$ 子集）
+> 存在集合 $B\subset\mathbb{R}$ 使得 $|B|<\infty$ 且 $B$ 不是 Borel 集。
+
+> [!proof]- 证明
+> 在 2.18 的证明中，我们已说明存在不交的集合 $A,B\subset\mathbb{R}$ 使 $|A\cup B|\neq|A|+|B|$。对任何这样的集合，必有 $|B|<\infty$，否则 $|A\cup B|$ 与 $|A|+|B|$ 都等于 $\infty$（这由不等式 $|B|\le|A\cup B|$ 推出）。于是 2.66 蕴涵 $B$ 不是 Borel 集。 $\blacksquare$
+
+证明只有三句话，逻辑是**反证式的**：若 $B$ 是 Borel 集，则由 2.66 必有 $|A\cup B|=|A|+|B|$，与 2.18 冲突。所以 $B$ 不是 Borel 集。
+
+中间那句"必有 $|B|<\infty$"是一个容易被忽略的细节：若 $|B|=\infty$，则由 $B\subset A\cup B$ 得 $|A\cup B|=\infty$，而 $|A|+|B|=\infty$，两式相等，2.18 的矛盾就消失了。所以 2.18 给出的反例必然满足 $|B|<\infty$。也就是说，反例只能出现在**有界测度**的层面——这与"$\infty$ 掩盖一切差异"的直觉一致。
+
+### 主定理：外测度在 Borel 集上是测度
+
+我们现已造好的工具足以证明：外测度限制在 Borel 集上是一个测度。
+
+> [!theorem] 2.68（外测度是 Borel 集上的测度）
+> 外测度是 $(\mathbb{R},\mathcal{B})$ 上的测度，其中 $\mathcal{B}$ 是 $\mathbb{R}$ 的 Borel 子集构成的 $\sigma$-代数。
+
+> [!proof]- 证明
+> 设 $B_1,B_2,\dots$ 是 $\mathbb{R}$ 的一列两两不交的 Borel 子集。则对每个 $n\in\mathbb{Z}^{+}$ 有
+> $$
+> \Big|\bigcup_{k=1}^{\infty}B_k\Big|\ge\Big|\bigcup_{k=1}^{n}B_k\Big|=\sum_{k=1}^{n}|B_k|,
+> $$
+> 其中第一行来自 2.5，最后一行来自 2.66（以及对 $n$ 的归纳）。令 $n\to\infty$ 取极限，得
+> $$
+> \Big|\bigcup_{k=1}^{\infty}B_k\Big|\ge\sum_{k=1}^{\infty}|B_k|.
+> $$
+> 反方向的不等式来自外测度的可数次可加性（2.8）。于是
+> $$
+> \Big|\bigcup_{k=1}^{\infty}B_k\Big|=\sum_{k=1}^{\infty}|B_k|.
+> $$
+> 因此外测度是 $\mathbb{R}$ 的 Borel 子集构成的 $\sigma$-代数上的测度。 $\blacksquare$
+
+这个证明短得几乎不像主定理，但它确实是本节的高潮，值得逐字确认三个环节：
+
+**(1) 有限可加。** 对有限的 $n$，由 2.66 逐次使用（$B_1$ 与 $B_2\cup\cdots\cup B_n$ 不交，且后者是 Borel 集——$\sigma$-代数对有限并封闭），得 $|\bigcup_{k\le n}B_k|=\sum_{k\le n}|B_k|$。这一步完全避开了 $\infty$ 的麻烦：等式两边同取 $\infty$ 也成立。
+
+**(2) 取极限。** $n\mapsto|\bigcup_{k\le n}B_k|$ 是递增的（单调性），故极限存在（在 $[0,\infty]$ 中）。左边 $|\bigcup_{k=1}^{\infty}B_k|$ 不小于每个有限并的测度，故不小于上确界，即不小于级数和。注意这里**没有**用 2.59——因为外测度还不是测度，2.59 不可用。用的是最朴素的"大于等于每个、故大于等于上确界"。
+
+**(3) 反方向。** 由 2.8，$|\bigcup_{k=1}^{\infty}B_k|\le\sum_{k=1}^{\infty}|B_k|$。两个方向合起来得等式，这正是定义 2.54 要求的可数可加性。加上 $|\varnothing|=0$（2.3），外测度满足测度的全部要求。
+
+> [!warning] 易错点：2.68 的证明里哪一步用了"Borel"
+> 只在第 (1) 步：2.66 要求"其中一个集合是 Borel 集"。第 (2)、(3) 步对任意集合都成立。这说明 2.68 的结论可以加强为："若 $\mathcal{A}$ 是任一 $\sigma$-代数，使得外测度在其上满足 2.66 型的可加性，则外测度是 $(\mathbb{R},\mathcal{A})$ 上的测度。" 2.72 就是在这个方向上的进一步推进：$\mathcal{L}$（Lebesgue 可测集）比 $\mathcal{B}$ 大，但 2.66 型可加性仍然成立。
+
+上面的结果蕴涵下一个定义是有意义的。
+
+> [!definition] 定义 2.69（Lebesgue 测度）
+> **Lebesgue 测度**是 $(\mathbb{R},\mathcal{B})$ 上的测度，其中 $\mathcal{B}$ 是 $\mathbb{R}$ 的 Borel 子集构成的 $\sigma$-代数，它把每个 Borel 集映到该集的外测度。
+
+换句话说，一个集合的 Lebesgue 测度与它的外测度是同一个数，只是"Lebesgue 测度"这个词不应该用于任意集合，而只用于 Borel 集（以及后面会看到的所谓 Lebesgue 可测集）。与外测度不同，Lebesgue 测度确实是一个测度，如 2.68 所示。Lebesgue 测度以其发明者 Henri Lebesgue 命名。
+
+> [!note] 原文旁注（历史）
+> 原文此处附有法国城市 Beauvais 的大教堂照片——Henri Lebesgue（1875–1941）就出生在这座城市。我们今天称为 Lebesgue 测度与 Lebesgue 积分的绝大部分内容，是 Lebesgue 在其 1902 年的博士论文中建立的。Émile Borel 是 Lebesgue 的博士论文导师。
+> 这段师承关系解释了一个历史细节：Borel 先造出了 Borel 集与"Borel 测度"（在开集上定义、再延拓），Lebesgue 在他的基础上把可测性放宽到"与 Borel 集差一个零测集"，并由此建立了积分理论。今天我们把 $\mathcal{B}$ 上的测度叫 Lebesgue 测度、把 $\mathcal{L}$ 上的也叫 Lebesgue 测度，正是这段历史的痕迹（见 2.73 的讨论）。
+
+## 2D-2 Lebesgue 可测集
+
+我们已经完成了本节的主要目标：证明外测度限制在 Borel 集上是测度。正如本小节将要说明的，外测度实际上在一类稍大的集合族——所谓 **Lebesgue 可测集**——上也是测度。
+
+数学文献中关于 Lebesgue 可测集有许多不同的定义。这些定义彼此等价——在一种进路里作为"Lebesgue 可测集"的定义，在另一种进路里就变成一条定理。这里选择的进路有一个优点：它强调一个 Lebesgue 可测集与一个 Borel 集只差一个外测度为 $0$ 的集合。这里的立场是：外测度为 $0$ 的集合应当被视为"不重要的小集合"。
+
+> [!definition] 定义 2.70（Lebesgue 可测集）
+> 集合 $A\subset\mathbb{R}$ 称为 **Lebesgue 可测的**（Lebesgue measurable），若存在 Borel 集 $B\subset A$ 使
+> $$
+> |A\setminus B|=0 .
+> $$
+
+每个 Borel 集都是 Lebesgue 可测的：若 $A\subset\mathbb{R}$ 是 Borel 集，在上面的定义中取 $B=A$ 即可。
+
+这个定义把"可测性"拆成两部分：一个"正则的骨架" $B$（Borel 集）加一份"可忽略的残渣" $A\setminus B$（外测度为零）。残渣的方向很关键——它要求 $B\subset A$，即残渣是 $A$ **多出来的**部分。若反过来要求 $B\supset A$，得到的条件等价（2.71 的 (g)），但需要额外一步论证。
+
+> [!warning] 易错点：$|A\setminus B|=0$ 不等于 $A\setminus B$ 可数
+> 零测集远不止可数集。[[101 外测度]] 的 2.4 只说"可数集测度为零"，逆命题不成立——本节 2.76 与 2.80 就要造出一个**不可数**的零测集（Cantor 集）。所以 2.70 里的残渣可以是相当复杂的集合，只是"体积为零"。这正是 2.70 比"Borel 集加可数集"更宽松的地方。
+
+下面的结果给出"是 Lebesgue 可测集"的若干等价条件。(a) 与 (d) 的等价只是我们的定义，故在证明中不再讨论。
+
+虽然存在不是 Borel 集的 Lebesgue 可测集，但你不太可能遇到一个。下面这个结果最重要的应用是：若 $A\subset\mathbb{R}$ 是 Borel 集，则 $A$ 满足条件 (b)、(c)、(e)、(f)。条件 (c) 蕴涵每个 Borel 集都"几乎"是可数个闭集之并，条件 (f) 蕴涵每个 Borel 集都"几乎"是可数个开集之交。
+
+> [!theorem] 2.71（Lebesgue 可测性的等价条件）
+> 设 $A\subset\mathbb{R}$。则下列条件等价：
+> **(a)** $A$ 是 Lebesgue 可测的。
+> **(b)** 对每个 $\varepsilon>0$，存在闭集 $F\subset A$ 使 $|A\setminus F|<\varepsilon$。
+> **(c)** 存在含于 $A$ 的闭集 $F_1,F_2,\dots$ 使
+> $$
+> \Big|A\setminus\bigcup_{k=1}^{\infty}F_k\Big|=0 .
+> $$
+> **(d)** 存在 Borel 集 $B\subset A$ 使 $|A\setminus B|=0$。
+> **(e)** 对每个 $\varepsilon>0$，存在开集 $G\supset A$ 使 $|G\setminus A|<\varepsilon$。
+> **(f)** 存在包含 $A$ 的开集 $G_1,G_2,\dots$ 使
+> $$
+> \Big|\Big(\bigcap_{k=1}^{\infty}G_k\Big)\setminus A\Big|=0 .
+> $$
+> **(g)** 存在 Borel 集 $B\supset A$ 使 $|B\setminus A|=0$。
+
+> [!proof]- 证明
+> 记 $\mathcal{L}$ 为满足 (b) 的集合 $A\subset\mathbb{R}$ 构成的族。我们已经证明每个 Borel 集都在 $\mathcal{L}$ 中（见 2.65）。作为那个证明的关键部分（本证明中将自由使用），我们证明了 $\mathcal{L}$ 是 $\mathbb{R}$ 上的 $\sigma$-代数（见 2.65 的证明）。除包含 Borel 集之外，$\mathcal{L}$ 还包含每个外测度为 $0$ 的集合［因为若 $|A|=0$，在 (b) 中取 $F=\varnothing$ 即可］。
+>
+> **(b) $\Rightarrow$ (c)：** 设 (b) 成立。于是对每个 $n\in\mathbb{Z}^{+}$，存在闭集 $F_n\subset A$ 使 $|A\setminus F_n|<\frac{1}{n}$。现在
+> $$
+> A\setminus\bigcup_{k=1}^{\infty}F_k\subset A\setminus F_n
+> $$
+> 对每个 $n\in\mathbb{Z}^{+}$ 成立。于是 $\big|A\setminus\bigcup_{k=1}^{\infty}F_k\big|\le|A\setminus F_n|\le\frac{1}{n}$ 对每个 $n$ 成立。故 $\big|A\setminus\bigcup_{k=1}^{\infty}F_k\big|=0$，这完成了 (b) 蕴涵 (c) 的证明。
+>
+> **(c) $\Rightarrow$ (d)：** 因为闭集的可数并是 Borel 集，我们看到 (c) 蕴涵 (d)。
+>
+> **(d) $\Rightarrow$ (b)：** 设 (d) 成立。于是存在 Borel 集 $B\subset A$ 使 $|A\setminus B|=0$。现在
+> $$
+> A=B\cup(A\setminus B).
+> $$
+> 我们知道 $B\in\mathcal{L}$（因为 $B$ 是 Borel 集），且 $A\setminus B\in\mathcal{L}$（因为 $A\setminus B$ 的外测度为 $0$）。因为 $\mathcal{L}$ 是 $\sigma$-代数，上式蕴涵 $A\in\mathcal{L}$。换句话说，(b) 成立，这完成了 (d) 蕴涵 (b) 的证明。
+>
+> 在证明的这个阶段，我们现在知道 (b) $\Leftrightarrow$ (c) $\Leftrightarrow$ (d)。
+>
+> **(b) $\Rightarrow$ (e)：** 设 (b) 成立。于是 $A\in\mathcal{L}$。令 $\varepsilon>0$。因为 $\mathbb{R}\setminus A\in\mathcal{L}$（这成立是因为 $\mathcal{L}$ 对取补封闭），存在闭集 $F\subset\mathbb{R}\setminus A$ 使
+> $$
+> \big|(\mathbb{R}\setminus A)\setminus F\big|<\varepsilon .
+> $$
+> 现在 $\mathbb{R}\setminus F$ 是开集且 $\mathbb{R}\setminus F\supset A$。因为 $(\mathbb{R}\setminus F)\setminus A=(\mathbb{R}\setminus A)\setminus F$，上式蕴涵 $|(\mathbb{R}\setminus F)\setminus A|<\varepsilon$。于是 (e) 成立，这完成了 (b) 蕴涵 (e) 的证明。
+>
+> **(e) $\Rightarrow$ (f)：** 设 (e) 成立。于是对每个 $n\in\mathbb{Z}^{+}$，存在开集 $G_n\supset A$ 使 $|G_n\setminus A|<\frac{1}{n}$。现在
+> $$
+> \Big(\bigcap_{k=1}^{\infty}G_k\Big)\setminus A\subset G_n\setminus A
+> $$
+> 对每个 $n\in\mathbb{Z}^{+}$ 成立。于是 $\big|\big(\bigcap_{k=1}^{\infty}G_k\big)\setminus A\big|\le|G_n\setminus A|\le\frac{1}{n}$ 对每个 $n$ 成立。故 $\big|\big(\bigcap_{k=1}^{\infty}G_k\big)\setminus A\big|=0$，这完成了 (e) 蕴涵 (f) 的证明。
+>
+> **(f) $\Rightarrow$ (g)：** 因为开集的可数交是 Borel 集，我们看到 (f) 蕴涵 (g)。
+>
+> **(g) $\Rightarrow$ (b)：** 设 (g) 成立。于是存在 Borel 集 $B\supset A$ 使 $|B\setminus A|=0$。现在
+> $$
+> A=B\cap\big(\mathbb{R}\setminus(B\setminus A)\big).
+> $$
+> 我们知道 $B\in\mathcal{L}$（因为 $B$ 是 Borel 集），且 $\mathbb{R}\setminus(B\setminus A)\in\mathcal{L}$（因为这个集合是一个外测度为 $0$ 的集合的补）。因为 $\mathcal{L}$ 是 $\sigma$-代数，上式蕴涵 $A\in\mathcal{L}$。换句话说，(b) 成立，这完成了 (g) 蕴涵 (b) 的证明。
+>
+> 我们的蕴涵链条现在表明 (b) 到 (g) 全都等价。 $\blacksquare$
+
+七条等价条件的证明结构是一张有向图，值得画出来记住：
+
+$$
+\text{(a)}\iff\text{(d)}\iff\text{(b)}\iff\text{(c)},\qquad
+\text{(b)}\Rightarrow\text{(e)}\Rightarrow\text{(f)}\Rightarrow\text{(g)}\Rightarrow\text{(b)}.
+$$
+
+（(a)$\Leftrightarrow$(d) 是定义，原文不证。）三个关键技巧：
+
+**(1) "$\varepsilon$ 任意小 ⟹ 等于零"的统一收尾。** (b)$\Rightarrow$(c) 与 (e)$\Rightarrow$(f) 的证明结构完全相同：把 $\varepsilon$ 取成 $1/n$，得到一列集合 $F_n$（或 $G_n$），然后注意目标集合包含在**每一个** $A\setminus F_n$ 中，故其外测度 $\le 1/n$ 对一切 $n$ 成立，只能为 $0$。这是本节第三次出现这个模式（前两次是 2.66 与 2.65 的 (2)），务必形成条件反射。
+
+**(2) 用 $\mathcal{L}$ 是 $\sigma$-代数来"拼"集合。** (d)$\Rightarrow$(b) 与 (g)$\Rightarrow$(b) 都在做同一件事：把待证集合 $A$ 写成一个已知属于 $\mathcal{L}$ 的集合的并/交。$A=B\cup(A\setminus B)$ 用了"Borel 集 $\in\mathcal{L}$"+"零测集 $\in\mathcal{L}$"+ 对并封闭；$A=B\cap(\mathbb{R}\setminus(B\setminus A))$ 用了"零测集的补 $\in\mathcal{L}$"+ 对交封闭。**注意这两个式子是恒等式，不需要任何假设**：第一个是 $B\subset A$ 时的分解，第二个是 $B\supset A$ 时的分解。
+
+**(3) 补集把"从下方逼近"翻成"从上方逼近"。** (b)$\Rightarrow$(e) 只做了一件事：对 $\mathbb{R}\setminus A$ 用 (b)，得到闭集 $F\subset\mathbb{R}\setminus A$，再取补得开集 $\mathbb{R}\setminus F\supset A$。误差集合 $(\mathbb{R}\setminus F)\setminus A$ 与 $(\mathbb{R}\setminus A)\setminus F$ 是同一个集合——这个恒等式是整步的枢纽，建议动手验证：
+$$
+x\in(\mathbb{R}\setminus F)\setminus A\iff x\notin F,\ x\notin A\iff x\in(\mathbb{R}\setminus A)\setminus F .
+$$
+
+> [!warning] 易错点：(c) 与 (f) 里的"可数"不能换成"有限"
+> (c) 说 $A$ "几乎"是可数个闭集之并。若换成有限个，条件会严格变强，而且 Cantor 集这类集合就不再满足（Cantor 集没有内点，任何含于它的闭集若不取有限个就难以覆盖它的大部分——严格论证需要 Baire 纲定理）。可数性是这套逼近理论的正确档位，与定义 2.54 的可数可加性同源。
+
+现在可以证明外测度在 Lebesgue 可测集上是测度。
+
+> [!theorem] 2.72（外测度是 Lebesgue 可测集上的测度）
+> **(a)** $\mathbb{R}$ 的 Lebesgue 可测子集构成的集合 $\mathcal{L}$ 是 $\mathbb{R}$ 上的 $\sigma$-代数。
+> **(b)** 外测度是 $(\mathbb{R},\mathcal{L})$ 上的测度。
+
+> [!proof]- 证明
+> 因为 2.71 中 (a) 与 (b) 等价，$\mathbb{R}$ 的 Lebesgue 可测子集构成的集合 $\mathcal{L}$ 就是 2.71 中满足 (b) 的那些集合构成的族。正如 2.71 证明的第一段所指出的，这个族是 $\mathbb{R}$ 上的 $\sigma$-代数，这就证明了 (a)。
+>
+> 为证第二个论断，设 $A_1,A_2,\dots$ 是一列两两不交的 Lebesgue 可测集。由 Lebesgue 可测集的定义（2.70），对每个 $k\in\mathbb{Z}^{+}$ 存在 Borel 集 $B_k\subset A_k$ 使 $|A_k\setminus B_k|=0$。现在
+> $$
+> \begin{aligned}
+> \Big|\bigcup_{k=1}^{\infty}A_k\Big|
+> &\ge\Big|\bigcup_{k=1}^{\infty}B_k\Big|\\
+> &=\sum_{k=1}^{\infty}|B_k|\\
+> &=\sum_{k=1}^{\infty}|A_k|,
+> \end{aligned}
+> $$
+> 其中第二行成立是因为 $B_1,B_2,\dots$ 是一列两两不交的 Borel 集且外测度在 Borel 集上是测度（见 2.68）；最后一行成立是因为 $B_k\subset A_k$，且由外测度的次可加性（见 2.8）有
+> $$
+> |A_k|=|B_k\cup(A_k\setminus B_k)|\le|B_k|+|A_k\setminus B_k|=|B_k|.
+> $$
+> 上式与次可加性（见 2.8）合起来蕴涵 $\big|\bigcup_{k=1}^{\infty}A_k\big|=\sum_{k=1}^{\infty}|A_k|$，这完成了 (b) 的证明。 $\blacksquare$
+
+这个证明的结构与 2.68 几乎一致，只是多了一层"把每个 $A_k$ 换成它的 Borel 骨架 $B_k$"。核心是那个双向夹逼：
+
+- $|A_k|\le|B_k|$：由 $A_k=B_k\cup(A_k\setminus B_k)$ 与 2.8，注意 $|A_k\setminus B_k|=0$。
+- $|B_k|\le|A_k|$：由单调性 2.5（$B_k\subset A_k$）。
+
+于是 $|A_k|=|B_k|$，**零测残渣对测度没有贡献**。这一点是"可测集的测度只由它的 Borel 骨架决定"的精确表述。同时注意各 $B_k$ 仍两两不交（因为 $B_k\subset A_k$ 且 $A_k$ 两两不交），所以 2.68 可用。
+
+> [!note] 原文旁注（$\mathcal{L}$ 的极小性）
+> 若 $A$ 是外测度为 $0$ 的集合，则 $A$ 是 Lebesgue 可测的（在定义 2.70 中取 $B=\varnothing$ 即可）。于是我们对 Lebesgue 可测集的定义蕴涵：Lebesgue 可测集族是 $\mathbb{R}$ 上包含全部 Borel 集与全部外测度为 $0$ 的集合的**最小** $\sigma$-代数。因此 Lebesgue 可测集族也是 $\mathbb{R}$ 上包含全部开集与全部外测度为 $0$ 的集合的最小 $\sigma$-代数。
+> 因为外测度连有限可加性都不满足（见 2.18），2.72(b) 蕴涵存在不是 Lebesgue 可测的 $\mathbb{R}$ 子集。
+
+"最小 $\sigma$-代数"这个刻画非常有用：它把 2.70 的定义翻译成了"生成"语言。也就是说
+$$
+\mathcal{L}=\sigma\big(\mathcal{B}\cup\{N:|N|=0\}\big)=\sigma\big(\text{开集}\cup\{N:|N|=0\}\big).
+$$
+这个等式叫 Lebesgue $\sigma$-代数是 Borel $\sigma$-代数关于零测集的**完备化**（completion）。完备化的意思正是"把零测集的一切子集都塞进去"：$\mathcal{B}$ 本身不包含零测集的所有子集（Cantor 集的子集未必是 Borel 集），而 $\mathcal{L}$ 包含。这个差别是 $\mathcal{L}\supsetneq\mathcal{B}$ 的唯一来源。
+
+我们此前把 Lebesgue 测度定义为外测度限制在 Borel 集上（见 2.69）。"Lebesgue 测度"这个词在数学文献中有时按我们此前的定义使用，有时则按下述含义使用。
+
+> [!definition] 定义 2.73（Lebesgue 测度）
+> **Lebesgue 测度**是 $(\mathbb{R},\mathcal{L})$ 上的测度，其中 $\mathcal{L}$ 是 $\mathbb{R}$ 的 Lebesgue 可测子集构成的 $\sigma$-代数，它把每个 Lebesgue 可测集映到该集的外测度。
+
+两个 Lebesgue 测度的定义只在测度的**定义域**上不同——$\sigma$-代数是 Borel 集还是 Lebesgue 可测集？你也许能从上下文判断出作者用的是哪一个。在本书中，除非定义域无关紧要，否则都会明确指出。
+
+如果你在读一篇数学论文而 Lebesgue 测度的定义域没有被指明，那么用 Borel 集还是用 Lebesgue 可测集大概都无所谓（因为每个 Lebesgue 可测集与某个 Borel 集只差一个外测度为 $0$ 的集合，而在处理测度时，零测集上发生的事通常无关紧要）。由于分析学中通常运算所产生的集合都是 Borel 集，你大可以假定 Lebesgue 测度指的是 Borel 集上的外测度，除非你读的东西明确说了别的。
+
+> [!note] 原文旁注（两种惯例的取舍）
+> 一些教科书强调 Lebesgue 可测集而非 Borel 集，这大概源于这门学科的历史发展，而不是因为人们真的经常使用"非 Borel 的 Lebesgue 可测集"。
+> 一篇数学论文也可能不加解释地提到 $\mathbb{R}$ 的一个**可测子集**。除非上下文中另一个 $\sigma$-代数显而易见，作者大概指的是 Borel 集或 Lebesgue 可测集。同样，这个选择大概无关紧要，但用 Borel 集可以更干净、更简单。
+
+Lebesgue 测度定义在 Lebesgue 可测集上，确实比定义在 Borel 集上有一个小小的优势：外测度为 $0$ 的集合的**每个**子集都是 Lebesgue 可测的，却未必是 Borel 集。然而，任何产生 $\mathbb{R}$ 子集的自然过程产生的都是 Borel 集。所以这个小小的优势在实践中并不常出现。
+
+> [!tip] 实践建议：默认用 $\mathcal{B}$
+> 本书后面（第三章积分、第四章收敛定理、第五章符号测度）几乎全部在 $(\mathbb{R},\mathcal{B})$ 上工作。理由有三：其一，$\mathcal{B}$ 是"运算封闭"的自然产物（连续函数、极限、可数并交都留在里面）；其二，写"$B$ 是 Borel 集"比写"$A$ 是 Lebesgue 可测集"短，且不需要每次处理零测残渣；其三，凡是用到 $\mathcal{L}$ 的定理（如 2.81、Luzin 定理的某些版本），都会明确说明。**唯一的例外**是涉及"零测集的子集"的论证——那里必须用 $\mathcal{L}$ 的完备性，否则结论会假。
+
+## 2D-3 Cantor 集与 Cantor 函数
+
+每个可数集的外测度都是 $0$（见 2.4）。一个自然的问题随之而来：逆命题成立吗？换句话说，每个外测度为 $0$ 的集合都可数吗？本小节引入的 **Cantor 集**给出了这个问题的答案。
+
+Cantor 集还为其他一些合理的猜想提供了反例。例如，本节的习题 17 说明两个 Lebesgue 测度为 $0$ 的集合之和可以有正的 Lebesgue 测度。
+
+### 三分构造
+
+> [!definition] 定义 2.74（Cantor 集）
+> **Cantor 集** $C$ 是 $[0,1]\setminus\big(\bigcup_{n=1}^{\infty}G_n\big)$，其中 $G_1=\big(\frac{1}{3},\frac{2}{3}\big)$，而对 $n>1$，$G_n$ 是 $[0,1]\setminus\big(\bigcup_{j=1}^{n-1}G_j\big)$ 的各个区间中的"中间三分之一"开区间之并。
+
+想象 Cantor 集的一种方式是：从区间 $[0,1]$ 出发，然后考虑这样一个过程——每一步都把上一步剩下的所有区间的中间三分之一开区间挖掉。第一步挖掉
+$$
+G_1=\Big(\frac{1}{3},\frac{2}{3}\Big).
+$$
+第一步之后，剩下
+$$
+[0,1]\setminus G_1=\Big[0,\frac{1}{3}\Big]\cup\Big[\frac{2}{3},1\Big].
+$$
+于是我们取 $\big[0,\frac{1}{3}\big]$ 与 $\big[\frac{2}{3},1\big]$ 的中间三分之一开区间。换句话说，
+$$
+G_2=\Big(\frac{1}{9},\frac{2}{9}\Big)\cup\Big(\frac{7}{9},\frac{8}{9}\Big).
+$$
+现在
+$$
+[0,1]\setminus(G_1\cup G_2)=\Big[0,\frac{1}{9}\Big]\cup\Big[\frac{2}{9},\frac{1}{3}\Big]\cup\Big[\frac{2}{3},\frac{7}{9}\Big]\cup\Big[\frac{8}{9},1\Big].
+$$
+于是
+$$
+G_3=\Big(\frac{1}{27},\frac{2}{27}\Big)\cup\Big(\frac{7}{27},\frac{8}{27}\Big)\cup\Big(\frac{19}{27},\frac{20}{27}\Big)\cup\Big(\frac{25}{27},\frac{26}{27}\Big).
+$$
+<!-- 原文抽取有损，公式按上下文重建 -->
+继续下去：第 $n$ 步剩下 $2^n$ 个闭区间，每个长度 $3^{-n}$；$G_{n+1}$ 就是把这 $2^n$ 个区间各自的中间三分之一挖掉，故 $G_{n+1}$ 是 $2^n$ 个开区间之并，每个长度 $3^{-(n+1)}$。Cantor 集就是这一切挖完之后剩下的那部分：
+$$
+C=[0,1]\setminus\bigcup_{n=1}^{\infty}G_n .
+$$
+
+### 三进制表示
+
+三进制表示提供了思考 Cantor 集的一个有用方式。正如十进制表示中 $\frac{1}{10}=0.1=0.09999\ldots$，对于分母是 $3$ 的幂的分数，三进制表示也不唯一。例如
+$$
+\frac{1}{3}=0.1_3=0.02222\ldots_3,
+$$
+其中下标 $3$ 表示三进制表示。
+
+注意 $G_1$ 是 $[0,1]$ 中那些其三位进制表示在小数点后**第一位**是 $1$ 的数构成的集合（对于那些有两种三进制表示的数，这意味着两种表示的第一位都必须是 $1$）。又 $G_1\cup G_2$ 是 $[0,1]$ 中那些三进制表示在小数点后第一位或第二位是 $1$ 的数构成的集合。依此类推。于是 $\bigcup_{n=1}^{\infty}G_n$ 是 $[0,1]$ 中那些三进制表示在**某一位**出现 $1$ 的数构成的集合。
+
+由此得到 Cantor 集的如下描述。在下面的结果中，"一个三进制表示"这个说法意味着：若一个数有两种三进制表示，则它属于 Cantor 集当且仅当**至少有一种**表示不含 $1$。例如 $\frac{1}{3}$（它等于 $0.02222\ldots_3$，也等于 $0.1_3$）与 $\frac{2}{3}$（它等于 $0.2_3$，也等于 $0.12222\ldots_3$）都在 Cantor 集中。
+
+> [!theorem] 2.75（Cantor 集的三进制描述）
+> Cantor 集 $C$ 是 $[0,1]$ 中那些具有"只含 $0$ 与 $2$ 的三进制表示"的数构成的集合。
+
+这个描述之所以成立，是因为"三进制第 $k$ 位是 $1$"恰好等价于"在第 $k$ 步被挖掉"：挖掉中间三分之一，正是把三进制第 $k$ 位取 $1$ 的那些数剔除。于是"从未被挖掉"就等于"每一位都不是 $1$"，即每一位只能是 $0$ 或 $2$。
+
+> [!note] 原文旁注（三个值得记住的事实）
+> - **未解问题**：Cantor 集中的每个数是否要么是有理数、要么是超越数（即不是任何整系数多项式的根），目前未知。
+> - **端点**：每个 $G_n$ 中每个区间的两个端点都在 Cantor 集中。然而 Cantor 集的许多元素并不是任何 $G_n$ 中任何区间的端点。例如习题 14 要求你证明 $\frac{1}{4}$ 与 $\frac{9}{13}$ 在 Cantor 集中；这两个数都不是任何 $G_n$ 中任何区间的端点。
+> - **一个无理数例子**：Cantor 集中的一个无理数是
+> $$
+> \sum_{n=1}^{\infty}\frac{2}{3^{n!}} .
+> $$
+> <!-- 原文抽取有损，公式按上下文重建 -->
+> 它的三进制表示是 $0.220200\ldots_3$——第 $n!$ 位为 $2$、其余位为 $0$，故只含 $0$ 与 $2$，因而属于 $C$；又因其三进制展开不循环，它不是有理数。
+
+### Cantor 集的三条基本性质
+
+下一个结果给出 Cantor 集的若干初等性质。
+
+> [!theorem] 2.76（$C$ 是闭集、测度为 $0$、不含非平凡区间）
+> **(a)** Cantor 集是 $\mathbb{R}$ 的闭子集。
+> **(b)** Cantor 集的 Lebesgue 测度为 $0$。
+> **(c)** Cantor 集不含任何多于一个元素的区间。
+
+> [!proof]- 证明
+> Cantor 集定义中使用的每个集合 $G_n$ 都是开区间之并。故每个 $G_n$ 是开集。故 $\bigcup_{n=1}^{\infty}G_n$ 是开集，从而其补集是闭集。Cantor 集等于 $[0,1]\cap\big(\mathbb{R}\setminus\bigcup_{n=1}^{\infty}G_n\big)$，这是两个闭集之交。故 Cantor 集是闭集，这完成了 (a) 的证明。
+>
+> 对 $n$ 归纳可知，每个 $G_n$ 是 $2^{n-1}$ 个两两不交开区间之并，每个区间的长度都是 $\frac{1}{3^{n}}$。故 $|G_n|=\frac{2^{n-1}}{3^{n}}$。集合 $G_1,G_2,\dots$ 两两不交。于是
+> $$
+> \begin{aligned}
+> \Big|\bigcup_{n=1}^{\infty}G_n\Big|
+> &=\frac{1}{3}+\frac{2}{9}+\frac{4}{27}+\cdots\\
+> &=\frac{1}{3}\Big(1+\frac{2}{3}+\frac{4}{9}+\cdots\Big)\\
+> &=\frac{1}{3}\cdot\frac{1}{1-\frac{2}{3}}\\
+> &=1 .
+> \end{aligned}
+> $$
+> <!-- 原文抽取有损，公式按上下文重建 -->
+> 于是 Cantor 集——它等于 $[0,1]\setminus\bigcup_{n=1}^{\infty}G_n$——的 Lebesgue 测度为 $1-1$［由 2.57(b)］。换句话说，Cantor 集的 Lebesgue 测度为 $0$，这完成了 (b) 的证明。
+>
+> Lebesgue 测度为 $0$ 的集合不可能包含多于一个元素的区间。故 (b) 蕴涵 (c)。 $\blacksquare$
+
+三点补充，因为这三行证明每一行都比看上去更有内容：
+
+**(1) 几何级数为什么恰好等于 $1$。** $\sum_{n\ge1}2^{n-1}/3^n=\frac13\sum_{n\ge0}(2/3)^n=\frac13\cdot\frac{1}{1-2/3}=1$。这个"$1$"不是巧合：它说的是"挖掉的总长度恰好等于原区间长度"。于是剩下的集合测度为 $0$——但它并不空，甚至不可数（2.80）。这是 Cantor 集最反直觉的地方：**长度为零，基数却与 $\mathbb{R}$ 相同**。
+
+**(2) 这里用到了 2.57(b)，即"测度"的可减性。** $\bigcup_n G_n$ 是 Borel 集（开集的可数并），$[0,1]$ 也是 Borel 集，所以 $C$ 是 Borel 集，2.57(b) 合法。若这里误用外测度的"可减性"，论证就无效——这正是本节开头那句警告要防的错误。注意此处的逻辑次序：我们必须先有 2.68（外测度在 $\mathcal{B}$ 上是测度），才能对 $[0,1]$ 与 $\bigcup_n G_n$ 做减法。
+
+**(3) (c) 的证明一句话但不能省。** "测度为 $0$ 的集合不含非平凡区间"依赖于"非平凡区间有正测度"：若 $I$ 是含 $a<b$ 的区间，则 $I\supset[a,b]$，而 $|[a,b]|=b-a>0$。所以 $|I|>0$，$C$ 不可能包含 $I$。这条性质说明 Cantor 集**到处是洞**：它在任何开区间里都不稠密（相反，它的补集在 $[0,1]$ 中稠密）。一个集合可以既不可数、又无处稠密、又测度为零——这三件事同时成立，正是分形几何的起点。
+
+### Cantor 函数
+
+现在我们可以定义一个惊人的函数。
+
+> [!definition] 定义 2.77（Cantor 函数）
+> **Cantor 函数** $\Lambda:[0,1]\to[0,1]$ 的定义方式是：把三进制表示转换为二进制表示，具体如下：
+> - 若 $x\in C$，则 $\Lambda(x)$ 由 $x$ 的**唯一**只含 $0$ 与 $2$ 的三进制表示算出：把每个 $2$ 换成 $1$，再把所得的串解释为二进制数。
+> - 若 $x\in[0,1]\setminus C$，则 $\Lambda(x)$ 由 $x$ 的某个三进制表示算出：在**第一个** $1$ 之后截断，把第一个 $1$ 之前的每个 $2$ 换成 $1$，再把所得的串解释为二进制数。
+
+这个定义的两分支必须配合起来看，才能看出它是良定的（well defined）：
+
+- 对 $x\in C$，三进制表示**唯一**吗？若 $x$ 有两种三进制表示，那么其中一种以全 $2$ 结尾、另一种以全 $0$ 结尾（如 $0.0222\ldots_3=0.1_3$）。但含 $1$ 的表示不能用于 $C$ 中的点，所以两种表示都必须只含 $0,2$——这只可能发生在 $x=0$（$0.000\ldots$）或 $x=1$（$0.222\ldots$）这类端点情形，而它们的"两种表示"其实相同。故对 $x\in C$，只含 $0,2$ 的表示唯一。
+- 对 $x\notin C$，$x$ 的三进制表示中至少有一位是 $1$（由 2.75 的补集描述）。取**第一个** $1$ 的位置截断，这个操作与"选哪一种三进制表示"无关吗？若 $x$ 有两种表示，则它们是 $0.\ldots d\,0222\ldots$ 与 $0.\ldots d\,1000\ldots$（其中 $d$ 是某位）。两种表示中第一个 $1$ 的位置可能不同，但可以验证截断后的串（把 $2$ 换成 $1$ 之后）给出同一个二进制数——这正是"$0.0111\ldots_2=0.1000\ldots_2$"的二进制非唯一性在起作用。所以 $\Lambda$ 良定。
+
+> [!example] 例 2.78（Cantor 函数的取值）
+> - $\Lambda(0.0202_3)=0.0101_2$；换句话说，$\Lambda\big(\frac{20}{81}\big)=\frac{5}{16}$。
+> - $\Lambda(0.220121_3)=0.1101_2$；换句话说，$\Lambda\big(\frac{664}{729}\big)=\frac{13}{16}$。
+> - 设 $x\in\big(\frac{1}{3},\frac{2}{3}\big)$。则 $x\notin C$，因为 $x$ 在 Cantor 集定义的第一步就被挖掉了。$x$ 的每个三进制表示都以 $0.1$ 开头。于是我们截断，并把 $0.1$ 解释为二进制数，得到 $\frac{1}{2}$。故 Cantor 函数 $\Lambda$ 在区间 $\big(\frac{1}{3},\frac{2}{3}\big)$ 上恒取值 $\frac{1}{2}$。
+> - 设 $x\in\big(\frac{7}{9},\frac{8}{9}\big)$。则 $x\notin C$，因为 $x$ 在 Cantor 集定义的第二歩就被挖掉了。$x$ 的每个三进制表示都以 $0.21$ 开头。于是我们截断，把 $2$ 换成 $1$，并把 $0.11$ 解释为二进制数，得到 $\frac{3}{4}$。故 Cantor 函数 $\Lambda$ 在区间 $\big(\frac{7}{9},\frac{8}{9}\big)$ 上恒取值 $\frac{3}{4}$。
+> - 原文此处附有 Cantor 函数在前三步所产生区间上的图像：在 $G_1$ 上是高度 $\frac12$ 的水平线段，在 $G_2$ 的两个区间上是高度 $\frac14$ 与 $\frac34$ 的水平线段，在 $G_3$ 的四个区间上是高度 $\frac18,\frac38,\frac58,\frac78$ 的水平线段，其余部分由越来越陡的"台阶"连接。这个图像俗称"魔鬼阶梯"（devil's staircase）：它连续、递增、从 $0$ 升到 $1$，却在每个台阶内部恒定，且（如后文所示）在 $C$ 上几乎处处导数为 $0$。
+
+前两条可以手工验证，建议至少算一遍第一条：$\frac{20}{81}=0\cdot\frac13+\frac29+0\cdot\frac1{27}+\frac2{81}$，故三进制为 $0.0202_3$；把 $2$ 换成 $1$ 得 $0.0101_2=0+\frac14+0+\frac1{16}=\frac{5}{16}$。第二条同理：$0.220121_3=\frac23+\frac29+0+\frac1{81}+\frac2{243}+\frac1{729}=\frac{664}{729}$，而 $0.1101_2=\frac12+\frac14+0+\frac1{16}=\frac{13}{16}$。
+
+后两条揭示了 Cantor 函数最重要的特征：**它在 Cantor 集的补集上局部恒定**。$[0,1]\setminus C$ 是开集，每个构成区间的长度是 $3^{-n}$，而 $\Lambda$ 在其上取常值；这些常值恰好是 $\{k/2^n\}$ 这种二进制有理数。于是 $\Lambda$ 的"全部上升"都发生在 Cantor 集上——一个测度为零的集合。这也解释了为什么 $\Lambda$ 是连续但**不是**绝对连续的：它把全部增量压缩到一个零测集上（参见 [[501 全变差]] 与 [[503 Radon–Nikodym 定理]]：$\Lambda$ 是奇异测度的分布函数）。
+
+正如下一个结果所示，Cantor 函数以某种神秘的方式竟然把 $[0,1]$ **映满** $[0,1]$，尽管它在 Cantor 集补集的每个开区间上都是常数——见例 2.78 的图像。
+
+> [!theorem] 2.79（Cantor 函数）
+> Cantor 函数 $\Lambda$ 是 $[0,1]$ 到 $[0,1]$ 上的连续、递增函数。此外，$\Lambda(C)=[0,1]$。
+
+> [!proof]- 证明
+> 我们先证 $\Lambda(C)=[0,1]$。为此设 $y\in[0,1]$。在 $y$ 的二进制表示中，把每个 $1$ 换成 $2$，再把所得的串按三进制解释，得到一个数 $x\in[0,1]$。因为 $x$ 有一个只含 $0$ 与 $2$ 的三进制表示，故 $x$ 属于 Cantor 集 $C$。Cantor 函数的定义表明 $\Lambda(x)=y$。故 $y\in\Lambda(C)$。于是 $\Lambda(C)=[0,1]$，正如所愿。
+>
+> 对三进制与二进制表示的含义、以及 Cantor 函数的定义作一些细致的思考，可以看出 $\Lambda$ 是递增函数。这一步留给读者。
+>
+> 若 $x\in[0,1]\setminus C$，则 Cantor 函数 $\Lambda$ 在某个包含 $x$ 的开区间上是常数，故 $\Lambda$ 在 $x$ 处连续。若 $x\in C$，那么同样对三进制与二进制表示作一些细致的思考可以说明 $\Lambda$ 在 $x$ 处连续。
+>
+> 另一种做法是跳过上面这一段，注意 $[0,1]$ 上值域等于 $[0,1]$ 的递增函数自动连续（不过你应当想想这是为什么）。 $\blacksquare$
+
+原文把"递增"与"在 $C$ 上连续"两步留给读者。按本库的规矩，这里补出完整论证，不留空档。
+
+> [!proof]- 补注：$\Lambda$ 递增（逐位比较）
+> 先把 $\Lambda$ 写成一个显式的数字公式。设 $x\in[0,1]$ 的三进制数字为 $a_1a_2\ldots\in\{0,1,2\}^{\mathbb{Z}^{+}}$（取那个不以全 $2$ 结尾的展开；只对 $x=1$ 例外，此时用 $0.222\ldots_3$）。令
+> $$
+> p(x)=\min\{k: a_k=1\}
+> $$
+> （若不存在则记 $p(x)=\infty$）。则
+> $$
+> \Lambda(x)=
+> \begin{cases}
+> \displaystyle\sum_{k<p(x)}\frac{a_k}{2}\,2^{-k}+2^{-p(x)}, & p(x)<\infty,\\[8pt]
+> \displaystyle\sum_{k=1}^{\infty}\frac{a_k}{2}\,2^{-k}, & p(x)=\infty .
+> \end{cases}
+> $$
+> 这正是定义 2.77：在第一个 $1$ 处截断（把该 $1$ 记为二进制的 $1$，贡献 $2^{-p}$），其前各位把 $2$ 换成 $1$（即乘 $\tfrac12$ 后当二进制位），其后各位丢弃。对 $x\in C$ 有 $p(x)=\infty$，此时把所有 $2$ 换成 $1$。
+>
+> 现在设 $0\le x<x'$。取两者的展开，设 $k$ 是第一个使 $a_k\neq b_k$ 的位置（$x<x'$ 保证 $a_k<b_k$；若某个展开是另一个的前缀则须用非全 $2$ 的规范展开，此时可验证同样有 $a_k<b_k$）。记公共前缀决定的二进制度量为
+> $$
+> P=\sum_{j<k}\frac{a_j}{2}\,2^{-j}=\sum_{j<k}\frac{b_j}{2}\,2^{-j}.
+> $$
+> 分三种情形。
+> **情形 A：存在 $j<k$ 使 $a_j=1$。** 则 $b_j=1$ 且 $j=p(x)=p(x')$（公共前缀相同，第一个 $1$ 的位置相同）。由上面的公式，$\Lambda(x)$ 与 $\Lambda(x')$ 都只由公共前缀决定，故 $\Lambda(x)=\Lambda(x')$。
+> **情形 B：$k$ 之前无 $1$，且 $a_k=1$。** 则 $p(x)=k$，故 $\Lambda(x)=P+2^{-k}$。又 $b_k>a_k=1$ 迫使 $b_k=2$，其贡献 $b_k/2\cdot 2^{-k}=2^{-k}$，故 $\Lambda(x')\ge P+2^{-k}=\Lambda(x)$。
+> **情形 C：$k$ 之前无 $1$，且 $a_k=0$。** 此时 $b_k\in\{1,2\}$。一方面，$x$ 在 $k$ 位之后（在遇到第一个 $1$ 之前）每位至多贡献 $2^{-j}$，故
+> $$
+> \Lambda(x)\le P+\sum_{j>k}2^{-j}=P+2^{-k}.
+> $$
+> 另一方面，若 $b_k=1$ 则 $\Lambda(x')=P+2^{-k}$，若 $b_k=2$ 则 $\Lambda(x')\ge P+2\cdot 2^{-k}>P+2^{-k}$。两种子情形都有 $\Lambda(x')\ge P+2^{-k}\ge\Lambda(x)$。
+>
+> 三种情形穷尽了 $a_k<b_k\in\{0,1,2\}$ 的全部可能，故 $\Lambda$ 递增。 $\blacksquare$
+
+> [!proof]- 补注：$\Lambda$ 连续（用"递增 + 满射"的捷径）
+> 设 $f:[0,1]\to[0,1]$ 递增（不必严格）且 $f([0,1])=[0,1]$。断言 $f$ 连续。反设 $f$ 在某点 $x_0$ 不连续。因 $f$ 递增，左右极限 $f(x_0^-)=\sup_{x<x_0}f(x)$ 与 $f(x_0^+)=\inf_{x>x_0}f(x)$ 都存在，且 $f(x_0^-)\le f(x_0)\le f(x_0^+)$，不连续意味着其中一个不等式严格。
+> 若 $f(x_0^-)<f(x_0)$，取 $y$ 使 $f(x_0^-)<y<f(x_0)$。对 $x<x_0$ 有 $f(x)\le f(x_0^-)<y$；对 $x\ge x_0$ 有 $f(x)\ge f(x_0)>y$。故 $y\notin f([0,1])$，与满射矛盾。
+> 若 $f(x_0^+)>f(x_0)$，同理取 $f(x_0)<y<f(x_0^+)$，则 $x\le x_0$ 时 $f(x)\le f(x_0)<y$，$x>x_0$ 时 $f(x)\ge f(x_0^+)>y$，故 $y$ 不被取到，矛盾。
+> 因此 $f$ 连续。 $\blacksquare$
+
+这个"递增 + 满射 ⟹ 连续"的论证值得记住，因为它把 2.79 的连续性一步搞定，完全绕开了对三进制/二进制表示的技术性讨论。它同时也说明：**Cantor 函数之所以连续，不是因为它的构造多光滑，而是因为它没有"跳过去"的余地**——值域已经被填满，任何跳跃都会留下一个取不到的值。
+
+> [!theorem] 2.80（$C$ 不可数）
+> Cantor 集是不可数的。
+
+> [!proof]- 证明
+> 若 $C$ 可数，则 $\Lambda(C)$ 可数。然而 2.79 表明 $\Lambda(C)$ 不可数（它等于 $[0,1]$）。 $\blacksquare$
+
+证明两行，但请注意它同时用到了两件事：$\Lambda(C)=[0,1]$（满射，2.79）与"$[0,1]$ 不可数"（[[101 外测度]] 中的 2.17）。这个论证是 Cantor 原始论证的现代版本：Cantor 本人用的是三进制对角线法，而这里借道一个连续满射。
+
+> [!warning] 易错点：测度为零 $\neq$ 可数
+> 2.76(b) 说 $|C|=0$，2.80 说 $C$ 不可数。合起来：**零测集可以是不可数集**。这直接回答了本小节开头的问题，也推翻了"外测度为零 $\Leftrightarrow$ 可数"这个自然猜想。进一步地，$C$ 的基数与 $\mathbb{R}$ 相同（因为 $C\subset\mathbb{R}$ 且 $\Lambda:C\to[0,1]$ 满射），所以"零测集"可以"和整个 $\mathbb{R}$ 一样多"。测度论的"小"与集合论的"小"是两个完全不同的概念，本篇是它们分道扬镳的地方。
+
+正如下一个结果所示，Cantor 函数还说明：即使是连续函数，也能把 Lebesgue 测度为 $0$ 的集合映成不可测集。
+
+> [!theorem] 2.81（Lebesgue 可测集的连续像可以不可测）
+> 存在 Lebesgue 可测集 $A\subset[0,1]$，使得 $|A|=0$ 而 $\Lambda(A)$ 不是 Lebesgue 可测集。
+
+> [!proof]- 证明
+> 取 $[0,1]$ 的一个不是 Lebesgue 可测的子集 $E$（这样的集合的存在性来自 2.72 之后的讨论）。令
+> $$
+> A=C\cap\Lambda^{-1}(E).
+> $$
+> 则 $|A|=0$，因为 $A\subset C$ 且 $|C|=0$（由 2.76）。于是 $A$ 是 Lebesgue 可测的，因为 $\mathbb{R}$ 的每个 Lebesgue 测度为 $0$ 的子集都是 Lebesgue 可测的。
+> 因为 $\Lambda$ 把 $C$ 映满 $[0,1]$（见 2.79），我们有 $\Lambda(A)=E$。 $\blacksquare$
+
+这个证明的技巧值得拆开：
+
+**(1) 为什么 $A$ 可测而 $\Lambda(A)$ 不可测。** 关键的不对称在于 $\Lambda$ 是**多对一**的。$A$ 是"$E$ 在 $C$ 中的原像"，因此 $A\subset C$、测度为 $0$——零测集的子集自动可测（这是 $\mathcal{L}$ 的完备性，2.72 之后讨论过）。但 $\Lambda(A)=E$：因为 $\Lambda$ 在 $C$ 上满射到 $[0,1]$，每个 $y\in E$ 都有原像落在 $C$ 中，而那些原像全在 $A$ 里。于是 $\Lambda$ 把零测集"摊开"成了不可测集。
+
+**(2) 为什么这不动摇 2.71 的结论。** 2.71 说的是"与原像"（$f^{-1}(B)$）的性质，不是"像"的性质。$\Lambda$ **不是** Borel 可测函数到 Borel 集的原像意义下的可测函数吗？恰恰相反，连续函数是 Borel 可测的，所以 $\Lambda^{-1}(E)$ 对 Borel $E$ 一定是 Borel 集。问题出在 $E$ 不是 Borel 集：此时 $\Lambda^{-1}(E)$ 未必可测，但 $A=C\cap\Lambda^{-1}(E)$ 因为落在零测集 $C$ 里而自动可测。**"可测集的原像"与"可测集的像"完全不同**，这是本章最重要的分界线之一。
+
+**(3) 这条定理的用途。** 它是"不能把 $\mathcal{L}$ 上的运算随便搬到像上"的警告，也是第五章构造 Lebesgue 分解的动机之一。在图形学语境里，它对应一个实际教训：**概率密度变换（change of variables）必须要求映射足够正则**（例如 $C^1$ 且 Jacobian 非零），否则"把零测集推到非零测集"会让重参数化后的积分失去意义。
+
+## 2D-4 习题 2D（原文全译）
+
+以下 24 道题是原书 Exercises 2D 的完整翻译。其中习题 6、10、11、13 是 2.71–2.72 的必要补充（分别给出"用有限个区间逼近"的判据、可加性对单个 Lebesgue 可测集成立、正测度集必含不可测子集、"与每个 $(-n,n)$ 的分解都恰好相加"的判据），习题 17、19、21 则是 Cantor 函数的核心练习。
+
+1. **(a)** 证明：$(0,1)$ 中那些"十进制展开含有连续一百个 $4$"的数构成的集合是 $\mathbb{R}$ 的 Borel 子集。**(b)** (a) 中集合的 Lebesgue 测度是多少？
+2. 证明存在有界集合 $A\subset\mathbb{R}$，使得对每个闭集 $F\subset A$ 都有 $|F|\le|A|-1$。
+3. 证明存在集合 $A\subset\mathbb{R}$，使得对每个包含 $A$ 的开集 $G$ 都有 $|G\setminus A|=\infty$。
+4. "非平凡区间"这个说法指 $\mathbb{R}$ 中含有多个元素的区间。回忆区间可以是开的、闭的、或两者都不是。**(a)** 证明：$\mathbb{R}$ 的任一非平凡区间族之并，等于该族某个**可数**子族之并。**(b)** 证明：$\mathbb{R}$ 的任一非平凡区间族之并是 Borel 集。**(c)** 证明：存在 $\mathbb{R}$ 的一族**闭**区间，其并不是 Borel 集。
+5. 证明：若 $A\subset\mathbb{R}$ 是 Lebesgue 可测的，则存在含于 $A$ 的闭集的递增序列 $F_1\subset F_2\subset\cdots$，使得
+$$
+\Big|A\setminus\bigcup_{k=1}^{\infty}F_k\Big|=0 .
+$$
+6. 设 $A\subset\mathbb{R}$ 且 $|A|<\infty$。证明：$A$ 是 Lebesgue 可测的，当且仅当对每个 $\varepsilon>0$ 存在由有限个两两不交的有界开区间之并构成的集合 $G$，使得
+$$
+|A\setminus G|+|G\setminus A|<\varepsilon .
+$$
+7. 证明：若 $A\subset\mathbb{R}$ 是 Lebesgue 可测的，则存在包含 $A$ 的开集的递减序列 $G_1\supset G_2\supset\cdots$，使得
+$$
+\Big|\Big(\bigcap_{k=1}^{\infty}G_k\Big)\setminus A\Big|=0 .
+$$
+8. 证明 Lebesgue 可测子集族是平移不变的。更精确地：若 $A\subset\mathbb{R}$ 是 Lebesgue 可测的、$t\in\mathbb{R}$，则 $t+A$ 是 Lebesgue 可测的。
+9. 证明 Lebesgue 可测子集族是伸缩不变的。更精确地：若 $A\subset\mathbb{R}$ 是 Lebesgue 可测的、$t\in\mathbb{R}$，则 $tA$（定义为 $\{ta:a\in A\}$）是 Lebesgue 可测的。
+10. 证明：若 $A$ 与 $B$ 是 $\mathbb{R}$ 的不交子集且 $B$ 是 Lebesgue 可测的，则 $|A\cup B|=|A|+|B|$。
+11. 证明：若 $A\subset\mathbb{R}$ 且 $|A|>0$，则 $A$ 存在一个不是 Lebesgue 可测的子集。
+12. 设 $b<c$ 且 $A\subset(b,c)$。证明：$A$ 是 Lebesgue 可测的，当且仅当
+$$
+|A|+|(b,c)\setminus A|=c-b .
+$$
+13. 设 $A\subset\mathbb{R}$。证明：$A$ 是 Lebesgue 可测的，当且仅当对每个 $n\in\mathbb{Z}^{+}$ 都有
+$$
+|(-n,n)\cap A|+|(-n,n)\setminus A|=2n .
+$$
+14. 证明 $\frac{1}{4}$ 与 $\frac{9}{13}$ 都在 Cantor 集中。
+15. 证明 $\frac{13}{17}$ 不在 Cantor 集中。
+16. 列出 Cantor 集定义（2.74）中并等于 $G_4$ 的那八个开区间。
+17. 记 $C$ 为 Cantor 集。证明 $\frac{1}{2}C+\frac{1}{2}C=[0,1]$。
+18. 证明 $\mathbb{R}$ 的每个开区间要么含有 Cantor 集中的无穷多个元素，要么不含 Cantor 集的任何元素。
+19. 计算 $\displaystyle\int_0^1\Lambda$，其中 $\Lambda$ 是 Cantor 函数。
+20. 计算下列各值：**(a)** $\Lambda\big(\frac{9}{13}\big)$；**(b)** $\Lambda(0.93)$（十进制 $0.93$，即 $\frac{93}{100}$）。
+21. 求出下列各集合：**(a)** $\Lambda^{-1}\big(\big\{\frac{1}{3}\big\}\big)$；**(b)** $\Lambda^{-1}\big(\big\{\frac{5}{16}\big\}\big)$。
+22. **(a)** 设 $x$ 是 $[0,1]$ 中的有理数。解释为什么 $\Lambda(x)$ 是有理数。**(b)** 设 $x\in C$ 且 $\Lambda(x)$ 是有理数。解释为什么 $x$ 是有理数。
+23. 证明存在函数 $f:\mathbb{R}\to\mathbb{R}$，使得每个非空开区间在 $f$ 下的像都是 $\mathbb{R}$。
+24. 对 $A\subset\mathbb{R}$，量
+$$
+\sup\{|F|:\ F\ \text{是}\ \mathbb{R}\ \text{的闭有界子集且}\ F\subset A\}
+$$
+称为 $A$ 的**内测度**（inner measure）。**(a)** 证明：若 $A$ 是 $\mathbb{R}$ 的 Lebesgue 可测子集，则 $A$ 的内测度等于 $A$ 的外测度。**(b)** 证明内测度不是 $\mathbb{R}$ 的一切子集构成的 $\sigma$-代数上的测度。
+
+> [!example] 若干题的答案（供自查）
+> **习题 16。** $G_4$ 的八个开区间是
+> $$
+> \Big(\tfrac{1}{81},\tfrac{2}{81}\Big),\ \Big(\tfrac{7}{81},\tfrac{8}{81}\Big),\ \Big(\tfrac{19}{81},\tfrac{20}{81}\Big),\ \Big(\tfrac{25}{81},\tfrac{26}{81}\Big),\
+> \Big(\tfrac{55}{81},\tfrac{56}{81}\Big),\ \Big(\tfrac{61}{81},\tfrac{62}{81}\Big),\ \Big(\tfrac{73}{81},\tfrac{74}{81}\Big),\ \Big(\tfrac{79}{81},\tfrac{80}{81}\Big).
+> $$
+> 它们分别是第三步剩下的八个闭区间 $\big[\tfrac{3k}{81},\tfrac{3k+3}{81}\big]$（$k=0,2,6,8,18,20,24,26$）的中间三分之一。
+> **习题 17。** 因为 $C+C=[0,2]$，故 $\frac12C+\frac12C=\frac12(C+C)=[0,1]$。证明 $C+C=[0,2]$ 的办法：对 $y\in[0,2]$，取 $x=\frac{y}{2}$，由 2.79 取 $c\in C$ 使 $\Lambda(c)=x$；把 $c$ 的三进制数字（只含 $0,2$）按奇偶位置拆成两个数 $c_1,c_2\in C$——具体地，$c_1$ 取 $c$ 的奇数位数字、偶数位填 $0$，$c_2$ 取偶数位数字、奇数位填 $0$，则 $c=c_1+c_2$ 且 $c_1,c_2\in C$。再对 $\Lambda$ 的二进制输出做同样的奇偶拆分即可得到 $x=x_1+x_2$ 而 $x_1,x_2\in\Lambda(C)=[0,1]$，于是 $y=2x\in C+C$。
+> **习题 19。** $\displaystyle\int_0^1\Lambda=\frac12$。关键恒等式是 $\Lambda(1-x)=1-\Lambda(x)$（把三进制数字 $d$ 换成 $2-d$ 即得）。于是作替换 $u=1-x$：
+> $$
+> \int_0^1\Lambda(x)\,dx=\int_0^1\Lambda(1-u)\,du=\int_0^1\big(1-\Lambda(u)\big)\,du=1-\int_0^1\Lambda(u)\,du,
+> $$
+> 故 $2\int_0^1\Lambda=1$。$\Lambda$ 连续，故 Riemann 积分与 Lebesgue 积分一致（见 [[204 Riemann 积分与 Lebesgue 积分]]）。
+> **习题 20。** **(a)** $\frac{9}{13}=0.\overline{200}_3$（长除法：$9\to2$ 余 $\frac{1}{13}$，$\to0$ 余 $\frac{3}{13}$，$\to0$ 余 $\frac{9}{13}$，循环）。数字只含 $0,2$，故 $\frac{9}{13}\in C$，且
+> $$
+> \Lambda\Big(\frac{9}{13}\Big)=0.\overline{100}_2=\sum_{j=0}^{\infty}2^{-(3j+1)}=\frac{1}{2}\cdot\frac{1}{1-\frac18}=\frac47 .
+> $$
+> **(b)** $\frac{93}{100}$ 的三进制前三位是 $0.221_3$（$3\cdot\frac{93}{100}=2+\frac{79}{100}$，$3\cdot\frac{79}{100}=2+\frac{37}{100}$，$3\cdot\frac{37}{100}=1+\frac{11}{100}$），第一个 $1$ 在第三位，截断并把两个 $2$ 换成 $1$ 得 $0.111_2=\frac78$。故 $\Lambda(0.93)=\frac{7}{8}$。
+> **习题 21。** **(a)** $\Lambda^{-1}\big(\{\frac13\}\big)=\big\{\frac14\big\}$。理由：$\frac13=0.\overline{01}_2$ 不是二进制有限小数，故原像点不可能来自定义 2.77 的第二分支（该分支产生二进制有限小数，即 $k/2^p$ 形的二进有理数）。于是原像必在 $C$ 中，且由 $\Lambda|_C$ 是双射（2.79）知原像唯一：把 $0.\overline{01}_2$ 的 $1$ 换成 $2$ 得 $0.\overline{02}_3=\frac{2/9}{1-1/9}=\frac14$。
+> **(b)** $\Lambda^{-1}\big(\{\frac{5}{16}\}\big)=\big\{\frac{19}{81},\frac{20}{81}\big\}$。理由：$\frac{5}{16}=0.0101_2$。方案一（$C$ 分支）把 $1$ 换 $2$ 得 $0.0202_3=\frac{20}{81}$。方案二（截断分支）要求前四位二进制为 $0,1,0,1$ 而第一处 $1$ 出现在第四位，故三进制前四位为 $0,2,0,1$，即 $\frac{19}{81}$；它是第三步某区间的端点，正好是 $\frac{20}{81}$ 的三进制另一种写法 $0.0200222\ldots_3$。两个点都合法，故原像有两个元素。
+> **习题 24(b)。** 取 2.18 中不交的 $A,B$ 使 $|A\cup B|\neq|A|+|B|$，并注意内测度不超过外测度。若把内测度记为 $|\cdot|_*$，则 $|A|_*\le|A|$、$|B|_*\le|B|$，而 $|A\cup B|_*$ 可能严格大于 $|A|_*+|B|_*$ 或严格小于——两种破坏可加性的方式都可能发生。具体地，可取 $A$ 与 $B$ 都是"内测度为 $0$（不含闭区间）而外测度为正"的集合（例如把 Cantor 集平移构造），此时 $|A|_*+|B|_*=0$ 而 $|A\cup B|_*>0$，可加性失效。
+
+## 图形学视角
+
+> [!tip] 图形学视角：零测度集为什么在渲染里"看得见"
+> 本篇最反直觉的结论是 2.76 + 2.80：Cantor 集测度为 $0$ 却不可数。这件事在渲染里有一个精确的对应物，而且它是每个路径追踪器都必须处理的问题。
+>
+> **（1）镜面路径是方向空间中的零测集。** 在立体角测度下（[[703 立体角与半球测度]]），"恰好沿镜面反射方向"的方向集合是零测集。若渲染器只按面积/立体角测度采样，那么镜面反射的贡献会被积成 $0$——但它在画面上明明可见（镜子里有东西）。解决方法不是"加一个修正系数"，而是承认这里有第二个测度：镜面反射的贡献由 **Dirac 测度**（例 2.55 第二条）描述，$\delta_{\omega_r}$ 给单点集 $\{\omega_r\}$ 测度 $1$。于是 BRDF 必须写成"连续部分 + 离散部分"的和，采样器必须显式地分裂成"面积采样"与"delta 采样"两条路径。**"零测集不影响积分"这句话只对给定的测度成立**；换成另一个测度，同一个集合可能就是全部。这是测度相对性最实用的一课。
+>
+> **（2）Cantor 函数 = 没有密度的分布函数。** 2.77 的 $\Lambda$ 连续、递增、从 $0$ 升到 $1$，但它在 $[0,1]\setminus C$ 上局部恒定，全部增长发生在零测集 $C$ 上。于是由 $\Lambda$ 定义的测度 $\mu_\Lambda((a,b])=\Lambda(b)-\Lambda(a)$ 满足：$\mu_\Lambda$ 关于 Lebesgue 测度**奇异**，且**不存在密度函数**——你不能写 $\mu_\Lambda(E)=\int_E p\,d\lambda$，因为任何这样的 $p$ 都会在 $C$ 上积分出 $0$，而 $\mu_\Lambda(C)=1$。在渲染里这就是"混合分布"：一个采样策略若含有 delta 分量（镜面、点光源、环境贴图中的太阳），它的"pdf"就不是一个函数，而是一个函数加若干原子（atoms）。代码实现上必须把 pdf 表示成 `struct { float pdf_solid_angle; float weight_delta; }` 这样的混合体，或者干脆分成两条独立路径来积分。**试图给 delta 分量写一个"很窄的高斯"来近似，就是在用一个绝对连续的测度逼近奇异测度——收敛性没有保证**（这正是 [[503 Radon–Nikodym 定理]] 要说的：Radon–Nikodym 导数存在的充要条件是绝对连续）。
+>
+> **（3）三分构造 = 递归细分 / 自相似。** 2.74 的构造是标准的迭代函数系统（IFS）：$C=\frac13C\cup\big(\frac23+\frac13C\big)$。这与纹理的 mipmap 金字塔、自适应网格细分（quadtree/octree）、以及 BVH 的递归划分是同一个模式：每一步把每个区间按固定比例切分，$n$ 步后有 $2^n$ 个片段。区别在于渲染器通常在片段数过多时**停止**（LOD），而 Cantor 集是"永不停止"的极限对象。这个极限的测度是 $0$，但它的**基数**与 $\mathbb{R}$ 相同（2.80）——换句话说，"几何复杂度"（基数）与"占据的空间"（测度）是两个独立的量。这解释了为什么一个分形场景可以有无穷多的细节却只占据有限的内存测度预算，也解释了为什么用"面积"来估计几何复杂度会失效。
+>
+> **（4）用闭集逼近 Borel 集 = 用有限几何逼近可见性。** 2.65 说任何 Borel 集都能被闭集从下方逼近到任意精度。渲染里的对应物是：可见性函数 $V(x,\omega)\in\{0,1\}$ 是 Borel 可测的，而实际求交用的是有限精度的三角形网格——一个闭集。逼近误差就是 $|B\setminus F|$，即"漏掉的那部分立体角"。2.65 的 $\varepsilon/2^k$ 预算告诉我们：多级逼近串联时误差可以按几何级数分配，总误差仍可控。这是一个可以直接搬到"多 pass 渲染误差预算"上的结论。
+>
+> **（5）2.72 的实践含义：完成化让你可以忽略零测集。** $\mathcal{L}$ 是 $\mathcal{B}$ 关于零测集的完备化。它的实际价值是：任何"只在零测集上出错"的算法都可以放心使用——浮点求交的误差、纹理采样的边界情形、退化三角形的处理，全都落在零测集上，因此不影响积分值。**这正是渲染器可以容忍数值噪声的数学理由**：只要错误集合的测度为零，积分不变。反过来说，2.81 提醒我们：这个容忍度只对"原像"成立，对"像"不成立——把零测集映到非零测集的映射（例如把方向映射到屏幕像素的非正则投影）必须单独处理。
+
+## 自测
+
+> [!question]- 自测 1：为什么 2.62 的证明里可以假设 $a,b\notin A$，却不能假设 $A$ 是开集或闭集？
+> 提示：看"改变有限个点不改变外测度"这条事实能提供什么。
+>
+> > [!success]- 答案
+> > 因为外测度对"增删有限个点"不敏感：若 $A'=A\setminus\{a,b\}$，则 $A'\subset A$ 给 $|A'|\le|A|$；又 $A\subset A'\cup\{a,b\}$，由次可加性 2.8 与 $|\{a,b\}|=0$ 得 $|A|\le|A'|$。故 $|A|=|A'|$；同理 $|A\cup G|=|A'\cup G|$（两者只差 $\{a,b\}$，而 $a,b\in\overline{G}$ 不影响外测度）。所以把 $A$ 换成 $A'$ 不改变待证等式的任何一项。这条技巧之所以合法，是因为它只用了外测度的两条性质（单调性、次可加性），而这两条对**任意**集合成立。相反，"假设 $A$ 是开集"会丢掉一般性——$A$ 本来可以是 Cantor 集这样的病态集合，而 2.62 的结论必须对它也成立（否则 2.63、2.66 的链条断掉）。
+
+> [!question]- 自测 2：说明 2.65 中"$\mathcal{L}$ 对可数交封闭"这一步为什么必须用 $\varepsilon/2^k$ 而不是统一的 $\varepsilon/2$。
+> 提示：写出不等式的最后一步。
+>
+> > [!success]- 答案
+> > 最后一步是 $|(\bigcap D_k)\setminus(\bigcap F_k)|\le\sum_{k=1}^{\infty}|D_k\setminus F_k|$（由 2.58）。若每项都 $<\varepsilon/2$，则无穷和可能是 $\infty$，得不到 $<\varepsilon$。取 $|D_k\setminus F_k|<\varepsilon/2^k$ 后，和 $\le\varepsilon\sum_k2^{-k}=\varepsilon$，且因每项严格小于而总和严格小于 $\varepsilon$。**关键点**：这里对**可数**多个集合做误差预算，必须让误差可求和；几何级数是唯一"总和有界且可任意小"的简单选择。同一个技巧在 2.4（可数集测度为零）与 2.71 的 (b)$\Rightarrow$(c) 中重复出现。
+
+> [!question]- 自测 3：证明 Cantor 集不含任何开区间，但它的补集在 $[0,1]$ 中稠密。
+> 提示：用 2.76(c) 与 $G_n$ 的构造。
+>
+> > [!success]- 答案
+> > **不含开区间**：若开区间 $I\subset C$，则 $|I|\le|C|=0$（单调性 2.5），但任何开区间 $I=(a,b)$（$a<b$）满足 $|I|=b-a>0$，矛盾。故 $C$ 不含任何非空开区间。
+> > **补集稠密**：设 $(a,b)\subset[0,1]$ 非空。取 $n$ 使 $3^{-n}<b-a$。第 $n$ 步剩下的 $2^n$ 个闭区间每个长度 $3^{-n}$，它们的并包含 $C$，且它们之间的空隙恰好是 $G_1\cup\cdots\cup G_n$ 的构成区间。因为 $(a,b)$ 的长度大于单个剩余区间的长度，$(a,b)$ 不可能整体落在某一个剩余闭区间内，故 $(a,b)$ 必与某个空隙相交，即与 $[0,1]\setminus C$ 相交。于是 $[0,1]\setminus C$ 在 $[0,1]$ 中稠密。
+> > 这两条合起来说明 $C$ 是**无处稠密**的（nowhere dense），却不可数且测度为零——三个"小"的性质同时成立，而基数意义下它"很大"。
+
+> [!question]- 自测 4：$\Lambda$ 是否绝对连续？它是否把零测集映成零测集？
+> 提示：考察 $\Lambda$ 在 $C$ 上的行为，以及 2.81。
+>
+> > [!success]- 答案
+> > **不是绝对连续。** 绝对连续要求：对每个 $\varepsilon>0$ 存在 $\delta>0$，使任意有限个总长 $<\delta$ 的不交区间 $(a_i,b_i)$ 都满足 $\sum|\Lambda(b_i)-\Lambda(a_i)|<\varepsilon$。取 $C$ 的第 $n$ 步构造中的 $2^n$ 个剩余闭区间，它们的总长 $=(2/3)^n\to0$，但 $\Lambda$ 在这些区间上的增量总和 $=1$（因为 $\Lambda$ 在 $C$ 上从 $0$ 升到 $1$，且这些区间覆盖 $C$）。故绝对连续失败。这也说明 $\Lambda$ 在 $C$ 上几乎处处导数为 $0$ 却仍有总增量 $1$——它是"奇异"的。
+> > **不把零测集映成零测集。** 2.81 给出 $|A|=0$ 而 $\Lambda(A)$ 不可测，故 $|\Lambda(A)|$ 不存在（若存在必为正，否则可测）。所以 $\Lambda$ 把某个零测集映成了"非零测度"的集合。这与"连续函数把零测集映成零测集"的错误直觉相反；正确的条件是 Lipschitz 或绝对连续。
+
+> [!question]- 自测 5：为什么 2.68 只证明了外测度在 $\mathcal{B}$ 上可数可加，就足以称它为"测度"？
+> 提示：对照定义 2.54 的两条要求。
+>
+> > [!success]- 答案
+> > 定义 2.54 要求两件事：$\mu(\varnothing)=0$ 与不交可数并的可加性。前者由 $|\varnothing|=0$ 给出（[[101 外测度]] 的即时推论）。后者正是 2.68 的结论。此外还需确认 $|\cdot|$ 的值域是 $[0,\infty]$（由定义显然）与定义域是 $\sigma$-代数 $\mathcal{B}$（是）。四条全齐，故 $|\cdot|$ 是 $(\mathbb{R},\mathcal{B})$ 上的测度。**注意一个陷阱**：2.68 的证明里，"有限可加"用了 2.66，而 2.66 又用了 2.63 与 2.62；整条链上没有一步把测度性质用在外测度上，所以逻辑是干净的。
+
+> [!question]- 自测 6：若把 2.70 的定义改成"存在 Borel 集 $B\supset A$ 使 $|B\setminus A|=0$"，可测集族会变吗？
+> 提示：这正是 2.71 的 (a)$\Leftrightarrow$(g)。
+>
+> > [!success]- 答案
+> > 不会变。2.71 证明 (a)$\Leftrightarrow$(d)$\Leftrightarrow$(b)$\Leftrightarrow\cdots\Leftrightarrow$(g)，其中 (g) 就是"存在 Borel 集 $B\supset A$ 使 $|B\setminus A|=0$"。证明的关键一步是 (g)$\Rightarrow$(b)：把 $A$ 写成 $B\cap(\mathbb{R}\setminus(B\setminus A))$，再用 $\mathcal{L}$ 是 $\sigma$-代数（$B$ 是 Borel 集故在 $\mathcal{L}$ 中；$B\setminus A$ 是零测集故其补在 $\mathcal{L}$ 中）。**注意这个等价不是平凡的**：从下方逼近与从上方逼近给出的是同一个族，这一点依赖于 $\mathcal{L}$ 对补与交封闭——也就是说，依赖于"零测集的子集仍可测"这条完备性。
+
+## 关联
+
+- [[101 外测度]] —— 本篇的全部原料：定义 2.2 给出 $|A|$，2.5 与 2.8 提供不等式，2.18 提供不可加性的反例（2.67 正是靠它造出非 Borel 集）。
+- [[103 测度]] —— 2.57(b) 是 2.76(b) 中"$1-1=0$"的依据；2.58 是 2.65 与 2.72 中每一次 $\varepsilon/2^k$ 预算的依据；2.59 与 2.60 在第三章的收敛定理里会与 2.71 的逼近定理合流。
+- [[102 σ-代数与可测函数]] —— $\mathcal{B}$ 的定义与"含一切开集的最小 $\sigma$-代数"这一极小性，是 2.65 与 2.71 证明的骨架；$\mathcal{L}$ 则是 $\mathcal{B}$ 关于零测集的完备化。
+- [[105 收敛模式]] —— 2.71 的 (b)、(c) 在 Luzin 定理（2.91）的证明里被直接调用：那里需要"闭集 $F_k\subset D_k$ 与开集 $G_k\supset D_k$ 同时逼近 Borel 集 $D_k$"。
+- [[501 全变差]] —— Cantor 函数 $\Lambda$ 是奇异测度的分布函数：它连续、递增、几乎处处导数为 $0$，却把 $[0,1]$ 映满 $[0,1]$。它是"绝对连续"与"奇异"这条分界线上最重要的例子。
+- [[503 Radon–Nikodym 定理]] —— 2.77 的 $\Lambda$ 没有密度：由它定义的测度关于 Lebesgue 测度奇异，故 Radon–Nikodym 导数不存在。这是"pdf 不存在"的严格模型。
+- [[703 立体角与半球测度]] —— 2.72 与 2.55 的 Dirac 测度在渲染里的直接对应：镜面方向是立体角测度下的零测集，必须用 delta 分量单独积分。
+- [[803 定理速查]] —— 按编号查 2.62–2.81 的速查条目。

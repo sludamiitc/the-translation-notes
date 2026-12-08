@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 架构与图形管线 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>GPU 架构与图形管线</span></div>
+<p class="kicker">感知、交互与工程 · GPU Architecture &amp; Graphics Pipeline</p>
+<h1>GPU 架构与图形管线</h1>
+<p class="lede">GPU 架构与图形管线研究图形硬件如何把顶点、图元与像素高效地变成图像：从固定功能到统一着色器，从 tile-based 到延迟/聚簇着色，再到硬件光线追踪，核心问题始终是并行度、带宽、功耗与管线各阶段之间的权衡。理解硬件与 API 的对应关系，才能对渲染管线做正确的性能分析与优化。</p>
+<p class="meta-line">134 篇论文 · 28 条推荐 · 7 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>134</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>7</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">计算机体系结构</span><span class="chip">并行编程（CUDA/Compute Shader）</span><span class="chip">光栅化基础</span></div>
+<div class="callout quote">先补体系结构与并行编程，再用 Pineda 与 Molnar 建立光栅化与并行渲染分类的概念；进阶沿固定管线→可编程管线→统一着色器→tile-based/延迟着色主线精读，并对照 GPU 性能计数器做小实验；精通阶段关注功耗、带宽压缩与硬件光追，读架构论文时始终追问「瓶颈是算力、带宽还是同步」。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Some%20Notes%20on%20Graphics%20Hardware%20%28Book%29.pdf" target="_blank" rel="noopener">Some Notes on Graphics Hardware</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2012</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">专门讲图形硬件组织与流水线的系统性笔记，适合建立从图元装配、光栅化到帧缓冲的硬件视角；先通读，后续遇到细节再回查。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2013%20-%20Computer%20Graphics-%20Principles%20and%20Practice%2C%20Third%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Computer Graphics- Principles and Practice, Third Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2013</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">图形学经典教材，覆盖变换、光栅化、可见性与管线语义；作为术语与算法底座，重点读光栅化与裁剪/可见性章节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Practical%20Rendering%20%26%20Computation%20with%20Direct3D%2011%20%28Book%29.pdf" target="_blank" rel="noopener">Practical Rendering &amp; Computation with Direct3D 11</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">以 D3D11 为载体的实践书，把管线阶段、资源与计算着色器落到 API 上；边读边写小例子，才能把抽象管线映射到真实调用。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2007%20-%20SIGGRAPH%20Introduction%20to%20Direct3D%2010%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Introduction to Direct3D 10 course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">统一着色器时代管线模型的入门课程，讲清 API 抽象与硬件阶段的对应关系，适合作为管线心智模型的第一课。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1988%20-%20A%20Parallel%20Algorithm%20for%20Polygon%20Rasterization%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Parallel Algorithm for Polygon Rasterization</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1988</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">并行多边形光栅化算法，half-space/edge function 的源头；读懂它就看懂了现代 GPU 光栅器的基本算术与 tile 遍历动机。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1994%20-%20A%20Sorting%20Classification%20of%20Parallel%20Rendering%20%28IEEE%29.pdf" target="_blank" rel="noopener">A Sorting Classification of Parallel Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1994</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">按排序时机把并行渲染分为 sort-first/middle/last，是理解多 GPU、tile-based 与延迟渲染架构的通用框架，值得先建立。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20A%20Survey%20of%20General-Purpose%20Computation%20on%20Graphics%20Hardware%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Survey of General-Purpose Computation on Graphics Hardware</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">GPU 通用计算综述，从图形管线讲到 CUDA 之前的流计算模型；建立「GPU 是并行处理器」的认识，衔接后来的计算着色器。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1996%20-%20Talisman-%20Commodity%20Realtime%203D%20Graphics%20for%20the%20PC%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Talisman- Commodity Realtime 3D Graphics for the PC</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">商品化 tile-based 延迟渲染架构的经典设计，用图像合成与分块降低带宽；理解它为何在当时失败却预示了现代移动 GPU。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2000%20-%20ATI%20Radeon%20HyperZ%20Technology%20%28Graphics%20Hardware%29.pdf" target="_blank" rel="noopener">ATI Radeon HyperZ Technology</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2000</span><span>·</span><span>Graphics Hardware</span></p>
+    <p class="entry-note">ATI HyperZ 的深度/颜色压缩与快速清屏等带宽优化，是 GPU 带宽瓶颈主题的经典案例；重点看早期 Z 压缩与层级剔除。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20A%20User-Programmable%20Vertex%20Engine%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A User-Programmable Vertex Engine</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">可编程顶点引擎的设计论文，标志固定管线向可编程管线转折；关注指令集、寄存器与批处理约束如何塑造后来的着色器模型。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20Cg%20A%20System%20for%20Programming%20Graphics%20Hardware%20in%20a%20C-like%20Language%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Cg A System for Programming Graphics Hardware in a C-like Language</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Cg 着色语言及其编译到 GPU 的设计，理解高级着色语言如何映射到硬件指令，以及统一着色器时代的编程模型。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20The%20Direct3D%2010%20System%20%28ACM%29.pdf" target="_blank" rel="noopener">The Direct3D 10 System</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">D3D10 重新设计 API 与管线（统一着色器、状态对象、资源视图），是理解现代图形 API 抽象与硬件解耦的关键文献。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20NVIDIA%20Tesla%20-%20A%20Unified%20Graphics%20and%20Computing%20Architecture%20%28IEEE%29.pdf" target="_blank" rel="noopener">NVIDIA Tesla - A Unified Graphics and Computing Architecture</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">统一着色器架构的代表作，讲清 SM 组织、warp 调度与图形/计算共享；读它建立现代 GPU 执行模型的基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Larrabee%20A%20Many-Core%20x86%20Architecture%20for%20Visual%20Computing%20%28ACM%29.pdf" target="_blank" rel="noopener">Larrabee A Many-Core x86 Architecture for Visual Computing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">多核 x86 的软件光栅化架构，与专用 GPU 形成对照；理解「通用核 + 软件管线」路线的取舍与最终失败教训。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Clustered%20Deferred%20and%20Forward%20Shading%20%28HPG%29.pdf" target="_blank" rel="noopener">Clustered Deferred and Forward Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">聚簇着色把光源分配到视锥空间网格，兼顾延迟与前向的优点；现代引擎多光源管线的必读，注意 GPU 端聚簇构建成本。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20The%20Visibility%20Buffer-A%20Cache-Friendly%20Approach%20to%20Deferred%20Shading%20%28JCGT%29.pdf" target="_blank" rel="noopener">The Visibility Buffer-A Cache-Friendly Approach to Deferred Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">可见性缓冲用几何 ID 替代 G-Buffer，降低带宽并支持复杂材质；理解带宽受限条件下管线重组的思路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Performance%20Tuning%20for%20Tile-Based%20Architectures%20%28OpenGL%20Insights%29.pdf" target="_blank" rel="noopener">Performance Tuning for Tile-Based Architectures</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2012</span><span>·</span><span>OpenGL Insights</span></p>
+    <p class="entry-note">面向 tile-based GPU 的实测调优经验，覆盖 on-chip 缓冲、resolve 与带宽陷阱；移动端性能分析必读，实操性很强。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2004%20-%20Graphics%20Pipeline%20Performance%20%28GPU%20Gems%29.pdf" target="_blank" rel="noopener">Graphics Pipeline Performance</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2004</span><span>·</span><span>GPU Gems</span></p>
+    <p class="entry-note">GPU Gems 中的管线性能分析章节，讲清瓶颈定位、批处理与状态切换开销；作为性能分析入门读物非常合适。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20SGRT%20-%20A%20Mobile%20GPU%20Architecture%20for%20Real-Time%20Ray%20Tracing%20%28HPG%29.pdf" target="_blank" rel="noopener">SGRT - A Mobile GPU Architecture for Real-Time Ray Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">移动端实时光追 GPU 架构提案，讨论固定功能光追单元与能耗；对照今日 RTX 看硬件光追设计的早期探索与约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20The%20ARM%20Mali%20T880%20Mobile%20GPU%20%28IEEE%29.pdf" target="_blank" rel="noopener">The ARM Mali T880 Mobile GPU</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">ARM Mali T880（Midgard 架构）的移动 GPU 剖析，理解 tile-based GPU 的着色器核组织、分块与带宽约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20The%20Rendering%20Pipeline-Challenges%20%26%20Next%20Steps%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Rendering Pipeline-Challenges &amp; Next Steps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 关于管线现状与下一步的讨论，梳理可编程管线、延迟着色与光追融合的问题清单，适合作为方向判断材料。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Real-Time%20Rendering%20Techniques%20with%20Hardware%20Tessellation%20%28CGF%29.pdf" target="_blank" rel="noopener">Real-Time Rendering Techniques with Hardware Tessellation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">硬件细分管线的系统性技术报告，覆盖 hull/domain shader、位移与自适应细分；几何管线进阶必读，注意细分因子与背面剔除的硬件语义。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Real-Time%20Rendering%20on%20a%20Power%20Budget%20%28ACM%29.pdf" target="_blank" rel="noopener">Real-Time Rendering on a Power Budget</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">把功耗作为一等约束的实时渲染研究，讲清移动/VR 场景下性能与能耗的联合优化方法；读它的能耗模型与度量方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Variable%20Precision%20Pixel%20Shading%20for%20Improved%20Power%20Efficiency%20%28Game%20Engine%20Gems%29.pdf" target="_blank" rel="noopener">Variable Precision Pixel Shading for Improved Power Efficiency</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2016</span><span>·</span><span>Game Engine Gems</span></p>
+    <p class="entry-note">可变精度像素着色以省电，代表 GPU 精度与能耗权衡的研究方向；关注误差控制、视觉可接受性与硬件支持需求。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20Optimizing%20the%20Graphics%20Pipeline%20with%20Compute%20%28GPU%20Zen%29.pdf" target="_blank" rel="noopener">Optimizing the Graphics Pipeline with Compute</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2017</span><span>·</span><span>GPU Zen</span></p>
+    <p class="entry-note">用计算着色器重构图形管线的实践：视锥/遮挡剔除、批处理与 GPU 驱动渲染；工程价值很高，适合对照自己的引擎验证。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Data%20Parallel%20Multi-GPU%20Path%20Tracing%20using%20Ray%20Queue%20Cycling%20%28HPG%29.pdf" target="_blank" rel="noopener">Data Parallel Multi-GPU Path Tracing using Ray Queue Cycling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">多 GPU 光线队列循环调度，解决负载不均与队列同步；理解多 GPU 渲染的调度开销、复用率与带宽瓶颈。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Real-Time%20Ray%20Tracing%20of%20Micro-Poly%20Geometry%20with%20Hierarchical%20Level%20o%20%28HPG%29.pdf" target="_blank" rel="noopener">Real-Time Ray Tracing of Micro-Poly Geometry with Hierarchical Level o</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">微多边形几何的层次 LOD 与实时射线追踪，代表 GPU 几何处理与光追结合的前沿；关注 LOD 构建与遍历开销的平衡。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Real-time%20Rendering%20of%20Glossy%20Reflections%20using%20Ray%20Tracing%20and%20Two-le%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Real-time Rendering of Glossy Reflections using Ray Tracing and Two-le</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">光栅化加两层光线追踪实现光泽反射，是混合渲染管线的代表工作；读它在延迟、质量与带宽之间的取舍。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/09-gpu-pipeline.html">
+  <span class="card-num">Category</span>
+  <h3>GPU 与图形管线</h3>
+  <p class="card-en">01-real-time-rendering/09-gpu-pipeline</p>
+  <p class="card-desc">GPU 与图形硬件架构、光栅化、图形 API 与着色器、管线与批处理、性能分析。</p>
+  <p class="card-meta"><span><b>134</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=gpu-architecture">在论文库中检索本领域全部 134 篇论文</a></p>
+<div class="entry-nav"><a href="color-perception.html"><span class="dir">上一领域</span>← 颜色科学与视觉感知</a><a href="game-production.html" style="text-align:right"><span class="dir">下一领域</span>游戏引擎与工业实践 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

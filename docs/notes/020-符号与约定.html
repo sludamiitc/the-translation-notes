@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>符号与约定</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 符号与约定</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 020 · 索引</p><h1>符号与约定 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-0">序与导航</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1-sets-and-maps">1. 集合与映射 / Sets and maps</a></li><li><a href="#2-number-systems">2. 数系 / Number systems</a></li><li><a href="#3-measure-theoretic">3. 测度论专用 / Measure-theoretic</a></li><li><a href="#4-numbering">4. 编号规则 / Numbering</a></li><li><a href="#5-typesetting">5. 排版约定 / Typesetting</a></li><li><a href="#6-dependency-order">6. 依赖顺序 / Dependency order</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">唯一出处 / Single source of truth</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every note uses the notation below. Where a source book differs, this table wins and the divergence is flagged in that note.</p></div><div class="bi-zh" lang="zh-CN"><p>全库记号以本表为准。原书与本表冲突处，在该篇标注。</p></div></div>
+</div>
+<h2 id="1-sets-and-maps">1. 集合与映射 / Sets and maps</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>全集</td>
+<td>underlying set</td>
+</tr>
+<tr>
+<td>$\mathcal{S},\mathcal{A},\mathcal{M}$</td>
+<td>σ-代数；$\mathcal{M}$ 特指 Lebesgue 可测集族</td>
+<td>σ-algebra; $\mathcal{M}$ = Lebesgue measurable sets</td>
+</tr>
+<tr>
+<td>$\mathcal{B}$</td>
+<td>Borel σ-代数</td>
+<td>Borel σ-algebra</td>
+</tr>
+<tr>
+<td>$A\subseteq B$</td>
+<td>包含</td>
+<td>subset (not necessarily proper)</td>
+</tr>
+<tr>
+<td>$A^{\mathrm{c}}$</td>
+<td>补集</td>
+<td>complement $X\setminus A$</td>
+</tr>
+<tr>
+<td>$\varnothing$</td>
+<td>空集</td>
+<td>empty set</td>
+</tr>
+<tr>
+<td>$\bigcup_{n=1}^{\infty}E_n$</td>
+<td>可数并</td>
+<td>countable union</td>
+</tr>
+<tr>
+<td>$\mathbf{1}_A$</td>
+<td>指示函数</td>
+<td>indicator function</td>
+</tr>
+<tr>
+<td>$f^{-1}(B)$</td>
+<td>原像</td>
+<td>preimage</td>
+</tr>
+<tr>
+<td>$f|_{A}$</td>
+<td>限制</td>
+<td>restriction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-number-systems">2. 数系 / Number systems</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{R}$</td>
+<td>实数</td>
+<td>reals</td>
+</tr>
+<tr>
+<td>$\overline{\mathbb{R}}$</td>
+<td>扩展实数 $\mathbb{R}\cup\{\pm\infty\}$</td>
+<td>extended reals</td>
+</tr>
+<tr>
+<td>$[0,\infty]$</td>
+<td>非负扩展实数，积分取值域</td>
+<td>values of the integral</td>
+</tr>
+<tr>
+<td>$\mathbb{N}$</td>
+<td>正整数</td>
+<td>positive integers</td>
+</tr>
+<tr>
+<td>$\lambda$</td>
+<td>$\mathbb{R}$ 上的 Lebesgue 测度</td>
+<td>Lebesgue measure</td>
+</tr>
+<tr>
+<td>$m^{*}$ / $|A|$</td>
+<td>外测度</td>
+<td>outer measure</td>
+</tr>
+<tr>
+<td>$\mu,\nu$</td>
+<td>一般测度</td>
+<td>measures</td>
+</tr>
+<tr>
+<td>$\mu\perp\nu$</td>
+<td>相互奇异</td>
+<td>mutually singular</td>
+</tr>
+<tr>
+<td>$\nu\ll\mu$</td>
+<td>绝对连续</td>
+<td>absolutely continuous</td>
+</tr>
+<tr>
+<td>$\dfrac{d\nu}{d\mu}$</td>
+<td>Radon–Nikodym 导数</td>
+<td>Radon–Nikodym derivative</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-measure-theoretic">3. 测度论专用 / Measure-theoretic</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$(X,\mathcal{S})$</td>
+<td>可测空间</td>
+<td>measurable space</td>
+</tr>
+<tr>
+<td>$(X,\mathcal{S},\mu)$</td>
+<td>测度空间</td>
+<td>measure space</td>
+</tr>
+<tr>
+<td>$\mu$-a.e.</td>
+<td>几乎处处</td>
+<td>almost everywhere</td>
+</tr>
+<tr>
+<td>$\sigma$-finite</td>
+<td>σ-有限</td>
+<td>countable union of finite-measure sets</td>
+</tr>
+<tr>
+<td>$L^{+}$</td>
+<td>非负可测函数全体</td>
+<td>nonnegative measurable functions</td>
+</tr>
+<tr>
+<td>$\int_E f\,d\mu$</td>
+<td>积分</td>
+<td>integral over $E$</td>
+</tr>
+<tr>
+<td>$\|f\|_p$</td>
+<td>$\left(\int|f|^p d\mu\right)^{1/p}$</td>
+<td>$L^p$ norm</td>
+</tr>
+<tr>
+<td>$L^{p}(\mu)$</td>
+<td>$p$ 次可积函数（模 a.e. 相等）</td>
+<td>$L^p$ space</td>
+</tr>
+<tr>
+<td>$L^{2}(\mu)$</td>
+<td>Hilbert 空间，$\langle f,g\rangle=\int f\bar g\,d\mu$</td>
+<td>Hilbert space</td>
+</tr>
+<tr>
+<td>$E_x,\ E^{y}$</td>
+<td>截口</td>
+<td>sections</td>
+</tr>
+<tr>
+<td>$\mu\times\nu$</td>
+<td>乘积测度</td>
+<td>product measure</td>
+</tr>
+<tr>
+<td>$\|\mu\|$</td>
+<td>全变差测度</td>
+<td>total variation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-numbering">4. 编号规则 / Numbering</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem numbers follow Axler exactly (Definition 2.23, Theorem 2.24, Exercise 2A.3). Section labels are <code>2A</code>, <code>3B</code>, etc. Cross-references use wikilinks with heading anchors: <code>&lt;span class="wl-missing" title="不在本 vault：101 外测度#2A-1 …"&gt;Definition 2.14&lt;/span&gt;</code>. Display equations keep the original tag via <code>\tag{2.24}</code>.</p></div><div class="bi-zh" lang="zh-CN"><p>定理编号完全沿用 Axler（定义 2.23、定理 2.24、习题 2A.3）。小节标为 <code>2A</code>、<code>3B</code>。交叉引用用带锚点的 wikilink：<code>&lt;span class="wl-missing" title="不在本 vault：101 外测度#2A-1 …"&gt;定义 2.14&lt;/span&gt;</code>。有编号的独立公式用 <code>\tag{2.24}</code> 保留原号。</p></div></div>
+<h2 id="5-typesetting">5. 排版约定 / Typesetting</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Inline math <code>$...$</code>, display math <code>$$...$$</code>, aligned environments for multi-line derivations. No Unicode superscripts. Proofs end with <code>$\blacksquare$</code>. Bold for emphasis, italics reserved for variables.</p></div><div class="bi-zh" lang="zh-CN"><p>行内 <code>$...$</code>，独立 <code>$$...$$</code>，多行推导用 <code>aligned</code>。禁止 Unicode 上下标。证明以 <code>$\blacksquare$</code> 结束。强调用粗体，斜体只给变量。</p></div></div>
+<h2 id="6-dependency-order">6. 依赖顺序 / Dependency order</h2>
+<pre><code class="language-mermaid">graph LR
+  A[101 外测度] --&gt; B[102 σ-代数与可测函数]
+  B --&gt; C[103 测度]
+  C --&gt; D[104 Lebesgue 测度]
+  D --&gt; E[105 收敛模式]
+  E --&gt; F[201 非负函数积分]
+  F --&gt; G[202 单调收敛定理与实值积分]
+  G --&gt; H[203 控制收敛定理]
+  H --&gt; I[204 Riemann 积分与 Lebesgue 积分]
+  H --&gt; J[301 极大函数与 Vitali 覆盖]
+  J --&gt; K[302 Lebesgue 微分定理]
+  H --&gt; M[401 乘积 σ-代数与单调类定理]
+  M --&gt; N[402 乘积测度]
+  N --&gt; O[403 Tonelli 与 Fubini]
+  O --&gt; P[404 R^n 上的 Lebesgue 积分]
+  O --&gt; Q[501 全变差]
+  Q --&gt; R[502 Hahn 与 Jordan 分解]
+  R --&gt; S[503 Radon–Nikodym 定理]
+</code></pre>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="000-首页.html">000 首页</a></li>
+<li><a href="010-阅读路线.html">010 阅读路线</a></li>
+<li><a href="804-术语表.html">804 术语表</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="010-阅读路线.html">← 010 阅读路线</a></span><span><a href="101-外测度.html">101 外测度 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="000-首页.html">000</a><a class="chip" href="010-阅读路线.html">010</a><a class="chip" href="101-外测度.html">101</a><a class="chip" href="102-σ-代数与可测函数.html">102</a><a class="chip" href="103-测度.html">103</a><a class="chip" href="104-Lebesgue-测度.html">104</a><a class="chip" href="105-收敛模式.html">105</a><a class="chip" href="201-非负函数积分.html">201</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抗锯齿与图像空间效果 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>抗锯齿与图像空间效果</span></div>
+<p class="kicker">渲染与光传输 · Anti-Aliasing &amp; Post-Processing</p>
+<h1>抗锯齿与图像空间效果</h1>
+<p class="lede">抗锯齿与图像空间效果处理采样不足带来的走样：从超采样与 A-Buffer，到 MSAA、形态学后处理、TAA 与神经超分，并覆盖运动模糊、景深、bloom、屏幕空间效果与后处理管线的组织。它决定画面是否稳定、是否有“电影感”，也是实时渲染里感知收益最高的部分之一。</p>
+<p class="meta-line">60 篇论文 · 28 条推荐 · 1 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>60</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>1</b><span>2020 年后论文</span></div><div class="fig"><b>2</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">信号处理与重构理论</span><span class="chip">光栅化与深度缓冲</span><span class="chip">相机与投影模型</span></div>
+<div class="callout quote">先补信号处理与重构滤波（1983 滤波教程 + 2011 综述课程），再按“几何 AA → 后处理 AA → 时间 AA → 重建类效果”的顺序读。每篇都问三个问题：在哪个域采样、用什么滤波核、误差如何被隐藏。建议亲手实现 FXAA 与 TAA 各一版，并用快速运动的相机验证收敛与拖影。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">8 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1983%20-%20Digital%20Filtering%20Tutorial%20for%20Computer%20Graphics%20%28Paper%29.pdf" target="_blank" rel="noopener">Digital Filtering Tutorial for Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>1983</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">图形学数字滤波入门：采样、重构与走样的频域解释；这是 AA 的理论原点，先读它再看任何 AA 论文都不费劲。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1984%20-%20The%20A-Buffer%2C%20an%20Antialiased%20Hidden%20Surface%20Method%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The A-Buffer, an Antialiased Hidden Surface Method</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1984</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">A-Buffer 抗锯齿可见性：每像素存多个片元做解析合成；理解超采样之外的精确边缘/透明处理，是后处理 AA 的思想源头。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1984%20-%20Compositing%20Digital%20Images%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Compositing Digital Images</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1984</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Porter-Duff 合成代数（over/in/out）；后处理管线、透明与边缘混合的公共语言，务必先把 alpha 合成彻底搞清。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1991%20-%20Efficient%20Supersampling%20Antialiasing%20for%20High-Performance%20Architectures%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Efficient Supersampling Antialiasing for High-Performance Architectures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1991</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">高性能架构上的超采样方案与采样模式权衡；理解 MSAA、旋转网格采样为何这样设计，以及样本数与开销的关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20Jagged%20Edges%20-%20When%20Is%20Filtering%20Needed%20%28ACM%29.pdf" target="_blank" rel="noopener">Jagged Edges - When Is Filtering Needed</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">讨论“什么时候才需要滤波”，区分几何走样与着色走样；避免无脑上 AA 的工程判断依据。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Fast%20Image%20Convolutions%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Fast Image Convolutions</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">快速图像卷积（可分离/多尺度）用于 bloom 与高斯模糊；后处理管线最基础的一块积木，配代码读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2008%20-%20The%20Art%20and%20Science%20of%20Digital%20Compositing%2C%20Second%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">The Art and Science of Digital Compositing, Second Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2008</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">数字合成的系统教材：合成、色彩空间与后期流程；把“后处理管线”当影视合成问题来理解会清晰很多。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Filtering%20Approaches%20for%20Real-Time%20Anti-Aliasing%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Filtering Approaches for Real-Time Anti-Aliasing course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2011</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">实时 AA 的权威课程（FXAA/MLAA/SMAA 等作者合讲）；建立后处理 AA 的分类与质量-成本坐标，后续论文按图索骥。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20Interactive%20Depth%20of%20Field%20Using%20Simulated%20Diffusion%20on%20a%20GPU%20%28Pixar%29.pdf" target="_blank" rel="noopener">Interactive Depth of Field Using Simulated Diffusion on a GPU</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>Pixar</span></p>
+    <p class="entry-note">Pixar 用扩散方程在 GPU 上做景深；实时 DOF 的开端之一，理解模糊核与深度分层的关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Accelerating%20Real-Time%20Shading%20with%20Reverse%20Reprojection%20Caching%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Accelerating Real-Time Shading with Reverse Reprojection Caching</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">反向重投影复用上一帧着色，是 TAA/时间重用的关键前身；重点看重投影误差与失效像素的判定。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Morphological%20Antialiasing%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Morphological Antialiasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">MLAA 原始论文：检测边缘图案并做解析混合；后处理 AA 的奠基工作，注意其模式识别与误判场景。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20FXAA%20%28NVIDIA%29.pdf" target="_blank" rel="noopener">FXAA</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>NVIDIA</span></p>
+    <p class="entry-note">FXAA 的原始资料：亮度边缘检测 + 轻量混合；工业界普及度最高的 AA，读它的启发式参数与性能取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20SMAA%20Enhanced%20Subpixel%20Morphological%20Antialiasing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SMAA Enhanced Subpixel Morphological Antialiasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SMAA 用预计算图案纹理做更精确的形态学 AA；对比 MLAA 看质量与带宽如何提升，注意其颜色空间预处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Anti-Aliasing%20Methods%20in%20CryENGINE%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Anti-Aliasing Methods in CryENGINE</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">CryENGINE 3 的 AA 方案对比（MSAA/SSAA/TAA/后处理）；了解主机时代的工程权衡与画面稳定性问题。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Image-Space%20Bidirectional%20Scene%20Reprojection%20%28ACM%29.pdf" target="_blank" rel="noopener">Image-Space Bidirectional Scene Reprojection</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">双向场景重投影，改善单帧延迟与遮挡处的重投影错误；TAA 类算法的重要改进，必读其错误度量。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Motion%20Blur%20Rendering-%20State%20of%20the%20Art%20%28CGF%29.pdf" target="_blank" rel="noopener">Motion Blur Rendering- State of the Art</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2011</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">运动模糊综述：从光栅化采样到重建/后处理的方法分类；建立问题空间后再挑专题论文深入。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20A%20Reconstruction%20Filter%20for%20Plausible%20Motion%20Blur%20%28Paper%29.pdf" target="_blank" rel="noopener">A Reconstruction Filter for Plausible Motion Blur</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">面向可信运动模糊的重建滤波，处理重建核与能量保持；后处理运动模糊的代表作，注意与真实快门的差别。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20A%20Survey%20of%20Non-linear%20Pre-filtering%20Methods%20for%20Efficient%20and%20Accurate%20Surface%20Shading%20%28IEEE%29.pdf" target="_blank" rel="noopener">A Survey of Non-linear Pre-filtering Methods for Efficient and Accurate Surface Shading</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2012</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">表面着色抗锯齿的非线性预滤波综述；把“着色走样”而非仅边缘走样单独立题，是 shading AA 的路线图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Hybrid%20Reconstruction%20Anti%20Aliasing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Hybrid Reconstruction Anti Aliasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">混合重建抗锯齿（HRAA）：MSAA 与后处理重建结合；理解为什么纯后处理无法恢复几何与着色信息。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Next%20Generation%20Post%20Processing%20in%20Call%20of%20Duty%20Advanced%20Warfare%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Next Generation Post Processing in Call of Duty Advanced Warfare</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">《高级战争》后处理管线：bloom、镜头光晕、色调映射与 AA 的组织方式；工业级 postfx 的样板。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">8 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Layered%20Reconstruction%20for%20Defocus%20and%20Motion%20Blur%20%28CGF%29.pdf" target="_blank" rel="noopener">Layered Reconstruction for Defocus and Motion Blur</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">景深与运动模糊的分层重建，把两种分布效应统一到同一滤波框架；理解重建滤波器设计与能量保持。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Aggregate%20G-Buffer%20Anti-Aliasing%20%28IEEE%29.pdf" target="_blank" rel="noopener">Aggregate G-Buffer Anti-Aliasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">AGG 把多采样几何信息聚合进 G-Buffer 再做解析 AA；deferred 管线 AA 专题，注意内存与着色次数的权衡。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Filtering%20Distributions%20of%20Normals%20for%20Shading%20Antialiasing%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Filtering Distributions of Normals for Shading Antialiasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">滤波法线分布以抗着色走样（NDF/LEAN 思路的延伸）；shading AA 的关键理论工具，可与 2012 综述对照。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Optimized%20Pixel-Projected%20Reflections%20for%20Planar%20Reflectors%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Optimized Pixel-Projected Reflections for Planar Reflectors</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">平面反射的像素投影优化，是屏幕空间效果的代表；理解屏幕空间反射的采样、去噪与近似失效边界。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20Temporally%20Stable%20Real-Time%20Joint%20Neural%20Denoising%20and%20Supersampling%20%28HPG%29.pdf" target="_blank" rel="noopener">Temporally Stable Real-Time Joint Neural Denoising and Supersampling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">神经联合去噪与超分并保持时间稳定；TAA 与神经重建结合的代表，注意时间稳定性的训练约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Anti-Aliased%20Neural%20Implicit%20Surfaces%20with%20Encoding%20Level%20of%20Detail%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Anti-Aliased Neural Implicit Surfaces with Encoding Level of Detail</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">神经隐式表面的抗锯齿（编码 LOD）；把 AA 问题带进神经表示的前沿方向，适合关注新表示的人。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Area%20ReSTIR%20Resampling%20for%20Real-Time%20Defocus%20and%20Antialiasing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Area ReSTIR Resampling for Real-Time Defocus and Antialiasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 ReSTIR 重采样推广到散焦与抗锯齿，用区域采样做实时重建；AA/DOF 与采样理论结合的最新工作。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20PatchEX%20High-Quality%20Real-Time%20Temporal%20Supersampling%20through%20Patch-ba%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">PatchEX High-Quality Real-Time Temporal Supersampling through Patch-ba</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">基于 patch 的实时时间超分；当前 TAA/超分前沿，读它与 DLSS 类工业方案的异同与可复现性。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/08-antialiasing.html">
+  <span class="card-num">Category</span>
+  <h3>抗锯齿</h3>
+  <p class="card-en">01-real-time-rendering/08-antialiasing</p>
+  <p class="card-desc">MSAA / SSAA、TAA、形态学抗锯齿、边缘抗锯齿与重建滤波。</p>
+  <p class="card-meta"><span><b>28</b> 篇论文</span></p>
+</a><a class="card" href="../library/01-real-time-rendering/14-image-space-effects.html">
+  <span class="card-num">Category</span>
+  <h3>图像空间效果与后处理</h3>
+  <p class="card-en">01-real-time-rendering/14-image-space-effects</p>
+  <p class="card-desc">屏幕空间效果、运动模糊、景深/散焦、bloom/glare、后处理与图像空间重投影。</p>
+  <p class="card-meta"><span><b>32</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=antialiasing-postfx">在论文库中检索本领域全部 60 篇论文</a></p>
+<div class="entry-nav"><a href="texturing.html"><span class="dir">上一领域</span>← 纹理与几何细节</a><a href="ray-tracing-acceleration.html" style="text-align:right"><span class="dir">下一领域</span>光线追踪与加速结构 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

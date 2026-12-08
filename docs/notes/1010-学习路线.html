@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习路线</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 学习路线</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1010 · 索引</p><h1>学习路线 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#overview">总论 / 符号与约定</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-10">索引</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#4-34">一、4 周基础模块（每天 3–4 小时）</a></li><li><a href="#6">二、6 个月进阶模块</a></li><li><a href="#3">三、3 天查漏路线</a></li><li><a href="#_1">四、每天怎么读</a></li><li><a href="#_2">五、前置缺口对照</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">三条路线</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Three routes through the same material: a 4-week base module for reading most graphics papers, a 6-month advanced module for doing research, and a 3-day lookup route for when a specific tool is missing.</p></div><div class="bi-zh" lang="zh-CN"><p>同一套材料的三条走法：4 周基础模块（目标：读懂大多数图形学论文）、6 个月进阶模块（目标：参与前沿研究）、3 天查漏路线（目标：缺什么补什么）。</p></div></div>
+</div>
+<h2 id="4-34">一、4 周基础模块（每天 3–4 小时）</h2>
+<table>
+<thead>
+<tr>
+<th>周</th>
+<th>主题</th>
+<th>读</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>分析 + 线代地基</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>、<a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>、<a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>、<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+<td>能手推 Cauchy–Schwarz、谱定理陈述</td>
+</tr>
+<tr>
+<td>2</td>
+<td>概率 + 蒙特卡洛</td>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a>、<a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a>、<a href="1303-方差缩减.html">1303 方差缩减</a>、<a href="1304-重要性采样.html">1304 重要性采样</a></td>
+<td>写出估计量、方差、无偏性证明</td>
+</tr>
+<tr>
+<td>3</td>
+<td>信号 + 几何</td>
+<td><a href="1501-傅里叶级数.html">1501 傅里叶级数</a>、<a href="1502-傅里叶变换.html">1502 傅里叶变换</a>、<a href="1503-采样定理与重建.html">1503 采样定理与重建</a>、<a href="1601-曲线与曲面.html">1601 曲线与曲面</a>、<a href="1602-曲率.html">1602 曲率</a></td>
+<td>能解释 aliasing、mipmap、曲率</td>
+</tr>
+<tr>
+<td>4</td>
+<td>测度 + 渲染</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a>、<a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>、<a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a>、<a href="1801-辐射度量学.html">1801 辐射度量学</a>、<a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+<td>把渲染方程写成测度积分</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 4 周结束时应该能做到</strong>：拿到一篇 PBR/采样论文，指出它用的积分是在哪个测度上、采样 pdf 是什么、无偏性靠哪条定理。</p>
+<h2 id="6">二、6 个月进阶模块</h2>
+<table>
+<thead>
+<tr>
+<th>月</th>
+<th>主线</th>
+<th>材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>实分析严格化</td>
+<td><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a>、<a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a>，配 Rudin Ch.7/9 原文</td>
+</tr>
+<tr>
+<td>2</td>
+<td>测度论完整版</td>
+<td><code>vaults/measure-theory</code> 全 22 篇（中文全证明）+ <a href="1401-测度与可测函数.html">1401 测度与可测函数</a> 对照</td>
+</tr>
+<tr>
+<td>3</td>
+<td>数值线代与优化</td>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a>、<a href="1205-矩阵微积分.html">1205 矩阵微积分</a>、<a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a>、<a href="1702-无约束优化.html">1702 无约束优化</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>几何与拓扑</td>
+<td><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>、<a href="1604-微分形式与积分.html">1604 微分形式与积分</a>、<a href="1605-离散微分几何.html">1605 离散微分几何</a>、<a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>渲染数学</td>
+<td><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a>、<a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a>、<a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a> + Veach 论文选读</td>
+</tr>
+<tr>
+<td>6</td>
+<td>专题研究</td>
+<td>选一个方向（采样/材质/几何处理），把对应章节的定理重推一遍并写笔记</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">三、3 天查漏路线</h2>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>缺什么</th>
+<th>读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>看不懂&rdquo;依测度收敛&rdquo;&ldquo;a.e.&rdquo;</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a> → <a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>推不动重要性采样的方差</td>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a> → <a href="1304-重要性采样.html">1304 重要性采样</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>搞不清 $\cos\theta$、$r^2$、pdf 换算</td>
+<td><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a> → <a href="1801-辐射度量学.html">1801 辐射度量学</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">四、每天怎么读</h2>
+<ol>
+<li><strong>对照读一段</strong>：先 EN，自己口译，再看 ZH 校对（10 分钟）。</li>
+<li><strong>抄一遍定理</strong>：条件、结论、反例各一行（5 分钟）。</li>
+<li><strong>做 2 道自测</strong>（10 分钟）。</li>
+<li><strong>写一条图形学联系</strong>：这条定理在你熟悉的渲染器里出现在哪（5 分钟）。</li>
+</ol>
+<h2 id="_2">五、前置缺口对照</h2>
+<table>
+<thead>
+<tr>
+<th>缺口</th>
+<th>补法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ε-δ、极限、连续</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>、<a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a></td>
+</tr>
+<tr>
+<td>矩阵、特征值</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>、<a href="1202-特征值与对角化.html">1202 特征值与对角化</a></td>
+</tr>
+<tr>
+<td>积分换序</td>
+<td><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>、<a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+</tr>
+<tr>
+<td>卷积、采样</td>
+<td><a href="1502-傅里叶变换.html">1502 傅里叶变换</a>、<a href="1503-采样定理与重建.html">1503 采样定理与重建</a></td>
+</tr>
+<tr>
+<td>曲率、参数曲面</td>
+<td><a href="1601-曲线与曲面.html">1601 曲线与曲面</a>、<a href="1602-曲率.html">1602 曲率</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1000-首页.html">1000 首页</a></li>
+<li><a href="1001-使用说明.html">1001 使用说明</a></li>
+<li><a href="1903-书单与章节映射.html">1903 书单与章节映射</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1001-使用说明.html">← 1001 使用说明</a></span><span><a href="1020-符号与约定.html">1020 符号与约定 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="999-demo.html">999</a><a class="chip" href="1000-首页.html">1000</a><a class="chip" href="1001-使用说明.html">1001</a><a class="chip" href="1020-符号与约定.html">1020</a><a class="chip" href="1030-数学地图.html">1030</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟现实与增强现实 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>虚拟现实与增强现实</span></div>
+<p class="kicker">感知、交互与工程 · Virtual &amp; Augmented Reality</p>
+<h1>虚拟现实与增强现实</h1>
+<p class="lede">虚拟现实与增强现实研究如何让头显与近眼显示在有限的算力与延迟预算下，提供正确的立体与深度感知：包括立体渲染、宽视场预畸变、运动到光子延迟与异步时间扭曲、注视点渲染、近眼显示光学，以及虚实融合的一致性。它把渲染、视觉感知与人机交互放在同一组约束下权衡，是典型的跨学科方向。</p>
+<p class="meta-line">20 篇论文 · 27 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>20</b><span>本领域论文（库内）</span></div><div class="fig"><b>27</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">相机与立体视觉</span><span class="chip">实时渲染管线</span><span class="chip">人眼视觉与感知</span></div>
+<div class="callout quote">先读一本 AR 系统教材与感知课程，建立「视觉—显示—渲染」三方约束；再按立体渲染→预畸变→延迟与重投影→注视点渲染的主线读进阶论文，并动手实现双目渲染与简单重投影；精通阶段读近眼显示、立体一致性与体积化身等前沿工作，尽量在头显或移动端原型上验证结论。</div>
+<div class="callout warn"><b class="t">领域说明</b>本领域库内文献以 2017 年前为主；2020 年后的精通条目中包含来自立体渲染、体积视频 / 人体化身等周边方向的代表工作，用于覆盖当前研究前沿。</div>
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">5 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Augmented%20Reality-%20Principles%20and%20Practice%20%28Book%29.pdf" target="_blank" rel="noopener">Augmented Reality- Principles and Practice</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2016</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">AR 领域的系统教材，覆盖显示、跟踪、配准与交互；先建立 VR/AR 共通的系统框架，再进入具体的渲染与显示技术。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20SIGGRAPH%20Applications%20of%20Visual%20Perception%20to%20Virtual%20Reality%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Applications of Visual Perception to Virtual Reality course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程，讲人眼视觉特性如何约束 VR 渲染（分辨率、深度线索、舒适度）；读它建立「为感知而渲染」的判断力。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20The%20Virtual%20Frontier-%20Computer%20Graphics%20Challenges%20in%20Virtual%20Reality%20%26%20Augmented%20Reality%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Virtual Frontier- Computer Graphics Challenges in Virtual Reality &amp; Augmented Reality</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 专题，梳理 VR/AR 对图形学提出的核心挑战（延迟、视场、显示、感知）；适合作为领域全貌的第一篇综述性阅读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Oculus%20Best%20Practices%20%28Paper%29.pdf" target="_blank" rel="noopener">Oculus Best Practices</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">工程实践指南，覆盖延迟预算、渲染分辨率、舒适度与性能目标；把纸面技术与产品约束连接起来，入门后应尽快读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Comparison%20of%20Projection%20Methods%20for%20Rendering%20Virtual%20Reality%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Comparison of Projection Methods for Rendering Virtual Reality</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">比较 VR 中不同投影与参数化方法（透视、全景等）的畸变与采样问题，是理解「为什么头显需要特殊投影」的入门论文。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1996%20-%20A%20Three%20Dimensional%20Image%20Cache%20for%20Virtual%20Reality%20%28CGF%29.pdf" target="_blank" rel="noopener">A Three Dimensional Image Cache for Virtual Reality</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">VR 早期的三维图像缓存：预存多视点图像并按新视点重投影，是今天异步重投影与图像空间 VR 渲染的思想前身；读它理解延迟与视差代价。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2010%20-%203D%20Stereoscopic%20Rendering-%20An%20Overview%20of%20Implementation%20Issues%20%28Game%20Engine%20Gems%29.pdf" target="_blank" rel="noopener">3D Stereoscopic Rendering- An Overview of Implementation Issues</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2010</span><span>·</span><span>Game Engine Gems</span></p>
+    <p class="entry-note">3D 立体渲染实现问题综述：视差、会聚、鬼影与性能开销；先建立立体渲染的工程术语，再读 HMD 论文会顺畅很多。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Improved%20Pre-Warping%20for%20Wide%20Angle%2C%20Head%20Mounted%20Displays%20%28ACM%29.pdf" target="_blank" rel="noopener">Improved Pre-Warping for Wide Angle, Head Mounted Displays</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">宽视场 HMD 的预畸变校正，处理透镜畸变与色差；理解预畸变如何与光栅化、采样和分辨率分配配合。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Head%20Tracking%20for%20the%20Oculus%20Rift%20%28IEEE%29.pdf" target="_blank" rel="noopener">Head Tracking for the Oculus Rift</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">Oculus Rift 头部跟踪系统的实现与延迟分析，理解追踪精度、预测与运动到光子延迟之间的关系，是延迟优化的基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20High%20Performance%20Stereo%20Rendering%20for%20VR%20%28SDVR%29.pdf" target="_blank" rel="noopener">High Performance Stereo Rendering for VR</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SDVR</span></p>
+    <p class="entry-note">VR 双目渲染的高效方案（单遍/多视图等），讲清双目共享与视差渲染如何节省带宽和三角形处理，是性能优化主线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Photorealistic%20Rendering%20of%20Mixed%20Reality%20Scenes%20%28CGF%29.pdf" target="_blank" rel="noopener">Photorealistic Rendering of Mixed Reality Scenes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">混合现实场景的真实感渲染，涉及相机配准、光照一致性与虚实融合；AR 方向的代表性进阶读物，注意其一致性度量。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Perception%20of%20Highlight%20Disparity%20at%20a%20Distance%20in%20Consumer%20Head-Mounted%20Displays%20%28ACM%29.pdf" target="_blank" rel="noopener">Perception of Highlight Disparity at a Distance in Consumer Head-Mounted Displays</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">研究头显中高光视差的感知，说明立体渲染中的细微不一致如何影响观感；把感知实验与渲染参数选择连接起来。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20The%20Asynchronous%20Time%20Warp%20for%20Virtual%20Reality%20on%20Consumer%20Hardware%20%28ACM%29.pdf" target="_blank" rel="noopener">The Asynchronous Time Warp for Virtual Reality on Consumer Hardware</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">异步时间扭曲的工程实现，理解重投影如何在帧未就绪时兜底，以及它对延迟、画面伪影与刷新率的权衡。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Multiview%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Multiview Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">多视图渲染技术（双目/多视点共享可见性与着色），是 VR 双目性能优化的核心手段；注意其与实例化、几何着色的映射。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20Efficient%20Stereo%20and%20VR%20Rendering%20%28GPU%20Zen%29.pdf" target="_blank" rel="noopener">Efficient Stereo and VR Rendering</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2017</span><span>·</span><span>GPU Zen</span></p>
+    <p class="entry-note">GPU Zen 章节，汇总双目/VR 渲染的工程技巧与实测性能数据，适合对照自己的实现查漏补缺、建立优化 checklist。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20Understanding%2C%20Measuring%2C%20and%20Analyzing%20VR%20Graphics%20Performance%20%28GPU%20Zen%29.pdf" target="_blank" rel="noopener">Understanding, Measuring, and Analyzing VR Graphics Performance</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2017</span><span>·</span><span>GPU Zen</span></p>
+    <p class="entry-note">VR 图形性能的测量与分析方法，讲清帧时间预算、GPU/CPU 时间线与抖动；做 VR 性能优化前必读的方法论章节。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Foveated%203D%20Graphics%20%28ACM%29.pdf" target="_blank" rel="noopener">Foveated 3D Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">注视点渲染的开创性工作：利用外周视觉分辨率下降降低着色率；理解它如何量化节省与感知阈值，是后续所有 foveation 工作的基线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Near-Eye%20Light%20Field%20Displays%20%28ACM%29.pdf" target="_blank" rel="noopener">Near-Eye Light Field Displays</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">近眼光场显示，用光场提供聚焦线索以缓解辐辏-调节冲突；计算显示方向的奠基论文，读其光学与渲染的耦合。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Adaptive%20Image-Space%20Sampling%20for%20Gaze-Contingent%20Real-Time%20Rendering%20%28CGF%29.pdf" target="_blank" rel="noopener">Adaptive Image-Space Sampling for Gaze-Contingent Real-Time Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">基于注视的自适应图像空间采样，把感知模型变成采样预算分配；重点读其误差度量与实时性设计，可直接迁移到 VR 管线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Towards%20Foveated%20Rendering%20for%20Gaze-Tracked%20Virtual%20Reality%20%28ACM%29.pdf" target="_blank" rel="noopener">Towards Foveated Rendering for Gaze-Tracked Virtual Reality</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">面向消费级眼动追踪的注视点渲染方案，讨论追踪延迟、眼动预测与画面稳定性；是感知与系统结合的优秀范例。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Focus%20Cues%20and%20Computational%20Near-Eye%20Displays%20with%20Focus%20Cues%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Focus Cues and Computational Near-Eye Displays with Focus Cues</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">计算近眼显示与聚焦线索，系统讨论多焦面/变焦显示如何恢复深度调节；VR 显示前沿必读，理解光学方案与算力需求的绑定。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Real-Time%20Ray-Casting%20for%20Virtual%20Reality%20%28HPG%29.pdf" target="_blank" rel="noopener">Real-Time Ray-Casting for Virtual Reality</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">VR 中的实时光线投射方案，探索光追在低延迟双目场景下的可行性；读它把 VR 与光线追踪两个方向连接起来。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Hierarchical%20Visibility%20for%20Virtual%20Reality%20%28ACM%29.pdf" target="_blank" rel="noopener">Hierarchical Visibility for Virtual Reality</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">面向 VR 的层次可见性剔除，利用双目与多视点相干性减少阴影/可见性计算；理解 VR 特有的复用机会与正确性边界。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Practical%20Temporal%20and%20Stereoscopic%20Filtering%20for%20Real-Time%20Monte%20Carl%20%28EGSR%29.pdf" target="_blank" rel="noopener">Practical Temporal and Stereoscopic Filtering for Real-Time Monte Carl</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">实时蒙特卡洛渲染的时序与立体滤波，解决左右眼去噪不一致导致的眩晕；VR 降噪的关键工程论文，注意双目一致性约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Stereo-consistent%20Screen%20Space%20Reflection%20%28EGSR%29.pdf" target="_blank" rel="noopener">Stereo-consistent Screen Space Reflection</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">立体一致的屏幕空间反射，避免左右眼反射不匹配；代表「立体一致性」成为 VR 渲染一等约束的趋势，值得作为研究范式参考。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2023%20-%20Neural%20Point-based%20Volumetric%20Avatar%20Surface-guided%20Neural%20Points%20for%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Neural Point-based Volumetric Avatar Surface-guided Neural Points for</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">神经点云体积化身，面向 VR 远程呈现的实时人体表示；理解体积视频/化身渲染的管线、压缩与实时性挑战。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2024%20-%20Robust%20Dual%20Gaussian%20Splatting%20for%20Immersive%20Human-centric%20Volumetric%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">面向沉浸式人体体积视频的双高斯泼溅，兼顾鲁棒性与实时性；代表 VR 内容表示与生成的最新方向，关注其渲染与压缩取舍。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/16-vr-ar.html">
+  <span class="card-num">Category</span>
+  <h3>虚拟现实与增强现实</h3>
+  <p class="card-en">01-real-time-rendering/16-vr-ar</p>
+  <p class="card-desc">VR/AR/MR、头显与近眼显示、延迟、立体渲染、注视点渲染与预测重投影。</p>
+  <p class="card-meta"><span><b>20</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=vr-ar">在论文库中检索本领域全部 20 篇论文</a></p>
+<div class="entry-nav"><a href="solids-simulation.html"><span class="dir">上一领域</span>← 固体、布料、毛发与碰撞</a><a href="npr.html" style="text-align:right"><span class="dir">下一领域</span>非真实感渲染与风格化 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

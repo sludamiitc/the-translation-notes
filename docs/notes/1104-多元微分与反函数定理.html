@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多元微分与反函数定理</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 多元微分与反函数定理</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1104 · 分析</p><h1>多元微分与反函数定理 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#analysis">数学分析 / 实分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Rudin, Principles of Mathematical Analysis (3rd ed.), Ch.9</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-11">分析</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#91-vector-spaces-and-linear-transformations">9.1 向量空间与线性变换 / Vector spaces and linear transformations</a></li><li><a href="#92-math751-the-space-of-linear-maps">9.2 线性变换空间 $L(\mathbb{R}^n,\mathbb{R}^m)$ / The space of linear maps</a></li><li><a href="#93-matrices">9.3 矩阵 / Matrices</a></li><li><a href="#94-differentiation">9.4 微分 / Differentiation</a></li><li><a href="#95-curves-gradient-and-the-mean-value-theorem">9.5 曲线、梯度与中值定理 / Curves, gradient, and the mean value theorem</a></li><li><a href="#96-the-contraction-principle">9.6 压缩映射原理 / The contraction principle</a></li><li><a href="#97-the-inverse-function-theorem">9.7 反函数定理 / The inverse function theorem</a></li><li><a href="#98-the-implicit-function-theorem">9.8 隐函数定理 / The implicit function theorem</a></li><li><a href="#99-the-rank-theorem">9.9 秩定理 / The rank theorem</a></li><li><a href="#910-jacobian-determinants-and-jacobians">9.10 行列式与 Jacobian / Determinants and Jacobians</a></li><li><a href="#911-derivatives-of-higher-order">9.11 高阶导数 / Derivatives of higher order</a></li><li><a href="#exercises">习题 / Exercises</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chapter 9 rebuilds the derivative so that it survives in $n$ dimensions: $f'(x)$ is no longer a number but the <em>linear map</em> that best approximates $f$ near $x$ (9.11). With that definition the chain rule becomes composition (9.15), the mean value theorem becomes a norm inequality (9.19), and the two structural theorems of the chapter — inverse function (9.24) and implicit function (9.28) — both reduce to the contraction principle (9.23). The rank theorem (9.32) then says every $C^1$ map locally <em>is</em> its derivative up to a change of coordinates, and determinants (9.33–9.38) decide when the hypotheses hold.</p></div><div class="bi-zh" lang="zh-CN"><p>第 9 章重建导数，使它在 $n$ 维中依然成立：$f'(x)$ 不再是一个数，而是&rdquo;在 $x$ 附近最佳逼近 $f$ 的<strong>线性映射</strong>&ldquo;（9.11）。在这一定义下，链式法则变成复合（9.15），中值定理变成范数不等式（9.19），而本章两条结构定理——反函数（9.24）与隐函数（9.28）——都归结为压缩映射原理（9.23）。秩定理（9.32）进一步说：每个 $C^1$ 映射在局部&rdquo;就是&rdquo;它的导数（差一个坐标变换），而行列式（9.33–9.38）负责判定这些定理的假设是否成立。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<ul>
+<li><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a>：一致收敛（7.7）、$C(X)$ 的完备性（7.15）、一致极限保持连续（7.12）。9.8 与 9.24 的&rdquo;扰动不破坏可逆性&rdquo;论证需要 $L(\mathbb{R}^n)$ 上的完备性与连续性。</li>
+<li><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>：基、维数、线性映射的复合与可逆性。9.1–9.5 是这一套的复习，但 9.5（有限维中&rdquo;单射 $\Leftrightarrow$ 满射&rdquo;）在整章被反复引用，务必先看懂。</li>
+<li>记号（见 <a href="1020-符号与约定.html">1020 符号与约定</a>）：$D f(x)$ 表示 Fréchet 导数（线性映射），本篇按 Rudin 写作 $f'(x)$；$\partial_i f$ 与 $D_if$ 同义；$J_f$ 是 Jacobian 矩阵 $\det f'(x)$；$\|A\|$ 是算子范数 $\sup_{|x|\le1}|Ax|$。</li>
+<li>线性代数直觉：把矩阵看成&rdquo;列向量的有序组&rdquo;，把线性映射看成&rdquo;矩阵 + 两组基&rdquo;。9.9 与 9.37 讲清&rdquo;同一个 $A$ 在不同基下矩阵不同，但行列式不变&rdquo;。</li>
+</ul>
+<h2 id="91-vector-spaces-and-linear-transformations">9.1 向量空间与线性变换 / Vector spaces and linear transformations</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We begin this chapter with a discussion of sets of vectors in euclidean $n$-space $\mathbb{R}^n$. The algebraic facts presented here extend without change to finite-dimensional vector spaces over any field of scalars. However, for our purposes it is quite sufficient to stay within the familiar framework provided by the euclidean spaces.</p></div><div class="bi-zh" lang="zh-CN"><p>本章从欧氏 $n$ 空间 $\mathbb{R}^n$ 中向量集合的讨论开始。这里给出的代数事实可原封不动地推广到任意标量域上的有限维向量空间。不过对我们来说，留在欧氏空间所提供的熟悉框架内已完全够用。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 9.1（向量空间、张成、独立、维数、基 / Vector space, span, independence, dimension, basis）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) A nonempty set $X\subset\mathbb{R}^n$ is a vector space if $x+y\in X$ and $cx\in X$ for all $x\in X$, $y\in X$, and for all scalars $c$. (b) If $x_1,\dots,x_k\in\mathbb{R}^n$ and $c_1,\dots,c_k$ are scalars, the vector $c_1x_1+\cdots+c_kx_k$ is called a linear combination of $x_1,\dots,x_k$. If $S\subset\mathbb{R}^n$ and if $E$ is the set of all linear combinations of elements of $S$, we say that $S$ spans $E$ or that $E$ is the span of $S$. Observe that every span is a vector space. (c) A set consisting of vectors $x_1,\dots,x_k$ (we shall use the notation $\{x_1,\dots,x_k\}$ for such a set) is said to be independent if the relation $c_1x_1+\cdots+c_kx_k=0$ implies that $c_1=\cdots=c_k=0$. Otherwise $\{x_1,\dots,x_k\}$ is said to be dependent. Observe that no independent set contains the null vector. (d) If a vector space $X$ contains an independent set of $r$ vectors but contains no independent set of $r+1$ vectors, we say that $X$ has dimension $r$ and write $\dim X=r$. The set consisting of $0$ alone is a vector space; its dimension is $0$. (e) An independent subset of a vector space $X$ which spans $X$ is called a basis of $X$. Observe that if $B=\{x_1,\dots,x_n\}$ is a basis of $X$, then every $x\in X$ has a unique representation of the form $x=\sum c_jx_j$. Such a representation exists since $B$ spans $X$, and it is unique since $B$ is independent. The numbers $c_1,\dots,c_n$ are called the coordinates of $x$ with respect to the basis $B$. The most familiar example of a basis is the set $\{e_1,\dots,e_n\}$, where $e_j$ is the vector in $\mathbb{R}^n$ whose $j$th coordinate is $1$ and whose other coordinates are all $0$. If $x\in\mathbb{R}^n$, $x=(x_1,\dots,x_n)$, then $x=\sum x_je_j$. We shall call $\{e_1,\dots,e_n\}$ the standard basis of $\mathbb{R}^n$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 非空集合 $X\subset\mathbb{R}^n$ 称为<strong>向量空间</strong>，若对一切 $x,y\in X$ 与一切标量 $c$ 有 $x+y\in X$、$cx\in X$。 (b) 若 $x_1,\dots,x_k\in\mathbb{R}^n$、$c_1,\dots,c_k$ 为标量，则向量 $c_1x_1+\cdots+c_kx_k$ 称为 $x_1,\dots,x_k$ 的<strong>线性组合</strong>。若 $S\subset\mathbb{R}^n$、$E$ 为 $S$ 中元素的一切线性组合构成的集合，则说 $S$ <strong>张成</strong> $E$，或 $E$ 是 $S$ 的张成。注意任何张成都是向量空间。 (c) 由向量 $x_1,\dots,x_k$ 组成的集合（记作 $\{x_1,\dots,x_k\}$）称为<strong>独立</strong>的，若关系式 $c_1x_1+\cdots+c_kx_k=0$ 蕴涵 $c_1=\cdots=c_k=0$；否则称其为<strong>相关</strong>的。注意任何独立集都不含零向量。 (d) 若向量空间 $X$ 含 $r$ 个向量的独立集，但不含 $r+1$ 个向量的独立集，则称 $X$ 的<strong>维数</strong>为 $r$，记 $\dim X=r$。仅由 $0$ 组成的集合是向量空间，其维数为 $0$。 (e) 向量空间 $X$ 的、张成 $X$ 的独立子集称为 $X$ 的<strong>基</strong>。注意若 $B=\{x_1,\dots,x_n\}$ 是 $X$ 的基，则每个 $x\in X$ 都有唯一表示 $x=\sum c_jx_j$：存在性由 $B$ 张成 $X$ 保证，唯一性由 $B$ 独立保证。数 $c_1,\dots,c_n$ 称为 $x$ 关于基 $B$ 的<strong>坐标</strong>。最熟悉的基是 $\{e_1,\dots,e_n\}$，其中 $e_j$ 是 $\mathbb{R}^n$ 中第 $j$ 个坐标为 $1$、其余坐标为 $0$ 的向量。若 $x=(x_1,\dots,x_n)\in\mathbb{R}^n$，则 $x=\sum x_je_j$。我们称 $\{e_1,\dots,e_n\}$ 为 $\mathbb{R}^n$ 的<strong>标准基</strong>。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.2（维数不超过张成集的元素个数 / Dimension bound）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $r$ be a positive integer. If a vector space $X$ is spanned by a set of $r$ vectors, then $\dim X\le r$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $r$ 是正整数。若向量空间 $X$ 由 $r$ 个向量张成，则 $\dim X\le r$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If this is false, there is a vector space $X$ which contains an independent set $Q=\{y_1,\dots,y_{r+1}\}$ and which is spanned by a set $S_0$ consisting of $r$ vectors. Suppose $0\le i&lt;r$, and suppose a set $S_i$ has been constructed which spans $X$ and which consists of all $y_j$ with $1\le j\le i$ plus a certain collection of $r-i$ members of $S_0$, say $x_1,\dots,x_{r-i}$. (In other words, $S_i$ is obtained from $S_0$ by replacing $i$ of its elements by members of $Q$, without altering the span.) Since $S_i$ spans $X$, $y_{i+1}$ is in the span of $S_i$; hence there are scalars $a_1,\dots,a_{i+1},b_1,\dots,b_{r-i}$ with $a_{i+1}=1$ such that
+$$\sum_{j=1}^{i+1}a_jy_j+\sum_{k=1}^{r-i}b_kx_k=0.$$
+If all $b_k$&rsquo;s were $0$, then independence of $Q$ would force all $a_j$&rsquo;s to be $0$, a contradiction. It follows that some $x_k\in S_i$ is a linear combination of the other members of $T_i=S_i\cup\{y_{i+1}\}$. Remove this $x_k$ from $T_i$ and call the remaining set $S_{i+1}$. Then $S_{i+1}$ spans the same set as $T_i$, namely $X$, so that $S_{i+1}$ has the properties postulated for $S_i$ with $i+1$ in place of $i$. Starting with $S_0$, we thus construct sets $S_1,\dots,S_r$. The last of these consists of $y_1,\dots,y_r$ and our construction shows that it spans $X$. But $Q$ is independent; hence $y_{r+1}$ is not in the span of $S_r$. This contradiction establishes the theorem. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>若结论不成立，则存在向量空间 $X$，它含独立集 $Q=\{y_1,\dots,y_{r+1}\}$，同时又被含 $r$ 个向量的集合 $S_0$ 张成。设 $0\le i&lt;r$，且已构造出张成 $X$ 的集合 $S_i$，它由一切 $y_j$（$1\le j\le i$）加上 $S_0$ 中某 $r-i$ 个成员 $x_1,\dots,x_{r-i}$ 组成。（也就是说，$S_i$ 是把 $S_0$ 的 $i$ 个元素替换为 $Q$ 的成员而张成不变。）因 $S_i$ 张成 $X$，$y_{i+1}$ 属于 $S_i$ 的张成，故存在标量 $a_1,\dots,a_{i+1},b_1,\dots,b_{r-i}$（其中 $a_{i+1}=1$）使
+$$\sum_{j=1}^{i+1}a_jy_j+\sum_{k=1}^{r-i}b_kx_k=0.$$
+若所有 $b_k$ 都为 $0$，则由 $Q$ 的独立性推出所有 $a_j$ 都为 $0$，矛盾。故某个 $x_k\in S_i$ 是 $T_i=S_i\cup\{y_{i+1}\}$ 其余成员的线性组合。把这个 $x_k$ 从 $T_i$ 中删去，余集记作 $S_{i+1}$。则 $S_{i+1}$ 与 $T_i$ 张成同一个集合，即 $X$，于是 $S_{i+1}$ 具有把 $i$ 换成 $i+1$ 后对 $S_i$ 所要求的性质。 从 $S_0$ 出发，如此构造出 $S_1,\dots,S_r$。最后一个由 $y_1,\dots,y_r$ 组成，且构造表明它张成 $X$。但 $Q$ 独立，故 $y_{r+1}$ 不在 $S_r$ 的张成中，矛盾。定理得证。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Corollary. $\dim\mathbb{R}^n=n$. Proof. Since $\{e_1,\dots,e_n\}$ spans $\mathbb{R}^n$, the theorem shows that $\dim\mathbb{R}^n\le n$. Since $\{e_1,\dots,e_n\}$ is independent, $\dim\mathbb{R}^n\ge n$.</p></div><div class="bi-zh" lang="zh-CN"><p>推论。$\dim\mathbb{R}^n=n$。 证明：因 $\{e_1,\dots,e_n\}$ 张成 $\mathbb{R}^n$，定理论给出 $\dim\mathbb{R}^n\le n$；又 $\{e_1,\dots,e_n\}$ 独立，故 $\dim\mathbb{R}^n\ge n$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.3（基的三条基本性质 / Three basis facts）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $X$ is a vector space and $\dim X=n$. (a) A set $E$ of $n$ vectors in $X$ spans $X$ if and only if $E$ is independent. (b) $X$ has a basis, and every basis consists of $n$ vectors. (c) If $1\le r\le n$ and $\{y_1,\dots,y_r\}$ is an independent set in $X$, then $X$ has a basis containing $\{y_1,\dots,y_r\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是向量空间，$\dim X=n$。 (a) $X$ 中含 $n$ 个向量的集合 $E$ 张成 $X$，当且仅当 $E$ 独立。 (b) $X$ 有基，且每个基都由 $n$ 个向量组成。 (c) 若 $1\le r\le n$ 且 $\{y_1,\dots,y_r\}$ 是 $X$ 中的独立集，则 $X$ 有包含 $\{y_1,\dots,y_r\}$ 的基。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E=\{x_1,\dots,x_n\}$. Since $\dim X=n$, the set $\{x_1,\dots,x_n,y\}$ is dependent for every $y\in X$. If $E$ is independent, it follows that $y$ is in the span of $E$; hence $E$ spans $X$. Conversely, if $E$ spans $X$, one of its members can be removed without changing the span of $E$ — wait, if $E$ were dependent, one of its members would be a combination of the others, and could be removed without changing the span; but then $n-1$ vectors would span $X$, contradicting Theorem 9.2. Hence $E$ is independent. This proves (a). Since $\dim X=n$, $X$ contains an independent set of $n$ vectors, and (a) shows that every such set is a basis of $X$; (b) now follows from Definition 9.1(d) and Theorem 9.2. To prove (c), let $\{x_1,\dots,x_n\}$ be a basis of $X$. The set $S=\{y_1,\dots,y_r,x_1,\dots,x_n\}$ spans $X$ and is dependent since it contains more than $n$ vectors. The argument used in the proof of Theorem 9.2 shows that one of the $x_i$&rsquo;s is a linear combination of the other members of $S$. If we remove this $x_i$ from $S$, the remaining set still spans $X$. This process can be repeated $r$ times and leads to a basis of $X$ which contains $\{y_1,\dots,y_r\}$, by (a). $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E=\{x_1,\dots,x_n\}$。因 $\dim X=n$，对每个 $y\in X$，集合 $\{x_1,\dots,x_n,y\}$ 都相关。若 $E$ 独立，由此推出 $y$ 属于 $E$ 的张成，故 $E$ 张成 $X$。反之，若 $E$ 张成 $X$ 而 $E$ 相关，则其中某个成员是其余成员的组合，删去它后张成不变，于是 $n-1$ 个向量就张成 $X$，与定理 9.2 矛盾。故 $E$ 独立。这证明了 (a)。 因 $\dim X=n$，$X$ 含 $n$ 个向量的独立集，(a) 表明任何这样的集合都是 $X$ 的基；(b) 于是由定义 9.1(d) 与定理 9.2 得到。 为证 (c)，取 $X$ 的基 $\{x_1,\dots,x_n\}$。集合 $S=\{y_1,\dots,y_r,x_1,\dots,x_n\}$ 张成 $X$，且因元素多于 $n$ 个而相关。定理 9.2 证明中的论证表明某个 $x_i$ 是 $S$ 其余成员的线性组合；把它从 $S$ 中删去，余集仍张成 $X$。重复 $r$ 次，由 (a) 得到含 $\{y_1,\dots,y_r\}$ 的基。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 9.4（线性变换、线性算子、可逆 / Linear transformation and invertible operator）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A mapping $A$ of a vector space $X$ into a vector space $Y$ is said to be a linear transformation if $A(x_1+x_2)=Ax_1+Ax_2$ and $A(cx)=cAx$ for all $x,x_1,x_2\in X$ and all scalars $c$. Note that one often writes $Ax$ instead of $A(x)$ if $A$ is linear. Observe that $A0=0$ if $A$ is linear. Observe also that a linear transformation $A$ of $X$ into $Y$ is completely determined by its action on any basis: if $\{x_1,\dots,x_n\}$ is a basis of $X$, then every $x\in X$ has a unique representation $x=\sum_{i=1}^{n}c_ix_i$, and the linearity of $A$ allows us to compute $Ax$ from the vectors $Ax_1,\dots,Ax_n$ and the coordinates $c_1,\dots,c_n$ by the formula $Ax=\sum_{i=1}^{n}c_iAx_i$. Linear transformations of $X$ into $X$ are often called linear operators on $X$. If $A$ is a linear operator on $X$ which (i) is one-to-one and (ii) maps $X$ onto $X$, we say that $A$ is invertible. In this case we can define an operator $A^{-1}$ on $X$ by requiring that $A^{-1}(Ax)=x$ for all $x\in X$. It is trivial to verify that we then also have $A(A^{-1}x)=x$ for all $x\in X$, and that $A^{-1}$ is linear.</p></div><div class="bi-zh" lang="zh-CN"><p>向量空间 $X$ 到向量空间 $Y$ 的映射 $A$ 称为<strong>线性变换</strong>，若对一切 $x,x_1,x_2\in X$ 与一切标量 $c$ 有 $A(x_1+x_2)=Ax_1+Ax_2$、$A(cx)=cAx$。注意 $A$ 线性时人们常写 $Ax$ 而不写 $A(x)$。显然线性时 $A0=0$。还要注意：$X$ 到 $Y$ 的线性变换由它在任一基上的作用完全决定——若 $\{x_1,\dots,x_n\}$ 是 $X$ 的基，则每个 $x\in X$ 有唯一表示 $x=\sum_{i=1}^{n}c_ix_i$，由 $A$ 的线性性，可由向量 $Ax_1,\dots,Ax_n$ 与坐标 $c_1,\dots,c_n$ 按公式 $Ax=\sum_{i=1}^{n}c_iAx_i$ 算出 $Ax$。$X$ 到 $X$ 的线性变换常称为 $X$ 上的<strong>线性算子</strong>。若 $X$ 上的线性算子 $A$ 满足 (i) 单射、(ii) 把 $X$ 映满 $X$，则称 $A$ <strong>可逆</strong>。此时可定义 $X$ 上的算子 $A^{-1}$，要求 $A^{-1}(Ax)=x$ 对一切 $x\in X$ 成立。容易验证此时也有 $A(A^{-1}x)=x$ 对一切 $x\in X$ 成立，且 $A^{-1}$ 是线性的。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.5（有限维中单射 $\Leftrightarrow$ 满射 / Injectivity equals surjectivity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A linear operator $A$ on a finite-dimensional vector space $X$ is one-to-one if and only if the range of $A$ is all of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>有限维向量空间 $X$ 上的线性算子 $A$ 是单射，当且仅当 $A$ 的值域是整个 $X$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\{x_1,\dots,x_n\}$ be a basis of $X$. Then linearity of $A$ shows that its range $\mathcal{R}(A)$ is the span of the set $Q=\{Ax_1,\dots,Ax_n\}$. We therefore infer from Theorem 9.3(a) that $\mathcal{R}(A)=X$ if and only if $Q$ is independent. We have to prove that this happens if and only if $A$ is one-to-one. Suppose $A$ is one-to-one and $\sum c_iAx_i=0$. Then $A(\sum c_ix_i)=0$, hence $\sum c_ix_i=0$, hence $c_1=\cdots=c_n=0$ and we conclude that $Q$ is independent. Conversely, suppose $Q$ is independent and $A(\sum c_ix_i)=0$. Then $\sum c_iAx_i=0$, hence $c_1=\cdots=c_n=0$ and we conclude: $Ax=0$ if and only if $x=0$. If now $Ax=Ay$, then $A(x-y)=Ax-Ay=0$, so that $x-y=0$, and this says that $A$ is one-to-one. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>取 $X$ 的基 $\{x_1,\dots,x_n\}$。由 $A$ 的线性性，其值域 $\mathcal{R}(A)$ 是集合 $Q=\{Ax_1,\dots,Ax_n\}$ 的张成。于是由定理 9.3(a)，$\mathcal{R}(A)=X$ 当且仅当 $Q$ 独立。尚需证明这与&rdquo;$A$ 是单射&rdquo;等价。 设 $A$ 是单射且 $\sum c_iAx_i=0$。则 $A(\sum c_ix_i)=0$，故 $\sum c_ix_i=0$，故 $c_1=\cdots=c_n=0$，即 $Q$ 独立。 反之，设 $Q$ 独立且 $A(\sum c_ix_i)=0$。则 $\sum c_iAx_i=0$，故 $c_1=\cdots=c_n=0$，于是 $Ax=0$ 当且仅当 $x=0$。若 $Ax=Ay$，则 $A(x-y)=Ax-Ay=0$，故 $x-y=0$，即 $A$ 是单射。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>9.5 is the single most quoted result in this chapter: it converts &ldquo;the linearization is invertible&rdquo; (an algebraic statement about rank) into &ldquo;the map is locally one-to-one&rdquo; (an analytic statement about solutions). Every later proof of 9.24 and 9.28 uses it exactly once, at the point where a linear equation must be solved uniquely.</p></div><div class="bi-zh" lang="zh-CN"><p>9.5 是全章被引用次数最多的结果：它把&rdquo;线性化可逆&rdquo;（关于秩的代数陈述）转换为&rdquo;映射局部单射&rdquo;（关于解的分析陈述）。后面 9.24 与 9.28 的每个证明都恰好用一次，用在一处必须唯一求解线性方程的地方。</p></div></div>
+<h2 id="92-math751-the-space-of-linear-maps">9.2 线性变换空间 $L(\mathbb{R}^n,\mathbb{R}^m)$ / The space of linear maps</h2>
+<div class="callout definition"><p class="thm-head">Definition 9.6（$L(X,Y)$、乘积、算子范数 / $L(X,Y)$, products, operator norm）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) Let $L(X,Y)$ be the set of all linear transformations of the vector space $X$ into the vector space $Y$. Instead of $L(X,X)$, we shall simply write $L(X)$. If $A_1,A_2\in L(X,Y)$ and if $c_1$ and $c_2$ are scalars, define $c_1A_1+c_2A_2$ by $(c_1A_1+c_2A_2)x=c_1A_1x+c_2A_2x$ $(x\in X)$. It is then clear that $c_1A_1+c_2A_2\in L(X,Y)$. (b) If $X,Y,Z$ are vector spaces, and if $A\in L(X,Y)$ and $B\in L(Y,Z)$, we define their product $BA$ to be the composition of $A$ and $B$: $(BA)x=B(Ax)$ $(x\in X)$. Then $BA\in L(X,Z)$. Note that $BA$ need not be the same as $AB$, even if $X=Y=Z$. (c) For $A\in L(\mathbb{R}^n,\mathbb{R}^m)$, define the norm $\|A\|$ of $A$ to be the sup of all numbers $|Ax|$, where $x$ ranges over all vectors in $\mathbb{R}^n$ with $|x|\le1$. Observe that the inequality $|Ax|\le\|A\||x|$ holds for all $x\in\mathbb{R}^n$. Also, if $\lambda$ is such that $|Ax|\le\lambda|x|$ for all $x\in\mathbb{R}^n$, then $\|A\|\le\lambda$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 记 $L(X,Y)$ 为向量空间 $X$ 到向量空间 $Y$ 的一切线性变换构成的集合。$L(X,X)$ 简记为 $L(X)$。若 $A_1,A_2\in L(X,Y)$、$c_1,c_2$ 为标量，定义 $(c_1A_1+c_2A_2)x=c_1A_1x+c_2A_2x$（$x\in X$）。显然 $c_1A_1+c_2A_2\in L(X,Y)$。 (b) 若 $X,Y,Z$ 是向量空间，$A\in L(X,Y)$、$B\in L(Y,Z)$，则定义它们的乘积 $BA$ 为 $A$ 与 $B$ 的复合：$(BA)x=B(Ax)$（$x\in X$）。此时 $BA\in L(X,Z)$。注意即使 $X=Y=Z$，$BA$ 也未必等于 $AB$。 (c) 对 $A\in L(\mathbb{R}^n,\mathbb{R}^m)$，定义 $A$ 的<strong>范数</strong> $\|A\|$ 为一切数 $|Ax|$ 的上确界，其中 $x$ 取遍 $\mathbb{R}^n$ 中所有满足 $|x|\le1$ 的向量。注意不等式 $|Ax|\le\|A\||x|$ 对一切 $x\in\mathbb{R}^n$ 成立；并且若 $\lambda$ 使 $|Ax|\le\lambda|x|$ 对一切 $x\in\mathbb{R}^n$ 成立，则 $\|A\|\le\lambda$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.7（算子范数的三条性质 / Properties of the operator norm）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) If $A\in L(\mathbb{R}^n,\mathbb{R}^m)$, then $\|A\|&lt;\infty$ and $A$ is a uniformly continuous mapping of $\mathbb{R}^n$ into $\mathbb{R}^m$. (b) If $A,B\in L(\mathbb{R}^n,\mathbb{R}^m)$ and $c$ is a scalar, then $\|A+B\|\le\|A\|+\|B\|$ and $\|cA\|=|c|\|A\|$. With the distance between $A$ and $B$ defined as $\|A-B\|$, $L(\mathbb{R}^n,\mathbb{R}^m)$ is a metric space. (c) If $A\in L(\mathbb{R}^n,\mathbb{R}^m)$ and $B\in L(\mathbb{R}^m,\mathbb{R}^k)$, then $\|BA\|\le\|B\|\|A\|$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 若 $A\in L(\mathbb{R}^n,\mathbb{R}^m)$，则 $\|A\|&lt;\infty$，且 $A$ 是 $\mathbb{R}^n$ 到 $\mathbb{R}^m$ 的一致连续映射。 (b) 若 $A,B\in L(\mathbb{R}^n,\mathbb{R}^m)$、$c$ 为标量，则 $\|A+B\|\le\|A\|+\|B\|$、$\|cA\|=|c|\|A\|$。把 $A$ 与 $B$ 的距离定义为 $\|A-B\|$，则 $L(\mathbb{R}^n,\mathbb{R}^m)$ 是度量空间。 (c) 若 $A\in L(\mathbb{R}^n,\mathbb{R}^m)$、$B\in L(\mathbb{R}^m,\mathbb{R}^k)$，则 $\|BA\|\le\|B\|\|A\|$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) Let $\{e_1,\dots,e_n\}$ be the standard basis in $\mathbb{R}^n$ and suppose $x=\sum c_ie_i$ and $|x|\le1$, so that $|c_i|\le1$ for $i=1,\dots,n$. Then $|Ax|=\big|\sum c_iAe_i\big|\le\sum|c_i||Ae_i|\le\sum|Ae_i|$, so that $\|A\|\le\sum_{i=1}^{n}|Ae_i|&lt;\infty$. Since $|Ax-Ay|\le\|A\||x-y|$ if $x,y\in\mathbb{R}^n$, we see that $A$ is uniformly continuous. (b) The inequality in (b) follows from $|(A+B)x|=|Ax+Bx|\le|Ax|+|Bx|\le(\|A\|+\|B\|)|x|$. The second part of (b) is proved in the same manner. If $A,B,C\in L(\mathbb{R}^n,\mathbb{R}^m)$, we have the triangle inequality $\|A-C\|=\|(A-B)+(B-C)\|\le\|A-B\|+\|B-C\|$, and it is easily verified that $\|A-B\|$ has the other properties of a metric (Definition 2.15). (c) Finally, (c) follows from $|(BA)x|=|B(Ax)|\le\|B\||Ax|\le\|B\|\|A\||x|$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 取 $\mathbb{R}^n$ 的标准基 $\{e_1,\dots,e_n\}$，设 $x=\sum c_ie_i$ 且 $|x|\le1$，故 $|c_i|\le1$（$i=1,\dots,n$）。则 $|Ax|=\big|\sum c_iAe_i\big|\le\sum|c_i||Ae_i|\le\sum|Ae_i|$，故 $\|A\|\le\sum_{i=1}^{n}|Ae_i|&lt;\infty$。又当 $x,y\in\mathbb{R}^n$ 时 $|Ax-Ay|\le\|A\||x-y|$，故 $A$ 一致连续。 (b) (b) 中的不等式由 $|(A+B)x|=|Ax+Bx|\le|Ax|+|Bx|\le(\|A\|+\|B\|)|x|$ 得到。(b) 的第二部分同样证明。若 $A,B,C\in L(\mathbb{R}^n,\mathbb{R}^m)$，有三角不等式 $\|A-C\|=\|(A-B)+(B-C)\|\le\|A-B\|+\|B-C\|$；容易验证 $\|A-B\|$ 具有度量的其余性质（定义 2.15）。 (c) 最后，(c) 由 $|(BA)x|=|B(Ax)|\le\|B\||Ax|\le\|B\|\|A\||x|$ 得到。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.8（可逆算子是开集；求逆连续 / Invertible operators form an open set）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\Omega$ be the set of all invertible linear operators on $\mathbb{R}^n$. (a) If $A\in\Omega$, $B\in L(\mathbb{R}^n)$, and $\|B-A\|\|A^{-1}\|&lt;1$, then $B\in\Omega$. (b) $\Omega$ is an open subset of $L(\mathbb{R}^n)$ and the mapping $A\mapsto A^{-1}$ is continuous on $\Omega$. (This mapping is also obviously a 1-1 mapping of $\Omega$ onto $\Omega$ which is its own inverse.)</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\Omega$ 是 $\mathbb{R}^n$ 上一切可逆线性算子构成的集合。 (a) 若 $A\in\Omega$、$B\in L(\mathbb{R}^n)$ 且 $\|B-A\|\|A^{-1}\|&lt;1$，则 $B\in\Omega$。 (b) $\Omega$ 是 $L(\mathbb{R}^n)$ 的开子集，且映射 $A\mapsto A^{-1}$ 在 $\Omega$ 上连续。（该映射显然也是 $\Omega$ 到 $\Omega$ 的一一映射，且以自身为逆。）</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) Put $\|A^{-1}\|=1/\alpha$, put $\|B-A\|=\beta$. Then $\beta&lt;\alpha$. For every $x\in\mathbb{R}^n$,
+$$\alpha|x|=\alpha|A^{-1}Ax|\le\alpha\|A^{-1}\||Ax|=|Ax|\le|(A-B)x|+|Bx|\le\beta|x|+|Bx|,$$
+so that
+$$(\alpha-\beta)|x|\le|Bx|\qquad(x\in\mathbb{R}^n). \tag{9.1}$$
+Since $\alpha-\beta&gt;0$, (9.1) shows that $Bx\neq0$ if $x\neq0$. Hence $B$ is 1-1. By Theorem 9.5, $B\in\Omega$. This holds for all $B$ with $\|B-A\|&lt;\alpha$. Thus we have (a) and the fact that $\Omega$ is open. (b) Next, replace $x$ by $B^{-1}y$ in (9.1). The resulting inequality
+$$(\alpha-\beta)|B^{-1}y|\le|BB^{-1}y|=|y|\qquad(y\in\mathbb{R}^n) \tag{9.2}$$
+shows that $\|B^{-1}\|\le(\alpha-\beta)^{-1}$. The identity $B^{-1}-A^{-1}=B^{-1}(A-B)A^{-1}$, combined with Theorem 9.7(c), implies therefore that
+$$\|B^{-1}-A^{-1}\|\le\|B^{-1}\|\|A-B\|\|A^{-1}\|\le\frac{\beta}{\alpha(\alpha-\beta)}.$$
+This establishes the continuity assertion made in (b), since $\beta\to0$ as $B\to A$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 令 $\|A^{-1}\|=1/\alpha$、$\|B-A\|=\beta$。则 $\beta&lt;\alpha$。对每个 $x\in\mathbb{R}^n$，
+$$\alpha|x|=\alpha|A^{-1}Ax|\le\alpha\|A^{-1}\||Ax|=|Ax|\le|(A-B)x|+|Bx|\le\beta|x|+|Bx|,$$
+故
+$$(\alpha-\beta)|x|\le|Bx|\qquad(x\in\mathbb{R}^n). \tag{9.1}$$
+因 $\alpha-\beta&gt;0$，(9.1) 表明 $x\neq0$ 时 $Bx\neq0$，故 $B$ 是单射。由定理 9.5，$B\in\Omega$。这对一切满足 $\|B-A\|&lt;\alpha$ 的 $B$ 成立。于是得到 (a)，同时得到 $\Omega$ 是开集。 (b) 其次，在 (9.1) 中把 $x$ 换成 $B^{-1}y$。所得不等式
+$$(\alpha-\beta)|B^{-1}y|\le|BB^{-1}y|=|y|\qquad(y\in\mathbb{R}^n) \tag{9.2}$$
+表明 $\|B^{-1}\|\le(\alpha-\beta)^{-1}$。恒等式 $B^{-1}-A^{-1}=B^{-1}(A-B)A^{-1}$ 结合定理 9.7(c) 给出
+$$\|B^{-1}-A^{-1}\|\le\|B^{-1}\|\|A-B\|\|A^{-1}\|\le\frac{\beta}{\alpha(\alpha-\beta)}.$$
+因 $B\to A$ 时 $\beta\to0$，这就证明了 (b) 中的连续性断言。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Note the shape of the argument, because it is repeated verbatim in 9.24: (i) a quantitative stability bound (9.1) shows that a small perturbation of an invertible operator stays injective; (ii) substituting the inverse variable turns the same inequality into a bound on the inverse&rsquo;s norm (9.2); (iii) the algebraic identity $B^{-1}-A^{-1}=B^{-1}(A-B)A^{-1}$ converts norm stability into continuity of inversion. In numerical linear algebra (9.1) is the statement that the condition number controls how much relative perturbation is tolerable, with $\alpha=1/\|A^{-1}\|$ playing the role of the smallest singular value.</p></div><div class="bi-zh" lang="zh-CN"><p>请注意论证的形状，因为 9.24 会逐字重复它：(i) 一个定量稳定性不等式 (9.1) 表明可逆算子的微小扰动仍保持单射；(ii) 把变量换成逆变量后，同一不等式变成对逆算子范数的界 (9.2)；(iii) 代数恒等式 $B^{-1}-A^{-1}=B^{-1}(A-B)A^{-1}$ 把范数稳定性转成求逆的连续性。在数值线性代数中，(9.1) 就是&rdquo;条件数控制可容忍的相对扰动&rdquo;这一陈述，其中 $\alpha=1/\|A^{-1}\|$ 扮演最小奇异值的角色。</p></div></div>
+<h2 id="93-matrices">9.3 矩阵 / Matrices</h2>
+<div class="callout theorem"><p class="thm-head">9.9 Matrices（矩阵 / matrix representation）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\{x_1,\dots,x_n\}$ and $\{y_1,\dots,y_m\}$ are bases of vector spaces $X$ and $Y$, respectively. Then every $A\in L(X,Y)$ determines a set of numbers $a_{ij}$ such that
+$$Ax_j=\sum_{i=1}^{m}a_{ij}y_i\qquad(1\le j\le n). \tag{9.3}$$
+It is convenient to visualize these numbers in a rectangular array of $m$ rows and $n$ columns, called an $m$ by $n$ matrix:
+$$[A]=\begin{pmatrix}a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\ a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ a_{m1}&amp;a_{m2}&amp;\cdots&amp;a_{mn}\end{pmatrix}.$$
+Observe that the coordinates $a_{ij}$ of the vector $Ax_j$ (with respect to the basis $\{y_1,\dots,y_m\}$) appear in the $j$th column of $[A]$. The vectors $Ax_j$ are therefore sometimes called the column vectors of $[A]$. With this terminology, the range of $A$ is spanned by the column vectors of $[A]$. If $x=\sum c_jx_j$, the linearity of $A$ combined with (9.3) shows that
+$$Ax=\sum_{i=1}^{m}\Big(\sum_{j=1}^{n}a_{ij}c_j\Big)y_i. \tag{9.4}$$
+Thus the coordinates of $Ax$ are $\sum_j a_{ij}c_j$. Note that in (9.3) the summation ranges over the first subscript of $a_{ij}$, but that we sum over the second subscript when computing coordinates. Suppose next that an $m$ by $n$ matrix is given, with real entries $a_{ij}$. If $A$ is then defined by (9.4), it is clear that $A\in L(X,Y)$ and that $[A]$ is the given matrix. Thus there is a natural 1-1 correspondence between $L(X,Y)$ and the set of all real $m$ by $n$ matrices. We emphasize, though, that $[A]$ depends not only on $A$ but also on the choice of bases in $X$ and $Y$. The same $A$ may give rise to many different matrices if we change bases, and vice versa. We shall not pursue this observation any further, since we shall usually work with fixed bases. (Some remarks on this may be found in Remark 9.37.) If $Z$ is a third vector space with basis $\{z_1,\dots,z_p\}$, if $A$ is given by (9.3), and if $By_i=\sum_k b_{ki}z_k$, $(BA)x_j=\sum_k c_{kj}z_k$, then $A\in L(X,Y)$, $B\in L(Y,Z)$, $BA\in L(X,Z)$. Since
+$$B(Ax_j)=B\Big(\sum_i a_{ij}y_i\Big)=\sum_i a_{ij}By_i=\sum_i a_{ij}\sum_k b_{ki}z_k=\sum_k\Big(\sum_i b_{ki}a_{ij}\Big)z_k,$$
+the independence of $\{z_1,\dots,z_p\}$ implies that
+$$c_{kj}=\sum_i b_{ki}a_{ij}\qquad(1\le k\le p,\ 1\le j\le n). \tag{9.5}$$
+This shows how to compute the $p$ by $n$ matrix $[BA]$ from $[B]$ and $[A]$. If we define the product $[B][A]$ to be $[BA]$, then (9.5) describes the usual rule of matrix multiplication. Finally, suppose $\{x_1,\dots,x_n\}$ and $\{y_1,\dots,y_m\}$ are standard bases of $\mathbb{R}^n$ and $\mathbb{R}^m$ and $A$ is given by (9.4). The Schwarz inequality shows that
+$$|Ax|^2=\sum_i\Big(\sum_j a_{ij}c_j\Big)^2\le\sum_i\Big(\sum_j a_{ij}^2\cdot\sum_j c_j^2\Big)=\sum_{i,j}a_{ij}^2|x|^2.$$
+Thus
+$$\|A\|\le\Big\{\sum_{i,j}a_{ij}^2\Big\}^{1/2}. \tag{9.6}$$
+If we apply (9.6) to $B-A$ in place of $A$, where $A,B\in L(\mathbb{R}^n,\mathbb{R}^m)$, we see that if the matrix elements $a_{ij}$ are continuous functions of a parameter, then the same is true of $A$. More precisely: if $S$ is a metric space, if $a_{11},\dots,a_{mn}$ are real continuous functions on $S$, and if, for each $p\in S$, $A_p$ is the linear transformation of $\mathbb{R}^n$ into $\mathbb{R}^m$ whose matrix has entries $a_{ij}(p)$, then the mapping $p\mapsto A_p$ is a continuous mapping of $S$ into $L(\mathbb{R}^n,\mathbb{R}^m)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\{x_1,\dots,x_n\}$ 与 $\{y_1,\dots,y_m\}$ 分别是向量空间 $X$ 与 $Y$ 的基。则每个 $A\in L(X,Y)$ 确定一组数 $a_{ij}$，使
+$$Ax_j=\sum_{i=1}^{m}a_{ij}y_i\qquad(1\le j\le n). \tag{9.3}$$
+把这些数排成 $m$ 行 $n$ 列的矩形阵列是方便的，称为 $m\times n$ <strong>矩阵</strong>：
+$$[A]=\begin{pmatrix}a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\ a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ a_{m1}&amp;a_{m2}&amp;\cdots&amp;a_{mn}\end{pmatrix}.$$
+注意向量 $Ax_j$（关于基 $\{y_1,\dots,y_m\}$）的坐标 $a_{ij}$ 出现在 $[A]$ 的第 $j$ 列。因此 $Ax_j$ 有时称为 $[A]$ 的<strong>列向量</strong>。用这个术语，$A$ 的值域由 $[A]$ 的列向量张成。若 $x=\sum c_jx_j$，由 $A$ 的线性性与 (9.3) 得
+$$Ax=\sum_{i=1}^{m}\Big(\sum_{j=1}^{n}a_{ij}c_j\Big)y_i. \tag{9.4}$$
+故 $Ax$ 的坐标是 $\sum_j a_{ij}c_j$。注意 (9.3) 中求和遍历 $a_{ij}$ 的<strong>第一个</strong>下标，而计算坐标时求和遍历<strong>第二个</strong>下标。 反之，给定一个实元素 $m\times n$ 矩阵 $a_{ij}$，若用 (9.4) 定义 $A$，显然 $A\in L(X,Y)$ 且 $[A]$ 就是给定矩阵。于是 $L(X,Y)$ 与一切实 $m\times n$ 矩阵之间存在自然的 1-1 对应。但要强调：$[A]$ 不仅依赖 $A$，还依赖 $X$ 与 $Y$ 中基的选取。同一个 $A$ 在换基后可对应许多不同矩阵，反之亦然。我们不再深究这一点，因为通常使用固定基（有关的说明见注 9.37）。 若 $Z$ 是第三个向量空间、基为 $\{z_1,\dots,z_p\}$，$A$ 由 (9.3) 给出，且 $By_i=\sum_k b_{ki}z_k$、$(BA)x_j=\sum_k c_{kj}z_k$，则 $A\in L(X,Y)$、$B\in L(Y,Z)$、$BA\in L(X,Z)$。由于
+$$B(Ax_j)=B\Big(\sum_i a_{ij}y_i\Big)=\sum_i a_{ij}By_i=\sum_i a_{ij}\sum_k b_{ki}z_k=\sum_k\Big(\sum_i b_{ki}a_{ij}\Big)z_k,$$
+由 $\{z_1,\dots,z_p\}$ 的独立性得
+$$c_{kj}=\sum_i b_{ki}a_{ij}\qquad(1\le k\le p,\ 1\le j\le n). \tag{9.5}$$
+这说明如何由 $[B]$ 与 $[A]$ 算出 $p\times n$ 矩阵 $[BA]$。若定义乘积 $[B][A]=[BA]$，则 (9.5) 就是通常的矩阵乘法规则。 最后，设 $\{x_1,\dots,x_n\}$ 与 $\{y_1,\dots,y_m\}$ 是 $\mathbb{R}^n$ 与 $\mathbb{R}^m$ 的标准基，$A$ 由 (9.4) 给出。Schwarz 不等式给出
+$$|Ax|^2=\sum_i\Big(\sum_j a_{ij}c_j\Big)^2\le\sum_i\Big(\sum_j a_{ij}^2\cdot\sum_j c_j^2\Big)=\sum_{i,j}a_{ij}^2|x|^2.$$
+故
+$$\|A\|\le\Big\{\sum_{i,j}a_{ij}^2\Big\}^{1/2}. \tag{9.6}$$
+把 (9.6) 用于 $B-A$（$A,B\in L(\mathbb{R}^n,\mathbb{R}^m)$），可见若矩阵元素 $a_{ij}$ 是某参数的连续函数，则 $A$ 也是。更精确地：若 $S$ 是度量空间，$a_{11},\dots,a_{mn}$ 是 $S$ 上的实连续函数，且对每个 $p\in S$，$A_p$ 是以 $a_{ij}(p)$ 为元素的 $\mathbb{R}^n\to\mathbb{R}^m$ 线性变换，则映射 $p\mapsto A_p$ 是 $S$ 到 $L(\mathbb{R}^n,\mathbb{R}^m)$ 的连续映射。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>(9.6) is the discrete Cauchy–Schwarz (Frobenius) bound; in practice it says the operator norm is controlled by the entrywise $\ell^2$ norm, hence by any uniform bound on matrix entries. That is exactly the estimate used when a rotation matrix is stored per vertex and the derivative of the shading frame must be bounded uniformly over a mesh.</p></div><div class="bi-zh" lang="zh-CN"><p>(9.6) 即离散的 Cauchy–Schwarz（Frobenius）界；实践上它说算子范数由元素级 $\ell^2$ 范数控制，从而由元素的任何一致界控制。当每个顶点存一个旋转矩阵、而着色坐标系的导数必须在网格上一致有界时，用的正是这个估计。</p></div></div>
+<h2 id="94-differentiation">9.4 微分 / Differentiation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>9.10 Preliminaries.</strong> In order to arrive at a definition of the derivative of a function whose domain is $\mathbb{R}^n$ (or an open subset of $\mathbb{R}^n$), let us take another look at the familiar case $n=1$, and let us see how to interpret the derivative in that case in a way which will naturally extend to $n&gt;1$. If $f$ is a real function with domain $(a,b)\subset\mathbb{R}^1$ and if $x\in(a,b)$, then $f'(x)$ is usually defined to be the real number
+$$\lim_{h\to0}\frac{f(x+h)-f(x)}{h}, \tag{9.7}$$
+provided, of course, that this limit exists. Thus
+$$f(x+h)-f(x)=f'(x)h+r(h) \tag{9.8}$$
+where the &ldquo;remainder&rdquo; $r(h)$ is small, in the sense that
+$$\lim_{h\to0}\frac{r(h)}{h}=0. \tag{9.9}$$
+Note that (9.8) expresses the difference $f(x+h)-f(x)$ as the sum of a linear function that takes $h$ to $f'(x)h$, plus a small remainder. We can therefore regard the derivative of $f$ at $x$, not as a real number, but as the linear operator on $\mathbb{R}^1$ that takes $h$ to $f'(x)h$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>9.10 预备。</strong> 为了得到定义域为 $\mathbb{R}^n$（或 $\mathbb{R}^n$ 的开子集）的函数的导数定义，先回看熟悉的 $n=1$ 情形，看看如何解释那里的导数，使之能自然推广到 $n&gt;1$。若 $f$ 是定义域为 $(a,b)\subset\mathbb{R}^1$ 的实函数、$x\in(a,b)$，则 $f'(x)$ 通常定义为实数
+$$\lim_{h\to0}\frac{f(x+h)-f(x)}{h}, \tag{9.7}$$
+当然要求该极限存在。于是
+$$f(x+h)-f(x)=f'(x)h+r(h), \tag{9.8}$$
+其中&rdquo;余项&rdquo; $r(h)$ 是小的，意思是
+$$\lim_{h\to0}\frac{r(h)}{h}=0. \tag{9.9}$$
+注意 (9.8) 把差 $f(x+h)-f(x)$ 写成&rdquo;把 $h$ 映到 $f'(x)h$ 的<strong>线性函数</strong>&ldquo;加一个小的余项。因此我们可以不把 $f$ 在 $x$ 处的导数看成实数，而看成 $\mathbb{R}^1$ 上把 $h$ 映到 $f'(x)h$ 的线性算子。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>[Observe that every real number $\alpha$ gives rise to a linear operator on $\mathbb{R}^1$; the operator in question is simply multiplication by $\alpha$. Conversely, every linear function that carries $\mathbb{R}^1$ to $\mathbb{R}^1$ is multiplication by some real number. It is this natural 1-1 correspondence between $\mathbb{R}^1$ and $L(\mathbb{R}^1)$ which motivates the preceding statements.] Let us next consider a function $f$ that maps $(a,b)\subset\mathbb{R}^1$ into $\mathbb{R}^m$. In that case, $f'(x)$ was defined to be the vector $y\in\mathbb{R}^m$ (if there is one) for which
+$$\lim_{h\to0}\Big|\frac{f(x+h)-f(x)}{h}-y\Big|=0. \tag{9.10}$$
+We can again rewrite this in the form
+$$f(x+h)-f(x)=hy+r(h), \tag{9.11}$$
+where $r(h)/h\to0$ as $h\to0$. The main term on the right side of (9.11) is again a linear function of $h$. Every $y\in\mathbb{R}^m$ induces a linear transformation of $\mathbb{R}^1$ into $\mathbb{R}^m$, by associating to each $h\in\mathbb{R}^1$ the vector $hy\in\mathbb{R}^m$. This identification of $\mathbb{R}^m$ with $L(\mathbb{R}^1,\mathbb{R}^m)$ allows us to regard $f'(x)$ as a member of $L(\mathbb{R}^1,\mathbb{R}^m)$. Thus, if $f$ is a differentiable mapping of $(a,b)\subset\mathbb{R}^1$ into $\mathbb{R}^m$, and if $x\in(a,b)$, then $f'(x)$ is the linear transformation of $\mathbb{R}^1$ into $\mathbb{R}^m$ that satisfies
+$$\lim_{h\to0}\frac{f(x+h)-f(x)-f'(x)h}{h}=0, \tag{9.12}$$
+or, equivalently,
+$$\lim_{h\to0}\frac{|f(x+h)-f(x)-f'(x)h|}{|h|}=0. \tag{9.13}$$
+We are now ready for the case $n&gt;1$.</p></div><div class="bi-zh" lang="zh-CN"><p>［注意每个实数 $\alpha$ 都给出 $\mathbb{R}^1$ 上的一个线性算子，即乘 $\alpha$；反之，$\mathbb{R}^1$ 到 $\mathbb{R}^1$ 的每个线性函数都是乘某个实数。正是 $\mathbb{R}^1$ 与 $L(\mathbb{R}^1)$ 之间这种自然的 1-1 对应，启发了上面的说法。］ 其次考虑把 $(a,b)\subset\mathbb{R}^1$ 映入 $\mathbb{R}^m$ 的函数 $f$。此时 $f'(x)$ 定义为满足下式的向量 $y\in\mathbb{R}^m$（若存在）：
+$$\lim_{h\to0}\Big|\frac{f(x+h)-f(x)}{h}-y\Big|=0. \tag{9.10}$$
+这又可写成
+$$f(x+h)-f(x)=hy+r(h), \tag{9.11}$$
+其中 $h\to0$ 时 $r(h)/h\to0$。(9.11) 右端的主项仍是 $h$ 的线性函数。每个 $y\in\mathbb{R}^m$ 都通过&rdquo;把每个 $h\in\mathbb{R}^1$ 对应到向量 $hy\in\mathbb{R}^m$&rdquo;诱导出 $\mathbb{R}^1$ 到 $\mathbb{R}^m$ 的线性变换。这种把 $\mathbb{R}^m$ 与 $L(\mathbb{R}^1,\mathbb{R}^m)$ 等同起来的方式，使我们能把 $f'(x)$ 看作 $L(\mathbb{R}^1,\mathbb{R}^m)$ 的成员。 于是，若 $f$ 是 $(a,b)\subset\mathbb{R}^1$ 到 $\mathbb{R}^m$ 的可微映射、$x\in(a,b)$，则 $f'(x)$ 是满足
+$$\lim_{h\to0}\frac{f(x+h)-f(x)-f'(x)h}{h}=0 \tag{9.12}$$
+或等价地满足
+$$\lim_{h\to0}\frac{|f(x+h)-f(x)-f'(x)h|}{|h|}=0 \tag{9.13}$$
+的 $\mathbb{R}^1\to\mathbb{R}^m$ 线性变换。现在可以进入 $n&gt;1$ 的情形了。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 9.11（可微与导数 / Differentiability and the derivative）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E$ is an open set in $\mathbb{R}^n$, $f$ maps $E$ into $\mathbb{R}^m$, and $x\in E$. If there exists a linear transformation $A$ of $\mathbb{R}^n$ into $\mathbb{R}^m$ such that
+$$\lim_{h\to0}\frac{|f(x+h)-f(x)-Ah|}{|h|}=0, \tag{9.14}$$
+then we say that $f$ is differentiable at $x$ and we write
+$$f'(x)=A. \tag{9.15}$$
+If $f$ is differentiable at every $x\in E$, we say that $f$ is differentiable in $E$. It is of course understood in (9.14) that $h\in\mathbb{R}^n$. If $|h|$ is small enough, then $x+h\in E$, since $E$ is open. Thus $f(x+h)$ is defined, $f(x+h)\in\mathbb{R}^m$, and since $A\in L(\mathbb{R}^n,\mathbb{R}^m)$, $Ah\in\mathbb{R}^m$. Thus $f(x+h)-f(x)-Ah\in\mathbb{R}^m$. The norm in the numerator of (9.14) is that of $\mathbb{R}^m$. In the denominator we have the $\mathbb{R}^n$-norm of $h$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E$ 是 $\mathbb{R}^n$ 的开集，$f$ 把 $E$ 映入 $\mathbb{R}^m$，$x\in E$。若存在 $\mathbb{R}^n$ 到 $\mathbb{R}^m$ 的线性变换 $A$ 使
+$$\lim_{h\to0}\frac{|f(x+h)-f(x)-Ah|}{|h|}=0, \tag{9.14}$$
+则称 $f$ 在 $x$ 处<strong>可微</strong>，并记
+$$f'(x)=A. \tag{9.15}$$
+若 $f$ 在每点 $x\in E$ 处可微，则称 $f$ 在 $E$ 上可微。 (9.14) 中当然要求 $h\in\mathbb{R}^n$。由于 $E$ 开，$|h|$ 充分小时 $x+h\in E$，故 $f(x+h)$ 有定义、$f(x+h)\in\mathbb{R}^m$；又 $A\in L(\mathbb{R}^n,\mathbb{R}^m)$，故 $Ah\in\mathbb{R}^m$。于是 $f(x+h)-f(x)-Ah\in\mathbb{R}^m$。(9.14) 分子中的范数是 $\mathbb{R}^m$ 的范数，分母中是 $h$ 的 $\mathbb{R}^n$ 范数。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.12（导数的唯一性 / Uniqueness of the derivative）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E$ and $f$ are as in Definition 9.11, $x\in E$, and (9.14) holds with $A=A_1$ and with $A=A_2$. Then $A_1=A_2$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E$ 与 $f$ 如定义 9.11，$x\in E$，且 (9.14) 对 $A=A_1$ 与 $A=A_2$ 都成立。则 $A_1=A_2$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $B=A_1-A_2$, the inequality
+$$|Bh|\le|f(x+h)-f(x)-A_1h|+|f(x+h)-f(x)-A_2h|$$
+shows that $|Bh|/|h|\to0$ as $h\to0$. For any fixed $h\neq0$, it follows that
+$$\frac{|B(th)|}{|th|}\to0\qquad\text{as }t\to0. \tag{9.16}$$
+The linearity of $B$ shows that the left side of (9.16) is independent of $t$. Thus $Bh=0$ for every $h\in\mathbb{R}^n$. Hence $B=0$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>令 $B=A_1-A_2$。不等式
+$$|Bh|\le|f(x+h)-f(x)-A_1h|+|f(x+h)-f(x)-A_2h|$$
+表明 $h\to0$ 时 $|Bh|/|h|\to0$。于是对任何固定的 $h\neq0$，
+$$\frac{|B(th)|}{|th|}\to0\qquad(t\to0). \tag{9.16}$$
+由 $B$ 的线性性，(9.16) 左端与 $t$ 无关。故对每个 $h\in\mathbb{R}^n$ 有 $Bh=0$，即 $B=0$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>9.13 Remarks.</strong> (a) The relation (9.14) can be written in the form
+$$f(x+h)-f(x)=f'(x)h+r(h) \tag{9.17}$$
+where the remainder $r(h)$ satisfies
+$$\lim_{h\to0}\frac{|r(h)|}{|h|}=0. \tag{9.18}$$
+We may interpret (9.17), as in Theorem 9.10, by saying that for fixed $x$ and small $h$, the left side of (9.17) is approximately equal to $f'(x)h$, that is, to the value of a linear transformation applied to $h$. (b) Suppose $f$ and $E$ are as in Definition 9.11 and $f$ is differentiable in $E$. For every $x\in E$, $f'(x)$ is then a function, namely, a linear transformation of $\mathbb{R}^n$ into $\mathbb{R}^m$. But $f'$ is also a function: $f'$ maps $E$ into $L(\mathbb{R}^n,\mathbb{R}^m)$. (c) A glance at (9.17) shows that $f$ is continuous at any point at which $f$ is differentiable. (d) The derivative defined by (9.14) or (9.17) is often called the differential of $f$ at $x$, or the total derivative of $f$ at $x$, to distinguish it from the partial derivatives that will occur later.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>9.13 注。</strong> (a) 关系式 (9.14) 可写成
+$$f(x+h)-f(x)=f'(x)h+r(h), \tag{9.17}$$
+其中余项 $r(h)$ 满足
+$$\lim_{h\to0}\frac{|r(h)|}{|h|}=0. \tag{9.18}$$
+如定理 9.10 那样，(9.17) 可解释为：对固定的 $x$ 与小的 $h$，(9.17) 左端近似等于 $f'(x)h$，即一个线性变换作用于 $h$ 的值。 (b) 设 $f$ 与 $E$ 如定义 9.11 且 $f$ 在 $E$ 上可微。则对每个 $x\in E$，$f'(x)$ 是一个函数，即 $\mathbb{R}^n\to\mathbb{R}^m$ 的线性变换。但 $f'$ 本身也是函数：$f'$ 把 $E$ 映入 $L(\mathbb{R}^n,\mathbb{R}^m)$。 (c) 看一眼 (9.17) 即知：$f$ 在任何可微点处连续。 (d) 由 (9.14) 或 (9.17) 定义的导数常称为 $f$ 在 $x$ 处的<strong>微分</strong>，或 $f$ 在 $x$ 处的<strong>全导数</strong>，以区别于后面出现的偏导数。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 9.14（线性映射的导数 / Derivative of a linear map）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have defined derivatives of functions carrying $\mathbb{R}^n$ to $\mathbb{R}^m$ to be linear transformations of $\mathbb{R}^n$ into $\mathbb{R}^m$. What is the derivative of such a linear transformation? The answer is very simple: if $A\in L(\mathbb{R}^n,\mathbb{R}^m)$ and if $x\in\mathbb{R}^n$, then
+$$A'(x)=A. \tag{9.19}$$
+Note that $x$ appears on the left side of (9.19) but not on the right. Both sides of (9.19) are members of $L(\mathbb{R}^n,\mathbb{R}^m)$, whereas $Ax\in\mathbb{R}^m$. The proof of (9.19) is a triviality, since
+$$A(x+h)-Ax=Ah, \tag{9.20}$$
+by the linearity of $A$. With $f(x)=Ax$, the numerator in (9.14) is thus $0$ for every $h\in\mathbb{R}^n$. In (9.17), $r(h)=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>我们把 $\mathbb{R}^n\to\mathbb{R}^m$ 的函数的导数定义为 $\mathbb{R}^n\to\mathbb{R}^m$ 的线性变换。那么线性变换自己的导数是什么？答案非常简单：若 $A\in L(\mathbb{R}^n,\mathbb{R}^m)$、$x\in\mathbb{R}^n$，则
+$$A'(x)=A. \tag{9.19}$$
+注意 $x$ 出现在 (9.19) 左端但不出现在右端。两端都是 $L(\mathbb{R}^n,\mathbb{R}^m)$ 的成员，而 $Ax\in\mathbb{R}^m$。(9.19) 的证明是平凡的，因为由 $A$ 的线性性
+$$A(x+h)-Ax=Ah. \tag{9.20}$$
+取 $f(x)=Ax$，则 (9.14) 的分子对每个 $h\in\mathbb{R}^n$ 都是 $0$；(9.17) 中 $r(h)=0$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.15（链式法则 / The chain rule）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E$ is an open set in $\mathbb{R}^n$, $f$ maps $E$ into $\mathbb{R}^m$, $f$ is differentiable at $x_0\in E$, $g$ maps an open set containing $f(E)$ into $\mathbb{R}^k$, and $g$ is differentiable at $f(x_0)$. Then the mapping $F$ of $E$ into $\mathbb{R}^k$ defined by $F(x)=g(f(x))$ is differentiable at $x_0$, and
+$$F'(x_0)=g'(f(x_0))f'(x_0). \tag{9.21}$$
+On the right side of (9.21), we have the product of two linear transformations, as defined in Definition 9.6.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E$ 是 $\mathbb{R}^n$ 的开集，$f$ 把 $E$ 映入 $\mathbb{R}^m$ 且在 $x_0\in E$ 处可微；$g$ 把包含 $f(E)$ 的开集映入 $\mathbb{R}^k$，且在 $f(x_0)$ 处可微。则 $E$ 到 $\mathbb{R}^k$ 的映射 $F(x)=g(f(x))$ 在 $x_0$ 处可微，且
+$$F'(x_0)=g'(f(x_0))f'(x_0). \tag{9.21}$$
+(9.21) 右端是两个线性变换的乘积（定义 9.6）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Put $y_0=f(x_0)$, $A=f'(x_0)$, $B=g'(y_0)$, and define
+$$u(h)=f(x_0+h)-f(x_0)-Ah,\qquad v(k)=g(y_0+k)-g(y_0)-Bk$$
+for all $h\in\mathbb{R}^n$ and $k\in\mathbb{R}^m$ for which $f(x_0+h)$ and $g(y_0+k)$ are defined. Then
+$$|u(h)|=\varepsilon(h)|h|,\qquad |v(k)|=\eta(k)|k|, \tag{9.22}$$
+where $\varepsilon(h)\to0$ as $h\to0$ and $\eta(k)\to0$ as $k\to0$. Given $h$, put $k=f(x_0+h)-f(x_0)$. Then
+$$|k|=|Ah+u(h)|\le\big[\|A\|+\varepsilon(h)\big]|h|, \tag{9.23}$$
+and
+$$F(x_0+h)-F(x_0)-BAh=g(y_0+k)-g(y_0)-BAh=B(k-Ah)+v(k)=Bu(h)+v(k).$$
+Hence (9.22) and (9.23) imply, for $h\neq0$, that
+$$\frac{|F(x_0+h)-F(x_0)-BAh|}{|h|}\le\|B\|\varepsilon(h)+\big[\|A\|+\varepsilon(h)\big]\eta(k).$$
+Let $h\to0$. Then $\varepsilon(h)\to0$. Also $k\to0$, by (9.23), so that $\eta(k)\to0$. It follows that $F'(x_0)=BA$, which is what (9.21) asserts. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>令 $y_0=f(x_0)$、$A=f'(x_0)$、$B=g'(y_0)$，并定义
+$$u(h)=f(x_0+h)-f(x_0)-Ah,\qquad v(k)=g(y_0+k)-g(y_0)-Bk$$
+（对使 $f(x_0+h)$、$g(y_0+k)$ 有定义的一切 $h\in\mathbb{R}^n$、$k\in\mathbb{R}^m$）。则
+$$|u(h)|=\varepsilon(h)|h|,\qquad |v(k)|=\eta(k)|k|, \tag{9.22}$$
+其中 $h\to0$ 时 $\varepsilon(h)\to0$，$k\to0$ 时 $\eta(k)\to0$。给定 $h$，令 $k=f(x_0+h)-f(x_0)$。则
+$$|k|=|Ah+u(h)|\le\big[\|A\|+\varepsilon(h)\big]|h|, \tag{9.23}$$
+且
+$$F(x_0+h)-F(x_0)-BAh=g(y_0+k)-g(y_0)-BAh=B(k-Ah)+v(k)=Bu(h)+v(k).$$
+于是对 $h\neq0$，(9.22) 与 (9.23) 给出
+$$\frac{|F(x_0+h)-F(x_0)-BAh|}{|h|}\le\|B\|\varepsilon(h)+\big[\|A\|+\varepsilon(h)\big]\eta(k).$$
+令 $h\to0$，则 $\varepsilon(h)\to0$；由 (9.23) 又有 $k\to0$，故 $\eta(k)\to0$。于是 $F'(x_0)=BA$，这正是 (9.21)。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The chain rule is where the linear-map definition pays off: the classical &ldquo;product of derivatives&rdquo; is literally a composition of linear maps, so no bookkeeping of indices or dimensions is needed. Everything downstream — Jacobian chains, normal transforms, tangent-space bases — is a special case of (9.21).</p></div><div class="bi-zh" lang="zh-CN"><p>链式法则正是&rdquo;线性映射定义&rdquo;的回报所在：经典的&rdquo;导数相乘&rdquo;字面上就是线性映射的复合，因此不需要任何指标或维数的记账。下游的一切——Jacobian 链、法线变换、切空间基——都只是 (9.21) 的特例。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>9.16 Partial Derivatives.</strong> We again consider a function $f$ that maps an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^m$. Let $\{e_1,\dots,e_n\}$ and $\{u_1,\dots,u_m\}$ be the standard bases of $\mathbb{R}^n$ and $\mathbb{R}^m$. The components of $f$ are the real functions $f_1,\dots,f_m$ defined by
+$$f(x)=\sum_{i=1}^{m}f_i(x)u_i\qquad(x\in E), \tag{9.24}$$
+or, equivalently, by $f_i(x)=f(x)\cdot u_i$, $1\le i\le m$. For $x\in E$, $1\le i\le m$, $1\le j\le n$, we define
+$$(D_jf_i)(x)=\lim_{t\to0}\frac{f_i(x+te_j)-f_i(x)}{t}, \tag{9.25}$$
+provided the limit exists. Writing $f_i(x_1,\dots,x_n)$ in place of $f_i(x)$, we see that $D_jf_i$ is the derivative of $f_i$ with respect to $x_j$, keeping the other variables fixed. The notation
+$$\frac{\partial f_i}{\partial x_j} \tag{9.26}$$
+is therefore often used in place of $D_jf_i$, and $D_jf_i$ is called a partial derivative.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>9.16 偏导数。</strong> 再次考虑把开集 $E\subset\mathbb{R}^n$ 映入 $\mathbb{R}^m$ 的函数 $f$。设 $\{e_1,\dots,e_n\}$ 与 $\{u_1,\dots,u_m\}$ 是 $\mathbb{R}^n$ 与 $\mathbb{R}^m$ 的标准基。$f$ 的<strong>分量</strong>是实函数 $f_1,\dots,f_m$，定义为
+$$f(x)=\sum_{i=1}^{m}f_i(x)u_i\qquad(x\in E), \tag{9.24}$$
+等价地 $f_i(x)=f(x)\cdot u_i$（$1\le i\le m$）。对 $x\in E$、$1\le i\le m$、$1\le j\le n$，定义
+$$(D_jf_i)(x)=\lim_{t\to0}\frac{f_i(x+te_j)-f_i(x)}{t}, \tag{9.25}$$
+前提是该极限存在。把 $f_i(x)$ 写成 $f_i(x_1,\dots,x_n)$ 即可看出：$D_jf_i$ 就是 $f_i$ 关于 $x_j$ 的导数（其余变量固定）。因此常用记号
+$$\frac{\partial f_i}{\partial x_j} \tag{9.26}$$
+代替 $D_jf_i$，并称 $D_jf_i$ 为<strong>偏导数</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In many cases where the existence of a derivative is sufficient when dealing with functions of one variable, continuity or at least boundedness of the partial derivatives is needed for functions of several variables. For example, the functions $f$ and $g$ described in Exercise 4.7 are not continuous, although their partial derivatives exist at every point of $\mathbb{R}^2$. Even for continuous functions, the existence of all partial derivatives does not imply differentiability in the sense of Definition 9.11; see Exercises 9.6 and 9.14 and Theorem 9.21. However, if $f$ is known to be differentiable at a point $x$, then its partial derivatives exist at $x$ and they determine the linear transformation $f'(x)$ completely.</p></div><div class="bi-zh" lang="zh-CN"><p>在单变量函数中&rdquo;导数存在&rdquo;往往已足够，而在多变量函数中则需要偏导数连续（至少是有界）。例如习题 4.7 中的 $f$ 与 $g$ 在 $\mathbb{R}^2$ 每点处偏导数都存在，却不连续。即使是连续函数，一切偏导数存在也不蕴涵定义 9.11 意义下的可微性；见习题 9.6、9.14 与定理 9.21。不过，若已知 $f$ 在 $x$ 处可微，则偏导数在 $x$ 处存在，且它们完全确定线性变换 $f'(x)$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.17（导数由偏导数决定 / The derivative is determined by the partials）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ maps an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^m$, and $f$ is differentiable at a point $x\in E$. Then the partial derivatives $(D_jf_i)(x)$ exist and
+$$f'(x)e_j=\sum_{i=1}^{m}(D_jf_i)(x)u_i\qquad(1\le j\le n). \tag{9.27}$$
+Here, as in Theorem 9.16, $\{e_1,\dots,e_n\}$ and $\{u_1,\dots,u_m\}$ are the standard bases of $\mathbb{R}^n$ and $\mathbb{R}^m$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 把开集 $E\subset\mathbb{R}^n$ 映入 $\mathbb{R}^m$，且 $f$ 在点 $x\in E$ 处可微。则偏导数 $(D_jf_i)(x)$ 存在，且
+$$f'(x)e_j=\sum_{i=1}^{m}(D_jf_i)(x)u_i\qquad(1\le j\le n). \tag{9.27}$$
+这里 $\{e_1,\dots,e_n\}$ 与 $\{u_1,\dots,u_m\}$ 仍是 $\mathbb{R}^n$ 与 $\mathbb{R}^m$ 的标准基。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Fix $j$. Since $f$ is differentiable at $x$,
+$$f(x+te_j)-f(x)=f'(x)(te_j)+r(te_j)$$
+where $|r(te_j)|/t\to0$ as $t\to0$. The linearity of $f'(x)$ shows therefore that
+$$\lim_{t\to0}\frac{f(x+te_j)-f(x)}{t}=f'(x)e_j. \tag{9.28}$$
+If we now represent $f$ in terms of its components, as in (9.24), then (9.28) becomes
+$$\lim_{t\to0}\sum_{i=1}^{m}\frac{f_i(x+te_j)-f_i(x)}{t}u_i=f'(x)e_j. \tag{9.29}$$
+It follows that each quotient in this sum has a limit as $t\to0$ (see Theorem 4.10), so that each $(D_jf_i)(x)$ exists, and then (9.27) follows from (9.29). $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>固定 $j$。由 $f$ 在 $x$ 处可微，
+$$f(x+te_j)-f(x)=f'(x)(te_j)+r(te_j),$$
+其中 $t\to0$ 时 $|r(te_j)|/t\to0$。由 $f'(x)$ 的线性性得
+$$\lim_{t\to0}\frac{f(x+te_j)-f(x)}{t}=f'(x)e_j. \tag{9.28}$$
+若按 (9.24) 用分量表示 $f$，(9.28) 变成
+$$\lim_{t\to0}\sum_{i=1}^{m}\frac{f_i(x+te_j)-f_i(x)}{t}u_i=f'(x)e_j. \tag{9.29}$$
+于是该和式中每个商当 $t\to0$ 时都有极限（见定理 4.10），故每个 $(D_jf_i)(x)$ 存在，再由 (9.29) 得 (9.27)。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Here are some consequences of Theorem 9.17: let $[f'(x)]$ be the matrix that represents $f'(x)$ with respect to our standard bases, as in Theorem 9.9. Then $f'(x)e_j$ is the $j$th column vector of $[f'(x)]$ and (9.27) shows therefore that the number $(D_jf_i)(x)$ occupies the spot in the $i$th row and the $j$th column of $[f'(x)]$. Thus
+$$[f'(x)]=\begin{pmatrix}(D_1f_1)(x)&amp;\cdots&amp;(D_nf_1)(x)\\ \vdots&amp;&amp;\vdots\\ (D_1f_m)(x)&amp;\cdots&amp;(D_nf_m)(x)\end{pmatrix}.$$
+If $h=\sum h_je_j$ is any vector in $\mathbb{R}^n$, then (9.27) implies that
+$$f'(x)h=\sum_{i=1}^{m}\Big\{\sum_{j=1}^{n}(D_jf_i)(x)h_j\Big\}u_i. \tag{9.30}$$</p></div><div class="bi-zh" lang="zh-CN"><p>由定理 9.17 可得到：设 $[f'(x)]$ 是按定理 9.9 表示 $f'(x)$（关于标准基）的矩阵。则 $f'(x)e_j$ 是 $[f'(x)]$ 的第 $j$ 列，故 (9.27) 表明数 $(D_jf_i)(x)$ 位于 $[f'(x)]$ 的第 $i$ 行第 $j$ 列。于是
+$$[f'(x)]=\begin{pmatrix}(D_1f_1)(x)&amp;\cdots&amp;(D_nf_1)(x)\\ \vdots&amp;&amp;\vdots\\ (D_1f_m)(x)&amp;\cdots&amp;(D_nf_m)(x)\end{pmatrix}.$$
+若 $h=\sum h_je_j$ 是 $\mathbb{R}^n$ 中任一向量，则 (9.27) 给出
+$$f'(x)h=\sum_{i=1}^{m}\Big\{\sum_{j=1}^{n}(D_jf_i)(x)h_j\Big\}u_i. \tag{9.30}$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This displayed matrix is the <strong>Jacobian matrix</strong>; note that the $j$-th <em>column</em> is the image of the $j$-th basis vector, while the $i$-th <em>row</em> collects the derivatives of the $i$-th component. Transposing it (which is what one does when converting between row-vector and column-vector conventions) is the single most common source of sign and index errors in graphics code.</p></div><div class="bi-zh" lang="zh-CN"><p>上面这个矩阵就是 <strong>Jacobian 矩阵</strong>；注意第 $j$ <strong>列</strong>是第 $j$ 个基向量的像，而第 $i$ <strong>行</strong>收集第 $i$ 个分量的导数。把它转置（在行向量与列向量约定之间转换时就会这样做）是图形代码中符号与下标错误最常见的来源。</p></div></div>
+<h2 id="95-curves-gradient-and-the-mean-value-theorem">9.5 曲线、梯度与中值定理 / Curves, gradient, and the mean value theorem</h2>
+<div class="callout example"><p class="thm-head">Example 9.18（曲线上的链式法则 / Chain rule along a curve）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\gamma$ be a differentiable mapping of the segment $(a,b)\subset\mathbb{R}^1$ into an open set $E\subset\mathbb{R}^n$; in other words, $\gamma$ is a differentiable curve in $E$. Let $f$ be a real-valued differentiable function with domain $E$. Thus $f$ is a differentiable mapping of $E$ into $\mathbb{R}^1$. Define
+$$g(t)=f(\gamma(t))\qquad(a&lt;t&lt;b). \tag{9.31}$$
+The chain rule asserts then that
+$$g'(t)=f'(\gamma(t))\gamma'(t)\qquad(a&lt;t&lt;b). \tag{9.32}$$
+Since $\gamma'(t)\in L(\mathbb{R}^1,\mathbb{R}^n)$ and $f'(\gamma(t))\in L(\mathbb{R}^n,\mathbb{R}^1)$, (9.32) defines $g'(t)$ as a linear operator on $\mathbb{R}^1$. This agrees with the fact that $g$ maps $(a,b)$ into $\mathbb{R}^1$. However, $g'(t)$ can also be regarded as a real number. This number can be computed in terms of the partial derivatives of $f$ and the derivatives of the components of $\gamma$, as we shall now see. With respect to the standard basis $\{e_1,\dots,e_n\}$ of $\mathbb{R}^n$, $[\gamma'(t)]$ is the $n$ by $1$ matrix (a &ldquo;column matrix&rdquo;) which has $\gamma_i'(t)$ in the $i$th row, where $\gamma_1,\dots,\gamma_n$ are the components of $\gamma$. For every $x\in E$, $[f'(x)]$ is the $1$ by $n$ matrix (a &ldquo;row matrix&rdquo;) which has $(D_jf)(x)$ in the $j$th column. Hence $[g'(t)]$ is the $1$ by $1$ matrix whose only entry is the real number
+$$g'(t)=\sum_{i=1}^{n}(D_if)(\gamma(t))\gamma_i'(t). \tag{9.33}$$
+This is a frequently encountered special case of the chain rule. It can be rephrased in the following manner. Associate with each $x\in E$ a vector, the so-called &ldquo;gradient&rdquo; of $f$ at $x$, defined by
+$$(\nabla f)(x)=\sum_{i=1}^{n}(D_if)(x)e_i. \tag{9.34}$$
+Since
+$$\gamma'(t)=\sum_{i=1}^{n}\gamma_i'(t)e_i, \tag{9.35}$$
+(9.33) can be written in the form
+$$g'(t)=(\nabla f)(\gamma(t))\cdot\gamma'(t), \tag{9.36}$$
+the scalar product of the vectors $(\nabla f)(\gamma(t))$ and $\gamma'(t)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\gamma$ 是线段 $(a,b)\subset\mathbb{R}^1$ 到开集 $E\subset\mathbb{R}^n$ 的可微映射，即 $E$ 中的一条可微曲线。设 $f$ 是定义域为 $E$ 的实值可微函数，即 $E$ 到 $\mathbb{R}^1$ 的可微映射。定义
+$$g(t)=f(\gamma(t))\qquad(a&lt;t&lt;b). \tag{9.31}$$
+链式法则断言
+$$g'(t)=f'(\gamma(t))\gamma'(t)\qquad(a&lt;t&lt;b). \tag{9.32}$$
+因 $\gamma'(t)\in L(\mathbb{R}^1,\mathbb{R}^n)$、$f'(\gamma(t))\in L(\mathbb{R}^n,\mathbb{R}^1)$，(9.32) 把 $g'(t)$ 定义为 $\mathbb{R}^1$ 上的线性算子，这与 $g$ 把 $(a,b)$ 映入 $\mathbb{R}^1$ 相符。不过 $g'(t)$ 也可看作实数，这个数可用 $f$ 的偏导数与 $\gamma$ 各分量的导数算出。 关于 $\mathbb{R}^n$ 的标准基 $\{e_1,\dots,e_n\}$，$[\gamma'(t)]$ 是 $n\times1$ 矩阵（&rdquo;列矩阵&rdquo;），第 $i$ 行为 $\gamma_i'(t)$（$\gamma_1,\dots,\gamma_n$ 是 $\gamma$ 的分量）。对每个 $x\in E$，$[f'(x)]$ 是 $1\times n$ 矩阵（&rdquo;行矩阵&rdquo;），第 $j$ 列为 $(D_jf)(x)$。故 $[g'(t)]$ 是 $1\times1$ 矩阵，其唯一元素是实数
+$$g'(t)=\sum_{i=1}^{n}(D_if)(\gamma(t))\gamma_i'(t). \tag{9.33}$$
+这是链式法则中经常遇到的特例。它可以改述如下：对每个 $x\in E$ 配上向量，即 $f$ 在 $x$ 处的<strong>梯度</strong>
+$$(\nabla f)(x)=\sum_{i=1}^{n}(D_if)(x)e_i. \tag{9.34}$$
+因
+$$\gamma'(t)=\sum_{i=1}^{n}\gamma_i'(t)e_i, \tag{9.35}$$
+(9.33) 可写成
+$$g'(t)=(\nabla f)(\gamma(t))\cdot\gamma'(t), \tag{9.36}$$
+即向量 $(\nabla f)(\gamma(t))$ 与 $\gamma'(t)$ 的纯量积。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Let us now fix an $x\in E$, let $u\in\mathbb{R}^n$ be a unit vector (that is, $|u|=1$), and specialize $\gamma$ so that
+$$\gamma(t)=x+tu\qquad(-\infty&lt;t&lt;\infty). \tag{9.37}$$
+Then $\gamma'(t)=u$ for every $t$. Hence (9.36) shows that
+$$g'(0)=(\nabla f)(x)\cdot u. \tag{9.38}$$
+On the other hand, (9.37) shows that $g(t)-g(0)=f(x+tu)-f(x)$. Hence (9.38) gives
+$$\lim_{t\to0}\frac{f(x+tu)-f(x)}{t}=(\nabla f)(x)\cdot u. \tag{9.39}$$
+The limit in (9.39) is usually called the directional derivative of $f$ at $x$, in the direction of the unit vector $u$, and may be denoted by $(D_uf)(x)$. If $f$ and $x$ are fixed, but $u$ varies, then (9.39) shows that $(D_uf)(x)$ attains its maximum when $u$ is a positive scalar multiple of $(\nabla f)(x)$. [The case $(\nabla f)(x)=0$ should be excluded here.] If $u=\sum u_ie_i$, then (9.39) shows that $(D_uf)(x)$ can be expressed in terms of the partial derivatives of $f$ at $x$ by the formula
+$$(D_uf)(x)=\sum_{i=1}^{n}(D_if)(x)u_i. \tag{9.40}$$
+Some of these ideas will play a role in the following theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>现在固定 $x\in E$，取单位向量 $u\in\mathbb{R}^n$（即 $|u|=1$），并取
+$$\gamma(t)=x+tu\qquad(-\infty&lt;t&lt;\infty). \tag{9.37}$$
+则对每个 $t$ 有 $\gamma'(t)=u$。故 (9.36) 给出
+$$g'(0)=(\nabla f)(x)\cdot u. \tag{9.38}$$
+另一方面，(9.37) 给出 $g(t)-g(0)=f(x+tu)-f(x)$，故 (9.38) 给出
+$$\lim_{t\to0}\frac{f(x+tu)-f(x)}{t}=(\nabla f)(x)\cdot u. \tag{9.39}$$
+(9.39) 中的极限通常称为 $f$ 在 $x$ 处沿单位向量 $u$ 方向的<strong>方向导数</strong>，记作 $(D_uf)(x)$。若 $f$ 与 $x$ 固定而 $u$ 变化，则 (9.39) 表明 $(D_uf)(x)$ 在 $u$ 是 $(\nabla f)(x)$ 的正数倍时取最大值（此处应排除 $(\nabla f)(x)=0$ 的情形）。若 $u=\sum u_ie_i$，则 (9.39) 表明 $(D_uf)(x)$ 可用 $f$ 在 $x$ 处的偏导数表示为
+$$(D_uf)(x)=\sum_{i=1}^{n}(D_if)(x)u_i. \tag{9.40}$$
+其中一些想法将在下一定理中起作用。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.19（中值不等式 / The mean value inequality）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ maps a convex open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^m$, $f$ is differentiable in $E$, and there is a real number $M$ such that $\|f'(x)\|\le M$ for every $x\in E$. Then
+$$|f(b)-f(a)|\le M|b-a|$$
+for all $a\in E$, $b\in E$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 把凸开集 $E\subset\mathbb{R}^n$ 映入 $\mathbb{R}^m$，$f$ 在 $E$ 上可微，且存在实数 $M$ 使对每个 $x\in E$ 有 $\|f'(x)\|\le M$。则对一切 $a,b\in E$
+$$|f(b)-f(a)|\le M|b-a|.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Fix $a\in E$, $b\in E$. Define $\gamma(t)=(1-t)a+tb$ for all $t\in\mathbb{R}^1$ such that $\gamma(t)\in E$. Since $E$ is convex, $\gamma(t)\in E$ if $0\le t\le1$. Put $g(t)=f(\gamma(t))$. Then
+$$g'(t)=f'(\gamma(t))\gamma'(t)=f'(\gamma(t))(b-a),$$
+so that $|g'(t)|\le\|f'(\gamma(t))\||b-a|\le M|b-a|$ for all $t\in[0,1]$. By Theorem 5.19, $|g(1)-g(0)|\le M|b-a|$. But $g(0)=f(a)$ and $g(1)=f(b)$. This completes the proof. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>固定 $a,b\in E$。对一切使 $\gamma(t)\in E$ 的 $t\in\mathbb{R}^1$ 定义 $\gamma(t)=(1-t)a+tb$。因 $E$ 凸，$0\le t\le1$ 时 $\gamma(t)\in E$。令 $g(t)=f(\gamma(t))$。则
+$$g'(t)=f'(\gamma(t))\gamma'(t)=f'(\gamma(t))(b-a),$$
+故对一切 $t\in[0,1]$ 有 $|g'(t)|\le\|f'(\gamma(t))\||b-a|\le M|b-a|$。由定理 5.19，$|g(1)-g(0)|\le M|b-a|$。而 $g(0)=f(a)$、$g(1)=f(b)$，证毕。 $\blacksquare$ 推论。若此外还对一切 $x\in E$ 有 $f'(x)=0$，则 $f$ 为常数。 证明：此时定理假设以 $M=0$ 成立。</p></div></div>
+<p>Corollary. If, in addition, $f'(x)=0$ for all $x\in E$, then $f$ is constant. Proof. To prove this, note that the hypothesis of the theorem now holds with $M=0$.</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Note what 9.19 is <em>not</em>: it is not an equality $f(b)-f(a)=f'(\xi)(b-a)$ for some $\xi$ on the segment. That equality fails for vector-valued maps already in one dimension ($f(t)=(\cos t,\sin t)$ on $[0,2\pi]$). The inequality is all that survives, and all that is ever needed — 9.24 uses it to make a map a contraction, which only requires a Lipschitz bound.</p></div><div class="bi-zh" lang="zh-CN"><p>要注意 9.19 <strong>不是</strong>什么：它不是线段上某点 $\xi$ 处的等式 $f(b)-f(a)=f'(\xi)(b-a)$。这个等式对向量值映射在一维就已失效（取 $f(t)=(\cos t,\sin t)$ 于 $[0,2\pi]$）。能存活下来的只有不等式，而它也正是唯一被需要的东西——9.24 用它把映射变成压缩映射，而那只要求 Lipschitz 界。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 9.20（连续可微 / Continuously differentiable）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A differentiable mapping $f$ of an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^m$ is said to be continuously differentiable in $E$ if $f'$ is a continuous mapping of $E$ into $L(\mathbb{R}^n,\mathbb{R}^m)$. More explicitly, it is required that to every $x\in E$ and to every $\varepsilon&gt;0$ corresponds a $\delta&gt;0$ such that $\|f'(y)-f'(x)\|&lt;\varepsilon$ if $y\in E$ and $|x-y|&lt;\delta$. If this is so, we also say that $f$ is a $C^1$ mapping, or that $f\in C^1(E)$.</p></div><div class="bi-zh" lang="zh-CN"><p>开集 $E\subset\mathbb{R}^n$ 到 $\mathbb{R}^m$ 的可微映射 $f$ 称为在 $E$ 上<strong>连续可微</strong>，若 $f'$ 是 $E$ 到 $L(\mathbb{R}^n,\mathbb{R}^m)$ 的连续映射。更明确地：对每个 $x\in E$ 与每个 $\varepsilon&gt;0$ 存在 $\delta&gt;0$，使当 $y\in E$、$|x-y|&lt;\delta$ 时 $\|f'(y)-f'(x)\|&lt;\varepsilon$。此时也说 $f$ 是 $C^1$ 映射，或 $f\in C^1(E)$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.21（$C^1$ 判据 / $C^1$ iff the partials are continuous）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ maps an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^m$. Then $f\in C^1(E)$ if and only if the partial derivatives $D_jf_i$ exist and are continuous for $1\le i\le m$, $1\le j\le n$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 把开集 $E\subset\mathbb{R}^n$ 映入 $\mathbb{R}^m$。则 $f\in C^1(E)$ 当且仅当偏导数 $D_jf_i$（$1\le i\le m$，$1\le j\le n$）存在且连续。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Assume first that $f\in C^1(E)$. By (9.27), $(D_jf_i)(x)=(f'(x)e_j)\cdot u_i$ for all $i,j$ and for all $x\in E$. Hence $(D_jf_i)(y)-(D_jf_i)(x)=\big([f'(y)-f'(x)]e_j\big)\cdot u_i$, and since $|u_i|=|e_j|=1$, it follows that
+$$|(D_jf_i)(y)-(D_jf_i)(x)|\le\big|[f'(y)-f'(x)]e_j\big|\le\|f'(y)-f'(x)\|.$$
+Hence $D_jf_i$ is continuous. For the converse, it suffices to consider the case $m=1$. (Why?) Fix $x\in E$ and $\varepsilon&gt;0$. Since $E$ is open, there is an open ball $S\subset E$, with center at $x$ and radius $r$, and the continuity of the functions $D_jf$ shows that $r$ can be chosen so that
+$$|(D_jf)(y)-(D_jf)(x)|&lt;\frac{\varepsilon}{n}\qquad(y\in S,\ 1\le j\le n). \tag{9.41}$$
+Suppose $h=\sum h_je_j$, $|h|&lt;r$, put $v_0=0$, and $v_k=h_1e_1+\cdots+h_ke_k$, for $1\le k\le n$. Then
+$$f(x+h)-f(x)=\sum_{j=1}^{n}[f(x+v_j)-f(x+v_{j-1})]. \tag{9.42}$$
+Since $|v_k|&lt;r$ for $1\le k\le n$ and since $S$ is convex, the segments with end points $x+v_{j-1}$ and $x+v_j$ lie in $S$. Since $v_j=v_{j-1}+h_je_j$, the mean value theorem (Theorem 5.10) shows that the $j$th summand in (9.42) is equal to $h_j(D_jf)(x+v_{j-1}+\theta_jh_je_j)$ for some $\theta_j\in(0,1)$, and this differs from $h_j(D_jf)(x)$ by less than $|h_j|\varepsilon/n$, using (9.41). By (9.42), it follows that
+$$\Big|f(x+h)-f(x)-\sum_{j=1}^{n}h_j(D_jf)(x)\Big|\le\frac{1}{n}\sum_{j=1}^{n}|h_j|\varepsilon\le|h|\varepsilon$$
+for all $h$ such that $|h|&lt;r$. This says that $f$ is differentiable at $x$ and that $f'(x)$ is the linear function which assigns the number $\sum h_j(D_jf)(x)$ to the vector $h=\sum h_je_j$. The matrix $[f'(x)]$ consists of the row $(D_1f)(x),\dots,(D_nf)(x)$; since $D_1f,\dots,D_nf$ are continuous functions on $E$, the concluding remarks of Theorem 9.9 show that $f\in C^1(E)$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>先设 $f\in C^1(E)$。由 (9.27)，对一切 $i,j$ 与一切 $x\in E$ 有 $(D_jf_i)(x)=(f'(x)e_j)\cdot u_i$。于是 $(D_jf_i)(y)-(D_jf_i)(x)=\big([f'(y)-f'(x)]e_j\big)\cdot u_i$；因 $|u_i|=|e_j|=1$，得
+$$|(D_jf_i)(y)-(D_jf_i)(x)|\le\big|[f'(y)-f'(x)]e_j\big|\le\|f'(y)-f'(x)\|.$$
+故 $D_jf_i$ 连续。 反之，只需考虑 $m=1$ 的情形。（为什么？）固定 $x\in E$ 与 $\varepsilon&gt;0$。因 $E$ 开，存在以 $x$ 为心、半径 $r$ 的开球 $S\subset E$；由 $D_jf$ 的连续性，$r$ 可取成使
+$$|(D_jf)(y)-(D_jf)(x)|&lt;\frac{\varepsilon}{n}\qquad(y\in S,\ 1\le j\le n). \tag{9.41}$$
+设 $h=\sum h_je_j$、$|h|&lt;r$，令 $v_0=0$、$v_k=h_1e_1+\cdots+h_ke_k$（$1\le k\le n$）。则
+$$f(x+h)-f(x)=\sum_{j=1}^{n}[f(x+v_j)-f(x+v_{j-1})]. \tag{9.42}$$
+因 $|v_k|&lt;r$（$1\le k\le n$）且 $S$ 凸，以 $x+v_{j-1}$ 与 $x+v_j$ 为端点的线段落在 $S$ 内。又 $v_j=v_{j-1}+h_je_j$，由中值定理（定理 5.10），(9.42) 中第 $j$ 个加项等于 $h_j(D_jf)(x+v_{j-1}+\theta_jh_je_j)$（某 $\theta_j\in(0,1)$），由 (9.41) 它与 $h_j(D_jf)(x)$ 之差小于 $|h_j|\varepsilon/n$。于是由 (9.42) 得
+$$\Big|f(x+h)-f(x)-\sum_{j=1}^{n}h_j(D_jf)(x)\Big|\le\frac{1}{n}\sum_{j=1}^{n}|h_j|\varepsilon\le|h|\varepsilon$$
+对一切满足 $|h|&lt;r$ 的 $h$ 成立。这说明 $f$ 在 $x$ 处可微，且 $f'(x)$ 是把 $h=\sum h_je_j$ 映到数 $\sum h_j(D_jf)(x)$ 的线性函数。矩阵 $[f'(x)]$ 由行 $(D_1f)(x),\dots,(D_nf)(x)$ 构成；因 $D_1f,\dots,D_nf$ 在 $E$ 上连续，定理 9.9 的结尾说明给出 $f\in C^1(E)$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The proof of the converse is a &ldquo;one-coordinate-at-a-time&rdquo; telescoping: replace the straight displacement $h$ by the staircase $v_0\to v_1\to\cdots\to v_n$ along coordinate axes, apply the one-variable mean value theorem on each step, and sum. The factor $1/n$ in (9.41) is what makes the sum $\le|h|\varepsilon$; it is the same $\varepsilon/n$ bookkeeping that appears in every finite-dimensional uniform estimate.</p></div><div class="bi-zh" lang="zh-CN"><p>逆命题的证明是&rdquo;逐坐标&rdquo;的望远镜式分解：把直线位移 $h$ 换成沿坐标轴的阶梯 $v_0\to v_1\to\cdots\to v_n$，在每一段上用一元中值定理再求和。(9.41) 中的因子 $1/n$ 正是使总和 $\le|h|\varepsilon$ 的原因；这与一切有限维一致估计中出现的 $\varepsilon/n$ 记账方式相同。</p></div></div>
+<h2 id="96-the-contraction-principle">9.6 压缩映射原理 / The contraction principle</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We now interrupt our discussion of differentiation to insert a fixed point theorem that is valid in arbitrary complete metric spaces. It will be used in the proof of the inverse function theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>现在插入一个在任意完备度量空间中都成立的不动点定理，暂时中断对微分的讨论。它将在反函数定理的证明中使用。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 9.22（压缩映射 / Contraction）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $X$ be a metric space with metric $d$. If $\varphi$ maps $X$ into $X$ and if there is a number $c&lt;1$ such that
+$$d(\varphi(x),\varphi(y))\le c\,d(x,y) \tag{9.43}$$
+for all $x,y\in X$, then $\varphi$ is said to be a contraction of $X$ into $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是以 $d$ 为度量的度量空间。若 $\varphi$ 把 $X$ 映入 $X$，且存在数 $c&lt;1$ 使
+$$d(\varphi(x),\varphi(y))\le c\,d(x,y) \tag{9.43}$$
+对一切 $x,y\in X$ 成立，则称 $\varphi$ 是 $X$ 到 $X$ 的<strong>压缩映射</strong>。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.23（压缩映射不动点定理 / Banach fixed point theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $X$ is a complete metric space and $\varphi$ is a contraction of $X$ into $X$, then there exists one and only one $x\in X$ such that $\varphi(x)=x$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $X$ 是完备度量空间、$\varphi$ 是 $X$ 到 $X$ 的压缩映射，则存在唯一 $x\in X$ 使 $\varphi(x)=x$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In other words, $\varphi$ has a unique fixed point. The uniqueness is a triviality, for if $\varphi(x)=x$ and $\varphi(y)=y$, then (9.43) gives $d(x,y)\le c\,d(x,y)$ which can only happen when $d(x,y)=0$. The existence of a fixed point of $\varphi$ is the essential part of the theorem. The proof actually furnishes a constructive method for locating the fixed point. Pick $x_0\in X$ arbitrarily and define $(x_n)$ recursively, by setting
+$$x_{n+1}=\varphi(x_n)\qquad(n=0,1,2,\dots). \tag{9.44}$$
+Choose $c&lt;1$ so that (9.43) holds. For $n\ge1$ we then have $d(x_{n+1},x_n)=d(\varphi(x_n),\varphi(x_{n-1}))\le c\,d(x_n,x_{n-1})$. Hence induction gives
+$$d(x_{n+1},x_n)\le c^n d(x_1,x_0)\qquad(n=0,1,2,\dots). \tag{9.45}$$
+If $n&lt;m$, it follows that
+$$d(x_n,x_m)\le\sum_{i=n+1}^{m}d(x_i,x_{i+1})\le(c^n+c^{n+1}+\cdots+c^{m-1})d(x_1,x_0)\le\big[(1-c)^{-1}d(x_1,x_0)\big]c^n.$$
+Thus $(x_n)$ is a Cauchy sequence. Since $X$ is complete, $\lim x_n=x$ for some $x\in X$. Since $\varphi$ is a contraction, $\varphi$ is continuous (in fact, uniformly continuous) on $X$. Hence
+$$\varphi(x)=\lim_{n\to\infty}\varphi(x_n)=\lim_{n\to\infty}\varphi(x_{n+1})=x.$$
+$\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>也就是说 $\varphi$ 有唯一不动点。唯一性是平凡的：若 $\varphi(x)=x$、$\varphi(y)=y$，则 (9.43) 给出 $d(x,y)\le c\,d(x,y)$，这只能在 $d(x,y)=0$ 时成立。定理的实质部分是存在性，而证明实际上给出了定位不动点的构造性方法。 任取 $x_0\in X$，递归定义
+$$x_{n+1}=\varphi(x_n)\qquad(n=0,1,2,\dots). \tag{9.44}$$
+取 $c&lt;1$ 使 (9.43) 成立。则对 $n\ge1$ 有 $d(x_{n+1},x_n)=d(\varphi(x_n),\varphi(x_{n-1}))\le c\,d(x_n,x_{n-1})$。归纳得
+$$d(x_{n+1},x_n)\le c^nd(x_1,x_0)\qquad(n=0,1,2,\dots). \tag{9.45}$$
+若 $n&lt;m$，则
+$$d(x_n,x_m)\le\sum_{i=n+1}^{m}d(x_i,x_{i+1})\le(c^n+c^{n+1}+\cdots+c^{m-1})d(x_1,x_0)\le\big[(1-c)^{-1}d(x_1,x_0)\big]c^n.$$
+故 $(x_n)$ 是 Cauchy 列。因 $X$ 完备，$\lim x_n=x$ 对某 $x\in X$ 成立。因 $\varphi$ 是压缩映射，它在 $X$ 上连续（事实上一致连续）。于是
+$$\varphi(x)=\lim_{n\to\infty}\varphi(x_n)=\lim_{n\to\infty}\varphi(x_{n+1})=x.$$
+$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Three features make this theorem the workhorse of numerical graphics: (i) it is <em>constructive</em> — the iteration (9.44) is the algorithm; (ii) the error is <em>a priori</em> bounded by $c^n$ times the initial step, so the iteration count needed for a given tolerance is computable before running; (iii) <em>uniqueness</em> holds globally on $X$, not merely locally, which is why the inverse function theorem gets a unique local inverse rather than a family of them.</p></div><div class="bi-zh" lang="zh-CN"><p>三条特性使这个定理成为数值图形学的主力：(i) 它是<strong>构造性</strong>的——迭代 (9.44) 本身就是算法；(ii) 误差有<strong>先验</strong>界 $c^n$ 乘初始步长，因此在运行前就能算出达到给定精度所需的迭代次数；(iii) 唯一性在整个 $X$ 上成立而非仅局部成立，这正是反函数定理得到唯一的局部逆（而不是一族逆）的原因。</p></div></div>
+<h2 id="97-the-inverse-function-theorem">9.7 反函数定理 / The inverse function theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The inverse function theorem states, roughly speaking, that a continuously differentiable mapping $f$ is invertible in a neighborhood of any point $x$ at which the linear transformation $f'(x)$ is invertible.</p></div><div class="bi-zh" lang="zh-CN"><p>粗略地说，反函数定理断言：连续可微映射 $f$ 在任何使线性变换 $f'(x)$ 可逆的点 $x$ 的邻域内可逆。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.24（反函数定理 / Inverse function theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ is a $C^1$-mapping of an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^n$, $f'(a)$ is invertible for some $a\in E$, and $b=f(a)$. Then (a) there exist open sets $U$ and $V$ in $\mathbb{R}^n$ such that $a\in U$, $b\in V$, $f$ is one-to-one on $U$, and $f(U)=V$; (b) if $g$ is the inverse of $f$ [which exists, by (a)], defined in $V$ by $g(f(x))=x$ $(x\in U)$, then $g\in C^1(V)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 是开集 $E\subset\mathbb{R}^n$ 到 $\mathbb{R}^n$ 的 $C^1$ 映射，$f'(a)$ 对某个 $a\in E$ 可逆，$b=f(a)$。则 (a) 存在 $\mathbb{R}^n$ 中的开集 $U$ 与 $V$，使 $a\in U$、$b\in V$、$f$ 在 $U$ 上单射，且 $f(U)=V$； (b) 若 $g$ 是 $f$ 的逆（由 (a) 存在），在 $V$ 上由 $g(f(x))=x$（$x\in U$）定义，则 $g\in C^1(V)$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Writing the equation $y=f(x)$ in component form, we arrive at the following interpretation of the conclusion of the theorem: the system of $n$ equations $y_i=f_i(x_1,\dots,x_n)$ $(1\le i\le n)$ can be solved for $x_1,\dots,x_n$ in terms of $y_1,\dots,y_n$, if we restrict $x$ and $y$ to small enough neighborhoods of $a$ and $b$; the solutions are unique and continuously differentiable.</p></div><div class="bi-zh" lang="zh-CN"><p>把方程 $y=f(x)$ 写成分量形式，可得到定理结论的如下解释：若把 $x$ 与 $y$ 限制在 $a$ 与 $b$ 的足够小邻域内，则 $n$ 个方程 $y_i=f_i(x_1,\dots,x_n)$（$1\le i\le n$）可以解出 $x_1,\dots,x_n$（用 $y_1,\dots,y_n$ 表示）；解是唯一且连续可微的。</p></div></div>
+<div class="callout proof"><p class="thm-head">Proof 证明 (a)</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a)</strong> Put $f'(a)=A$ and choose $\lambda$ so that
+$$2\lambda\|A^{-1}\|=1. \tag{9.46}$$
+Since $f'$ is continuous at $a$, there is an open ball $U\subset E$ with center $a$ such that
+$$\|f'(x)-A\|&lt;\lambda\qquad(x\in U). \tag{9.47}$$
+We associate to each $y\in\mathbb{R}^n$ a function $\varphi$, defined by
+$$\varphi(x)=x+A^{-1}(y-f(x))\qquad(x\in E). \tag{9.48}$$
+Note that $f(x)=y$ if and only if $x$ is a fixed point of $\varphi$. Since $\varphi'(x)=I-A^{-1}f'(x)=A^{-1}(A-f'(x))$, (9.46) and (9.47) imply that
+$$|\varphi'(x)|&lt;\frac{1}{2}\qquad(x\in U). \tag{9.49}$$
+Hence
+$$|\varphi(x_1)-\varphi(x_2)|\le\frac{1}{2}|x_1-x_2|\qquad(x_1,x_2\in U), \tag{9.50}$$
+by Theorem 9.19. It follows that $\varphi$ has at most one fixed point in $U$, so that $f(x)=y$ for at most one $x\in U$. Thus $f$ is 1-1 in $U$. Next, put $V=f(U)$ and pick $y_0\in V$. Then $y_0=f(x_0)$ for some $x_0\in U$. Let $B$ be an open ball with center at $x_0$ and radius $r&gt;0$, so small that its closure $\bar B$ lies in $U$. We will show that $y\in V$ whenever $|y-y_0|&lt;\lambda r$. This proves, of course, that $V$ is open. Fix $y$, $|y-y_0|&lt;\lambda r$. With $\varphi$ as in (9.48),
+$$|\varphi(x_0)-x_0|=|A^{-1}(y-y_0)|&lt;\|A^{-1}\|\lambda r=\frac{r}{2}.$$
+If $x\in\bar B$, it therefore follows from (9.50) that
+$$|\varphi(x)-x_0|\le|\varphi(x)-\varphi(x_0)|+|\varphi(x_0)-x_0|&lt;\frac{1}{2}|x-x_0|+\frac{r}{2}\le r;$$
+hence $\varphi(x)\in\bar B$. Note that (9.50) holds if $x_1\in\bar B$, $x_2\in\bar B$. Thus $\varphi$ is a contraction of $\bar B$ into $\bar B$. Being a closed subset of $\mathbb{R}^n$, $\bar B$ is complete. Theorem 9.23 implies therefore that $\varphi$ has a fixed point $x\in\bar B$. For this $x$, $f(x)=y$. Thus $y\in f(\bar B)\subset f(U)=V$. This proves part (a). $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(a)</strong> 令 $f'(a)=A$，取 $\lambda$ 使
+$$2\lambda\|A^{-1}\|=1. \tag{9.46}$$
+因 $f'$ 在 $a$ 处连续，存在以 $a$ 为心、含于 $E$ 的开球 $U$，使
+$$\|f'(x)-A\|&lt;\lambda\qquad(x\in U). \tag{9.47}$$
+对每个 $y\in\mathbb{R}^n$ 配一个函数 $\varphi$：
+$$\varphi(x)=x+A^{-1}(y-f(x))\qquad(x\in E). \tag{9.48}$$
+注意 $f(x)=y$ 当且仅当 $x$ 是 $\varphi$ 的不动点。 因 $\varphi'(x)=I-A^{-1}f'(x)=A^{-1}(A-f'(x))$，由 (9.46) 与 (9.47) 得
+$$|\varphi'(x)|&lt;\frac{1}{2}\qquad(x\in U). \tag{9.49}$$
+于是由定理 9.19
+$$|\varphi(x_1)-\varphi(x_2)|\le\frac{1}{2}|x_1-x_2|\qquad(x_1,x_2\in U). \tag{9.50}$$
+由此 $\varphi$ 在 $U$ 中至多有一个不动点，故满足 $f(x)=y$ 的 $x\in U$ 至多一个。于是 $f$ 在 $U$ 中单射。 其次令 $V=f(U)$，取 $y_0\in V$，则 $y_0=f(x_0)$ 对某 $x_0\in U$ 成立。取以 $x_0$ 为心、半径 $r&gt;0$ 的开球 $B$，使它的闭包 $\bar B$ 落在 $U$ 内。我们将证明：只要 $|y-y_0|&lt;\lambda r$ 就有 $y\in V$。这当然证明 $V$ 是开集。 固定 $y$，$|y-y_0|&lt;\lambda r$。取 $\varphi$ 如 (9.48)，则
+$$|\varphi(x_0)-x_0|=|A^{-1}(y-y_0)|&lt;\|A^{-1}\|\lambda r=\frac{r}{2}.$$
+故对 $x\in\bar B$，由 (9.50) 得
+$$|\varphi(x)-x_0|\le|\varphi(x)-\varphi(x_0)|+|\varphi(x_0)-x_0|&lt;\frac{1}{2}|x-x_0|+\frac{r}{2}\le r,$$
+即 $\varphi(x)\in\bar B$。注意当 $x_1,x_2\in\bar B$ 时 (9.50) 成立。于是 $\varphi$ 是 $\bar B$ 到 $\bar B$ 的压缩映射。作为 $\mathbb{R}^n$ 的闭子集，$\bar B$ 完备，故由定理 9.23，$\varphi$ 在 $\bar B$ 中有不动点 $x$。对这个 $x$ 有 $f(x)=y$，于是 $y\in f(\bar B)\subset f(U)=V$。(a) 得证。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明 (b)</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(b)</strong> Pick $y\in V$, $y+k\in V$. Then there exist $x\in U$, $x+h\in U$, so that $y=f(x)$, $y+k=f(x+h)$. With $\varphi$ as in (9.48),
+$$\varphi(x+h)-\varphi(x)=h+A^{-1}[f(x)-f(x+h)]=h-A^{-1}k.$$
+By (9.50), $|h-A^{-1}k|\le|h|/2$. Hence $|A^{-1}k|\ge|h|/2$ and
+$$|h|\le 2\|A^{-1}\||k|=\lambda^{-1}|k|. \tag{9.51}$$
+By (9.46), (9.47), and Theorem 9.8, $f'(x)$ has an inverse, say $T$. Since
+$$g(y+k)-g(y)-Tk=h-Tk=-T[f(x+h)-f(x)-f'(x)h],$$
+(9.51) implies
+$$\frac{|g(y+k)-g(y)-Tk|}{|k|}\le\frac{\|T\|}{\lambda}\cdot\frac{|f(x+h)-f(x)-f'(x)h|}{|h|}.$$
+As $k\to0$, (9.51) shows that $h\to0$. The right side of the last inequality thus tends to $0$, hence so does the left. We have thus proved that $g'(y)=T$. But $T$ was chosen to be the inverse of $f'(x)=f'(g(y))$. Thus
+$$g'(y)=\big[f'(g(y))\big]^{-1}\qquad(y\in V). \tag{9.52}$$
+Finally, note that $g$ is a continuous mapping of $V$ onto $U$ (since $g$ is differentiable), that $f'$ is a continuous mapping of $U$ into the set $\Omega$ of all invertible elements of $L(\mathbb{R}^n)$, and that inversion is a continuous mapping of $\Omega$ onto $\Omega$, by Theorem 9.8. If we combine these facts with (9.52), we see that $g\in C^1(V)$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(b)</strong> 取 $y\in V$、$y+k\in V$，则存在 $x\in U$、$x+h\in U$ 使 $y=f(x)$、$y+k=f(x+h)$。取 $\varphi$ 如 (9.48)，则
+$$\varphi(x+h)-\varphi(x)=h+A^{-1}[f(x)-f(x+h)]=h-A^{-1}k.$$
+由 (9.50) 得 $|h-A^{-1}k|\le|h|/2$，故 $|A^{-1}k|\ge|h|/2$，即
+$$|h|\le 2\|A^{-1}\||k|=\lambda^{-1}|k|. \tag{9.51}$$
+由 (9.46)、(9.47) 与定理 9.8，$f'(x)$ 可逆，记为 $T$。因
+$$g(y+k)-g(y)-Tk=h-Tk=-T[f(x+h)-f(x)-f'(x)h],$$
+由 (9.51) 得
+$$\frac{|g(y+k)-g(y)-Tk|}{|k|}\le\frac{\|T\|}{\lambda}\cdot\frac{|f(x+h)-f(x)-f'(x)h|}{|h|}.$$
+当 $k\to0$ 时，由 (9.51) 知 $h\to0$，故上式右端趋于 $0$，从而左端也趋于 $0$。于是 $g'(y)=T$。而 $T$ 取为 $f'(x)=f'(g(y))$ 的逆，故
+$$g'(y)=\big[f'(g(y))\big]^{-1}\qquad(y\in V). \tag{9.52}$$
+最后注意 $g$ 是 $V$ 到 $U$ 的连续映射（因 $g$ 可微），$f'$ 是 $U$ 到 $L(\mathbb{R}^n)$ 中一切可逆元构成的集合 $\Omega$ 的连续映射，而由定理 9.8，求逆是 $\Omega$ 到 $\Omega$ 的连续映射。把这些事实与 (9.52) 结合，得 $g\in C^1(V)$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Remark. The full force of the assumption that $f\in C^1(E)$ was only used in the last paragraph of the preceding proof. Everything else, down to (9.52), was derived from the existence of $f'(x)$ for $x\in E$, the invertibility of $f'(a)$, and the continuity of $f'$ at just the point $a$. In this connection, we refer to the article by A. Nijenhuis in Amer. Math. Monthly, vol. 81, 1974, pp. 969–980.</p></div><div class="bi-zh" lang="zh-CN"><p>注：$f\in C^1(E)$ 这一假设的全部力量只在上述证明的最后一段用到。直到 (9.52) 为止的一切，都只用到 $f'(x)$（$x\in E$）的存在性、$f'(a)$ 的可逆性，以及 $f'$ 仅在点 $a$ 处的连续性。有关讨论参见 A. Nijenhuis 在 Amer. Math. Monthly 第 81 卷（1974）第 969–980 页的文章。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Equation (9.52) is the useful half of the theorem: it says the derivative of the inverse is the inverse of the derivative. In one dimension this is the familiar $(f^{-1})'(y)=1/f'(x)$; in $n$ dimensions &ldquo;reciprocal&rdquo; becomes &ldquo;matrix inverse&rdquo;, and <em>order matters</em>: $g'(y)=[f'(g(y))]^{-1}$, not $[f'(g(y))]^{\mathsf{T}}$. For an orthonormal change of frame the two coincide, which is exactly why normal transforms look like transpose-inverse only when the transform is not a similarity.</p></div><div class="bi-zh" lang="zh-CN"><p>式 (9.52) 是定理中有用的那一半：它说逆的导数等于导数的逆。在一维这就是熟悉的 $(f^{-1})'(y)=1/f'(x)$；在 $n$ 维，&rdquo;倒数&rdquo;变成&rdquo;矩阵求逆&rdquo;，而且<strong>次序重要</strong>：$g'(y)=[f'(g(y))]^{-1}$，不是 $[f'(g(y))]^{\mathsf{T}}$。对正交的坐标变换两者重合，这正是为什么只有在变换不是相似变换时，&rdquo;法线变换 = 逆转置&rdquo;才显得特别。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.25（局部开映射 / $f$ is an open mapping）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f$ is a $C^1$-mapping of an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^n$ and if $f'(x)$ is invertible for every $x\in E$, then $f(W)$ is an open subset of $\mathbb{R}^n$ for every open set $W\subset E$. In other words, $f$ is an open mapping of $E$ into $\mathbb{R}^n$. The hypotheses made in this theorem ensure that each point $x\in E$ has a neighborhood in which $f$ is 1-1. This may be expressed by saying that $f$ is locally one-to-one in $E$. But $f$ need not be 1-1 in $E$ under these circumstances. For an example, see Exercise 9.17.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 是开集 $E\subset\mathbb{R}^n$ 到 $\mathbb{R}^n$ 的 $C^1$ 映射，且对每个 $x\in E$，$f'(x)$ 可逆，则对每个开集 $W\subset E$，$f(W)$ 是 $\mathbb{R}^n$ 的开子集。换句话说，$f$ 是 $E$ 到 $\mathbb{R}^n$ 的开映射。本定理的假设保证每个点 $x\in E$ 都有邻域使 $f$ 在其中单射，这可表述为 $f$ 在 $E$ 中<strong>局部单射</strong>。但在这些条件下 $f$ 不必在 $E$ 上单射，例子见习题 9.17。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Exercise 9.17 is the exponential map $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$, whose derivative is invertible everywhere on $(0,\infty)\times\mathbb{R}$ yet which is never globally injective. This is the standard warning that &ldquo;Jacobian nonzero everywhere&rdquo; gives only local information — exactly the situation of a UV atlas that wraps around a cylinder.</p></div><div class="bi-zh" lang="zh-CN"><p>习题 9.17 就是指数映射 $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$：它的导数在 $(0,\infty)\times\mathbb{R}$ 上处处可逆，却从不整体单射。这是&rdquo;Jacobian 处处非零只给局部信息&rdquo;的标准警告——正是绕圆柱一圈的 UV 图集所处的情形。</p></div></div>
+<h2 id="98-the-implicit-function-theorem">9.8 隐函数定理 / The implicit function theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f$ is a continuously differentiable real function in the plane, then the equation $f(x,y)=0$ can be solved for $y$ in terms of $x$ in a neighborhood of any point $(a,b)$ at which $f(a,b)=0$ and $\partial f/\partial y\neq0$. Likewise, one can solve for $x$ in terms of $y$ near $(a,b)$ if $\partial f/\partial x\neq0$ at $(a,b)$. For a simple example which illustrates the need for assuming $\partial f/\partial y\neq0$, consider $f(x,y)=x^2+y^2-1$. The preceding very informal statement is the simplest case (the case $m=n=1$ of Theorem 9.28) of the so-called &ldquo;implicit function theorem.&rdquo; Its proof makes strong use of the fact that continuously differentiable transformations behave locally very much like their derivatives. Accordingly, we first prove Theorem 9.27, the linear version of Theorem 9.28.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 是平面上的连续可微实函数，则方程 $f(x,y)=0$ 在满足 $f(a,b)=0$ 且 $\partial f/\partial y\neq0$ 的点 $(a,b)$ 的邻域内可以解出 $y$（用 $x$ 表示）。同样，若在 $(a,b)$ 处 $\partial f/\partial x\neq0$，也可解出 $x$。能说明为何需要 $\partial f/\partial y\neq0$ 的简单例子是 $f(x,y)=x^2+y^2-1$。上面这段很不正式的话，就是所谓&rdquo;隐函数定理&rdquo;的最简单情形（定理 9.28 中 $m=n=1$ 的情形）。它的证明强烈依赖&rdquo;连续可微变换在局部非常像它的导数&rdquo;这一事实。因此先证明定理 9.28 的线性版本，即定理 9.27。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>9.26 Notation.</strong> If $x=(x_1,\dots,x_n)\in\mathbb{R}^n$ and $y=(y_1,\dots,y_m)\in\mathbb{R}^m$, let us write $(x,y)$ for the point (or vector) $(x_1,\dots,x_n,y_1,\dots,y_m)\in\mathbb{R}^{n+m}$. In what follows, the first entry in $(x,y)$ or in a similar symbol will always be a vector in $\mathbb{R}^n$, the second will be a vector in $\mathbb{R}^m$. Every $A\in L(\mathbb{R}^{n+m},\mathbb{R}^n)$ can be split into two linear transformations $A_x$ and $A_y$ defined by
+$$A_xh=A(h,0),\qquad A_yk=A(0,k) \tag{9.53}$$
+for any $h\in\mathbb{R}^n$, $k\in\mathbb{R}^m$. Then $A_x\in L(\mathbb{R}^n)$, $A_y\in L(\mathbb{R}^m,\mathbb{R}^n)$, and
+$$A(h,k)=A_xh+A_yk. \tag{9.54}$$
+The linear version of the implicit function theorem is now almost obvious.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>9.26 记号。</strong> 若 $x=(x_1,\dots,x_n)\in\mathbb{R}^n$、$y=(y_1,\dots,y_m)\in\mathbb{R}^m$，用 $(x,y)$ 表示点（向量）$(x_1,\dots,x_n,y_1,\dots,y_m)\in\mathbb{R}^{n+m}$。以下 $(x,y)$ 或类似记号中的第一项总是 $\mathbb{R}^n$ 中的向量，第二项总是 $\mathbb{R}^m$ 中的向量。每个 $A\in L(\mathbb{R}^{n+m},\mathbb{R}^n)$ 都可拆成两个线性变换 $A_x$ 与 $A_y$：
+$$A_xh=A(h,0),\qquad A_yk=A(0,k) \tag{9.53}$$
+其中 $h\in\mathbb{R}^n$、$k\in\mathbb{R}^m$。则 $A_x\in L(\mathbb{R}^n)$、$A_y\in L(\mathbb{R}^m,\mathbb{R}^n)$，且
+$$A(h,k)=A_xh+A_yk. \tag{9.54}$$
+隐函数定理的线性版本现在几乎显然。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.27（隐函数定理的线性版 / Linear implicit function theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $A\in L(\mathbb{R}^{n+m},\mathbb{R}^n)$ and if $A_x$ is invertible, then there corresponds to every $k\in\mathbb{R}^m$ a unique $h\in\mathbb{R}^n$ such that $A(h,k)=0$. This $h$ can be computed from $k$ by the formula
+$$h=-(A_x)^{-1}A_yk. \tag{9.55}$$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $A\in L(\mathbb{R}^{n+m},\mathbb{R}^n)$ 且 $A_x$ 可逆，则对每个 $k\in\mathbb{R}^m$ 存在唯一 $h\in\mathbb{R}^n$ 使 $A(h,k)=0$。这个 $h$ 可由 $k$ 按公式
+$$h=-(A_x)^{-1}A_yk \tag{9.55}$$
+算出。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>By (9.54), $A(h,k)=0$ if and only if $A_xh+A_yk=0$, which is the same as (9.55) when $A_x$ is invertible. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>由 (9.54)，$A(h,k)=0$ 当且仅当 $A_xh+A_yk=0$；当 $A_x$ 可逆时，这与 (9.55) 相同。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The conclusion of Theorem 9.27 is, in other words, that the equation $A(h,k)=0$ can be solved (uniquely) for $h$ if $k$ is given, and that the solution $h$ is a linear function of $k$. Those who have some acquaintance with linear algebra will recognize this as a very familiar statement about systems of linear equations.</p></div><div class="bi-zh" lang="zh-CN"><p>换言之，定理 9.27 的结论是：若给定 $k$，方程 $A(h,k)=0$ 可（唯一地）解出 $h$，且解 $h$ 是 $k$ 的线性函数。学过线性代数的人会认出，这是关于线性方程组的一个非常熟悉的陈述。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.28（隐函数定理 / Implicit function theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $f$ be a $C^1$-mapping of an open set $E\subset\mathbb{R}^{n+m}$ into $\mathbb{R}^n$ such that $f(a,b)=0$ for some point $(a,b)\in E$. Put $A=f'(a,b)$ and assume that $A_x$ is invertible. Then there exist open sets $U\subset\mathbb{R}^{n+m}$ and $W\subset\mathbb{R}^m$, with $(a,b)\in U$ and $b\in W$, having the following property: to every $y\in W$ corresponds a unique $x$ such that
+$$(x,y)\in U\quad\text{and}\quad f(x,y)=0. \tag{9.56}$$
+If this $x$ is defined to be $g(y)$, then $g$ is a $C^1$-mapping of $W$ into $\mathbb{R}^n$, $g(b)=a$,
+$$f(g(y),y)=0\qquad(y\in W), \tag{9.57}$$
+and
+$$g'(b)=-(A_x)^{-1}A_y. \tag{9.58}$$
+The function $g$ is &ldquo;implicitly&rdquo; defined by (9.57). Hence the name of the theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 是把开集 $E\subset\mathbb{R}^{n+m}$ 映入 $\mathbb{R}^n$ 的 $C^1$ 映射，且对某点 $(a,b)\in E$ 有 $f(a,b)=0$。令 $A=f'(a,b)$，并假设 $A_x$ 可逆。则存在开集 $U\subset\mathbb{R}^{n+m}$ 与 $W\subset\mathbb{R}^m$，使 $(a,b)\in U$、$b\in W$，且具有下述性质：对每个 $y\in W$ 存在唯一 $x$ 使
+$$(x,y)\in U\quad\text{且}\quad f(x,y)=0. \tag{9.56}$$
+若把这个 $x$ 定义为 $g(y)$，则 $g$ 是 $W$ 到 $\mathbb{R}^n$ 的 $C^1$ 映射，$g(b)=a$，
+$$f(g(y),y)=0\qquad(y\in W), \tag{9.57}$$
+且
+$$g'(b)=-(A_x)^{-1}A_y. \tag{9.58}$$
+函数 $g$ 由 (9.57)&rdquo;隐式&rdquo;地定义，定理之名由此而来。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The equation $f(x,y)=0$ can be written as a system of $n$ equations in $n+m$ variables:
+$$\begin{cases}f_1(x_1,\dots,x_n,y_1,\dots,y_m)=0\\ \cdots\\ f_n(x_1,\dots,x_n,y_1,\dots,y_m)=0.\end{cases} \tag{9.59}$$
+The assumption that $A_x$ is invertible means that the $n$ by $n$ matrix
+$$\begin{pmatrix}D_1f_1&amp;\cdots&amp;D_nf_1\\ \vdots&amp;&amp;\vdots\\ D_1f_n&amp;\cdots&amp;D_nf_n\end{pmatrix}$$
+evaluated at $(a,b)$ defines an invertible linear operator in $\mathbb{R}^n$; in other words, its column vectors should be independent, or, equivalently, its determinant should be nonzero. (See Theorem 9.36.) If, furthermore, (9.59) holds when $x=a$ and $y=b$, then the conclusion of the theorem is that (9.59) can be solved for $x_1,\dots,x_n$ in terms of $y_1,\dots,y_m$, for every $y$ near $b$, and that these solutions are continuously differentiable functions of $y$.</p></div><div class="bi-zh" lang="zh-CN"><p>方程 $f(x,y)=0$ 可写成 $n+m$ 个变量中 $n$ 个方程组成的方程组：
+$$\begin{cases}f_1(x_1,\dots,x_n,y_1,\dots,y_m)=0\\ \cdots\\ f_n(x_1,\dots,x_n,y_1,\dots,y_m)=0.\end{cases} \tag{9.59}$$
+&ldquo;$A_x$ 可逆&rdquo;这一假设意味着在 $(a,b)$ 处取值后的 $n\times n$ 矩阵
+$$\begin{pmatrix}D_1f_1&amp;\cdots&amp;D_nf_1\\ \vdots&amp;&amp;\vdots\\ D_1f_n&amp;\cdots&amp;D_nf_n\end{pmatrix}$$
+定义 $\mathbb{R}^n$ 上的可逆线性算子；换句话说，它的列向量应独立，等价地其行列式应非零（见定理 9.36）。若此外在 $x=a$、$y=b$ 时 (9.59) 成立，则定理的结论是：对 $b$ 附近的每个 $y$，(9.59) 都可用 $y_1,\dots,y_m$ 解出 $x_1,\dots,x_n$，且这些解是 $y$ 的连续可微函数。</p></div></div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Define $F$ by
+$$F(x,y)=(f(x,y),y)\qquad((x,y)\in E). \tag{9.60}$$
+Then $F$ is a $C^1$-mapping of $E$ into $\mathbb{R}^{n+m}$. We claim that $F'(a,b)$ is an invertible element of $L(\mathbb{R}^{n+m})$: since $f(a,b)=0$, we have
+$$f(a+h,b+k)=A(h,k)+r(h,k),$$
+where $r$ is the remainder that occurs in the definition of $f'(a,b)$. Since
+$$F(a+h,b+k)-F(a,b)=(f(a+h,b+k),k)=(A(h,k),k)+(r(h,k),0),$$
+it follows that $F'(a,b)$ is the linear operator on $\mathbb{R}^{n+m}$ that maps $(h,k)$ to $(A(h,k),k)$. If this image vector is $0$, then $A(h,k)=0$ and $k=0$, hence $A(h,0)=0$ and Theorem 9.27 implies that $h=0$. It follows that $F'(a,b)$ is 1-1; hence it is invertible (Theorem 9.5). The inverse function theorem can therefore be applied to $F$. It shows that there exist open sets $U$ and $V$ in $\mathbb{R}^{n+m}$, with $(a,b)\in U$, $(0,b)\in V$, such that $F$ is a 1-1 mapping of $U$ onto $V$. We let $W$ be the set of all $y\in\mathbb{R}^m$ such that $(0,y)\in V$. Note that $b\in W$. It is clear that $W$ is open since $V$ is open. If $y\in W$, then $(0,y)=F(x,y)$ for some $(x,y)\in U$. By (9.60), $f(x,y)=0$ for this $x$. Suppose, with the same $y$, that $(x',y)\in U$ and $f(x',y)=0$. Then $F(x',y)=(f(x',y),y)=(f(x,y),y)=F(x,y)$. Since $F$ is 1-1 in $U$, it follows that $x'=x$. This proves the first part of the theorem. For the second part, define $g(y)$ for $y\in W$, so that $(g(y),y)\in U$ and (9.57) holds. Then
+$$F(g(y),y)=(0,y)\qquad(y\in W). \tag{9.61}$$
+If $G$ is the mapping of $V$ onto $U$ that inverts $F$, then $G\in C^1$ by the inverse function theorem and (9.61) gives
+$$(g(y),y)=G(0,y)\qquad(y\in W). \tag{9.62}$$
+Since $G\in C^1$, (9.62) shows that $g\in C^1$. Finally, to compute $g'(b)$, put $(g(y),y)=\Phi(y)$. Then
+$$\Phi'(y)k=(g'(y)k,k)\qquad(y\in W,\ k\in\mathbb{R}^m). \tag{9.63}$$
+By (9.57), $f(\Phi(y))=0$ in $W$. The chain rule shows therefore that $f'(\Phi(y))\Phi'(y)=0$. When $y=b$, then $\Phi(y)=(a,b)$ and $f'(\Phi(y))=A$. Thus
+$$A\Phi'(b)=0. \tag{9.64}$$
+It now follows from (9.64), (9.63), and (9.54) that
+$$A_xg'(b)k+A_yk=A(g'(b)k,k)=A\Phi'(b)k=0$$
+for every $k\in\mathbb{R}^m$. Thus
+$$A_xg'(b)+A_y=0. \tag{9.65}$$
+This is equivalent to (9.58) and completes the proof.
+$\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>定义
+$$F(x,y)=(f(x,y),y)\qquad((x,y)\in E). \tag{9.60}$$
+则 $F$ 是 $E$ 到 $\mathbb{R}^{n+m}$ 的 $C^1$ 映射。断言 $F'(a,b)$ 是 $L(\mathbb{R}^{n+m})$ 的可逆元：因 $f(a,b)=0$，有
+$$f(a+h,b+k)=A(h,k)+r(h,k),$$
+其中 $r$ 是定义 $f'(a,b)$ 时出现的余项。由于
+$$F(a+h,b+k)-F(a,b)=(f(a+h,b+k),k)=(A(h,k),k)+(r(h,k),0),$$
+可见 $F'(a,b)$ 是把 $(h,k)$ 映到 $(A(h,k),k)$ 的 $\mathbb{R}^{n+m}$ 上的线性算子。若该像向量为 $0$，则 $A(h,k)=0$ 且 $k=0$，故 $A(h,0)=0$，由定理 9.27 得 $h=0$。于是 $F'(a,b)$ 是单射，从而是可逆的（定理 9.5）。 因此可对 $F$ 应用反函数定理：存在 $\mathbb{R}^{n+m}$ 中的开集 $U,V$，使 $(a,b)\in U$、$(0,b)\in V$，且 $F$ 是 $U$ 到 $V$ 的一一映射。 令 $W$ 为满足 $(0,y)\in V$ 的一切 $y\in\mathbb{R}^m$ 构成的集合。注意 $b\in W$。因 $V$ 开，$W$ 显然开。若 $y\in W$，则 $(0,y)=F(x,y)$ 对某 $(x,y)\in U$ 成立；由 (9.60)，这个 $x$ 满足 $f(x,y)=0$。 设对同一个 $y$，另有 $(x',y)\in U$ 且 $f(x',y)=0$。则 $F(x',y)=(f(x',y),y)=(f(x,y),y)=F(x,y)$。因 $F$ 在 $U$ 上单射，故 $x'=x$。这证明了定理的第一部分。 对第二部分，对 $y\in W$ 定义 $g(y)$，使 $(g(y),y)\in U$ 且 (9.57) 成立。则
+$$F(g(y),y)=(0,y)\qquad(y\in W). \tag{9.61}$$
+若 $G$ 是 $F$ 的逆映射（$V$ 到 $U$），则由反函数定理 $G\in C^1$，而 (9.61) 给出
+$$(g(y),y)=G(0,y)\qquad(y\in W). \tag{9.62}$$
+因 $G\in C^1$，(9.62) 表明 $g\in C^1$。 最后计算 $g'(b)$：令 $(g(y),y)=\Phi(y)$。则
+$$\Phi'(y)k=(g'(y)k,k)\qquad(y\in W,\ k\in\mathbb{R}^m). \tag{9.63}$$
+由 (9.57) 在 $W$ 上 $f(\Phi(y))=0$，故由链式法则 $f'(\Phi(y))\Phi'(y)=0$。当 $y=b$ 时 $\Phi(y)=(a,b)$、$f'(\Phi(y))=A$，故
+$$A\Phi'(b)=0. \tag{9.64}$$
+由 (9.64)、(9.63) 与 (9.54)，对每个 $k\in\mathbb{R}^m$ 有
+$$A_xg'(b)k+A_yk=A(g'(b)k,k)=A\Phi'(b)k=0,$$
+故
+$$A_xg'(b)+A_y=0. \tag{9.65}$$
+这与 (9.58) 等价，证毕。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Note.</strong> In terms of the components of $f$ and $g$, (9.65) becomes
+$$\sum_{j=1}^{n}(D_jf_i)(a,b)(D_kg_j)(b)=-(D_{n+k}f_i)(a,b),$$
+or
+$$\sum_{j=1}^{n}\Big(\frac{\partial f_i}{\partial x_j}\Big)\Big(\frac{\partial g_j}{\partial y_k}\Big)=-\Big(\frac{\partial f_i}{\partial y_k}\Big),$$
+where $1\le i\le n$, $1\le k\le m$. For each $k$, this is a system of $n$ linear equations in which the derivatives $\partial g_j/\partial y_k$ $(1\le j\le n)$ are the unknowns.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>注。</strong> 用 $f$ 与 $g$ 的分量表示，(9.65) 变成
+$$\sum_{j=1}^{n}(D_jf_i)(a,b)(D_kg_j)(b)=-(D_{n+k}f_i)(a,b),$$
+或
+$$\sum_{j=1}^{n}\Big(\frac{\partial f_i}{\partial x_j}\Big)\Big(\frac{\partial g_j}{\partial y_k}\Big)=-\Big(\frac{\partial f_i}{\partial y_k}\Big),$$
+其中 $1\le i\le n$、$1\le k\le m$。对每个 $k$，这是以 $\partial g_j/\partial y_k$（$1\le j\le n$）为未知量的 $n$ 个线性方程组成的方程组。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 9.29（一个显式计算 / A worked example）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $n=2$, $m=3$ and consider the mapping $f=(f_1,f_2)$ of $\mathbb{R}^5$ into $\mathbb{R}^2$ given by
+$$f_1(x_1,x_2,y_1,y_2,y_3)=2e^{x_1}+x_2y_1-4y_2+3,\qquad f_2(x_1,x_2,y_1,y_2,y_3)=x_2\cos x_1-6x_1+2y_1-y_3.$$
+If $a=(0,1)$ and $b=(3,2,7)$, then $f(a,b)=0$. With respect to the standard bases, the matrix of the transformation $A=f'(a,b)$ is
+$$[A]=\begin{pmatrix}2&amp;3&amp;1&amp;-4&amp;0\\ -6&amp;1&amp;2&amp;0&amp;-1\end{pmatrix}.$$
+Hence
+$$[A_x]=\begin{pmatrix}2&amp;3\\ -6&amp;1\end{pmatrix},\qquad [A_y]=\begin{pmatrix}1&amp;-4&amp;0\\ 2&amp;0&amp;-1\end{pmatrix}.$$
+We see that the column vectors of $[A_x]$ are independent. Hence $A_x$ is invertible and the implicit function theorem asserts the existence of a $C^1$-mapping $g$, defined in a neighborhood of $(3,2,7)$, such that $g(3,2,7)=(0,1)$ and $f(g(y),y)=0$. We can use (9.58) to compute $g'(3,2,7)$: since
+$$[(A_x)^{-1}]=[A_x]^{-1}=\frac{1}{20}\begin{pmatrix}1&amp;-3\\ 6&amp;2\end{pmatrix},$$
+(9.58) gives
+$$[g'(3,2,7)]=-\frac{1}{20}\begin{pmatrix}1&amp;-3\\ 6&amp;2\end{pmatrix}\begin{pmatrix}1&amp;-4&amp;0\\ 2&amp;0&amp;-1\end{pmatrix}=\begin{pmatrix}\frac14&amp;\frac15&amp;-\frac{3}{20}\\ -\frac12&amp;\frac65&amp;\frac{1}{10}\end{pmatrix}.$$
+In terms of the partial derivatives, the conclusion is that $D_1g_1=\frac14$, $D_2g_1=\frac15$, $D_3g_1=-\frac{3}{20}$, $D_1g_2=-\frac12$, $D_2g_2=\frac65$, $D_3g_2=\frac{1}{10}$ at the point $(3,2,7)$.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $n=2$、$m=3$，考虑 $\mathbb{R}^5$ 到 $\mathbb{R}^2$ 的映射 $f=(f_1,f_2)$：
+$$f_1(x_1,x_2,y_1,y_2,y_3)=2e^{x_1}+x_2y_1-4y_2+3,\qquad f_2(x_1,x_2,y_1,y_2,y_3)=x_2\cos x_1-6x_1+2y_1-y_3.$$
+若 $a=(0,1)$、$b=(3,2,7)$，则 $f(a,b)=0$。关于标准基，变换 $A=f'(a,b)$ 的矩阵为
+$$[A]=\begin{pmatrix}2&amp;3&amp;1&amp;-4&amp;0\\ -6&amp;1&amp;2&amp;0&amp;-1\end{pmatrix}.$$
+于是
+$$[A_x]=\begin{pmatrix}2&amp;3\\ -6&amp;1\end{pmatrix},\qquad [A_y]=\begin{pmatrix}1&amp;-4&amp;0\\ 2&amp;0&amp;-1\end{pmatrix}.$$
+可见 $[A_x]$ 的列向量独立，故 $A_x$ 可逆；隐函数定理断言存在 $C^1$ 映射 $g$，定义在 $(3,2,7)$ 的邻域内，满足 $g(3,2,7)=(0,1)$ 与 $f(g(y),y)=0$。 用 (9.58) 可算 $g'(3,2,7)$：因
+$$[(A_x)^{-1}]=[A_x]^{-1}=\frac{1}{20}\begin{pmatrix}1&amp;-3\\ 6&amp;2\end{pmatrix},$$
+由 (9.58)
+$$[g'(3,2,7)]=-\frac{1}{20}\begin{pmatrix}1&amp;-3\\ 6&amp;2\end{pmatrix}\begin{pmatrix}1&amp;-4&amp;0\\ 2&amp;0&amp;-1\end{pmatrix}=\begin{pmatrix}\frac14&amp;\frac15&amp;-\frac{3}{20}\\ -\frac12&amp;\frac65&amp;\frac{1}{10}\end{pmatrix}.$$
+用偏导数表述：在点 $(3,2,7)$ 处 $D_1g_1=\frac14$、$D_2g_1=\frac15$、$D_3g_1=-\frac{3}{20}$、$D_1g_2=-\frac12$、$D_2g_2=\frac65$、$D_3g_2=\frac{1}{10}$。 $\square$</p></div></div>
+</div>
+<h2 id="99-the-rank-theorem">9.9 秩定理 / The rank theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Although this theorem is not as important as the inverse function theorem or the implicit function theorem, we include it as another interesting illustration of the general principle that the local behavior of a continuously differentiable mapping $F$ near a point $x$ is similar to that of the linear transformation $F'(x)$. Before stating it, we need a few more facts about linear transformations.</p></div><div class="bi-zh" lang="zh-CN"><p>这个定理不如反函数定理或隐函数定理重要，但它是&rdquo;连续可微映射 $F$ 在点 $x$ 附近的局部行为与线性变换 $F'(x)$ 相似&rdquo;这一普遍原理的又一个有趣例证，故一并收入。陈述它之前，还需要关于线性变换的几条事实。</p></div></div>
+<div class="callout definition"><p class="thm-head">9.30 Definitions（零空间、值域、秩 / Null space, range, rank）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $X$ and $Y$ are vector spaces and $A\in L(X,Y)$, as in Definition 9.6. The null space of $A$, $\mathcal{N}(A)$, is the set of all $x\in X$ at which $Ax=0$. It is clear that $\mathcal{N}(A)$ is a vector space in $X$. Likewise, the range of $A$, $\mathcal{R}(A)$, is a vector space in $Y$. The rank of $A$ is defined to be the dimension of $\mathcal{R}(A)$. For example, the invertible elements of $L(\mathbb{R}^n)$ are precisely those whose rank is $n$. This follows from Theorem 9.5. If $A\in L(X,Y)$ and $A$ has rank $0$, then $Ax=0$ for all $x\in X$, hence $\mathcal{N}(A)=X$. In this connection, see Exercise 9.25.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X,Y$ 是向量空间，$A\in L(X,Y)$（定义 9.6）。$A$ 的<strong>零空间</strong> $\mathcal{N}(A)$ 是满足 $Ax=0$ 的一切 $x\in X$ 构成的集合，显然是 $X$ 中的向量空间。同样，$A$ 的<strong>值域</strong> $\mathcal{R}(A)$ 是 $Y$ 中的向量空间。$A$ 的<strong>秩</strong>定义为 $\dim\mathcal{R}(A)$。例如 $L(\mathbb{R}^n)$ 中的可逆元恰是秩为 $n$ 的那些，这由定理 9.5 得到。若 $A\in L(X,Y)$ 的秩为 $0$，则对一切 $x\in X$ 有 $Ax=0$，故 $\mathcal{N}(A)=X$。参见习题 9.25。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 9.31（投影 / Projection）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $X$ be a vector space. An operator $P\in L(X)$ is said to be a projection in $X$ if $P^2=P$. More explicitly, the requirement is that $P(Px)=Px$ for every $x\in X$. In other words, $P$ fixes every vector in its range $\mathcal{R}(P)$. Here are some elementary properties of projections: (a) If $P$ is a projection in $X$, then every $x\in X$ has a unique representation of the form $x=x_1+x_2$ where $x_1\in\mathcal{R}(P)$, $x_2\in\mathcal{N}(P)$. (b) If $X$ is a finite-dimensional vector space and if $X_1$ is a vector space in $X$, then there is a projection $P$ in $X$ with $\mathcal{R}(P)=X_1$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是向量空间。算子 $P\in L(X)$ 称为 $X$ 中的<strong>投影</strong>，若 $P^2=P$。更明确地，要求对每个 $x\in X$ 有 $P(Px)=Px$；也就是说，$P$ 固定其值域 $\mathcal{R}(P)$ 中的每个向量。投影的几条初等性质如下： (a) 若 $P$ 是 $X$ 中的投影，则每个 $x\in X$ 都有唯一表示 $x=x_1+x_2$，其中 $x_1\in\mathcal{R}(P)$、$x_2\in\mathcal{N}(P)$。 (b) 若 $X$ 是有限维向量空间、$X_1$ 是 $X$ 中的向量空间，则存在 $X$ 中的投影 $P$ 使 $\mathcal{R}(P)=X_1$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明 of 9.31(a)(b)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) To obtain the representation, put $x_1=Px$, $x_2=x-x_1$. Then $Px_2=Px-Px_1=Px-P^2x=0$. As regards the uniqueness, apply $P$ to the equation $x=x_1+x_2$. Since $x_1\in\mathcal{R}(P)$, $Px_1=x_1$; since $Px_2=0$, it follows that $x_1=Px$. (b) If $X_1$ contains only $0$, this is trivial: put $Px=0$ for all $x\in X$. Assume $\dim X_1=k&gt;0$. By Theorem 9.3, $X$ has then a basis $\{u_1,\dots,u_n\}$ such that $\{u_1,\dots,u_k\}$ is a basis of $X_1$. Define $P(c_1u_1+\cdots+c_nu_n)=c_1u_1+\cdots+c_ku_k$ for arbitrary scalars $c_1,\dots,c_n$. Then $Px=x$ for every $x\in X_1$ and $X_1=\mathcal{R}(P)$. Note that $\{u_{k+1},\dots,u_n\}$ is a basis of $\mathcal{N}(P)$. Note also that there are infinitely many projections in $X$ with range $X_1$ if $0&lt;\dim X_1&lt;\dim X$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 为得到该表示，令 $x_1=Px$、$x_2=x-x_1$。则 $Px_2=Px-Px_1=Px-P^2x=0$。至于唯一性，把 $P$ 作用于 $x=x_1+x_2$：因 $x_1\in\mathcal{R}(P)$ 故 $Px_1=x_1$，又 $Px_2=0$，故 $x_1=Px$。 (b) 若 $X_1$ 只含 $0$，则取 $Px\equiv0$ 即可。设 $\dim X_1=k&gt;0$。由定理 9.3，$X$ 有基 $\{u_1,\dots,u_n\}$ 使 $\{u_1,\dots,u_k\}$ 是 $X_1$ 的基。对任意标量 $c_1,\dots,c_n$ 定义 $P(c_1u_1+\cdots+c_nu_n)=c_1u_1+\cdots+c_ku_k$。则对每个 $x\in X_1$ 有 $Px=x$，且 $X_1=\mathcal{R}(P)$。注意 $\{u_{k+1},\dots,u_n\}$ 是 $\mathcal{N}(P)$ 的基；并注意当 $0&lt;\dim X_1&lt;\dim X$ 时，$X$ 中以 $X_1$ 为值域的投影有无穷多个。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.32（秩定理 / The rank theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $m,n,r$ are nonnegative integers, $m\ge r$, $n\ge r$, $F$ is a $C^1$-mapping of an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^m$, and $F'(x)$ has rank $r$ for every $x\in E$. Fix $a\in E$, put $A=F'(a)$, let $Y_1$ be the range of $A$, and let $P$ be a projection in $\mathbb{R}^m$ whose range is $Y_1$. Let $Y_2$ be the null space of $P$. Then there are open sets $U$ and $V$ in $\mathbb{R}^n$, with $a\in U$, $U\subset E$, and there is a 1-1 $C^1$-mapping $H$ of $V$ onto $U$ (whose inverse is also of class $C^1$) such that
+$$F(H(x))=Ax+\varphi(Ax)\qquad(x\in V) \tag{9.66}$$
+where $\varphi$ is a $C^1$-mapping of the open set $A(V)\subset Y_1$ into $Y_2$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $m,n,r$ 是非负整数，$m\ge r$、$n\ge r$，$F$ 是把开集 $E\subset\mathbb{R}^n$ 映入 $\mathbb{R}^m$ 的 $C^1$ 映射，且对每个 $x\in E$，$F'(x)$ 的秩为 $r$。固定 $a\in E$，令 $A=F'(a)$，$Y_1$ 为 $A$ 的值域，$P$ 是 $\mathbb{R}^m$ 中以 $Y_1$ 为值域的投影，$Y_2$ 为 $P$ 的零空间。则存在 $\mathbb{R}^n$ 中的开集 $U,V$，使 $a\in U$、$U\subset E$，并存在 $V$ 到 $U$ 的一一 $C^1$ 映射 $H$（其逆也是 $C^1$ 的），使
+$$F(H(x))=Ax+\varphi(Ax)\qquad(x\in V), \tag{9.66}$$
+其中 $\varphi$ 是开集 $A(V)\subset Y_1$ 到 $Y_2$ 的 $C^1$ 映射。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>After the proof we shall give a more geometric description of the information that (9.66) contains.</p></div><div class="bi-zh" lang="zh-CN"><p>证明之后我们将对 (9.66) 所含信息给出更几何的描述。</p></div></div>
+<div class="callout proof"><p class="thm-head">Proof 证明（摘要 + 关键步骤）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $r=0$, Theorem 9.19 shows that $F(x)$ is constant in a neighborhood $U$ of $a$ and (9.66) holds trivially with $V=U$, $H(x)=x$, $\varphi(0)=F(a)$. From now on we assume $r&gt;0$. Since $\dim Y_1=r$, $Y_1$ has a basis $\{y_1,\dots,y_r\}$. Choose $z_i\in\mathbb{R}^n$ so that $Az_i=y_i$ $(1\le i\le r)$, and define a linear mapping $S$ of $Y_1$ into $\mathbb{R}^n$ by setting
+$$S(c_1y_1+\cdots+c_ry_r)=c_1z_1+\cdots+c_rz_r \tag{9.67}$$
+for all scalars $c_1,\dots,c_r$. Then $ASy_i=Az_i=y_i$ for $1\le i\le r$. Thus
+$$ASy=y\qquad(y\in Y_1). \tag{9.68}$$
+Define a mapping $G$ into $\mathbb{R}^n$ by setting
+$$G(x)=x+SP[F(x)-Ax]\qquad(x\in E). \tag{9.69}$$
+Since $F'(a)=A$, differentiation of (9.69) shows that $G'(a)=I$, the identity operator on $\mathbb{R}^n$. By the inverse function theorem, there are open sets $U$ and $V$ in $\mathbb{R}^n$, with $a\in U$, such that $G$ is a 1-1 mapping of $U$ onto $V$ whose inverse $H$ is also of class $C^1$. Moreover, by shrinking $U$ and $V$, if necessary, we can arrange it so that $V$ is convex and $H'(x)$ is invertible for every $x\in V$. Note that $ASPA=A$ since $PA=A$ and (9.68) holds. Therefore (9.69) gives
+$$AG(x)=PF(x)\qquad(x\in E). \tag{9.70}$$
+In particular, (9.70) holds for $x\in U$. If we replace $x$ by $H(x)$, we obtain
+$$PF(H(x))=Ax\qquad(x\in V). \tag{9.71}$$
+Define
+$$\psi(x)=F(H(x))-Ax\qquad(x\in V). \tag{9.72}$$
+Since $PA=A$, (9.71) implies that $P\psi(x)=0$ for all $x\in V$. This $\psi$ is a $C^1$-mapping of $V$ into $Y_2$. Since $V$ is open it is clear that $A(V)$ is an open subset of its range $\mathcal{R}(A)=Y_1$. To complete the proof, i.e., to go from (9.72) to (9.66), we have to show that there is a $C^1$-mapping $\varphi$ of $A(V)$ into $Y_2$ which satisfies
+$$\varphi(Ax)=\psi(x)\qquad(x\in V). \tag{9.73}$$
+As a step toward (9.73), we will first prove that
+$$\psi(x_1)=\psi(x_2)\quad\text{if }x_1\in V,\ x_2\in V,\ Ax_1=Ax_2. \tag{9.74}$$
+Put $\Phi(x)=F(H(x))$ for $x\in V$. Since $H'(x)$ has rank $n$ for every $x\in V$ and $F'(x)$ has rank $r$ for every $x\in U$, it follows that
+$$\operatorname{rank}\Phi'(x)=\operatorname{rank}F'(H(x))H'(x)=r\qquad(x\in V). \tag{9.75}$$
+Fix $x\in V$. Let $M$ be the range of $\Phi'(x)$. Then $M\subset\mathbb{R}^m$, $\dim M=r$. By (9.71),
+$$P\Phi'(x)=A. \tag{9.76}$$
+Thus $P$ maps $M$ onto $\mathcal{R}(A)=Y_1$. Since $M$ and $Y_1$ have the same dimension, it follows that $P$ (restricted to $M$) is 1-1. Suppose now that $Ah=0$. Then $P\Phi'(x)h=0$ by (9.76). But $\Phi'(x)h\in M$ and $P$ is 1-1 on $M$. Hence $\Phi'(x)h=0$. A look at (9.72) shows now that we have proved: if $x\in V$ and $Ah=0$, then $\psi'(x)h=0$. We can now prove (9.74). Suppose $x_1\in V$, $x_2\in V$, $Ax_1=Ax_2$. Put $h=x_2-x_1$ and define
+$$g(t)=\psi(x_1+th)\qquad(0\le t\le1). \tag{9.77}$$
+The convexity of $V$ shows that $x_1+th\in V$ for these $t$. Hence
+$$g'(t)=\psi'(x_1+th)h=0\qquad(0\le t\le1), \tag{9.78}$$
+so that $g(1)=g(0)$. But $g(1)=\psi(x_2)$ and $g(0)=\psi(x_1)$. This proves (9.74). By (9.74), $\psi(x)$ depends only on $Ax$ for $x\in V$. Hence (9.73) defines $\varphi$ unambiguously in $A(V)$. It only remains to be proved that $\varphi\in C^1$. Fix $y_0\in A(V)$, fix $x_0\in V$ so that $Ax_0=y_0$. Since $V$ is open, $y_0$ has a neighborhood $W$ in $Y_1$ such that the vector
+$$x=x_0+S(y-y_0) \tag{9.79}$$
+lies in $V$ for all $y\in W$. By (9.68), $Ax=Ax_0+y-y_0=y$. Thus (9.73) and (9.79) give
+$$\varphi(y)=\psi(x_0-Sy_0+Sy)\qquad(y\in W). \tag{9.80}$$
+This formula shows that $\varphi\in C^1$ in $W$, hence in $A(V)$, since $y_0$ was chosen arbitrarily in $A(V)$. The proof is now complete. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $r=0$，由定理 9.19，$F(x)$ 在 $a$ 的某邻域 $U$ 内为常数，此时取 $V=U$、$H(x)=x$、$\varphi(0)=F(a)$ 即平凡地满足 (9.66)。以下设 $r&gt;0$。因 $\dim Y_1=r$，$Y_1$ 有基 $\{y_1,\dots,y_r\}$。取 $z_i\in\mathbb{R}^n$ 使 $Az_i=y_i$（$1\le i\le r$），并定义 $Y_1$ 到 $\mathbb{R}^n$ 的线性映射 $S$：
+$$S(c_1y_1+\cdots+c_ry_r)=c_1z_1+\cdots+c_rz_r \tag{9.67}$$
+（$c_1,\dots,c_r$ 为任意标量）。则 $ASy_i=Az_i=y_i$，故
+$$ASy=y\qquad(y\in Y_1). \tag{9.68}$$
+定义映射
+$$G(x)=x+SP[F(x)-Ax]\qquad(x\in E). \tag{9.69}$$
+因 $F'(a)=A$，对 (9.69) 求导得 $G'(a)=I$（$\mathbb{R}^n$ 上的恒等算子）。由反函数定理，存在 $\mathbb{R}^n$ 中的开集 $U,V$（$a\in U$），使 $G$ 是 $U$ 到 $V$ 的一一映射，且其逆 $H$ 也是 $C^1$ 的；必要时缩小 $U,V$，还可使 $V$ 凸且对每个 $x\in V$，$H'(x)$ 可逆。 因 $PA=A$ 且 (9.68) 成立，有 $ASPA=A$。于是 (9.69) 给出
+$$AG(x)=PF(x)\qquad(x\in E). \tag{9.70}$$
+特别地，(9.70) 对 $x\in U$ 成立。把 $x$ 换成 $H(x)$ 得
+$$PF(H(x))=Ax\qquad(x\in V). \tag{9.71}$$
+定义
+$$\psi(x)=F(H(x))-Ax\qquad(x\in V). \tag{9.72}$$
+因 $PA=A$，(9.71) 给出 $P\psi(x)=0$ 对一切 $x\in V$ 成立，故 $\psi$ 是 $V$ 到 $Y_2$ 的 $C^1$ 映射。又 $V$ 开，故 $A(V)$ 是其值域 $\mathcal{R}(A)=Y_1$ 的开子集。 为完成证明（即由 (9.72) 走到 (9.66)），须证存在 $A(V)$ 到 $Y_2$ 的 $C^1$ 映射 $\varphi$ 满足
+$$\varphi(Ax)=\psi(x)\qquad(x\in V). \tag{9.73}$$
+作为迈向 (9.73) 的一步，先证明
+$$\psi(x_1)=\psi(x_2)\quad\text{只要 }x_1,x_2\in V,\ Ax_1=Ax_2. \tag{9.74}$$
+令 $\Phi(x)=F(H(x))$（$x\in V$）。因对每个 $x\in V$，$H'(x)$ 的秩为 $n$，而对每个 $x\in U$，$F'(x)$ 的秩为 $r$，故
+$$\operatorname{rank}\Phi'(x)=\operatorname{rank}F'(H(x))H'(x)=r\qquad(x\in V). \tag{9.75}$$
+固定 $x\in V$，令 $M$ 为 $\Phi'(x)$ 的值域，则 $M\subset\mathbb{R}^m$、$\dim M=r$。由 (9.71) 有
+$$P\Phi'(x)=A. \tag{9.76}$$
+于是 $P$ 把 $M$ 映满 $\mathcal{R}(A)=Y_1$；因 $M$ 与 $Y_1$ 维数相同，$P$ 限制在 $M$ 上是单射。 现设 $Ah=0$。由 (9.76) 得 $P\Phi'(x)h=0$；又 $\Phi'(x)h\in M$ 且 $P$ 在 $M$ 上单射，故 $\Phi'(x)h=0$。对照 (9.72)，我们已证明：若 $x\in V$ 且 $Ah=0$，则 $\psi'(x)h=0$。 现在可以证明 (9.74)。设 $x_1,x_2\in V$、$Ax_1=Ax_2$。令 $h=x_2-x_1$，定义
+$$g(t)=\psi(x_1+th)\qquad(0\le t\le1). \tag{9.77}$$
+由 $V$ 的凸性，这些 $t$ 对应的 $x_1+th\in V$，故
+$$g'(t)=\psi'(x_1+th)h=0\qquad(0\le t\le1), \tag{9.78}$$
+于是 $g(1)=g(0)$；而 $g(1)=\psi(x_2)$、$g(0)=\psi(x_1)$，这就证明了 (9.74)。 由 (9.74)，对 $x\in V$，$\psi(x)$ 只依赖 $Ax$，故 (9.73) 在 $A(V)$ 上无歧义地定义了 $\varphi$。剩下只须证 $\varphi\in C^1$。固定 $y_0\in A(V)$，取 $x_0\in V$ 使 $Ax_0=y_0$。因 $V$ 开，$y_0$ 在 $Y_1$ 中有邻域 $W$，使向量
+$$x=x_0+S(y-y_0) \tag{9.79}$$
+对一切 $y\in W$ 落在 $V$ 内。由 (9.68)，$Ax=Ax_0+y-y_0=y$。于是由 (9.73) 与 (9.79) 得
+$$\varphi(y)=\psi(x_0-Sy_0+Sy)\qquad(y\in W). \tag{9.80}$$
+该式表明 $\varphi$ 在 $W$ 中 $C^1$，从而在 $A(V)$ 中 $C^1$（因 $y_0$ 在 $A(V)$ 中任意）。证毕。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Here is what the theorem tells us about the geometry of the mapping $F$. If $y\in F(U)$ then $y=F(H(x))$ for some $x\in V$ and (9.66) shows that $Py=Ax$. Therefore
+$$y=Py+\varphi(Py)\qquad(y\in F(U)). \tag{9.81}$$
+This shows that $y$ is determined by its projection $Py$ and that $P$, restricted to $F(U)$, is a 1-1 mapping of $F(U)$ onto $A(V)$. Thus $F(U)$ is an &ldquo;$r$-dimensional surface&rdquo; with precisely one point &ldquo;over&rdquo; each point of $A(V)$. We may also regard $F(U)$ as the graph of $\varphi$. If $\Phi(x)=F(H(x))$, as in the proof, then (9.66) shows that the level sets of $\Phi$ (these are the sets in which $\Phi$ attains a given value) are precisely the level sets of $A$ in $V$. These are &ldquo;flat&rdquo; since they are intersections with $V$ of translates of the vector space $\mathcal{N}(A)$. Note that $\dim\mathcal{N}(A)=n-r$ (Exercise 9.25). The level sets of $F$ in $U$ are the images under $H$ of the flat level sets of $\Phi$ in $V$. They are thus &ldquo;$(n-r)$-dimensional surfaces&rdquo; in $U$.</p></div><div class="bi-zh" lang="zh-CN"><p>定理告诉我们关于 $F$ 的几何的以下信息。若 $y\in F(U)$，则 $y=F(H(x))$ 对某 $x\in V$ 成立，由 (9.66) 得 $Py=Ax$。于是
+$$y=Py+\varphi(Py)\qquad(y\in F(U)). \tag{9.81}$$
+这说明 $y$ 由它的投影 $Py$ 决定，且 $P$ 限制在 $F(U)$ 上是 $F(U)$ 到 $A(V)$ 的一一映射。因此 $F(U)$ 是一张&rdquo;$r$ 维曲面&rdquo;，在 $A(V)$ 的每一点&rdquo;上方&rdquo;恰有一个点。我们也可把 $F(U)$ 看作 $\varphi$ 的图像。若如证明中令 $\Phi(x)=F(H(x))$，则 (9.66) 表明 $\Phi$ 的水平集（即 $\Phi$ 取给定值的集合）恰是 $A$ 在 $V$ 中的水平集；这些水平集是&rdquo;平坦&rdquo;的，因为它们是 $\mathcal{N}(A)$ 的平移与 $V$ 的交。注意 $\dim\mathcal{N}(A)=n-r$（习题 9.25）。$F$ 在 $U$ 中的水平集是 $\Phi$ 在 $V$ 中平坦水平集在 $H$ 下的像，因而是 $U$ 中的&rdquo;$(n-r)$ 维曲面&rdquo;。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The rank theorem is the cleanest statement of &ldquo;every $C^1$ map is, up to a change of coordinates, linear&rdquo;. In graphics it is the local model of a <em>parameterized surface patch</em>: $n=2$, $m=3$, $r=2$, so the image is 2-dimensional, the fibers are the level sets of the parameterization, and the &ldquo;flat&rdquo; model says a small enough chart is indistinguishable from its tangent plane. When $r&lt;m$, the image has measure zero in $\mathbb{R}^m$, which is why a surface needs the area (not volume) measure of <a href="1604-微分形式与积分.html">1604 微分形式与积分</a> to be integrated against.</p></div><div class="bi-zh" lang="zh-CN"><p>秩定理是&rdquo;每个 $C^1$ 映射在坐标变换下就是线性的&rdquo;这一说法的最干净表述。在图形学里它是<strong>参数曲面片</strong>的局部模型：$n=2$、$m=3$、$r=2$，像因此是二维的，纤维是参数化的水平集，而&rdquo;平坦&rdquo;模型说的正是&rdquo;足够小的图册与其切平面无法区分&rdquo;。当 $r&lt;m$ 时，像在 $\mathbb{R}^m$ 中测度为零，这正是曲面必须用 <a href="1604-微分形式与积分.html">1604 微分形式与积分</a> 的面积（而非体积）测度来积分的原因。</p></div></div>
+<h2 id="910-jacobian-determinants-and-jacobians">9.10 行列式与 Jacobian / Determinants and Jacobians</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Determinants are numbers associated to square matrices, and hence to the operators represented by such matrices. They are $0$ if and only if the corresponding operator fails to be invertible. They can therefore be used to decide whether the hypotheses of some of the preceding theorems are satisfied. They will play an even more important role in Chap. 10.</p></div><div class="bi-zh" lang="zh-CN"><p>行列式是与方阵相联系的数，从而是与这些矩阵所表示的算子相联系的数。它们为 $0$ 当且仅当相应算子不可逆，因此可用来判定前面某些定理的假设是否成立。在第 10 章中它们将扮演更重要的角色。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 9.33（行列式 / Determinant）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $(j_1,\dots,j_n)$ is an ordered $n$-tuple of integers, define
+$$s(j_1,\dots,j_n)=\prod_{p&lt;q}\operatorname{sgn}(j_q-j_p), \tag{9.82}$$
+where $\operatorname{sgn}x=1$ if $x&gt;0$, $\operatorname{sgn}x=-1$ if $x&lt;0$, $\operatorname{sgn}x=0$ if $x=0$. Then $s(j_1,\dots,j_n)=1,-1$, or $0$, and it changes sign if any two of the $j$&rsquo;s are interchanged. Let $[A]$ be the matrix of a linear operator $A$ on $\mathbb{R}^n$, relative to the standard basis $\{e_1,\dots,e_n\}$, with entries $a(i,j)$ in the $i$th row and $j$th column. The determinant of $[A]$ is defined to be the number
+$$\det[A]=\sum s(j_1,\dots,j_n)a(1,j_1)a(2,j_2)\cdots a(n,j_n). \tag{9.83}$$
+The sum in (9.83) extends over all ordered $n$-tuples of integers $(j_1,\dots,j_n)$ with $1\le j_r\le n$. The column vectors $x_j$ of $[A]$ are
+$$x_j=\sum_{i=1}^{n}a(i,j)e_i\qquad(1\le j\le n). \tag{9.84}$$
+It will be convenient to think of $\det[A]$ as a function of the column vectors of $[A]$. If we write $\det(x_1,\dots,x_n)=\det[A]$, $\det$ is now a real function on the set of all ordered $n$-tuples of vectors in $\mathbb{R}^n$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $(j_1,\dots,j_n)$ 是整数的有序 $n$ 元组，定义
+$$s(j_1,\dots,j_n)=\prod_{p&lt;q}\operatorname{sgn}(j_q-j_p), \tag{9.82}$$
+其中 $x&gt;0$ 时 $\operatorname{sgn}x=1$，$x&lt;0$ 时 $\operatorname{sgn}x=-1$，$x=0$ 时 $\operatorname{sgn}x=0$。则 $s(j_1,\dots,j_n)$ 取 $1,-1$ 或 $0$，且交换任意两个 $j$ 时变号。设 $[A]$ 是 $\mathbb{R}^n$ 上线性算子 $A$ 关于标准基 $\{e_1,\dots,e_n\}$ 的矩阵，第 $i$ 行第 $j$ 列元素为 $a(i,j)$。$[A]$ 的<strong>行列式</strong>定义为数
+$$\det[A]=\sum s(j_1,\dots,j_n)a(1,j_1)a(2,j_2)\cdots a(n,j_n). \tag{9.83}$$
+(9.83) 中的和遍历一切满足 $1\le j_r\le n$ 的整数有序 $n$ 元组 $(j_1,\dots,j_n)$。$[A]$ 的列向量为
+$$x_j=\sum_{i=1}^{n}a(i,j)e_i\qquad(1\le j\le n). \tag{9.84}$$
+把 $\det[A]$ 看作 $[A]$ 的列向量的函数会更方便。若记 $\det(x_1,\dots,x_n)=\det[A]$，则 $\det$ 是 $\mathbb{R}^n$ 中一切有序 $n$ 元向量组上的实函数。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.34（行列式的四条基本性质 / Four properties of $\det$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) If $I$ is the identity operator on $\mathbb{R}^n$, then $\det[I]=\det(e_1,\dots,e_n)=1$. (b) $\det$ is a linear function of each of the column vectors $x_j$, if the others are held fixed. (c) If $[A]_1$ is obtained from $[A]$ by interchanging two columns, then $\det[A]_1=-\det[A]$. (d) If $[A]$ has two equal columns, then $\det[A]=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 若 $I$ 是 $\mathbb{R}^n$ 上的恒等算子，则 $\det[I]=\det(e_1,\dots,e_n)=1$。 (b) 若其余列向量固定，则 $\det$ 是每一列向量 $x_j$ 的线性函数。 (c) 若 $[A]_1$ 由 $[A]$ 交换两列得到，则 $\det[A]_1=-\det[A]$。 (d) 若 $[A]$ 有两列相同，则 $\det[A]=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $A=I$, then $a(i,i)=1$ and $a(i,j)=0$ for all $i\neq j$. Hence $\det[I]=s(1,2,\dots,n)=1$, which proves (a). By (9.82), $s(j_1,\dots,j_n)=0$ if any two of the $j$&rsquo;s are equal. Each of the remaining $n!$ products in (9.83) contains exactly one factor from each column. This proves (b). Part (c) is an immediate consequence of the fact that $s(j_1,\dots,j_n)$ changes sign if any two of the $j_r$&rsquo;s are interchanged, and (d) is a corollary of (c). $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $A=I$，则 $a(i,i)=1$，且 $i\neq j$ 时 $a(i,j)=0$。故 $\det[I]=s(1,2,\dots,n)=1$，(a) 得证。由 (9.82)，若有两个 $j$ 相等则 $s(j_1,\dots,j_n)=0$。(9.83) 中剩下的 $n!$ 个乘积每个都从每一列恰取一个因子，这就证明了 (b)。(c) 由&rdquo;交换任意两个 $j_r$ 时 $s(j_1,\dots,j_n)$ 变号&rdquo;直接得到，(d) 是 (c) 的推论。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.35（乘积公式 / Multiplicativity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $[A]$ and $[B]$ are $n$ by $n$ matrices, then $\det([B][A])=\det[B]\det[A]$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $[A]$ 与 $[B]$ 是 $n\times n$ 矩阵，则 $\det([B][A])=\det[B]\det[A]$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $x_1,\dots,x_n$ are the columns of $[A]$, define
+$$\Delta_B(x_1,\dots,x_n)=\Delta_B[A]=\det([B][A]). \tag{9.85}$$
+The columns of $[B][A]$ are the vectors $Bx_1,\dots,Bx_n$. Thus
+$$\Delta_B(x_1,\dots,x_n)=\det(Bx_1,\dots,Bx_n). \tag{9.86}$$
+By (9.86) and Theorem 9.34, $\Delta_B$ also has properties 9.34(b) to (d). By (b) and (9.84),
+$$\Delta_B[A]=\Delta_B\Big(\sum_i a(i,1)e_i,x_2,\dots,x_n\Big)=\sum_i a(i,1)\Delta_B(e_i,x_2,\dots,x_n).$$
+Repeating this process with $x_2,\dots,x_n$, we obtain
+$$\Delta_B[A]=\sum a(i_1,1)a(i_2,2)\cdots a(i_n,n)\Delta_B(e_{i_1},\dots,e_{i_n}), \tag{9.87}$$
+the sum being extended over all ordered $n$-tuples $(i_1,\dots,i_n)$ with $1\le i_r\le n$. By (c) and (d),
+$$\Delta_B(e_{i_1},\dots,e_{i_n})=t(i_1,\dots,i_n)\Delta_B(e_1,\dots,e_n), \tag{9.88}$$
+where $t=1,0$, or $-1$, and since $[B][I]=[B]$, (9.85) shows that
+$$\Delta_B(e_1,\dots,e_n)=\det[B]. \tag{9.89}$$
+Substituting (9.89) and (9.88) into (9.87), we obtain
+$$\det([B][A])=\Big\{\sum a(i_1,1)\cdots a(i_n,n)t(i_1,\dots,i_n)\Big\}\det[B],$$
+for all $n$ by $n$ matrices $[A]$ and $[B]$. Taking $B=I$, we see that the above sum in braces is $\det[A]$. This proves the theorem. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $x_1,\dots,x_n$ 是 $[A]$ 的列，定义
+$$\Delta_B(x_1,\dots,x_n)=\Delta_B[A]=\det([B][A]). \tag{9.85}$$
+$[B][A]$ 的列是向量 $Bx_1,\dots,Bx_n$，故
+$$\Delta_B(x_1,\dots,x_n)=\det(Bx_1,\dots,Bx_n). \tag{9.86}$$
+由 (9.86) 与定理 9.34，$\Delta_B$ 也具有 9.34(b) 到 (d) 的性质。由 (b) 与 (9.84)，
+$$\Delta_B[A]=\Delta_B\Big(\sum_i a(i,1)e_i,x_2,\dots,x_n\Big)=\sum_i a(i,1)\Delta_B(e_i,x_2,\dots,x_n).$$
+对 $x_2,\dots,x_n$ 重复这一过程，得
+$$\Delta_B[A]=\sum a(i_1,1)a(i_2,2)\cdots a(i_n,n)\Delta_B(e_{i_1},\dots,e_{i_n}), \tag{9.87}$$
+求和遍历一切满足 $1\le i_r\le n$ 的有序 $n$ 元组 $(i_1,\dots,i_n)$。由 (c) 与 (d)，
+$$\Delta_B(e_{i_1},\dots,e_{i_n})=t(i_1,\dots,i_n)\Delta_B(e_1,\dots,e_n), \tag{9.88}$$
+其中 $t=1,0$ 或 $-1$；又因 $[B][I]=[B]$，(9.85) 给出
+$$\Delta_B(e_1,\dots,e_n)=\det[B]. \tag{9.89}$$
+把 (9.89) 与 (9.88) 代入 (9.87)，得
+$$\det([B][A])=\Big\{\sum a(i_1,1)\cdots a(i_n,n)t(i_1,\dots,i_n)\Big\}\det[B],$$
+对一切 $n\times n$ 矩阵 $[A],[B]$ 成立。取 $B=I$，可见花括号中的和就是 $\det[A]$。定理得证。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.36（可逆 $\Leftrightarrow$ 行列式非零 / Invertibility via the determinant）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A linear operator $A$ on $\mathbb{R}^n$ is invertible if and only if $\det[A]\neq0$.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{R}^n$ 上的线性算子 $A$ 可逆，当且仅当 $\det[A]\neq0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $A$ is invertible, Theorem 9.35 shows that $\det[A]\det[A^{-1}]=\det[AA^{-1}]=\det[I]=1$, so that $\det[A]\neq0$. If $A$ is not invertible, the columns $x_1,\dots,x_n$ of $[A]$ are dependent (Theorem 9.5); hence there is one, say $x_k$, such that
+$$x_k+\sum_{j\neq k}c_jx_j=0 \tag{9.90}$$
+for certain scalars $c_j$. By Theorem 9.34(b) and (d), $x_k$ can be replaced by $x_k+c_jx_j$ without altering the determinant, if $j\neq k$. Repeating, we see that $x_k$ can be replaced by the left side of (9.90), i.e., by $0$, without altering the determinant. But a matrix which has $0$ for one column has determinant $0$. Hence $\det[A]=0$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $A$ 可逆，由定理 9.35 得 $\det[A]\det[A^{-1}]=\det[AA^{-1}]=\det[I]=1$，故 $\det[A]\neq0$。 若 $A$ 不可逆，则 $[A]$ 的列 $x_1,\dots,x_n$ 相关（定理 9.5），故存在某一列（设为 $x_k$）与标量 $c_j$ 使
+$$x_k+\sum_{j\neq k}c_jx_j=0. \tag{9.90}$$
+由定理 9.34(b) 与 (d)，当 $j\neq k$ 时把 $x_k$ 换成 $x_k+c_jx_j$ 不改变行列式。重复此操作，可见把 $x_k$ 换成 (9.90) 的左端（即 $0$）也不改变行列式。但有一列为 $0$ 的矩阵行列式为 $0$，故 $\det[A]=0$。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">Remark 9.37（行列式与基的选取无关 / Basis independence）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\{e_1,\dots,e_n\}$ and $\{u_1,\dots,u_n\}$ are bases in $\mathbb{R}^n$. Every linear operator $A$ on $\mathbb{R}^n$ determines matrices $[A]$ and $[A]_U$, with entries $a_{ij}$ and $\alpha_{ij}$ given by $Ae_j=\sum_i a_{ij}e_i$, $Au_j=\sum_i\alpha_{ij}u_i$. If $u_j=Be_j=\sum_i b_{ij}e_i$, then $Au_j$ is equal to
+$$\sum_k\alpha_{kj}Be_k=\sum_k\alpha_{kj}\sum_i b_{ik}e_i=\sum_i\Big(\sum_k b_{ik}\alpha_{kj}\Big)e_i,$$
+and also to
+$$ABe_j=A\sum_k b_{kj}e_k=\sum_i\Big(\sum_k a_{ik}b_{kj}\Big)e_i.$$
+Thus $\sum_k b_{ik}\alpha_{kj}=\sum_k a_{ik}b_{kj}$, or
+$$[B][A]_U=[A][B]. \tag{9.91}$$
+Since $B$ is invertible, $\det[B]\neq0$. Hence (9.91), combined with Theorem 9.35, shows that
+$$\det[A]_U=\det[A]. \tag{9.92}$$
+The determinant of the matrix of a linear operator therefore does not depend on the basis which is used to construct the matrix. It is thus meaningful to speak of the determinant of a linear operator, without having any basis in mind.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\{e_1,\dots,e_n\}$ 与 $\{u_1,\dots,u_n\}$ 是 $\mathbb{R}^n$ 的基。$\mathbb{R}^n$ 上每个线性算子 $A$ 确定矩阵 $[A]$ 与 $[A]_U$，其元素 $a_{ij}$ 与 $\alpha_{ij}$ 由 $Ae_j=\sum_i a_{ij}e_i$、$Au_j=\sum_i\alpha_{ij}u_i$ 给出。若 $u_j=Be_j=\sum_i b_{ij}e_i$，则 $Au_j$ 等于
+$$\sum_k\alpha_{kj}Be_k=\sum_k\alpha_{kj}\sum_i b_{ik}e_i=\sum_i\Big(\sum_k b_{ik}\alpha_{kj}\Big)e_i,$$
+同时也等于
+$$ABe_j=A\sum_k b_{kj}e_k=\sum_i\Big(\sum_k a_{ik}b_{kj}\Big)e_i.$$
+故 $\sum_k b_{ik}\alpha_{kj}=\sum_k a_{ik}b_{kj}$，即
+$$[B][A]_U=[A][B]. \tag{9.91}$$
+因 $B$ 可逆，$\det[B]\neq0$。于是 (9.91) 结合定理 9.35 给出
+$$\det[A]_U=\det[A]. \tag{9.92}$$
+因此线性算子的矩阵的行列式不依赖于构造矩阵所用的基。这样，不必指定基而谈论&rdquo;线性算子的行列式&rdquo;就是有意义的。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 9.38（Jacobian / Jacobian）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f$ maps an open set $E\subset\mathbb{R}^n$ into $\mathbb{R}^n$ and $f$ is differentiable at a point $x\in E$, the determinant of the linear operator $f'(x)$ is called the Jacobian of $f$ at $x$. In symbols,
+$$J_f(x)=\det f'(x). \tag{9.93}$$
+We shall also use the notation
+$$\frac{\partial(y_1,\dots,y_n)}{\partial(x_1,\dots,x_n)} \tag{9.94}$$
+for $J_f(x)$ if $(y_1,\dots,y_n)=f(x_1,\dots,x_n)$. In terms of Jacobians, the crucial hypothesis in the inverse function theorem is that $J_f(a)\neq0$ (compare Theorem 9.36). If the implicit function theorem is stated in terms of the functions (9.59), the assumption made there on $A$ amounts to
+$$\frac{\partial(f_1,\dots,f_n)}{\partial(x_1,\dots,x_n)}\neq0.$$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 把开集 $E\subset\mathbb{R}^n$ 映入 $\mathbb{R}^n$ 且在点 $x\in E$ 处可微，则线性算子 $f'(x)$ 的行列式称为 $f$ 在 $x$ 处的 <strong>Jacobian</strong>。记号上
+$$J_f(x)=\det f'(x). \tag{9.93}$$
+若 $(y_1,\dots,y_n)=f(x_1,\dots,x_n)$，也用记号
+$$\frac{\partial(y_1,\dots,y_n)}{\partial(x_1,\dots,x_n)} \tag{9.94}$$
+表示 $J_f(x)$。用 Jacobian 表述，反函数定理的关键假设就是 $J_f(a)\neq0$（对照定理 9.36）。若用 (9.59) 的函数表述隐函数定理，那里对 $A$ 的假设相当于
+$$\frac{\partial(f_1,\dots,f_n)}{\partial(x_1,\dots,x_n)}\neq0.$$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>$|J_f|$ is the local volume distortion factor, and this is exactly its role in the change-of-variables formula of Chap. 10: $dy=|J_f(x)|\,dx$. In rendering it appears three times — as the Jacobian of a UV parameterization (texel density), as the Jacobian of the projection from solid angle to screen area, and as the Jacobian of a deformation applied to a signed distance field. The <em>sign</em> of $J_f$ records orientation reversal, which is why back-facing geometry can be detected by the sign of a $2\times2$ Jacobian on the surface.</p></div><div class="bi-zh" lang="zh-CN"><p>$|J_f|$ 是局部体积畸变因子，这正是它在第 10 章换元公式中的角色：$dy=|J_f(x)|\,dx$。在渲染中它出现三次——作为 UV 参数化的 Jacobian（texel 密度）、作为从立体角到屏幕面积的投影的 Jacobian、以及作为作用于有符号距离场的形变的 Jacobian。$J_f$ 的<strong>符号</strong>记录定向反转，这正是可以用曲面上 $2\times2$ Jacobian 的符号检测背面几何的原因。</p></div></div>
+<h2 id="911-derivatives-of-higher-order">9.11 高阶导数 / Derivatives of higher order</h2>
+<div class="callout definition"><p class="thm-head">Definition 9.39（二阶偏导数与 $C^2$ / Second-order partials and $C^2$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ is a real function defined in an open set $E\subset\mathbb{R}^n$, with partial derivatives $D_1f,\dots,D_nf$. If the functions $D_jf$ are themselves differentiable, then the second-order partial derivatives of $f$ are defined by $D_{ij}f=D_iD_jf$ $(i,j=1,\dots,n)$. If all these functions $D_{ij}f$ are continuous in $E$, we say that $f$ is of class $C^2$ in $E$, or that $f\in C^2(E)$. A mapping $f$ of $E$ into $\mathbb{R}^m$ is said to be of class $C^2$ if each component of $f$ is of class $C^2$. It can happen that $D_{ij}f\neq D_{ji}f$ at some point, although both derivatives exist (see Exercise 9.27). However, we shall see below that $D_{ij}f=D_{ji}f$ whenever these derivatives are continuous.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 是开集 $E\subset\mathbb{R}^n$ 上的实函数，有偏导数 $D_1f,\dots,D_nf$。若 $D_jf$ 本身可微，则 $f$ 的<strong>二阶偏导数</strong>定义为 $D_{ij}f=D_iD_jf$（$i,j=1,\dots,n$）。若所有这些 $D_{ij}f$ 在 $E$ 上连续，则称 $f$ 在 $E$ 上属于 $C^2$ 类，或 $f\in C^2(E)$。$E$ 到 $\mathbb{R}^m$ 的映射 $f$ 称为 $C^2$ 的，若 $f$ 的每个分量都是 $C^2$ 的。可能在某点两个导数都存在而 $D_{ij}f\neq D_{ji}f$（见习题 9.27）；但下面会看到，只要这些导数连续就有 $D_{ij}f=D_{ji}f$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For simplicity (and without loss of generality), we state our next two theorems for real functions of two variables. The first one is a mean value theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>为简单（且不失一般性），下面两个定理只对二元实函数陈述。第一个是中值定理。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.40（二阶中值定理 / A second-order mean value theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ is defined in an open set $E\subset\mathbb{R}^2$ and $D_1f$ and $D_{21}f$ exist at every point of $E$. Suppose $Q\subset E$ is a closed rectangle with sides parallel to the coordinate axes, having $(a,b)$ and $(a+h,b+k)$ as opposite vertices $(h\neq0,\ k\neq0)$. Put
+$$\Delta(f,Q)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b).$$
+Then there is a point $(x,y)$ in the interior of $Q$ such that
+$$\Delta(f,Q)=hk(D_{21}f)(x,y). \tag{9.95}$$
+Note the analogy between (9.95) and Theorem 5.10; the area of $Q$ is $hk$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 定义在开集 $E\subset\mathbb{R}^2$ 上，且 $D_1f$ 与 $D_{21}f$ 在 $E$ 每点存在。设 $Q\subset E$ 是边平行于坐标轴的闭矩形，以 $(a,b)$ 与 $(a+h,b+k)$ 为对角顶点（$h\neq0$、$k\neq0$）。令
+$$\Delta(f,Q)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b).$$
+则 $Q$ 的内部存在点 $(x,y)$ 使
+$$\Delta(f,Q)=hk(D_{21}f)(x,y). \tag{9.95}$$
+注意 (9.95) 与定理 5.10 的类似之处：$Q$ 的面积是 $hk$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Put $u(t)=f(t,b+k)-f(t,b)$. Two applications of Theorem 5.10 show that there is an $x$ between $a$ and $a+h$, and that there is a $y$ between $b$ and $b+k$, such that
+$$
+\begin{aligned}
+\Delta(f,Q)&amp;=u(a+h)-u(a)=hu'(x)\\
+&amp;=h\big[(D_1f)(x,b+k)-(D_1f)(x,b)\big]=hk(D_{21}f)(x,y).
+\end{aligned}
+$$
+$\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>令 $u(t)=f(t,b+k)-f(t,b)$。两次应用定理 5.10 可知：存在介于 $a$ 与 $a+h$ 之间的 $x$，以及介于 $b$ 与 $b+k$ 之间的 $y$，使
+$$
+\begin{aligned}
+\Delta(f,Q)&amp;=u(a+h)-u(a)=hu'(x)\\
+&amp;=h\big[(D_1f)(x,b+k)-(D_1f)(x,b)\big]=hk(D_{21}f)(x,y).
+\end{aligned}
+$$
+$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 9.41（混合偏导数相等 / Equality of mixed partials）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$ is defined in an open set $E\subset\mathbb{R}^2$, suppose that $D_1f$, $D_{21}f$, and $D_2f$ exist at every point of $E$, and $D_{21}f$ is continuous at some point $(a,b)\in E$. Then $D_{12}f$ exists at $(a,b)$ and
+$$(D_{12}f)(a,b)=(D_{21}f)(a,b). \tag{9.96}$$
+Corollary. $D_{21}f=D_{12}f$ if $f\in C^2(E)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 定义在开集 $E\subset\mathbb{R}^2$ 上，$D_1f$、$D_{21}f$、$D_2f$ 在 $E$ 每点存在，且 $D_{21}f$ 在某点 $(a,b)\in E$ 处连续。则 $D_{12}f$ 在 $(a,b)$ 处存在，且
+$$(D_{12}f)(a,b)=(D_{21}f)(a,b). \tag{9.96}$$
+推论。若 $f\in C^2(E)$，则 $D_{21}f=D_{12}f$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof 证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Put $A=(D_{21}f)(a,b)$. Choose $\varepsilon&gt;0$. If $Q$ is a rectangle as in Theorem 9.40 and if $h$ and $k$ are sufficiently small, we have $|A-(D_{21}f)(x,y)|&lt;\varepsilon$ for all $(x,y)\in Q$. Thus
+$$\Big|\frac{\Delta(f,Q)}{hk}-A\Big|&lt;\varepsilon,$$
+by (9.95). Fix $h$ and let $k\to0$. Since $D_2f$ exists in $E$, the last inequality implies that
+$$\Big|\frac{(D_2f)(a+h,b)-(D_2f)(a,b)}{h}-A\Big|\le\varepsilon. \tag{9.97}$$
+Since $\varepsilon$ was arbitrary, and since (9.97) holds for all sufficiently small $h\neq0$, it follows that $(D_{12}f)(a,b)=A$. This gives (9.96). $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>令 $A=(D_{21}f)(a,b)$。取 $\varepsilon&gt;0$。若 $Q$ 如定理 9.40，且 $h,k$ 充分小，则对一切 $(x,y)\in Q$ 有 $|A-(D_{21}f)(x,y)|&lt;\varepsilon$。于是由 (9.95)
+$$\Big|\frac{\Delta(f,Q)}{hk}-A\Big|&lt;\varepsilon.$$
+固定 $h$，令 $k\to0$。因 $D_2f$ 在 $E$ 中存在，上述不等式给出
+$$\Big|\frac{(D_2f)(a+h,b)-(D_2f)(a,b)}{h}-A\Big|\le\varepsilon. \tag{9.97}$$
+由于 $\varepsilon$ 任意且 (9.97) 对一切充分小的 $h\neq0$ 成立，得 $(D_{12}f)(a,b)=A$。这就是 (9.96)。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>9.41 is what makes the Hessian symmetric, and hence what makes second-order optimization (Newton, quasi-Newton, Hessian-based importance sampling) well posed: without $D_{12}=D_{21}$ there would be no symmetric matrix to factor, no Cholesky, no positive-definiteness test.</p></div><div class="bi-zh" lang="zh-CN"><p>9.41 是 Hessian 对称的原因，也是二阶优化（Newton、拟牛顿、基于 Hessian 的重要性采样）能够良定的原因：没有 $D_{12}=D_{21}$，就没有对称矩阵可分解，没有 Cholesky，也没有正定性判据。</p></div></div>
+<h2 id="exercises">习题 / Exercises</h2>
+<p>原文 Ch.9 习题：9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13, 9.14, 9.15, 9.16, 9.17（局部单射但非整体单射）, 9.18, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25（$\dim\mathcal{N}(A)=n-r$）, 9.26, 9.27（$D_{12}\neq D_{21}$ 的反例）, 9.28, 9.29, 9.30, 9.31。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Listed by number only, per vault convention. Highest-value exercises: 9.6 and 9.14 (differentiability is strictly stronger than existence of partials), 9.17 (local versus global injectivity), 9.19 (a map with invertible derivative at one point need not be injective anywhere), 9.25 (rank–nullity), 9.27 (the mixed-partial counterexample behind 9.41).</p></div><div class="bi-zh" lang="zh-CN"><p>按本库约定只列编号。最值得做的几道：9.6 与 9.14（可微严格强于偏导数存在）、9.17（局部单射 vs 整体单射）、9.19（某点导数可逆并不保证任何地方单射）、9.25（秩-零化度）、9.27（9.41 背后的混合偏导数反例）。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(1) The derivative is a linear map: normals and tangent frames.</strong> 9.11 says the best linear approximation of a surface map at a point <em>is</em> $f'(x)$; 9.17 identifies its matrix columns as $\partial_j f$. A shading normal is exactly the normalized cross product of the two columns of the $3\times2$ Jacobian of a parameterization — i.e. of the tangent frame. Under a deformation $x\mapsto \Phi(x)$, normals do <strong>not</strong> transform by $\Phi'$; they transform by $[\Phi']^{-\mathsf{T}}$ (the cofactor matrix, up to scale). That rule is a direct consequence of 9.24(b): the inverse&rsquo;s derivative is the inverse of the derivative, and normal vectors live in the dual (row) space.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(1) 导数是线性映射：法线与切标架。</strong> 9.11 说曲面映射在某点的最佳线性逼近<strong>就是</strong> $f'(x)$；9.17 把它的矩阵列认作 $\partial_jf$。着色法线恰是参数化 $3\times2$ Jacobian 两列（即切标架）的归一化叉积。在形变 $x\mapsto\Phi(x)$ 下，法线<strong>不</strong>按 $\Phi'$ 变换，而按 $[\Phi']^{-\mathsf{T}}$（相差一个标量因子的余子式矩阵）变换。这条规则的直接来源正是 9.24(b)：逆的导数等于导数的逆，而法向量活在<strong>对偶</strong>（行）空间里。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(2) The inverse and implicit function theorems: UV atlases and reparameterization.</strong> 9.24 gives a local inverse precisely when $J_f(a)\neq0$; 9.25 warns that this is local only. A UV atlas is a family of charts whose Jacobians must be nonzero (else texel density degenerates) and whose transition maps must be $C^1$ with $C^1$ inverses — exactly the hypothesis of 9.24 applied to each chart. The implicit function theorem 9.28 is the tool behind <em>constraint solving</em>: a surface defined by $f(x,y,z)=0$ can be locally written as a graph $z=g(x,y)$ wherever $\partial f/\partial z\neq0$, which is how ray-surface intersection code chooses which coordinate to solve for.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(2) 反函数与隐函数定理：UV 图册与重参数化。</strong> 9.24 恰在 $J_f(a)\neq0$ 时给出局部逆；9.25 提醒这只是局部的。UV 图册是一族图卡，其 Jacobian 必须非零（否则 texel 密度退化），转移映射必须是 $C^1$ 且逆也 $C^1$——这正是把 9.24 逐卡应用所得的假设。隐函数定理 9.28 是<strong>约束求解</strong>背后的工具：由 $f(x,y,z)=0$ 定义的曲面，在 $\partial f/\partial z\neq0$ 处可局部写成图 $z=g(x,y)$，这正是求交代码选择&rdquo;对哪个坐标求解&rdquo;的依据。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(3) The contraction principle: iterative solvers.</strong> 9.23 is the theorem that justifies every fixed-point iteration with a Lipschitz constant $&lt;1$: Jacobi/Gauss–Seidel smoothing, position-based dynamics, and the inner loop of the inverse-function proof itself. The a priori bound $c^n$ from (9.45) is what lets a renderer <em>predict</em> the number of iterations for a target residual, instead of iterating until it happens to look converged.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(3) 压缩映射原理：迭代求解器。</strong> 9.23 为一切 Lipschitz 常数 $&lt;1$ 的不动点迭代提供了依据：Jacobi/Gauss–Seidel 光滑、基于位置的动力学，以及反函数定理证明自身的内部循环。(9.45) 给出的先验界 $c^n$ 让渲染器能够<strong>预测</strong>达到目标残差所需的迭代次数，而不是一直迭代到&rdquo;看起来收敛&rdquo;。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(4) The rank theorem: charts and dimensionality.</strong> 9.32 says a constant-rank map is locally linear up to a $C^1$ change of coordinates. This is why a parameterized patch of rank 2 looks flat in a small enough chart, why the fiber dimension is $n-r$ (a curve on a surface is a level set with $n-r=1$), and why degenerate parameterizations (rank drops) are exactly where UV seams and shading artifacts concentrate.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(4) 秩定理：图卡与维数。</strong> 9.32 说常秩映射在 $C^1$ 坐标变换下局部就是线性的。这解释了为什么秩为 2 的参数曲面片在足够小的图卡中显得平坦、为什么纤维维数是 $n-r$（曲面上的一条曲线是 $n-r=1$ 的水平集）、以及为什么退化参数化（秩下降）恰是 UV 接缝与着色瑕疵集中的地方。</p></div></div>
+<h2 id="self-check">自测 / Self-check</h2>
+<p>::: {.callout .question head=&rdquo;自测 1 / Self-check 1：为什么 9.11 中的 $A$ 必须与 $h$ 无关？&rdquo;} 提示：若不要求 $A$ 是线性映射，$A$ 的存在性会变成什么？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>若允许 $A$ 依赖 $h$，(9.14) 就退化为&rdquo;$f$ 在 $x$ 处连续&rdquo;这类弱条件：取 $A(h)=[f(x+h)-f(x)]/|h|$ 可使分子恒为 $0$。真正有内容的是 $A$ 必须是<strong>固定的线性映射</strong>：它只依赖 $x$，不依赖 $h$，且满足 $A(h_1+h_2)=Ah_1+Ah_2$、$A(ch)=cAh$。这样 (9.14) 才表达&rdquo;$f$ 在 $x$ 附近由同一个线性映射统一逼近&rdquo;，才使 9.12 的唯一性成立、9.15 的链式法则成立。</p>
+</div>
+<p>:::</p>
+<p>::: {.callout .question head=&rdquo;自测 2 / Self-check 2：9.19 的不等式为什么不能写成等式（对某个中间点 $\xi$）？&rdquo;} 提示：考虑 $f(t)=(\cos t,\sin t)$ 于 $[0,2\pi]$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>向量值映射没有&rdquo;中值等式&rdquo;。取 $f(t)=(\cos t,\sin t)$、$a=0$、$b=2\pi$：$f(b)-f(a)=0$，而 $f'(t)=(-\sin t,\cos t)$ 的模恒为 $1$，故不存在 $\xi$ 使 $f(b)-f(a)=f'(\xi)(b-a)$（右边模为 $2\pi$，左边为 $0$）。根本原因是中值定理的证明要用&rdquo;$g$ 在内部取极值 ⟹ $g'(\xi)=0$&rdquo;，而这依赖 $g$ 是实值（才能谈极大极小与符号）。9.19 用&rdquo;对 $g$ 的每个分量或对 $|g|^2$ 用中值定理 + 积分/链式法则&rdquo;绕开了这一点，付出的是等式变成不等式。</p>
+</div>
+<p>:::</p>
+<p>::: {.callout .question head=&rdquo;自测 3 / Self-check 3：为什么反函数定理的证明中要引入 $\varphi(x)=x+A^{-1}(y-f(x))$？&rdquo;} 提示：把&rdquo;解 $f(x)=y$&rdquo;改写成什么？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>把&rdquo;解方程 $f(x)=y$&rdquo;改写成&rdquo;求 $\varphi$ 的不动点&rdquo;。这样就能用压缩映射原理（9.23），而后者只需要 $\varphi$ 是压缩的。压缩性由 $\varphi'(x)=I-A^{-1}f'(x)=A^{-1}(A-f'(x))$ 给出：$\|\varphi'(x)\|\le\|A^{-1}\|\|A-f'(x)\|&lt;\frac12$（由 (9.46)、(9.47)），再用中值不等式 9.19 得 (9.50)。<strong>$A^{-1}$ 的引入是关键</strong>：它把 $f'$ 拉回成&rdquo;接近恒等&rdquo;的算子，从而使 $\varphi$ 成为压缩。这个技巧在数值分析中就是 Newton 法的收敛性证明。</p>
+</div>
+<p>:::</p>
+<div class="callout question"><p class="thm-head">自测 4 / Self-check 4：隐函数定理 9.28 中为什么要构造 $F(x,y)=(f(x,y),y)$？</p>
+<p>提示：反函数定理要求定义域与值域维数相同。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>因为 $f:\mathbb{R}^{n+m}\to\mathbb{R}^n$ 的维数不匹配，不能直接对 $f$ 用反函数定理。补上 $m$ 个坐标（即 $y$ 本身）后得到 $F:\mathbb{R}^{n+m}\to\mathbb{R}^{n+m}$，才可能谈论&rdquo;逆&rdquo;。$F$ 的逆 $G$ 满足 $G(f(x,y),y)=(x,y)$，于是&rdquo;给定 $y$ 解 $f(x,y)=0$&rdquo;等价于&rdquo;取 $G$ 在 $(0,y)$ 处的值&rdquo;，即 (9.62)：$(g(y),y)=G(0,y)$。这一步把隐函数的存在性完全归约到反函数定理，也是&rdquo;隐函数定理是反函数定理的推论&rdquo;这一说法的确切含义。</p>
+</div>
+</div>
+<p>::: {.callout .question head=&rdquo;自测 5 / Self-check 5：秩定理中的投影 $P$ 起什么作用？&rdquo;} 提示：看 (9.70) 与 (9.71) 把 $F$ 分解成了什么。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$P$ 把 $\mathbb{R}^m$ 分裂成 $Y_1=\mathcal{R}(A)$（秩 $r$）与 $Y_2=\mathcal{N}(P)$（维数 $m-r$）。于是 $F$ 被分解成&rdquo;横向部分&rdquo;$PF=A$（在坐标变换 $H$ 之后恰是线性映射 $A$）与&rdquo;纵向部分&rdquo;$\psi=F-Ax$（取值落在 $Y_2$ 中）。再用 (9.74) 证明 $\psi$ 只依赖 $Ax$，从而 $\psi=\varphi\circ A$，得到 (9.66)。几何上，$F(U)$ 是 $A(V)$ 上以 $\varphi$ 为函数的图像——一个 $r$ 维曲面。没有 $P$，就无法把&rdquo;秩为 $r$ 的像&rdquo;与&rdquo;$m-r$ 维的法向方向&rdquo;分开。</p>
+</div>
+<p>:::</p>
+<p>::: {.callout .question head=&rdquo;自测 6 / Self-check 6：为什么 $\det$ 与基无关（9.92），而矩阵本身与基有关（9.91）？&rdquo;} 提示：看 $[B][A]_U=[A][B]$ 中 $[B]$ 的位置。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>换基矩阵 $B$ 满足 $[B][A]_U=[A][B]$，即 $[A]_U=B^{-1}[A]B$——这是<strong>相似变换</strong>。矩阵本身显然随 $B$ 改变。但由 9.35 的乘性，$\det[A]_U=\det(B^{-1})\det[A]\det(B)=\det[A]$，因为 $\det(B^{-1})\det(B)=1$。所以行列式是相似不变量。这个事实的对偶版本是：迹也是相似不变量（$\operatorname{tr}(B^{-1}AB)=\operatorname{tr}A$），而特征值全体也是——这三者构成&rdquo;算子的不变量&rdquo;，而矩阵元素不是。</p>
+</div>
+<p>:::</p>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a> —— 链式法则 9.15 的证明是&rdquo;$\varepsilon(\delta)$ 记账&rdquo;，与 7.11 的 $\varepsilon/3$ 分解同构；$L(\mathbb{R}^n)$ 上的完备性来自 7.15。</li>
+<li><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a> —— 9.1–9.5 是这里的复习；9.5（有限维单射 $\Leftrightarrow$ 满射）是反函数定理证明的最后一颗螺丝。</li>
+<li><a href="1202-特征值与对角化.html">1202 特征值与对角化</a> —— 9.37 的相似不变性与特征多项式理论一致：$\det$ 与 $\operatorname{tr}$ 是相似不变量，因此是算子的属性。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 9.7 的算子范数与 9.8 的稳定性估计在对称/Hermite 情形可用特征值精确表述：$\|A\|=\max|\lambda_i|$，$\|A^{-1}\|^{-1}=\min|\lambda_i|$。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— 9.8 的 $\alpha=1/\|A^{-1}\|$ 就是最小奇异值；条件数 $\kappa=\|A\|\|A^{-1}\|$ 精确度量了 9.24 中&rdquo;$f'(a)$ 可逆&rdquo;这一假设的鲁棒性。</li>
+<li><a href="1601-曲线与曲面.html">1601 曲线与曲面</a> —— 参数曲面片就是 9.32 中 $n=2,m=3,r=2$ 的情形；切标架、法线与面积元全部由 $f'(x)$ 的两列给出。</li>
+<li><a href="1604-微分形式与积分.html">1604 微分形式与积分</a> —— 换元公式 $dy=|J_f(x)|dx$ 是 9.38 的唯一用途，也是 Stokes 定理在流形上成立的技术前提。</li>
+<li><a href="1902-定理速查.html">1902 定理速查</a> —— 按 Rudin 编号查 9.1–9.41 的速查条目。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1103-连续性与一致收敛.html">← 1103 连续性与一致收敛</a></span><span><a href="1105-紧集-Rudin-对照读.html">1105 紧集与连通：Rudin §2.31–2.47 对照读 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1101-实数完备性与数列.html">1101</a><a class="chip" href="1102-度量空间与紧致性.html">1102</a><a class="chip" href="1103-连续性与一致收敛.html">1103</a><a class="chip" href="1105-紧集-Rudin-对照读.html">1105</a><a class="chip" href="1106-闭包与开闭运算-Rudin-对照读.html">1106</a><a class="chip" href="1107-连续-Rudin-对照读.html">1107</a><a class="chip" href="1108-数列与级数-Rudin-对照读.html">1108</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

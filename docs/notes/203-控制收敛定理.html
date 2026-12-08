@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>控制收敛定理</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 控制收敛定理</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 203 · Axler 3B</p><h1>控制收敛定理 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#integration">测度论 · 积分</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §3B, PDF p.107–113（书页 88–94）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-2">积分</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#3b-1-integration-on-a-subset-bounding-an-integral324325">3B-1 子集上的积分与积分估计 / Integration on a Subset &amp; Bounding an Integral（3.24–3.25）</a></li><li><a href="#3b-2-the-bounded-convergence-theorem326">3B-2 有界收敛定理 / The Bounded Convergence Theorem（3.26）</a></li><li><a href="#3b-3-327-sets-of-measure-0-in-integration-theorems327">3B-3 积分定理中的零测集与定义 3.27 / Sets of Measure 0 in Integration Theorems（3.27）</a></li><li><a href="#3b-4-integrals-on-small-sets-are-small328">3B-4 小集上的积分小 / Integrals on Small Sets Are Small（3.28）</a></li><li><a href="#3b-5-integrable-functions-live-mostly-on-sets-of-finite-measure329">3B-5 可积函数的主体住在有限测度集上 / Integrable Functions Live Mostly on Sets of Finite Measure（3.29）</a></li><li><a href="#3b-6-the-dominated-convergence-theorem331">3B-6 控制收敛定理 / The Dominated Convergence Theorem（3.31）</a></li><li><a href="#3b-7-counterexamples-without-a-dominating-function">3B-7 反例：没有控制函数会怎样 / Counterexamples without a Dominating Function</a></li><li><a href="#3b-8-3b-exercises-3b">3B-8 习题（§3B）/ Exercises 3B</a></li><li><a href="#3b-9-terminology-notes">3B-9 术语备忘 / Terminology Notes</a></li><li><a href="#3b-10-dctfatou-translators-note-dct-fatou-uniform-integrability">3B-10 译者注：DCT、Fatou 与一致可积 / Translator’s Note: DCT, Fatou, Uniform Integrability</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The whole of §3B pursues one question: <strong>when may a limit be moved inside an integral sign</strong>, i.e. when is $\lim_{k\to\infty}\int f_k\,d\mu=\int\big(\lim_{k\to\infty}f_k\big)d\mu$ true? Axler builds three steps: the Bounded Convergence Theorem (3.26, requiring $\mu(X)&lt;\infty$ and uniform boundedness, and using Egorov&rsquo;s Theorem to upgrade pointwise convergence to &ldquo;almost uniform&rdquo;); a mechanical rewrite that moves hypotheses from &ldquo;almost everywhere&rdquo; back to &ldquo;everywhere&rdquo;; and finally the main theorem of the section, the Dominated Convergence Theorem (3.31, DCT for short), which needs only one integrable $g$ dominating all $|f_k|$. The proof of the DCT splits into two cases: for $\mu(X)&lt;\infty$ it uses Egorov directly; for $\mu(X)=\infty$ it first uses 3.29 to gather the &ldquo;mass&rdquo; into a set of finite measure, <strong>preventing the mass from escaping to infinity</strong>, and then reduces to the first case.
+The next note, <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a>, uses these tools to characterize Riemann integrability as &ldquo;the set of discontinuities is a null set&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>§3B 从头到尾只追问一件事：<strong>什么时候可以把极限搬到积分号里面</strong>，即 $\lim_{k\to\infty}\int f_k\,d\mu=\int\big(\lim_{k\to\infty}f_k\big)d\mu$ 是否成立。 原文给出三级台阶：有界收敛定理（3.26，要求 $\mu(X)&lt;\infty$ 与一致有界，靠 Egorov 定理把逐点收敛升级为&rdquo;几乎一致&rdquo;）；零测集上的机械化改写（把&rdquo;几乎处处&rdquo;的假设搬回&rdquo;处处&rdquo;）；最后是本节的主定理——控制收敛定理（3.31，Dominated Convergence Theorem，简称 DCT），只要存在一个可积的 $g$ 压住所有 $|f_k|$。 DCT 的证明分两种情形：$\mu(X)&lt;\infty$ 时直接用 Egorov；$\mu(X)=\infty$ 时先用 3.29 把&rdquo;质量&rdquo;收进一个有限测度集，<strong>防止质量逃逸到无穷</strong>，再退化为第一种情形。
+下一篇 <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> 用本节这套工具，把 Riemann 可积性等价地刻画成&rdquo;不连续点集是零测集&rdquo;。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Before reading this note, have the following at hand. If one of them is missing, some line of a proof below will stall.</p></div><div class="bi-zh" lang="zh-CN"><p>读这一篇之前，手上要有下面这些东西。缺一个就会在某一行证明里卡住：</p></div></div>
+<ul>
+<li><strong>EN</strong>  <strong>The definition of the integral itself</strong> (<a href="201-非负函数积分.html">201 非负函数积分</a>): for a nonnegative measurable function it is the supremum of lower Lebesgue sums over simple functions; the linearity and monotonicity on $L^{+}$ are the foundation of every line below.
+  <strong>ZH</strong>  <strong>积分本身的定义</strong>（<a href="201-非负函数积分.html">201 非负函数积分</a>）：非负可测函数用简单函数的下 Lebesgue 和的上确界定义；$L^{+}$ 上的线性、单调性是后面每一行推导的地基。</li>
+<li><strong>EN</strong>  <strong>The Monotone Convergence Theorem (MCT) and the integral of real-valued functions</strong> (<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>): split $f$ as $f^{+}-f^{-}$, and hence obtain &ldquo;$f$ integrable $\iff$ $\int|f|\,d\mu&lt;\infty$&rdquo;. Every result in this note uses both $f^{+}$ and $f^{-}$, so this splitting must already feel routine.
+  <strong>ZH</strong>  <strong>单调收敛定理（MCT）与实值函数的积分</strong>（<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>）：把 $f$ 拆成 $f^{+}-f^{-}$，并由此得到&rdquo;$f$ 可积 $\iff$ $\int|f|\,d\mu&lt;\infty$&rdquo;。本篇的所有结论都同时用到 $f^{+}$ 与 $f^{-}$，所以必须已经习惯这套拆分。</li>
+<li><strong>EN</strong>  <strong>Closure of measurability under limits</strong> (<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>): the pointwise limit of a sequence of measurable functions is measurable (2.48 in Axler). The measurability of $f$ in the DCT comes from this, not from a hypothesis.
+  <strong>ZH</strong>  <strong>可测函数的极限封闭性</strong>（<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>）：可测函数序列的逐点极限仍可测（原文 2.48）。DCT 里 $f$ 的可测性就是靠它，而不是假设出来的。</li>
+<li><strong>EN</strong>  <strong>Egorov&rsquo;s Theorem</strong> (<a href="105-收敛模式.html">105 收敛模式</a>, 2.85 in Axler): if $\mu(X)&lt;\infty$ and $f_k\to f$ pointwise (a.e.), then for every $\varepsilon&gt;0$ there is $E\in\mathcal{S}$ with $\mu(X\setminus E)&lt;\varepsilon$ on which $f_k\to f$ <strong>uniformly</strong>. This is the only heavy weapon of the Bounded Convergence Theorem and of case 1 of the DCT.
+  <strong>ZH</strong>  <strong>Egorov 定理</strong>（<a href="105-收敛模式.html">105 收敛模式</a>，原文 2.85）：$\mu(X)&lt;\infty$、$f_k\to f$ 逐点（a.e.）$\Rightarrow$ 对任意 $\varepsilon&gt;0$ 存在 $E\in\mathcal{S}$，$\mu(X\setminus E)&lt;\varepsilon$ 且 $f_k\to f$ 在 $E$ 上<strong>一致</strong>。这是有界收敛定理与 DCT 第一种情形的唯一&rdquo;重武器&rdquo;。</li>
+<li><strong>EN</strong>  <strong>Notation</strong> (<a href="020-符号与约定.html">020 符号与约定</a>): $\mu$ is a measure, $\lambda$ is Lebesgue measure on $\mathbb{R}$, $\mathbf{1}_A$ is the characteristic function, and $\mu$-a.e. means &ldquo;almost everywhere with respect to $\mu$&rdquo;. Axler writes $\chi_E$; this vault writes $\mathbf{1}_E$ uniformly — they are the same object.
+  <strong>ZH</strong>  <strong>符号约定</strong>（<a href="020-符号与约定.html">020 符号与约定</a>）：$\mu$ 是测度，$\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度，$\mathbf{1}_A$ 是指示函数，$\mu$-a.e. 表示关于 $\mu$ 几乎处处。原文用 $\chi_E$，本库统一写 $\mathbf{1}_E$，两者是同一个东西。</li>
+</ul>
+<div class="callout warning"><p class="thm-head">一句话抓住全节 / The whole section in one sentence</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Interchanging a limit and an integral needs <strong>no</strong> monotonicity of the sequence (that is the MCT&rsquo;s privilege), <strong>no</strong> finiteness of the measure of the whole space, and <strong>no</strong> uniform boundedness; the only requirement is that the entire sequence be dominated by <strong>one and the same</strong> integrable function. That &ldquo;one and the same&rdquo; is the crux — the dominating function may not vary with $k$.</p></div><div class="bi-zh" lang="zh-CN"><p>交换极限与积分<strong>不需要</strong>函数列单调（那是 MCT 的专利），<strong>不需要</strong>全空间测度有限，<strong>不需要</strong>一致有界；唯一需要的是：整个函数列被<strong>同一个可积函数</strong>压住。这个&rdquo;同一&rdquo;是关键——控制函数不能随 $k$ 变。</p></div></div>
+</div>
+<h2 id="3b-1-integration-on-a-subset-bounding-an-integral324325">3B-1 子集上的积分与积分估计 / Integration on a Subset &amp; Bounding an Integral（3.24–3.25）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This section focuses on interchanging limits and integrals. Those tools allow us to characterize the Riemann integrable functions in terms of Lebesgue measure. We also develop some good approximation tools that will be useful in later chapters. We begin by introducing some useful notation.</p></div><div class="bi-zh" lang="zh-CN"><p>本节的主题是交换极限与积分。这套工具让我们能用 Lebesgue 测度刻画 Riemann 可积函数；此外还会建立一些后面几章要用的逼近工具。先引入一些有用的记号。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 3.24（子集上的积分 / integration on a subset）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $E\in\mathcal{S}$. If $f:X\to[-\infty,\infty]$ is an $\mathcal{S}$-measurable function, then $\int_E f\,d\mu$ is defined by
+$$
+\int_E f\,d\mu=\int \mathbf{1}_E f\,d\mu
+\tag{3.24}
+$$
+if the right side of the equation above is defined; otherwise $\int_E f\,d\mu$ is undefined. Alternatively, you can think of $\int_E f\,d\mu$ as $\int f|_{E}\,d\mu_E$, where $\mu_E$ is the measure obtained by restricting $\mu$ to the elements of $\mathcal{S}$ that are contained in $E$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$E\in\mathcal{S}$。若 $f:X\to[-\infty,\infty]$ 是 $\mathcal{S}$-可测函数，则 $\int_E f\,d\mu$ 由上式 $(3.24)$ 定义：只要上式右端有意义；否则称 $\int_E f\,d\mu$ <strong>没有定义</strong>。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The original text immediately offers two ways of reading this:</p>
+<ol>
+<li>Think of $\int_E f\,d\mu$ as &ldquo;first flatten $f$ to $0$ outside $E$, then integrate over the whole space&rdquo;. That is literally what $\mathbf{1}_E f$ says.</li>
+<li>Equally, think of $\int_E f\,d\mu$ as $\int f|_{E}\,d\mu_E$, where $\mu_E$ is the measure obtained by restricting $\mu$ to those sets in $\mathcal{S}$ that are contained in $E$.</li>
+</ol>
+<p>With this definition, the notation $\int_X f\,d\mu$ means exactly the same as $\int f\,d\mu$. This looks bland, but it translates &ldquo;integrating over a subset&rdquo;, which is geometrically natural, into &ldquo;multiplying by a characteristic function and integrating over the whole space&rdquo;, which is algebraically convenient — every later estimate about $\int_E$ is really an estimate about $\int \mathbf{1}_E(\cdot)$.</p></div><div class="bi-zh" lang="zh-CN"><p>原文紧接着给出两种理解方式：</p>
+<ol>
+<li>把 $\int_E f\,d\mu$ 看成&rdquo;先把 $f$ 在 $E$ 外抹成 $0$，再在全空间上积分&rdquo;。这正是 $\mathbf{1}_E f$ 的字面意思。</li>
+<li>也可以把 $\int_E f\,d\mu$ 看成 $\int f|_{E}\,d\mu_E$，其中 $\mu_E$ 是把 $\mu$ 限制到&rdquo;$\mathcal{S}$ 中那些包含于 $E$ 的集合&rdquo;上得到的测度。</li>
+</ol>
+<p>按这个定义，记号 $\int_X f\,d\mu$ 与 $\int f\,d\mu$ 完全同义。这一条看起来平淡，但它把&rdquo;在一个子集上积分&rdquo;这件几何上很自然的事，翻译成了&rdquo;乘以指示函数后在全空间积分&rdquo;这件代数上很好操作的事——后面所有关于 $\int_E$ 的估计，其实都是关于 $\int \mathbf{1}_E(\cdot)$ 的估计。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点：&quot;没有定义&quot;不是&quot;等于 0&quot; / &quot;Undefined&quot; is not &quot;zero&quot;</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\int f^{+}\,d\mu=\infty$ and $\int f^{-}\,d\mu=\infty$, then $\int f\,d\mu$ is undefined, and $\int_E f\,d\mu$ may also be undefined. $+\infty-\infty$ is not allowed. Axler writes this sentence into the definition on purpose, because 3.34 (the Riemann/Lebesgue comparison) and the exercises keep producing the phenomenon &ldquo;$\lim_t\int_{(0,t)}f$ exists but $\int_{(0,\infty)}f$ is undefined&rdquo; — the existence of a limit does not automatically give the existence of an integral.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\int f^{+}\,d\mu=\infty$ 且 $\int f^{-}\,d\mu=\infty$，则 $\int f\,d\mu$ 没有定义。此时 $\int_E f\,d\mu$ 也可能没有定义。$+\infty-\infty$ 不允许。原文特意把这一句写进定义，是因为后面 3.34（Riemann 与 Lebesgue 的对比）和习题里会反复出现&rdquo;$\lim_t\int_{(0,t)}f$ 存在但 $\int_{(0,\infty)}f$ 没有定义&rdquo;这种现象——极限存在并不自动意味着积分存在。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">3.25（用测度与上确界压住积分 / bounding an integral）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space, $E\in\mathcal{S}$, and $f:X\to[-\infty,\infty]$ is a function such that $\int_E f\,d\mu$ is defined. Then
+$$
+\left|\int_E f\,d\mu\right|\le \mu(E)\sup_{E}|f|.
+\tag{3.25}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$E\in\mathcal{S}$，$f:X\to[-\infty,\infty]$ 使得 $\int_E f\,d\mu$ 有定义。则积分的绝对值不超过 $E$ 的测度乘以 $|f|$ 在 $E$ 上的上确界，即上式 $(3.25)$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $c=\sup_E |f|$. We have
+$$
+\begin{aligned}
+\left|\int_E f\,d\mu\right|
+&amp;=\left|\int \mathbf{1}_E f\,d\mu\right|
+\le \int \mathbf{1}_E |f|\,d\mu\\
+&amp;\le \int c\,\mathbf{1}_E\,d\mu
+=c\,\mu(E),
+\end{aligned}
+$$
+where the second line comes from 3.23, the third line comes from 3.8, and the fourth line comes from 3.15.</p></div><div class="bi-zh" lang="zh-CN"><p>令 $c=\sup_E |f|$。则上面那串估计成立，其中第二行来自 3.23，第三行来自 3.8，第四行来自 3.15。（三条都是 §3A 中已证的结论：积分的绝对值不等式、积分的单调性、以及常数乘以指示函数的积分；见 <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>。） $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This estimate is so crude that it hardly looks like a theorem, yet it is the screw that holds every proof in this section together: as soon as the function can be split along two directions — &ldquo;uniformly small on a set&rdquo; and &ldquo;small measure outside that set&rdquo; — the remaining error is a constant times a measure. The last step of the Bounded Convergence Theorem and both cases of the DCT use exactly this trick.</p></div><div class="bi-zh" lang="zh-CN"><p>这个估计粗糙得几乎不像定理，但它是本节全部证明的&rdquo;螺丝钉&rdquo;：只要能把函数按&rdquo;集合上一致小&rdquo;和&rdquo;集合外测度小&rdquo;两个方向切开，剩下的误差就是一个常数乘一个测度。有界收敛定理的最后一步、DCT 的两种情形，用的都是这一招。</p></div></div>
+<h2 id="3b-2-the-bounded-convergence-theorem326">3B-2 有界收敛定理 / The Bounded Convergence Theorem（3.26）</h2>
+<div class="callout tip"><p class="thm-head">读法建议（原文的元评论）/ How to read this section</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result could be proved as a special case of the Dominated Convergence Theorem (3.31), which we prove later in this section, so you could skip the proof here. However, sometimes you get more insight by seeing an easier proof of an important special case. Thus you may want to read the easy proof of the Bounded Convergence Theorem that is presented next. Axler adds a remark worth quoting: <strong>note the key role of Egorov&rsquo;s Theorem, which states that pointwise convergence is close to uniform convergence, in proofs involving interchanging limits and integrals.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>下面这个定理可以作为控制收敛定理（3.31）的特例证出来，所以严格来说可以跳过它的证明。但原文建议读一遍：<strong>一个重要特例的初等证明，往往比一般定理的证明更能暴露机制</strong>。这里的机制就是 Egorov：逐点收敛 $\to$ 去掉一个小测度集后一致收敛。原文还特意加了一句评注：在一切&rdquo;交换极限与积分&rdquo;的证明里，都要注意 Egorov 定理的作用——它说的正是&rdquo;逐点收敛离一致收敛很近&rdquo;。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定理 3.26（有界收敛定理 / Bounded Convergence Theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space with $\mu(X)&lt;\infty$. Suppose $f_1,f_2,\dots$ is a sequence of $\mathcal{S}$-measurable functions from $X$ to $\mathbb{R}$ that converges pointwise on $X$ to a function $f:X\to\mathbb{R}$. If there exists $c\in(0,\infty)$ such that
+$$
+|f_k(x)|\le c
+$$
+for all $k\in\mathbb{Z}^{+}$ and all $x\in X$, then
+$$
+\lim_{k\to\infty}\int f_k\,d\mu=\int f\,d\mu.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$\mu(X)&lt;\infty$。设 $f_1,f_2,\dots$ 是从 $X$ 到 $\mathbb{R}$ 的 $\mathcal{S}$-可测函数列，在 $X$ 上逐点收敛到 $f:X\to\mathbb{R}$。若存在 $c\in(0,\infty)$ 使得 $|f_k(x)|\le c$ 对一切 $k\in\mathbb{Z}^{+}$ 与一切 $x\in X$ 成立，则积分的极限等于极限的积分（见上式）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The function $f$ is $\mathcal{S}$-measurable by 2.48. Suppose $c$ satisfies the hypothesis of this theorem. Let $\varepsilon&gt;0$. By Egorov&rsquo;s Theorem (2.85), there exists $E\in\mathcal{S}$ such that
+$$
+\mu(X\setminus E)&lt;\frac{\varepsilon}{4c},
+$$
+and $f_1,f_2,\dots$ converges <strong>uniformly</strong> to $f$ on $E$. Now
+$$
+\begin{aligned}
+\left|\int f_k\,d\mu-\int f\,d\mu\right|
+&amp;=\left|\int_{X\setminus E} f_k\,d\mu-\int_{X\setminus E} f\,d\mu+\int_E (f_k-f)\,d\mu\right|\\
+&amp;\le \int_{X\setminus E}|f_k|\,d\mu+\int_{X\setminus E}|f|\,d\mu+\int_E |f_k-f|\,d\mu\\
+&amp;&lt;\frac{\varepsilon}{2}+\mu(E)\sup_{E}|f_k-f|,
+\end{aligned}
+$$
+where the last inequality follows from 3.25. Because $f_1,f_2,\dots$ converges uniformly to $f$ on $E$ and $\mu(E)&lt;\infty$, the right side of the inequality above is less than $\varepsilon$ for $k$ sufficiently large, which completes the proof.</p></div><div class="bi-zh" lang="zh-CN"><p>由 2.48，$f$ 是 $\mathcal{S}$-可测的。设常数 $c$ 满足定理假设。取 $\varepsilon&gt;0$。由 Egorov 定理（2.85），存在 $E\in\mathcal{S}$ 使得 $\mu(X\setminus E)&lt;\frac{\varepsilon}{4c}$，且 $f_1,f_2,\dots$ 在 $E$ 上<strong>一致</strong>收敛到 $f$。于是上面那三行估计成立，其中最后一步用了 3.25。 这里把细节补齐：由 $|f_k|\le c$ 与 $f_k\to f$ 逐点，得 $|f|\le c$（对每个 $x$ 取极限），所以两个&rdquo;尾部&rdquo;积分各被 $c\,\mu(X\setminus E)&lt;\frac{\varepsilon}{4}$ 压住，两项相加正好是 $\varepsilon/2$；第三项用 3.25 且注意到 $\mu(E)\le\mu(X)&lt;\infty$。 因为 $f_1,f_2,\dots$ 在 $E$ 上一致收敛到 $f$，且 $\mu(E)&lt;\infty$，上式右端对充分大的 $k$ 小于 $\varepsilon$。证毕。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>What each of the three hypotheses is doing deserves a separate note:</p>
+<ul>
+<li>$\mu(X)&lt;\infty$: it lets the term $\mu(E)\sup_E|f_k-f|$ actually become small. If $\mu(E)=\infty$, then even with $\sup_E|f_k-f|\to0$ the product can be of the indeterminate type $\infty\cdot0$.</li>
+<li>Uniform boundedness: it makes both integrals over $X\setminus E$ controlled by $c\,\mu(X\setminus E)$, and $\mu(X\setminus E)$ is made arbitrarily small by Egorov.</li>
+<li>Pointwise convergence: it is fed to Egorov and comes back as &ldquo;uniform convergence after deleting a small set&rdquo;.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p>三个假设各自负责什么，值得单独记一笔：</p>
+<ul>
+<li>$\mu(X)&lt;\infty$：让 $\mu(E)\sup_E|f_k-f|$ 这一项真的能变小。若 $\mu(E)=\infty$，即使 $\sup_E|f_k-f|\to0$，乘积也可能是 $\infty\cdot 0$ 型的不定式。</li>
+<li>一致有界：让&rdquo;$X\setminus E$ 上&rdquo;的两个积分各被 $c\,\mu(X\setminus E)$ 压住，而 $\mu(X\setminus E)$ 由 Egorov 任意小。</li>
+<li>逐点收敛：喂给 Egorov，换成&rdquo;去掉小集后一致收敛&rdquo;。</li>
+</ul></div></div>
+<div class="callout example"><p class="thm-head">为什么不能只要求&quot;几乎处处收敛&quot; / Why &quot;almost everywhere&quot; is not enough as stated</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Axler handles this immediately after 3.26. Suppose $E\in\mathcal{S}$, $\mu(X\setminus E)=0$, and $f_k(x)\to f(x)$ only for $x\in E$. Define $g_k$ and $g$ to equal $f_k$ and $f$ respectively on $E$ and to equal $0$ on $X\setminus E$ (the displayed definition is given in the rewrite of 3B-3 below). Then $g_k\to g$ pointwise on <strong>all</strong> of $X$, so the Bounded Convergence Theorem gives $\lim_k\int g_k\,d\mu=\int g\,d\mu$. But $g_k$ and $f_k$ differ only on a null set, and so do $g$ and $f$, hence $\int g_k\,d\mu=\int f_k\,d\mu$ and $\int g\,d\mu=\int f\,d\mu$, which immediately gives
+$$
+\lim_{k\to\infty}\int f_k\,d\mu=\int f\,d\mu.
+$$
+This is the standard template for mechanically rewriting an a.e. hypothesis as an everywhere hypothesis: <strong>force a change of values on the null set</strong>. Later in this section the same template appears in the proof of the DCT, in the form &ldquo;$|f_k|\le g$ for almost every $x$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>原文在 3.26 之后立刻处理这件事：设 $E\in\mathcal{S}$，$\mu(X\setminus E)=0$，且 $f_k(x)\to f(x)$ 只对 $x\in E$ 成立。定义 $g_k,g$ 在 $E$ 上取原值、在 $E$ 外取 $0$（显式的分段公式见下一节 3B-3 的改写）。则 $g_k\to g$ 在<strong>整个</strong> $X$ 上逐点成立，于是有界收敛定理给出 $\lim_k\int g_k\,d\mu=\int g\,d\mu$。而 $g_k$ 与 $f_k$ 只在一个零测集上不同，$g$ 与 $f$ 亦然，故 $\int g_k\,d\mu=\int f_k\,d\mu$、$\int g\,d\mu=\int f\,d\mu$，立刻得到上式。 这就是&rdquo;把 a.e. 假设机械化地改写为处处假设&rdquo;的标准模板：<strong>在零测集上强行改值</strong>。本节后面 DCT 的证明里，这个模板还会以&rdquo;$|f_k|\le g$ 对几乎每个 $x$ 成立&rdquo;的形式出现。</p></div></div>
+</div>
+<h2 id="3b-3-327-sets-of-measure-0-in-integration-theorems327">3B-3 积分定理中的零测集与定义 3.27 / Sets of Measure 0 in Integration Theorems（3.27）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space. If $f,g:X\to[-\infty,\infty]$ are $\mathcal{S}$-measurable functions and
+$$
+\mu\big(\{x\in X: f(x)\ne g(x)\}\big)=0,
+$$
+then the definition of an integral implies that $\int f\,d\mu=\int g\,d\mu$ (or both integrals are undefined). Because what happens on a set of measure $0$ often does not matter, the following definition is useful.</p></div><div class="bi-zh" lang="zh-CN"><p>原文在这一段先把一件事说清楚：若 $f,g:X\to[-\infty,\infty]$ 是 $\mathcal{S}$-可测函数且 $\{f\ne g\}$ 是零测集，则由积分的定义（具体地说，由 $f^{+}$ 与 $f^{-}$ 分别用简单函数从下方逼近）可得 $\int f\,d\mu=\int g\,d\mu$，或者两个积分同时没有定义。也就是说，<strong>积分对零测集上的改值完全免疫</strong>。既然零测集上发生什么经常无关紧要，就需要一个词来一劳永逸地略过它。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 3.27（几乎每个 / almost every）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space. A set $E\in\mathcal{S}$ is said to contain <strong>$\mu$-almost every</strong> element of $X$ if $\mu(X\setminus E)=0$. If the measure $\mu$ is clear from the context, then the phrase &ldquo;almost every&rdquo; can be used (abbreviated by some authors to a.e.).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间。若 $\mu(X\setminus E)=0$，则称集合 $E\in\mathcal{S}$ 含有 $X$ 的 <strong>$\mu$-几乎每个</strong>元素。若测度 $\mu$ 在上下文中明确，可简称&rdquo;几乎每个&rdquo;（有些作者缩写为 a.e.）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Axler&rsquo;s example: almost every real number is irrational (with respect to the usual Lebesgue measure on $\mathbb{R}$) because $|\mathbb{Q}|=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>原文的例子：几乎每个实数都是无理数（关于 $\mathbb{R}$ 上通常的 Lebesgue 测度），因为 $|\mathbb{Q}|=0$。</p></div></div>
+<div class="callout warning"><p class="thm-head">术语的两种说法要分清 / Keep the two phrasings apart</p>
+<div class="bi"><div class="bi-en" lang="en"><p>&rdquo;$E$ contains almost every element&rdquo; says that $X\setminus E$ is a null set, <strong>not</strong> that the measure of $E$ is close to $\mu(X)$. &ldquo;$f=g$ almost everywhere&rdquo; says that $\{f\ne g\}$ is a null set. When $\mu(X)=\infty$, &ldquo;almost every&rdquo; has nothing to do with &ldquo;of large measure&rdquo;: $[0,1]\subset\mathbb{R}$ contains a zero proportion of the points of $\mathbb{R}$, and $\mathbb{R}\setminus[0,1]$ has measure $\infty$, so $[0,1]$ does not contain almost every real number; conversely, deleting a null set changes almost nothing in any measure.</p></div><div class="bi-zh" lang="zh-CN"><p>&rdquo;$E$ 含有几乎每个元素&rdquo;说的是 $X\setminus E$ 是零测集，<strong>不是</strong>说 $E$ 的测度接近 $\mu(X)$。&rdquo;$f=g$ 几乎处处&rdquo;说的是 $\{f\ne g\}$ 是零测集。在 $\mu(X)=\infty$ 的场合，&rdquo;几乎每个&rdquo;与&rdquo;测度很大&rdquo;毫无关系：$[0,1]\subset\mathbb{R}$ 含有 $\mathbb{R}$ 的零比例的点，但 $\mathbb{R}\setminus[0,1]$ 的测度是 $\infty$，所以 $[0,1]$ 不含几乎每个实数；反过来，去掉一个零测集可以几乎不改变任何测度。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">元原则：积分定理的假设几乎总能弱化为&quot;几乎处处&quot; / A meta-principle</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorems about integrals can almost always be relaxed so that the hypotheses apply only almost everywhere instead of everywhere. For example, consider the Bounded Convergence Theorem (3.26), one of whose hypotheses is that $\lim_k f_k(x)=f(x)$ for <strong>all</strong> $x\in X$. Suppose the hypotheses of the Bounded Convergence Theorem hold except that the equation above holds only almost everywhere, meaning there is a set $E\in\mathcal{S}$ such that $\mu(X\setminus E)=0$ and the equation holds for all $x\in E$. Define new functions $g_1,g_2,\dots$ and $g$ by
+$$
+g_k(x)=\begin{cases}f_k(x), &amp; x\in E,\\ 0, &amp; x\in X\setminus E,\end{cases}
+\qquad
+g(x)=\begin{cases}f(x), &amp; x\in E,\\ 0, &amp; x\in X\setminus E.\end{cases}
+$$
+Then $\lim_k g_k(x)=g(x)$ for all $x\in X$. Hence the Bounded Convergence Theorem implies that $\lim_k\int g_k\,d\mu=\int g\,d\mu$, which immediately implies $\lim_k\int f_k\,d\mu=\int f\,d\mu$ because $\int g_k\,d\mu=\int f_k\,d\mu$ and $\int g\,d\mu=\int f\,d\mu$.</p></div><div class="bi-zh" lang="zh-CN"><p>关于积分的定理，其假设几乎总可以放宽为只在 a.e. 意义下成立。以有界收敛定理（3.26）为例，其中一个假设是 $\lim_k f_k(x)=f(x)$ 对<strong>一切</strong> $x\in X$ 成立。设其余假设不变，只把这一条弱化为 a.e. 成立——即存在 $E\in\mathcal{S}$，$\mu(X\setminus E)=0$，而上式对一切 $x\in E$ 成立。定义 $g_k,g$ 如上式（在 $E$ 上取原值，在 $E$ 外取 $0$）。则 $\lim_k g_k(x)=g(x)$ 对一切 $x\in X$ 成立，故有界收敛定理给出 $\lim_k\int g_k\,d\mu=\int g\,d\mu$；再由 $\int g_k\,d\mu=\int f_k\,d\mu$、$\int g\,d\mu=\int f\,d\mu$ 立刻得到 $\lim_k\int f_k\,d\mu=\int f\,d\mu$。
+证明的全部内容就是<strong>在零测集上把函数强行改成 0</strong>。这个改写不改变任何积分，却把 a.e. 假设变成了处处假设。本库后面遇到 a.e. 假设时，默认都走这条流水线，不再重复。</p></div></div>
+<p>The entire content of the proof is <strong>forcing the function to be $0$ on the null set</strong>. That rewrite changes no integral, yet turns an a.e. hypothesis into an everywhere hypothesis. Whenever this vault meets an a.e. hypothesis later, it runs this pipeline by default and does not repeat it.</p>
+</div>
+<h2 id="3b-4-integrals-on-small-sets-are-small328">3B-4 小集上的积分小 / Integrals on Small Sets Are Small（3.28）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The proof of the Dominated Convergence Theorem needs a &ldquo;continuity&rdquo; property: if $g$ is integrable, then the integral of $g$ over a set of very small measure is also very small. This holds for $L^{1}$ functions but obviously fails for a function that equals $\infty$ at a single point, so the hypothesis $\int g\,d\mu&lt;\infty$ is essential.</p></div><div class="bi-zh" lang="zh-CN"><p>控制收敛定理的证明需要一个&rdquo;连续性&rdquo;性质：若 $g$ 可积，则在测度很小的集合上 $g$ 的积分也很小。这件事对 $L^{1}$ 函数成立，但对&rdquo;只在一点取 $\infty$&rdquo;这种函数显然不成立，所以假设 $\int g\,d\mu&lt;\infty$ 是本质的。</p></div></div>
+<div class="callout theorem"><p class="thm-head">3.28（小集上的积分小 / integrals on small sets are small）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space, $g:X\to[0,\infty]$ is $\mathcal{S}$-measurable, and $\int g\,d\mu&lt;\infty$. Then for every $\varepsilon&gt;0$, there exists $\delta&gt;0$ such that
+$$
+\int_B g\,d\mu&lt;\varepsilon
+$$
+for every set $B\in\mathcal{S}$ such that $\mu(B)&lt;\delta$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$g:X\to[0,\infty]$ 是 $\mathcal{S}$-可测函数，且 $\int g\,d\mu&lt;\infty$。则对每个 $\varepsilon&gt;0$，存在 $\delta&gt;0$，使得对一切满足 $\mu(B)&lt;\delta$ 的 $B\in\mathcal{S}$ 都有 $\int_B g\,d\mu&lt;\varepsilon$（见上式）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\varepsilon&gt;0$. Let $h:X\to[0,\infty)$ be a simple $\mathcal{S}$-measurable function such that $0\le h\le g$ and
+$$
+\int g\,d\mu-\int h\,d\mu&lt;\frac{\varepsilon}{2};
+$$
+the existence of a function $h$ with these properties follows from 3.9. Let
+$$
+H=\max\{h(x):x\in X\},
+$$
+and let $\delta&gt;0$ be such that $H\delta&lt;\frac{\varepsilon}{2}$. Suppose $B\in\mathcal{S}$ and $\mu(B)&lt;\delta$. Then
+$$
+\begin{aligned}
+\int_B g\,d\mu
+&amp;=\int_B (g-h)\,d\mu+\int_B h\,d\mu\\
+&amp;\le \int (g-h)\,d\mu+H\mu(B)
+&lt;\frac{\varepsilon}{2}+H\delta
+&lt;\varepsilon,
+\end{aligned}
+$$
+as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\varepsilon&gt;0$。取简单 $\mathcal{S}$-可测函数 $h:X\to[0,\infty)$，使 $0\le h\le g$ 且 $\int g\,d\mu-\int h\,d\mu&lt;\frac{\varepsilon}{2}$；这样的 $h$ 的存在性由 3.9 保证（非负可测函数是简单函数单调上升极限，见 <a href="201-非负函数积分.html">201 非负函数积分</a>）。令 $H$ 为 $h$ 的最大值，并取 $\delta&gt;0$ 使 $H\delta&lt;\frac{\varepsilon}{2}$。注意 $h$ 只取有限多个值，故 $H&lt;\infty$；若 $h\equiv0$，则 $H=0$，任取 $\delta&gt;0$ 即可。设 $B\in\mathcal{S}$ 且 $\mu(B)&lt;\delta$。则上面那四行估计成立，最后得 $\int_B g\,d\mu&lt;\varepsilon$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The three lines of the computation have distinct jobs; it is worth memorizing the pattern &ldquo;split into $g-h$ and $h$&rdquo;:</p>
+<ol>
+<li>$\int_B(g-h)\le\int(g-h)&lt;\varepsilon/2$: the <strong>total</strong> integral of $g-h$ is already small, so its integral over any subset is smaller still (monotonicity).</li>
+<li>$\int_B h\le H\mu(B)&lt;H\delta&lt;\varepsilon/2$: $h$ is bounded, so its integral is controlled by &ldquo;upper bound $\times$ measure&rdquo; (this is the spirit of 3.25).</li>
+<li>Add the two parts.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><p>三行推导各有分工，值得记住这个&rdquo;拆成 $g-h$ 与 $h$&rdquo;的模式：</p>
+<ol>
+<li>$\int_B(g-h)\le\int(g-h)&lt;\varepsilon/2$：$g-h$ 的<strong>总</strong>积分已经很小，所以在任何子集上的积分更小（单调性）。</li>
+<li>$\int_B h\le H\mu(B)&lt;H\delta&lt;\varepsilon/2$：$h$ 有界，积分被&rdquo;上界 $\times$ 测度&rdquo;控制（这就是 3.25 的精神）。</li>
+<li>两部分相加。</li>
+</ol></div></div>
+<div class="callout warning"><p class="thm-head">这个 $\delta$ 依赖 $g$ 与 $\varepsilon$，不依赖 $B$ / $\delta$ depends on $g$ and $\varepsilon$, not on $B$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The full force of 3.28 lies in <strong>uniformity</strong>: one and the same $\delta$ works for all sets $B$ of small measure. The proof of the DCT feeds exactly this $\delta$ to Egorov&rsquo;s Theorem (which requires $\mu(X\setminus E)&lt;\delta$). Weakening the conclusion to &ldquo;for each $B$ there exists $\delta$&rdquo; would break the whole proof.</p></div><div class="bi-zh" lang="zh-CN"><p>3.28 的全文力量在于<strong>一致性</strong>：同一个 $\delta$ 对所有小测度集 $B$ 通用。DCT 的证明里正是拿这个 $\delta$ 去喂 Egorov 定理（要求 $\mu(X\setminus E)&lt;\delta$）。如果把结论弱化成&rdquo;对每个 $B$ 存在 $\delta$&rdquo;，整个证明就断了。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">3.28 的假设 $\int g&lt;\infty$ 不能省 / The hypothesis $\int g&lt;\infty$ cannot be dropped</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X=(0,1]$, $\mu=\lambda$, $g(x)=1/x$. Then $\int g\,d\lambda=\infty$ and the conclusion of 3.28 fails completely: for every $k$ take $B_k=(0,1/k)$; then $\mu(B_k)=1/k\to0$ but
+$$
+\int_{B_k}g\,d\lambda=\int_0^{1/k}\frac{dx}{x}=\infty
+$$
+for every $k$. So &ldquo;the set shrinks&rdquo; certainly does not force &ldquo;the integral shrinks&rdquo;, as long as the singularity of the function near $0$ is strong enough. <strong>The substance of 3.28 is the absolute continuity of $L^{1}$ with respect to the measure, not &ldquo;local boundedness&rdquo; or &ldquo;pointwise finiteness&rdquo;.</strong> The same fact reappears in <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> in the form &ldquo;the $\varepsilon$-$\delta$ characterization of $\nu\ll\mu$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $X=(0,1]$、$\mu=\lambda$、$g(x)=1/x$。则 $\int g\,d\lambda=\infty$，而 3.28 的结论彻底失效：对每个 $k$，取 $B_k=(0,1/k)$，则 $\mu(B_k)=1/k\to0$，但 $\int_{B_k}g\,d\lambda=\infty$ 对一切 $k$ 成立。也就是说&rdquo;集合越来越小&rdquo;完全不能保证&rdquo;积分越来越小&rdquo;，只要函数在 $0$ 附近的奇性足够强。<strong>3.28 的实质是 $L^{1}$ 的绝对连续性（对测度的绝对连续性），而不是&rdquo;局部有界&rdquo;或&rdquo;点态有限&rdquo;。</strong> 这一点在 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> 里会以&rdquo;$\nu\ll\mu$ 的 $\varepsilon$-$\delta$ 刻画&rdquo;的形式再次出现。</p></div></div>
+</div>
+<h2 id="3b-5-integrable-functions-live-mostly-on-sets-of-finite-measure329">3B-5 可积函数的主体住在有限测度集上 / Integrable Functions Live Mostly on Sets of Finite Measure（3.29）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Some theorems, such as Egorov&rsquo;s Theorem (2.85), have as a hypothesis that the measure of the entire space is finite. The next result sometimes allows us to get around this hypothesis by restricting attention to a key set of finite measure. Put vividly: <strong>the mass of an integrable function does not really spread out to infinity; it always concentrates on some set of finite measure.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>有些定理（如 Egorov 定理 2.85）假设整个空间的测度有限。下面这条结论提供了绕开该假设的标准手段：牺牲一个任意小的积分尾巴，把注意力收缩到一个有限测度集上。用一句形象的话说：<strong>可积函数的质量不会真的&rdquo;摊到无穷远去&rdquo;，它总是集中在某个有限测度集上</strong>。</p></div></div>
+<div class="callout theorem"><p class="thm-head">3.29（可积函数主要住在有限测度集上 / integrable functions live mostly on sets of finite measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space, $g:X\to[0,\infty]$ is $\mathcal{S}$-measurable, and $\int g\,d\mu&lt;\infty$. Then for every $\varepsilon&gt;0$, there exists $E\in\mathcal{S}$ such that
+$$
+\mu(E)&lt;\infty
+\quad\text{and}\quad
+\int_{X\setminus E} g\,d\mu&lt;\varepsilon.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$g:X\to[0,\infty]$ 是 $\mathcal{S}$-可测函数，且 $\int g\,d\mu&lt;\infty$。则对每个 $\varepsilon&gt;0$，存在 $E\in\mathcal{S}$ 使得 $\mu(E)&lt;\infty$ 且 $\int_{X\setminus E} g\,d\mu&lt;\varepsilon$（见上式）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\varepsilon&gt;0$. Let $P$ be an $\mathcal{S}$-partition $A_1,\dots,A_m$ of $X$ such that
+$$
+\int g\,d\mu&lt;\varepsilon+L(g,P),
+\tag{3.30}
+$$
+where $L(g,P)=\sum_{j=1}^{m}\big(\inf_{A_j} g\big)\mu(A_j)$ is the lower Lebesgue sum of $g$ with respect to that partition. Let $E$ be the union of those $A_j$ such that $\inf_{A_j} g&gt;0$. Then $\mu(E)&lt;\infty$ (because otherwise we would have $L(g,P)=\infty$, which contradicts the hypothesis that $\int g\,d\mu&lt;\infty$).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\varepsilon&gt;0$。取 $X$ 的一个 $\mathcal{S}$-划分 $A_1,\dots,A_m$，使得上式 $(3.30)$ 成立，其中 $L(g,P)=\sum_{j=1}^{m}\big(\inf_{A_j} g\big)\mu(A_j)$ 是 $g$ 关于该划分的下 Lebesgue 和。（这就是下 Lebesgue 和的定义所保证的逼近性质。） 令 $E$ 为那些满足 $\inf_{A_j} g&gt;0$ 的 $A_j$ 之并。则 $\mu(E)&lt;\infty$：否则某个这样的 $A_j$ 会有 $\mu(A_j)=\infty$ 且 $\inf_{A_j} g&gt;0$，于是 $L(g,P)=\infty$，与 $\int g\,d\mu&lt;\infty$ 矛盾。</p>
+<!-- 原文抽取有损，公式按上下文重建：原文此处误印为 inf_{A_j} f，按定义应为 inf_{A_j} g -->
+<p>现在上面那三行估计成立，其中第二行来自 3.30 与非负函数积分的定义（$\int\mathbf{1}_E g\ge L(\mathbf{1}_E g,P)$），最后一行成立是因为对每个不包含于 $E$ 的 $A_j$ 都有 $\inf_{A_j} g=0$，故 $L(\mathbf{1}_E g,P)=L(g,P)$。 $\blacksquare$</p></div></div>
+<p>Now
+$$
+\begin{aligned}
+\int_{X\setminus E} g\,d\mu
+&amp;=\int g\,d\mu-\int \mathbf{1}_E g\,d\mu\\
+&amp;&lt;\big(\varepsilon+L(g,P)\big)-L(\mathbf{1}_E g,P)
+=\varepsilon,
+\end{aligned}
+$$
+where the second line follows from 3.30 and the definition of the integral of a nonnegative function, and the last line holds because $\inf_{A_j} g=0$ for each $A_j$ not contained in $E$.</p>
+</div>
+<div class="callout warning"><p class="thm-head">3.29 的证明在干什么 / What the proof is doing</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The number of parts $m$ is finite (that is part of the definition of a simple function/partition), so only finitely many blocks satisfy &ldquo;$\inf_{A_j}g&gt;0$&rdquo;, and each of them must have finite measure, otherwise the lower sum would be $\infty$. Collecting all blocks with positive infimum gives $E$; on the remaining blocks the &ldquo;infimum&rdquo; of $g$ is $0$, so the integral of $g$ over $X\setminus E$ is squeezed below $\varepsilon$. That is the rigorous version of &ldquo;the mass concentrates on a set of finite measure&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>划分数 $m$ 是有限的（简单函数/划分的定义），所以&rdquo;$\inf_{A_j}g&gt;0$&rdquo;的那些块只有有限多个，每个必须有限测度，否则下和就是 $\infty$。把所有正下确界的块收集起来就是 $E$；剩下的块上 $g$ 的&rdquo;下确界&rdquo;是 $0$，于是 $g$ 在 $X\setminus E$ 上的积分被挤到 $\varepsilon$ 以下。这就是&rdquo;质量集中在有限测度集上&rdquo;的严格版本。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">一个具体图像 / A concrete picture</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X=\mathbb{R}$, $g(x)=\dfrac{1}{1+x^{2}}$, $\mu=\lambda$. Then $\int g\,d\lambda=\pi&lt;\infty$. Given $\varepsilon=0.01$, take $E=[-R,R]$ with $R$ large enough; then $\mu(E)=2R&lt;\infty$ while $\int_{\mathbb{R}\setminus E}g\,d\lambda=2\big(\frac{\pi}{2}-\arctan R\big)&lt;\varepsilon$. Note that the choice of $E$ has nothing to do with the &ldquo;shape&rdquo; of $g$, only with the integral of the tail.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $X=\mathbb{R}$，$g(x)=\dfrac{1}{1+x^{2}}$，$\mu=\lambda$。则 $\int g\,d\lambda=\pi&lt;\infty$。给定 $\varepsilon=0.01$，取 $E=[-R,R]$ 且 $R$ 足够大，就有 $\mu(E)=2R&lt;\infty$ 而 $\int_{\mathbb{R}\setminus E}g\,d\lambda=2\big(\frac{\pi}{2}-\arctan R\big)&lt;\varepsilon$。注意 $E$ 的选取与 $g$ 的&rdquo;形状&rdquo;无关，只与尾巴的积分有关。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">3.29 与 $\sigma$-有限的关系 / 3.29 versus $\sigma$-finiteness</p>
+<div class="bi"><div class="bi-en" lang="en"><p>3.29 is often misread as saying &ldquo;$X$ must be $\sigma$-finite&rdquo;. What it actually says is stronger but in the opposite direction: <strong>given one concrete integrable $g$, the mass of $g$ automatically concentrates on a set of finite measure</strong>, and no hypothesis on the space itself is needed. This also explains why case 2 of the DCT handles pathological spaces with $\mu(X)=\infty$ that are not $\sigma$-decomposable: the proof only uses 3.29 to obtain that one $E$ and never asks about the global structure of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>3.29 常被误读成&rdquo;$X$ 必须 $\sigma$-有限&rdquo;。它实际说的是更强的、但方向相反的事：<strong>给定一个具体的可积函数 $g$，$g$ 的质量自动集中在一个有限测度集上</strong>，不需要对空间本身作任何假设。这也解释了为什么 DCT 的情形 2 能处理&rdquo;$\mu(X)=\infty$ 且 $X$ 不可 $\sigma$-分解&rdquo;的病态空间：证明只用 3.29 拿到那一个 $E$，从不要求 $X$ 的整体结构。 反过来，若把 3.29 的结论加强为&rdquo;存在<strong>固定</strong>的有限测度集 $E$ 使一切 $g\in L^{1}(\mu)$ 都有 $\int_{X\setminus E}g&lt;\varepsilon$&rdquo;，那就等于要求 $\mu(X\setminus E)=0$，即 $X$ 的测度几乎全在 $E$ 上——这对 $\lambda$ 显然不成立（取 $g=\mathbf{1}_{[N,\infty)}\cdot\frac{1}{N}$ 之类）。<strong>$E$ 必须随 $g$ 与 $\varepsilon$ 变</strong>，这是 3.29 的全部微妙之处，也是它在 DCT 里够用的原因：DCT 只需要对那一个控制函数 $g$ 找到 $E$。</p></div></div>
+<p>Conversely, if one strengthened the conclusion of 3.29 to &ldquo;there is a <strong>fixed</strong> set $E$ of finite measure with $\int_{X\setminus E}g&lt;\varepsilon$ for every $g\in L^{1}(\mu)$&rdquo;, that would amount to demanding $\mu(X\setminus E)=0$, i.e. that almost all of the measure of $X$ sit on $E$ — which is plainly false for $\lambda$ (take $g=\mathbf{1}_{[N,\infty)}\cdot\frac1N$ and the like). <strong>$E$ must vary with $g$ and $\varepsilon$</strong>; that is the whole subtlety of 3.29 and the reason it suffices in the DCT: the DCT only needs $E$ for that one dominating function $g$.</p>
+</div>
+<h2 id="3b-6-the-dominated-convergence-theorem331">3B-6 控制收敛定理 / The Dominated Convergence Theorem（3.31）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Let us first state the problem properly. Suppose $(X,\mathcal{S},\mu)$ is a measure space and $f_1,f_2,\dots$ is a sequence of $\mathcal{S}$-measurable functions on $X$ such that $\lim_k f_k(x)=f(x)$ for every (or almost every) $x\in X$. <strong>In general</strong> it is not true that
+$$
+\lim_{k\to\infty}\int f_k\,d\mu=\int f\,d\mu
+$$
+(see Exercises 1 and 2 of this section; constructions are given in 3B-7 below).</p></div><div class="bi-zh" lang="zh-CN"><p>先把问题摆正。设 $(X,\mathcal{S},\mu)$ 是测度空间，$f_1,f_2,\dots$ 是 $\mathcal{S}$-可测函数列，且 $\lim_k f_k(x)=f(x)$ 对每个（或几乎每个）$x\in X$ 成立。<strong>一般而言</strong>，积分的极限未必等于极限的积分（反例见习题 3B.1 与 3B.2，本篇 3B-7 给出）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We already have two good theorems about interchanging limits and integrals. However, both of these theorems have restrictive hypotheses. Specifically, the Monotone Convergence Theorem (3.11) requires all the functions to be nonnegative and it requires the sequence of functions to be increasing. The Bounded Convergence Theorem (3.26) requires the measure of the whole space to be finite and it requires the sequence of functions to be uniformly bounded by a constant.
+The next theorem is the grand result in this area. It does not require the sequence of functions to be nonnegative, it does not require the sequence of functions to be increasing, it does not require the measure of the whole space to be finite, and it does not require the sequence of functions to be uniformly bounded. All these hypotheses are replaced only by a requirement that the sequence of functions is pointwise bounded by a function with a finite integral. Notice that the Bounded Convergence Theorem follows immediately from the result below (take $g$ to be an appropriate constant function and use the hypothesis in the Bounded Convergence Theorem that $\mu(X)&lt;\infty$).</p></div><div class="bi-zh" lang="zh-CN"><p>此时手上已有的两条定理各有硬伤：</p>
+<ul>
+<li><strong>单调收敛定理（3.11）</strong>：要求所有函数非负，且函数列单调递增。</li>
+<li><strong>有界收敛定理（3.26）</strong>：要求全空间测度有限，且函数列被一个常数一致压住。</li>
+</ul>
+<p>即将登场的定理是本区域的&rdquo;总定理&rdquo;：它<strong>不</strong>要求函数列非负，<strong>不</strong>要求单调，<strong>不</strong>要求 $\mu(X)&lt;\infty$，<strong>不</strong>要求一致有界。所有这些假设被替换成唯一一条要求——函数列被一个<strong>积分有限</strong>的函数逐点压住。并且有界收敛定理是它的直接推论（取 $g$ 为适当的常数函数，再用 $\mu(X)&lt;\infty$）。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.31（控制收敛定理 / Dominated Convergence Theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space, $f:X\to[-\infty,\infty]$ is $\mathcal{S}$-measurable, and $f_1,f_2,\dots$ are $\mathcal{S}$-measurable functions from $X$ to $[-\infty,\infty]$ such that
+$$
+\lim_{k\to\infty}f_k(x)=f(x)
+$$
+for almost every $x\in X$. If there exists an $\mathcal{S}$-measurable function $g:X\to[0,\infty]$ such that
+$$
+\int g\,d\mu&lt;\infty
+\quad\text{and}\quad
+|f_k(x)|\le g(x)
+$$
+for every $k\in\mathbb{Z}^{+}$ and almost every $x\in X$, then
+$$
+\lim_{k\to\infty}\int f_k\,d\mu=\int f\,d\mu.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$f:X\to[-\infty,\infty]$ 是 $\mathcal{S}$-可测函数，$f_1,f_2,\dots$ 是从 $X$ 到 $[-\infty,\infty]$ 的 $\mathcal{S}$-可测函数，且 $f_k\to f$ 对几乎每个 $x\in X$ 成立。若存在 $\mathcal{S}$-可测函数 $g:X\to[0,\infty]$ 使得 $\int g\,d\mu&lt;\infty$ 且 $|f_k(x)|\le g(x)$ 对每个 $k$ 与几乎每个 $x$ 成立，则积分的极限等于极限的积分（见上式）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明（完整）/ Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 0 (this step is an expansion, not in Axler&rsquo;s text): check that all the integrals are defined.</strong> From $|f_k|\le g$ a.e. we get $\int|f_k|\,d\mu\le\int g\,d\mu&lt;\infty$, so each $\int f_k\,d\mu$ is a finite real number. Redefining $f$ on the null set $\{f_k\ne f\ \text{or}\ |f_k|&gt;g\}$ (for instance by setting $f=0$ there) changes no integral, so we may assume $f_k\to f$ everywhere and $|f_k|\le g$ everywhere. Letting $k\to\infty$ gives $|f|\le g$, hence $\int|f|\,d\mu&lt;\infty$ and $\int f\,d\mu$ is defined. (Axler&rsquo;s proof starts from &ldquo;Suppose $g$ satisfies the hypotheses&rdquo; and uses $|f|\le g$ implicitly; writing it out avoids a hidden $\infty-\infty$ error.)</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第零步（本库补出的展开，不在原文中）：先确认所有积分都有定义。</strong> 由 $|f_k|\le g$ a.e. 得 $\int|f_k|\,d\mu\le\int g\,d\mu&lt;\infty$，故每个 $\int f_k\,d\mu$ 都是有限实数。在 $\{f_k\ne f\ \text{或}\ |f_k|&gt;g\}$ 这个零测集上重新定义 $f$（例如令 $f=0$），不影响任何积分，于是可设 $f_k\to f$ 处处成立且 $|f_k|\le g$ 处处成立。对 $k\to\infty$ 取极限得 $|f|\le g$，故 $\int|f|\,d\mu&lt;\infty$，$\int f\,d\mu$ 也有定义。（原文证明的第一句是&rdquo;设 $g$ 满足定理假设&rdquo;，随后隐含地使用了 $|f|\le g$；本库把它显式写出来，是为了避免&rdquo;$\infty-\infty$&rdquo;的隐性错误。）</p></div></div>
+<p>Suppose $g:X\to[0,\infty]$ satisfies the hypotheses of this theorem. If $E\in\mathcal{S}$, then
+$$
+\begin{aligned}
+\left|\int f_k\,d\mu-\int f\,d\mu\right|
+&amp;=\left|\int_{X\setminus E} f_k\,d\mu-\int_{X\setminus E} f\,d\mu+\int_E f_k\,d\mu-\int_E f\,d\mu\right|\\
+&amp;\le\left|\int_{X\setminus E} f_k\,d\mu\right|+\left|\int_{X\setminus E} f\,d\mu\right|+\left|\int_E f_k\,d\mu-\int_E f\,d\mu\right|\\
+&amp;\le 2\int_{X\setminus E} g\,d\mu+\left|\int_E f_k\,d\mu-\int_E f\,d\mu\right|.
+\tag{3.32}
+\end{aligned}
+$$
+The second line is just the triangle inequality; in the third line the first two terms are each controlled by $\int_{X\setminus E}g\,d\mu$ (because $|f_k|\le g$ and $|f|\le g$), and the third term is kept as it is.</p>
+<p>设 $g:X\to[0,\infty]$ 满足定理假设。若 $E\in\mathcal{S}$，则上面那三行估计成立，即式 $(3.32)$：第二行只是三角不等式；第三行里，前两项各被 $\int_{X\setminus E}g\,d\mu$ 控制（因为 $|f_k|\le g$、$|f|\le g$），第三项原样保留。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续，情形 1）/ Proof, case 1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Note the structure of the estimate: <strong>the error on $X\setminus E$ is paid once out of a &ldquo;tail integral&rdquo;, while the error on $E$ is left to uniform convergence.</strong> Both cases do exactly this; they differ only in how they find an $E$ whose tail is small enough.</p></div><div class="bi-zh" lang="zh-CN"><p>注意估计的结构：<strong>$X\setminus E$ 上的误差用一个&rdquo;尾部积分&rdquo;统一付账，$E$ 上的误差留给一致收敛去处理</strong>。两种情形做的都是这件事，区别只在&rdquo;如何找到那个尾部足够小的 $E$&rdquo;。</p></div></div>
+<p><strong>Case 1: suppose $\mu(X)&lt;\infty$.</strong></p>
+<p>Let $\varepsilon&gt;0$. By 3.28, there exists $\delta&gt;0$ such that
+$$
+\int_B g\,d\mu&lt;\frac{\varepsilon}{4}
+\tag{3.33}
+$$
+for every set $B\in\mathcal{S}$ such that $\mu(B)&lt;\delta$. By Egorov&rsquo;s Theorem (2.85) — here the hypothesis $\mu(X)&lt;\infty$ is used — there exists a set $E\in\mathcal{S}$ such that $\mu(X\setminus E)&lt;\delta$ and $f_1,f_2,\dots$ converges uniformly to $f$ on $E$. Now 3.32 and 3.33 imply that
+$$
+\left|\int f_k\,d\mu-\int f\,d\mu\right|&lt;\frac{\varepsilon}{2}+\left|\int_E (f_k-f)\,d\mu\right|.
+$$
+Because $f_1,f_2,\dots$ converges uniformly to $f$ on $E$ and $\mu(E)\le\mu(X)&lt;\infty$, the last term on the right is less than $\frac{\varepsilon}{2}$ for all sufficiently large $k$ (using 3.25: $\big|\int_E(f_k-f)\big|\le\mu(E)\sup_E|f_k-f|$). Thus $\lim_k\int f_k\,d\mu=\int f\,d\mu$, completing the proof of case 1.</p>
+<p><strong>情形 1：$\mu(X)&lt;\infty$。</strong></p>
+<p>取 $\varepsilon&gt;0$。由 3.28，存在 $\delta&gt;0$ 使得 $\int_B g\,d\mu&lt;\frac{\varepsilon}{4}$（见式 $(3.33)$）对一切满足 $\mu(B)&lt;\delta$ 的 $B\in\mathcal{S}$ 成立。由 Egorov 定理（2.85）——这里用到 $\mu(X)&lt;\infty$——存在 $E\in\mathcal{S}$ 使得 $\mu(X\setminus E)&lt;\delta$ 且 $f_1,f_2,\dots$ 在 $E$ 上一致收敛到 $f$。把 $E$ 代入 3.32 并用 3.33（取 $B=X\setminus E$）得上面的不等式。由 $f_k\to f$ 在 $E$ 上一致、且 $\mu(E)\le\mu(X)&lt;\infty$，右端最后一项对一切充分大的 $k$ 小于 $\dfrac{\varepsilon}{2}$（用 3.25：$\big|\int_E(f_k-f)\big|\le\mu(E)\sup_E|f_k-f|$）。故 $\lim_k\int f_k\,d\mu=\int f\,d\mu$，情形 1 证完。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续，情形 2）/ Proof, case 2</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Case 2: suppose $\mu(X)=\infty$.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>情形 2：$\mu(X)=\infty$。</strong></p></div></div>
+<p>Let $\varepsilon&gt;0$. By 3.29, there exists $E\in\mathcal{S}$ such that $\mu(E)&lt;\infty$ and
+$$
+\int_{X\setminus E} g\,d\mu&lt;\frac{\varepsilon}{4}.
+$$
+The inequality above and 3.32 imply that
+$$
+\left|\int f_k\,d\mu-\int f\,d\mu\right|&lt;\frac{\varepsilon}{2}+\left|\int_E f_k\,d\mu-\int_E f\,d\mu\right|.
+$$
+By case 1 as applied to the sequence $f_1|_{E},f_2|_{E},\dots$: the space is replaced by $(E,\mathcal{S}_E,\mu|_E)$, whose measure is finite ($\mu(E)&lt;\infty$), the sequence is still measurable, converges pointwise to $f|_E$, and is dominated by $g|_E$. Hence the last term on the right is less than $\frac{\varepsilon}{2}$ for all sufficiently large $k$. Thus $\lim_k\int f_k\,d\mu=\int f\,d\mu$, completing the proof of case 2.</p>
+<p>取 $\varepsilon&gt;0$。由 3.29，存在 $E\in\mathcal{S}$ 使得 $\mu(E)&lt;\infty$ 且 $\int_{X\setminus E} g\,d\mu&lt;\frac{\varepsilon}{4}$。上式与 3.32 给出 $\left|\int f_k\,d\mu-\int f\,d\mu\right|&lt;\frac{\varepsilon}{2}+\left|\int_E f_k\,d\mu-\int_E f\,d\mu\right|$。 现在把情形 1 应用于函数列 $f_1|_{E},f_2|_{E},\dots$：空间换成 $(E,\mathcal{S}_E,\mu|_E)$，其测度有限（$\mu(E)&lt;\infty$），函数列仍是可测的、逐点收敛到 $f|_E$，且被 $g|_E$ 控制。于是上式右端最后一项对一切充分大的 $k$ 小于 $\dfrac{\varepsilon}{2}$。故 $\lim_k\int f_k\,d\mu=\int f\,d\mu$，情形 2 证完。 $\blacksquare$</p>
+</div>
+<div class="callout warning"><p class="thm-head">&quot;逃逸到无穷&quot;到底被哪一步挡住了 / Which step blocks escape to infinity</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Case 2 is <strong>the whole difficulty</strong> of the proof of the DCT, and the watershed between it and the Bounded Convergence Theorem. If $\mu(X)=\infty$, a sequence of functions can tend to $0$ at every point while moving its &ldquo;mass&rdquo; farther and farther away, so the integral stays $1$ (or even tends to $\infty$) and the limit cannot be exchanged with the integral. The DCT blocks this escape with two gates:</p></div><div class="bi-zh" lang="zh-CN"><p>情形 2 是 DCT 证明的<strong>全部难点</strong>，也是它与有界收敛定理的分水岭。若 $\mu(X)=\infty$，一列函数可以在每一点都趋于 $0$，却把&rdquo;质量&rdquo;整体搬到越来越远的地方，于是积分始终是 $1$（甚至趋于 $\infty$），极限与积分不能交换。DCT 用两道闸门拦住这种逃逸：</p></div></div>
+<ol>
+<li><strong>The tail of the dominating function is small (3.29)</strong>: choose $E$ with $\int_{X\setminus E}g&lt;\varepsilon/4$. Because $|f_k|\le g$, the mass of <strong>all</strong> the $f_k$ &ldquo;far away&rdquo; is paid once out of the tail of the same $g$ and cannot grow with $k$. If the dominating function itself has infinite integral (for instance the constant $1$ with respect to $\lambda$), this gate does not exist and the mass can escape indefinitely.</li>
+<li><strong>$E$ has finite measure, so Egorov applies</strong>: escape is usually accompanied by &ldquo;moving farther and farther away&rdquo;, and on a fixed set $E$ of finite measure a sequence that keeps moving away cannot keep a large amplitude, hence converges uniformly.</li>
+</ol>
+<p>In other words: <strong>the DCT does not need $\mu(X)&lt;\infty$, but it needs an &ldquo;integrable budget&rdquo; $g$, and integrability itself forces the budget to concentrate on a set of finite measure (3.29)</strong>. That is why 3.28 and 3.29, which look like mere technical lemmas, are placed before the DCT.</p>
+<ol>
+<li><strong>控制函数 $g$ 的尾部小（3.29）</strong>：选 $E$ 使 $\int_{X\setminus E}g&lt;\varepsilon/4$。因为 $|f_k|\le g$，<strong>所有</strong> $f_k$ 在&rdquo;远处&rdquo;的质量都被同一个 $g$ 的尾部一次付清，无法随 $k$ 增长。若控制函数本身积分无穷（例如常数 $1$ 之于 $\lambda$），这个闸门就不存在，质量可以无限次地逃逸。</li>
+<li><strong>$E$ 上测度有限，可以上 Egorov</strong>：逃逸常伴随&rdquo;越走越远&rdquo;，而在固定有限测度集 $E$ 上，越走越远的函数列不可能一直保持大振幅，于是可以一致收敛。</li>
+</ol>
+<p>换句话说：<strong>DCT 不需要 $\mu(X)&lt;\infty$，但它需要一个&rdquo;可积的预算&rdquo;$g$，而可积性本身就强制预算集中在一个有限测度集上（3.29）</strong>。这就是为什么 3.28 与 3.29 这两条看起来只是技术引理的结果，被安排在 DCT 之前。</p>
+</div>
+<div class="callout warning"><p class="thm-head">假设&quot;同一个 $g$&quot;不可换成&quot;每个 $k$ 各自有 $g_k$&quot; / Why one fixed $g$ is essential</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A common mistaken weakening is: assume that for each $k$ there is an integrable $g_k$ with $|f_k|\le g_k$, and that $\sup_k\int g_k&lt;\infty$. This is <strong>not</strong> enough. In the escape example (Exercise 3B.2, detailed in 3B-7) each $f_k$ is of course integrable and $\int f_k$ is even bounded, yet the integral of the limit is $0$ while the limit of the integrals is $\infty$. The power of the DCT comes from &ldquo;the dominating function does not depend on the index of the integrand&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>常见的错误弱化是：假设存在可积的 $g_k$ 使 $|f_k|\le g_k$，且 $\sup_k\int g_k&lt;\infty$。这<strong>不足</strong>以保证结论。逃逸例（3B-7 的习题 3B.2）里每个 $f_k$ 自己当然可积，$\int f_k$ 甚至有界，但极限的积分是 $0$ 而积分的极限是 $\infty$。DCT 的力量来自&rdquo;控制函数与被积函数的下标无关&rdquo;。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">立刻可用的三个推论 / Three immediate corollaries</p>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>The Bounded Convergence Theorem is a special case</strong>: take $g\equiv c$ and require $\mu(X)&lt;\infty$; then $\int g\,d\mu=c\,\mu(X)&lt;\infty$.</li>
+<li><strong>Series and integrals may be exchanged</strong> (under domination): if $\sum_k\int|f_k|\,d\mu&lt;\infty$, take $g=\sum_k|f_k|$, then $\int\sum_k f_k\,d\mu=\sum_k\int f_k\,d\mu$. This is the usual justification in probability for &ldquo;exchanging expectation and series&rdquo;.</li>
+<li><strong>Continuity in a parameter</strong>: if $t\mapsto f(x,t)$ is continuous, $|f(x,t)|\le g(x)$ and $\int g&lt;\infty$, then $t\mapsto\int f(x,t)\,d\mu(x)$ is continuous. The trick is to replace $t\to t_0$ by an arbitrary sequence $t_k\to t_0$ and apply the DCT. The proof of the Lebesgue Differentiation Theorem in §4B uses this device again.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>有界收敛定理是特例</strong>：取 $g\equiv c$，并要求 $\mu(X)&lt;\infty$，则 $\int g\,d\mu=c\,\mu(X)&lt;\infty$。</li>
+<li><strong>级数与积分可交换</strong>（在控制条件下）：若 $\sum_k\int|f_k|\,d\mu&lt;\infty$，取 $g=\sum_k|f_k|$，则 $\int\sum_k f_k\,d\mu=\sum_k\int f_k\,d\mu$。这是概率论里&rdquo;期望与级数交换&rdquo;的常用依据。</li>
+<li><strong>参数连续性</strong>：若 $t\mapsto f(x,t)$ 连续、$|f(x,t)|\le g(x)$ 且 $\int g&lt;\infty$，则 $t\mapsto\int f(x,t)\,d\mu(x)$ 连续。做法是把 $t\to t_0$ 换成任意序列 $t_k\to t_0$ 再用 DCT。§4B 的 Lebesgue 微分定理证明里会再次用到这个套路。</li>
+</ol></div></div>
+</div>
+<h2 id="3b-7-counterexamples-without-a-dominating-function">3B-7 反例：没有控制函数会怎样 / Counterexamples without a Dominating Function</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Before introducing the DCT Axler says explicitly that &ldquo;in general $\lim_k\int f_k=\int\lim_k f_k$ fails, see Exercises 1 and 2&rdquo;. These two counterexamples deserve to be displayed separately, since they are the key to understanding each hypothesis of the DCT.</p></div><div class="bi-zh" lang="zh-CN"><p>原文在引出 DCT 之前明确说&rdquo;一般而言 $\lim_k\int f_k=\int\lim_k f_k$ 不成立，见习题 1 与 2&rdquo;。这两个反例值得单独摆出来，因为它们是理解 DCT 每条假设的钥匙。</p></div></div>
+<div class="callout example"><p class="thm-head">反例 A：质量跑到下标无穷远（习题 3B.1）/ Counterexample A: mass escaping along the index</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X=\mathbb{Z}^{+}$, $\mu$ counting measure, and define $f_k:\mathbb{Z}^{+}\to[0,\infty)$ by
+$$
+f_k(m)=\begin{cases}1, &amp; m=k,\\ 0, &amp; m\ne k.\end{cases}
+$$
+Then for each fixed $m$, $f_k(m)=0$ once $k&gt;m$, so $\lim_k f_k(m)=0$ for every $m$; but
+$$
+\int f_k\,d\mu=\sum_{m=1}^{\infty}f_k(m)=1
+$$
+for every $k$, hence $\lim_k\int f_k\,d\mu=1\ne0=\int 0\,d\mu$.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $X=\mathbb{Z}^{+}$，$\mu$ 为计数测度，$f_k:\mathbb{Z}^{+}\to[0,\infty)$ 定义为上式（在第 $k$ 点取 $1$，其余取 $0$）。则对每个固定的 $m$，当 $k&gt;m$ 时 $f_k(m)=0$，故 $\lim_k f_k(m)=0$ 对一切 $m$ 成立；但 $\int f_k\,d\mu=\sum_{m=1}^{\infty}f_k(m)=1$ 对一切 $k$ 成立，于是 $\lim_k\int f_k\,d\mu=1\ne0=\int 0\,d\mu$。
+<strong>诊断</strong>：函数列逐点趋于 $0$，但&rdquo;那一单位质量&rdquo;在每个时刻都待在不同的位置，永远不停留。任何<strong>固定</strong>的可积函数 $g$ 都压不住它——因为 $\sup_k f_k\equiv 1$，而 $1\notin L^{1}(\mu)$（计数测度下 $\sum_m 1=\infty$）。这里 $\mu(X)=\infty$，正是 DCT 情形 2 之前 3.29 要排除的局面。</p></div></div>
+<p><strong>Diagnosis</strong>: the sequence tends to $0$ pointwise, but &ldquo;that one unit of mass&rdquo; sits at a different place at each instant and never stays put. No <strong>fixed</strong> integrable $g$ can dominate it, because $\sup_k f_k\equiv1$ and $1\notin L^{1}(\mu)$ (under counting measure, $\sum_m 1=\infty$). Here $\mu(X)=\infty$, exactly the situation that 3.29 excludes before case 2 of the DCT.</p>
+</div>
+<div class="callout example"><p class="thm-head">反例 B：连续函数、一致有界、质量逃到无穷远（习题 3B.2）/ Counterexample B: continuous, uniformly bounded, mass escaping to infinity</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $f_k:\mathbb{R}\to[0,1]$ to be the &ldquo;triangular peak centered at $k$ with half-width $k$&rdquo;:
+$$
+f_k(x)=\max\left\{0,\ 1-\frac{|x-k|}{k}\right\}.
+$$
+Each $f_k$ is continuous and takes values in $[0,1]$, and for fixed $x$: when $k&gt;|x|$ we have $|x-k|=k-x$, so
+$$
+f_k(x)=1-\frac{k-x}{k}=\frac{x}{k}\longrightarrow 0\qquad(k\to\infty).
+$$
+Hence $f_k\to0$ pointwise. But
+$$
+\int f_k\,d\lambda=k\longrightarrow\infty,
+$$
+because the peak has height $1$ and base $2k$, hence area $\dfrac{1}{2}\cdot 2k\cdot 1=k$.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $f_k:\mathbb{R}\to[0,1]$ 为&rdquo;中心在 $k$、半宽为 $k$ 的三角峰&rdquo;（上式）。每个 $f_k$ 连续、取值于 $[0,1]$，且对固定 $x$：当 $k&gt;|x|$ 时 $|x-k|=k-x$，故 $f_k(x)=\frac{x}{k}\to0$。于是 $f_k\to 0$ 逐点。但 $\int f_k\,d\lambda=k\to\infty$，因为三角峰的高为 $1$、底宽为 $2k$，面积为 $\dfrac{1}{2}\cdot 2k\cdot 1=k$。
+<strong>诊断</strong>：这个例子里每个 $f_k$ 都有界（一致被 $1$ 压住），但 $\lambda(\mathbb{R})=\infty$，常数 $1$ 不可积，所以 DCT 的控制假设不成立；同时 BCT 的 $\mu(X)&lt;\infty$ 假设也不成立。两种&rdquo;看起来很温和&rdquo;的假设在这里同时缺席，结论就崩了。<strong>注意 $\sup_k f_k$ 在 $[0,\infty)$ 上恒等于 $1$</strong>——这正是&rdquo;哪个 $g$ 都不行&rdquo;的直接原因：任何压住整个函数列的 $g$ 都必须 $\ge 1$ 于一个无穷测度集上，从而 $\int g\,d\lambda=\infty$。</p></div></div>
+<p><strong>Diagnosis</strong>: in this example every $f_k$ is bounded (uniformly dominated by $1$), but $\lambda(\mathbb{R})=\infty$ and the constant $1$ is not integrable, so the domination hypothesis of the DCT fails; at the same time the hypothesis $\mu(X)&lt;\infty$ of the BCT also fails. Two hypotheses that &ldquo;look mild&rdquo; are missing simultaneously, and the conclusion collapses. <strong>Note that $\sup_k f_k$ equals $1$ identically on $[0,\infty)$</strong> — this is the direct reason why &ldquo;no $g$ works&rdquo;: any $g$ dominating the whole sequence must satisfy $g\ge1$ on a set of infinite measure, so $\int g\,d\lambda=\infty$.</p>
+</div>
+<div class="callout example"><p class="thm-head">反例 C：有限测度、无一致界，尖峰越挤越窄 / Counterexample C: finite measure, no uniform bound</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X=[0,1]$, $\mu=\lambda$, $f_k(x)=k\,x^{k}$. Then $\mu(X)=1&lt;\infty$, and for each $x\in[0,1)$ we have $x^{k}\to0$, so $f_k(x)\to0$ pointwise (at $x=1$, $f_k(1)=k\to\infty$, but a single point does not affect integrals). However
+$$
+\int_0^1 k\,x^{k}\,dx=\frac{k}{k+1}\longrightarrow1\ne0 .
+$$
+<strong>Diagnosis</strong>: here $\mu(X)&lt;\infty$, so the only thing the Bounded Convergence Theorem lacks is uniform boundedness — and indeed the sequence is not uniformly bounded ($\sup_{[0,1]}f_k=k$). The DCT also fails, because the envelope
+$$
+g(x)=\sup_{k\ge1}k\,x^{k}\approx\frac{1}{e\,x\ln(1/x)}\qquad(x\downarrow0)
+$$
+does not satisfy $\int_0^1 g\,d\lambda&lt;\infty$ ($\int_0^{1/2}\frac{dx}{x\ln(1/x)}=\infty$, a logarithmically divergent &ldquo;log&rdquo;). This example shows: <strong>even with the whole space of finite measure, &ldquo;no dominating function&rdquo; still makes the limit and the integral disagree</strong>. The three counterexamples together cover the three ways the hypotheses of the DCT can fail: $\mu(X)=\infty$ (A, B), no uniform bound (C), no integrable domination (all three).</p></div><div class="bi-zh" lang="zh-CN"><p>取 $X=[0,1]$、$\mu=\lambda$，$f_k(x)=k\,x^{k}$。则 $\mu(X)=1&lt;\infty$，且对每个 $x\in[0,1)$ 有 $x^{k}\to0$，故 $f_k(x)\to0$ 逐点（$x=1$ 处 $f_k(1)=k\to\infty$，但单点不影响积分）。然而 $\int_0^1 k\,x^{k}\,dx=\frac{k}{k+1}\to1\ne0$。
+<strong>诊断</strong>：这里 $\mu(X)&lt;\infty$，所以有界收敛定理唯一缺的是&rdquo;一致有界&rdquo;；而函数列确实不一致有界（$\sup_{[0,1]}f_k=k$）。DCT 也失效，因为包络 $\sup_k k x^k\approx\frac{1}{e\,x\ln(1/x)}$（$x\downarrow0$）不满足 $\int_0^1 g\,d\lambda&lt;\infty$（$\int_0^{1/2}\frac{dx}{x\ln(1/x)}=\infty$，对数发散的&rdquo;对数&rdquo;）。这个例子说明：<strong>即使全空间测度有限，&rdquo;没有控制函数&rdquo;依然会让极限与积分不等</strong>。三个反例合起来覆盖了 DCT 三条假设的三种失效方式：$\mu(X)=\infty$（A、B）、无一致界（C）、无可积控制（三者皆是）。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">三个反例给出的&quot;诊断表&quot; / Diagnostic table</p>
+<div class="bi"><div class="bi-en" lang="en"><p>| Phenomenon | Counterexample A | Counterexample B | The DCT&rsquo;s remedy |</p></div><div class="bi-zh" lang="zh-CN"><p>记住一句话：<strong>逐点收敛只约束每个点，控制函数才约束&rdquo;整体的质量&rdquo;</strong>。诊断表见上面的 EN 块：A、B 都满足逐点收敛与一致有界，却都没有 $\mu(X)&lt;\infty$，也都不存在可积控制函数；DCT 的对策分别是&rdquo;用 3.29 换成有限测度集&rdquo;与&rdquo;要求可积控制函数&rdquo;。</p></div></div>
+<p>|&mdash;|&mdash;|&mdash;|&mdash;|
+| pointwise convergence | yes | yes | kept |
+| uniform bound | yes (bound $1$) | yes (bound $1$) | not enough |
+| $\mu(X)&lt;\infty$ | no | no | replaced by 3.29: a set of finite measure |
+| integrable dominating function | does not exist | does not exist | the core hypothesis |</p>
+<p>Remember one sentence: <strong>pointwise convergence constrains each point separately; only a dominating function constrains the total mass.</strong></p>
+</div>
+<h2 id="3b-8-3b-exercises-3b">3B-8 习题（§3B）/ Exercises 3B</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Exercises 1–16 of §3B, with the original statements and every hint from this vault.</p></div><div class="bi-zh" lang="zh-CN"><p>§3B 的全部 16 道习题，附原文陈述与本库的提示。</p></div></div>
+<div class="callout question"><p class="thm-head">习题 3B.1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Give an example of a sequence $f_1,f_2,\dots$ of functions from $\mathbb{Z}^{+}$ to $[0,\infty)$ such that $\lim_{k\to\infty}f_k(m)=0$ for every $m\in\mathbb{Z}^{+}$ but $\lim_{k\to\infty}\int f_k\,d\mu=1$, where $\mu$ is counting measure on $\mathbb{Z}^{+}$.</p></div><div class="bi-zh" lang="zh-CN"><p>给出函数列 $f_1,f_2,\dots$（$f_k:\mathbb{Z}^{+}\to[0,\infty)$）的例子，使得 $\lim_{k\to\infty}f_k(m)=0$ 对每个 $m\in\mathbb{Z}^{+}$ 成立，但 $\lim_{k\to\infty}\int f_k\,d\mu=1$，其中 $\mu$ 是 $\mathbb{Z}^{+}$ 上的计数测度。（构造见本篇 3B-7 反例 A。）</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.2</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Give an example of a sequence $f_1,f_2,\dots$ of continuous functions from $\mathbb{R}$ to $[0,1]$ such that $\lim_{k\to\infty}f_k(x)=0$ for every $x\in\mathbb{R}$ but $\lim_{k\to\infty}\int f_k\,d\lambda=\infty$, where $\lambda$ is Lebesgue measure on $\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>给出连续函数列 $f_1,f_2,\dots$（$f_k:\mathbb{R}\to[0,1]$）的例子，使得 $\lim_{k\to\infty}f_k(x)=0$ 对每个 $x\in\mathbb{R}$ 成立，但 $\lim_{k\to\infty}\int f_k\,d\lambda=\infty$，其中 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度。（构造见本篇 3B-7 反例 B。）</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\lambda$ is Lebesgue measure on $\mathbb{R}$ and $f:\mathbb{R}\to\mathbb{R}$ is a Borel measurable function such that $\int|f|\,d\lambda&lt;\infty$. Define $g:\mathbb{R}\to\mathbb{R}$ by
+$$
+g(x)=\int_{(-\infty,x)}f\,d\lambda.
+$$
+Prove that $g$ is uniformly continuous on $\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度，$f:\mathbb{R}\to\mathbb{R}$ 是 Borel 可测函数且 $\int|f|\,d\lambda&lt;\infty$。定义 $g:\mathbb{R}\to\mathbb{R}$ 为 $g(x)=\int_{(-\infty,x)}f\,d\lambda$。证明 $g$ 在 $\mathbb{R}$ 上一致连续。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) Suppose $(X,\mathcal{S},\mu)$ is a measure space with $\mu(X)&lt;\infty$, and $f:X\to[0,\infty)$ is a bounded $\mathcal{S}$-measurable function. Prove that
+$$
+\int f\,d\mu=\inf\Big\{\sum_{j=1}^{m}\mu(A_j)\sup_{A_j}f:\ A_1,\dots,A_m\ \text{is an}\ \mathcal{S}\text{-partition of}\ X\Big\}.
+$$
+(b) Show that the conclusion of part (a) can fail if the hypothesis that $f$ is bounded is replaced by the hypothesis that $\int f\,d\mu&lt;\infty$. (c) Show that the conclusion of part (a) can fail if the condition that $\mu(X)&lt;\infty$ is deleted. [Part (a) of this exercise shows that if we had defined an upper Lebesgue sum, then we could have used it to define the integral. However, parts (b) and (c) show that the hypotheses that $f$ is bounded and that $\mu(X)&lt;\infty$ would be needed if defining the integral via the equation above. The definition of the integral via the lower Lebesgue sum does not require these hypotheses, showing the advantage of using the approach via the lower Lebesgue sum.]</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 设 $(X,\mathcal{S},\mu)$ 是测度空间，$\mu(X)&lt;\infty$，$f:X\to[0,\infty)$ 是有界的 $\mathcal{S}$-可测函数。证明 $f$ 的积分等于所有 $\mathcal{S}$-划分上的&rdquo;上 Lebesgue 和&rdquo;的下确界（见上式）。
+(b) 证明：把&rdquo;$f$ 有界&rdquo;换成&rdquo;$\int f\,d\mu&lt;\infty$&rdquo;后，(a) 的结论可能失效。 (c) 证明：删去 $\mu(X)&lt;\infty$ 后，(a) 的结论可能失效。 （原文评注：(a) 说明若定义&rdquo;上 Lebesgue 和&rdquo;，也能用它定义积分；但 (b)(c) 说明那样定义就必须额外假设 $f$ 有界与 $\mu(X)&lt;\infty$。用下 Lebesgue 和定义积分则不需要这两条，这正是下和路线的优势。）</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.5</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\lambda$ denote Lebesgue measure on $\mathbb{R}$. Suppose $f:\mathbb{R}\to\mathbb{R}$ is a Borel measurable function such that $\int|f|\,d\lambda&lt;\infty$. Prove that
+$$
+\lim_{k\to\infty}\int_{[-k,k]}f\,d\lambda=\int f\,d\lambda.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度，$f:\mathbb{R}\to\mathbb{R}$ 是 Borel 可测函数且 $\int|f|\,d\lambda&lt;\infty$。证明 $\lim_{k\to\infty}\int_{[-k,k]}f\,d\lambda=\int f\,d\lambda$。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.6</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\lambda$ denote Lebesgue measure on $\mathbb{R}$. Give an example of a continuous function $f:[0,\infty)\to\mathbb{R}$ such that $\lim_{t\to\infty}\int_{[0,t]}f\,d\lambda$ exists (in $\mathbb{R}$) but $\int_{[0,\infty)}f\,d\lambda$ is not defined.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度。给出连续函数 $f:[0,\infty)\to\mathbb{R}$ 的例子，使得 $\lim_{t\to\infty}\int_{[0,t]}f\,d\lambda$ 在 $\mathbb{R}$ 中存在，但 $\int_{[0,\infty)}f\,d\lambda$ 没有定义。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.7</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\lambda$ denote Lebesgue measure on $\mathbb{R}$. Give an example of a continuous function $f:(0,1)\to\mathbb{R}$ such that $\lim_{n\to\infty}\int_{(1/n,1)}f\,d\lambda$ exists (in $\mathbb{R}$) but $\int_{(0,1)}f\,d\lambda$ is not defined.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度。给出连续函数 $f:(0,1)\to\mathbb{R}$ 的例子，使得 $\lim_{n\to\infty}\int_{(1/n,1)}f\,d\lambda$ 在 $\mathbb{R}$ 中存在，但 $\int_{(0,1)}f\,d\lambda$ 没有定义。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.8</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Verify the assertion in 3.38, i.e. $\{x\in[a,b]:f^{U}(x)\ne f^{L}(x)\}=\{x\in[a,b]:f\ \text{is not continuous at}\ x\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>验证 3.38 中的断言（即 $\{x\in[a,b]:f^{U}(x)\ne f^{L}(x)\}=\{x\in[a,b]:f\ \text{在}\ x\ \text{处不连续}\}$）。（提示见 <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> 的习题索引。）</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.9</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Verify the assertion in Example 3.41 of §3B (a finite linear combination of characteristic functions of disjoint sets lies in $L^{1}(\mu)$ iff every set is measurable with finite measure, and its norm is the weighted sum of the measures).</p></div><div class="bi-zh" lang="zh-CN"><p>验证例 3.41 中的断言（即&rdquo;互不相交集合的指示函数的有限线性组合属于 $L^{1}(\mu)$ $\iff$ 每个集合可测且测度有限&rdquo;，且范数等于&rdquo;系数绝对值 $\times$ 测度&rdquo;之和）。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.10</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) Suppose $(X,\mathcal{S},\mu)$ is a measure space such that $\mu(X)&lt;\infty$. Suppose $p,r$ are positive numbers with $p&lt;r$. Prove that if $f:X\to[0,\infty)$ is $\mathcal{S}$-measurable and $\int f^{r}\,d\mu&lt;\infty$, then $\int f^{p}\,d\mu&lt;\infty$. (b) Give an example to show that the result in part (a) can be false without the hypothesis that $\mu(X)&lt;\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 设 $(X,\mathcal{S},\mu)$ 是测度空间，$\mu(X)&lt;\infty$，$p,r$ 是正数且 $p&lt;r$。证明：若 $f:X\to[0,\infty)$ 是 $\mathcal{S}$-可测函数且 $\int f^{r}\,d\mu&lt;\infty$，则 $\int f^{p}\,d\mu&lt;\infty$。 (b) 举例说明：去掉 $\mu(X)&lt;\infty$ 后 (a) 的结论可能不成立。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.11</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $f\in L^{1}(\mu)$. Prove that the set
+$$
+\{x\in X:f(x)\ne0\}
+$$
+is the countable union of sets with finite $\mu$-measure.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$f\in L^{1}(\mu)$。证明集合 $\{x\in X:f(x)\ne0\}$ 是可数个有限 $\mu$-测度集之并。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.12</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose
+$$
+f_k(x)=(1-x)^{k}\cos\frac{k}{x}\sqrt{x}.
+$$
+Prove that $\lim_{k\to\infty}\int_0^1 f_k=0$.</p>
+<!-- 原文抽取有损，公式按上下文重建：PDF 抽取为 "cos k / x / √x" 的碎片，按可积控制函数存在且能使用 DCT 的形状重建为上式 --></div><div class="bi-zh" lang="zh-CN"><p>设 $f_k$ 如上式。证明 $\lim_{k\to\infty}\int_0^1 f_k=0$。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.13</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Give an example of a sequence of nonnegative Borel measurable functions $f_1,f_2,\dots$ on $[0,1]$ such that both of the following conditions hold:</p></div><div class="bi-zh" lang="zh-CN"><p>给出 $[0,1]$ 上非负 Borel 可测函数列 $f_1,f_2,\dots$ 的例子，使下面两个条件同时成立：</p></div></div>
+<ul>
+<li>$\lim_{k\to\infty}\int_0^1 f_k=0$;</li>
+<li>
+<p>$\sup_{k\ge m}f_k(x)=\infty$ for every $m\in\mathbb{Z}^{+}$ and every $x\in[0,1]$.</p>
+</li>
+<li>
+<p>$\lim_{k\to\infty}\int_0^1 f_k=0$；</p>
+</li>
+<li>对每个 $m\in\mathbb{Z}^{+}$ 与每个 $x\in[0,1]$ 都有 $\sup_{k\ge m}f_k(x)=\infty$。</li>
+</ul>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.14</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\lambda$ denote Lebesgue measure on $\mathbb{R}$. (a) Let $f(x)=1/\sqrt{x}$. Prove that $\int_{[0,1]}f\,d\lambda=2$. (b) Let $f(x)=1/(1+x^{2})$. Prove that $\int_{\mathbb{R}}f\,d\lambda=\pi$. (c) Let $f(x)=(\sin x)/x$. Show that the integral $\int_{(0,\infty)}f\,d\lambda$ is not defined but $\lim_{t\to\infty}\int_{(0,t)}f\,d\lambda$ exists in $\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度。 (a) 设 $f(x)=1/\sqrt{x}$，证明 $\int_{[0,1]}f\,d\lambda=2$。 (b) 设 $f(x)=1/(1+x^{2})$，证明 $\int_{\mathbb{R}}f\,d\lambda=\pi$。 (c) 设 $f(x)=(\sin x)/x$，证明积分 $\int_{(0,\infty)}f\,d\lambda$ 没有定义，但 $\lim_{t\to\infty}\int_{(0,t)}f\,d\lambda$ 在 $\mathbb{R}$ 中存在。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.15</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Prove or give a counterexample: If $G$ is an open subset of $(0,1)$, then $\chi_G$ is Riemann integrable on $[0,1]$.</p></div><div class="bi-zh" lang="zh-CN"><p>证明或给出反例：若 $G$ 是 $(0,1)$ 的开子集，则 $\mathbf{1}_G$ 在 $[0,1]$ 上 Riemann 可积。（提示见 <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a>。）</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.16</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f\in L^{1}(\mathbb{R})$. (a) For $t\in\mathbb{R}$, define $f_t:\mathbb{R}\to\mathbb{R}$ by $f_t(x)=f(x-t)$. Prove that $\lim_{t\to0}\|f-f_t\|_1=0$. (b) For $t&gt;0$, define $f_t:\mathbb{R}\to\mathbb{R}$ by $f_t(x)=f(tx)$. Prove that $\lim_{t\to1}\|f-f_t\|_1=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f\in L^{1}(\mathbb{R})$。 (a) 对 $t\in\mathbb{R}$，定义 $f_t:\mathbb{R}\to\mathbb{R}$ 为 $f_t(x)=f(x-t)$。证明 $\lim_{t\to0}\|f-f_t\|_1=0$。 (b) 对 $t&gt;0$，定义 $f_t:\mathbb{R}\to\mathbb{R}$ 为 $f_t(x)=f(tx)$。证明 $\lim_{t\to1}\|f-f_t\|_1=0$。</p></div></div>
+</div>
+<h2 id="3b-9-terminology-notes">3B-9 术语备忘 / Terminology Notes</h2>
+<div class="callout note"><p class="thm-head">名称与出处的几个细节 / A few details of names and sources</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>Theorem 3.31 is often called the <strong>Lebesgue dominated convergence theorem</strong> in Chinese textbooks; Axler calls it the Dominated Convergence Theorem (DCT) without attaching a name.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>定理 3.31 在中文教材里常称<strong>勒贝格控制收敛定理</strong>；本书简称 Dominated Convergence Theorem（DCT），不加人名。</li>
+</ul></div></div>
+<ul>
+<li>The function $g$ is standardly called the <strong>dominating function</strong>, and the condition &ldquo;$|f_k|\le g$ with $\int g&lt;\infty$&rdquo; is read as &ldquo;$f_k$ is dominated by an integrable function&rdquo;. Note that domination is <strong>two-sided</strong> ($|f_k|\le g$ controls both signs at once), which is exactly why the DCT can drop the nonnegativity hypothesis.</li>
+<li>&ldquo;Pointwise convergence&rdquo; in every theorem of §3B may be replaced by &ldquo;a.e. pointwise convergence&rdquo;, by the rewriting pipeline of 3B-3; the statement of 3.31 is already written a.e. by Axler.</li>
+<li>
+<p>3.28 and 3.29 carry no names in the original, only numbers. This vault keeps the numbers and avoids inventing terminology.</p>
+</li>
+<li>
+<p>那个函数 $g$ 的标准叫法是<strong>控制函数（dominating function）</strong>，条件&rdquo;$|f_k|\le g$ 且 $\int g&lt;\infty$&rdquo;读作&rdquo;$f_k$ 被可积函数控制&rdquo;。注意控制是<strong>双侧</strong>的（$|f_k|\le g$ 同时管住正负），这正是 DCT 能摆脱非负性假设的原因。</p>
+</li>
+<li>&ldquo;逐点收敛&rdquo;在本书 §3B 的所有定理里都可以替换为&rdquo;a.e. 逐点收敛&rdquo;，理由见 3B-3 的改写流水线；原文在 3.31 的陈述里已经直接写成 a.e.。</li>
+<li>3.28、3.29 在原文中没有专名，只有编号。本库沿用编号，避免自造术语。</li>
+</ul>
+</div>
+<h2 id="3b-10-dctfatou-translators-note-dct-fatou-uniform-integrability">3B-10 译者注：DCT、Fatou 与一致可积 / Translator&rsquo;s Note: DCT, Fatou, Uniform Integrability</h2>
+<div class="callout note"><p class="thm-head">顺便分清：滤波核的两种极限不能混用（预告 §4B）/ Two kernels' limits must not be confused</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Prefiltering is usually written $f_\sigma=K_\sigma * L$ (with $K_\sigma$ a normalized kernel of width $\sigma$). As $\sigma\downarrow0$ we have $f_\sigma(b)\to L(b)$ for almost every $b$ — that is the <strong>Lebesgue Differentiation Theorem</strong> (<a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>), not the DCT: what varies is the kernel inside the integral, not &ldquo;a limit outside the integral sign&rdquo;. The DCT governs a different thing: expand $L$ into finitely many terms (spherical harmonics truncated at order $N$, <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>), getting a sequence $L_N\to L$; as long as some integrable $g$ dominates all $|L_N|$ (for instance $g=\sup|L|$ times the hemisphere measure when $L$ is bounded), we get $\int L_N\,d\omega\to\int L\,d\omega$, with the error controlled by $\|L-L_N\|_1$. <strong>Separating &ldquo;the kernel narrows&rdquo; (differentiation theorem) from &ldquo;the expansion is truncated&rdquo; (DCT) is the most frequently confused pair of facts in rendering derivations.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>预滤波常用 $f_\sigma=K_\sigma * L$（$K_\sigma$ 为宽度 $\sigma$ 的归一化核）。$\sigma\downarrow0$ 时 $f_\sigma(b)\to L(b)$ 对几乎每个 $b$ 成立——这是 <strong>Lebesgue 微分定理</strong>（<a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>），不是 DCT：这里变的是积分里的核，不是&rdquo;积分号外面的极限&rdquo;。而 DCT 管的是另一件事：若你把 $L$ 展开成有限项（球谐截断到 $N$ 阶，<a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>），得到一列 $L_N\to L$，只要存在可积的 $g$ 压住所有 $|L_N|$（例如 $L$ 有界时取 $g=\sup|L|$ 乘半球测度），就有 $\int L_N\,d\omega\to\int L\,d\omega$，误差由 $\|L-L_N\|_1$ 控制。<strong>把&rdquo;核变窄&rdquo;（微分定理）与&rdquo;展开截断&rdquo;（DCT）分清，是渲染推导里最常混的两件事。</strong></p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">本节的定位 / What this subsection is</p>
+<div class="bi"><div class="bi-en" lang="en"><p>What follows is the translator&rsquo;s own organization, following Axler&rsquo;s line of argument; it is not part of §3B. Axler scatters these three objects between §3A (Fatou) and §3B (DCT), so they are collected here once, to make it easy to look back at <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>下面这段是译者按 Axler 的行文补的整理，不是原文 §3B 的内容。原文把三者分散在 §3A（Fatou）与 §3B（DCT），这里把它们的关系一次讲清，方便回看 <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The DCT can in fact be derived from Fatou&rsquo;s lemma.</strong> Suppose $|f_k|\le g$, $f_k\to f$ a.e., and $\int g&lt;\infty$. Then $g+f_k\ge0$ and $g-f_k\ge0$; apply Fatou&rsquo;s lemma to both:
+$$
+\int (g+f)\,d\mu\le\liminf_{k\to\infty}\int (g+f_k)\,d\mu=\int g\,d\mu+\liminf_{k\to\infty}\int f_k\,d\mu,
+$$
+subtract $\int g\,d\mu$ (finite, hence subtractible) from both sides to get $\int f\le\liminf_k\int f_k$. Likewise, Fatou applied to $g-f_k$ gives
+$$
+\int (g-f)\,d\mu\le\liminf_{k\to\infty}\int (g-f_k)\,d\mu=\int g\,d\mu-\limsup_{k\to\infty}\int f_k\,d\mu,
+$$
+i.e. $\limsup_k\int f_k\le\int f$. Combining the two gives $\lim_k\int f_k=\int f$. <strong>The only place where this derivation can go wrong is &ldquo;subtract $\int g$&rdquo;, and $\int g&lt;\infty$ is exactly what makes the subtraction legitimate.</strong> This is the same fact as &ldquo;the two tail integrals over $X\setminus E$ are each controlled by $\int g$&rdquo; in Axler&rsquo;s proof, written in two different ways.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>DCT 其实可以从 Fatou 引理推出来。</strong> 设 $|f_k|\le g$、$f_k\to f$ a.e.、$\int g&lt;\infty$。则 $g+f_k\ge0$ 且 $g-f_k\ge0$，对两者分别用 Fatou 引理，得到上面第一式：$\int (g+f)\,d\mu\le\int g\,d\mu+\liminf_{k}\int f_k\,d\mu$。两边减去 $\int g\,d\mu$（有限，可减）得 $\int f\le\liminf_k\int f_k$。同理对 $g-f_k$ 用 Fatou，得到上面第二式，即 $\limsup_k\int f_k\le\int f$。两式合并就是 $\lim_k\int f_k=\int f$。<strong>这个推导里&rdquo;减去 $\int g$&rdquo;是唯一可能出事的地方，而 $\int g&lt;\infty$ 正好保证了它可以减。</strong> 这与原文证明里&rdquo;$X\setminus E$ 上的两个尾部积分各被 $\int g$ 控制&rdquo;是同一件事的两种写法。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>&ldquo;Integrable domination&rdquo; is far stronger than &ldquo;uniformly bounded integrals&rdquo;.</strong> From $|f_k|\le g$ we immediately get $\sup_k\int|f_k|\,d\mu\le\int g\,d\mu&lt;\infty$, but the converse fails (both counterexamples A and B have $\sup_k\int|f_k|&lt;\infty$ and no integrable domination). The correct &ldquo;converse&rdquo; patch is <strong>uniform integrability</strong>:
+$$
+\sup_{k}\int_{\{|f_k|&gt;M\}}|f_k|\,d\mu\longrightarrow0\qquad(M\to\infty).
+$$
+The DCT implies uniform integrability: from $|f_k|\le g$ we get $\int_{\{|f_k|&gt;M\}}|f_k|\,d\mu\le\int_{\{g&gt;M\}}g\,d\mu$, and the latter tends to $0$ as $M\to\infty$ (apply the DCT once to $g\,\mathbf{1}_{\{g&gt;M\}}$ with dominating function $g$). And &ldquo;uniform integrability $+$ convergence in measure&rdquo; already yields $\int f_k\to\int f$: that is Vitali&rsquo;s convergence theorem, which relaxes the DCT from &ldquo;pointwise convergence $+$ pointwise domination&rdquo; to &ldquo;convergence in measure $+$ uniform integrability&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>&ldquo;可积控制&rdquo;比&rdquo;积分一致有界&rdquo;强得多。</strong> 由 $|f_k|\le g$ 立刻得到 $\sup_k\int|f_k|\,d\mu\le\int g\,d\mu&lt;\infty$，但反过来不成立（反例 A、B 都是 $\sup_k\int|f_k|&lt;\infty$ 而无可积控制）。正确的&rdquo;反向&rdquo;补丁是<strong>一致可积（uniform integrability）</strong>：$\sup_{k}\int_{\{|f_k|&gt;M\}}|f_k|\,d\mu\to0$（$M\to\infty$，见上式）。 DCT 蕴含一致可积：由 $|f_k|\le g$ 得 $\int_{\{|f_k|&gt;M\}}|f_k|\,d\mu\le\int_{\{g&gt;M\}}g\,d\mu$，而后者随 $M\to\infty$ 趋于 $0$（对 $g\,\mathbf{1}_{\{g&gt;M\}}$ 用一次 DCT 即可，控制函数取 $g$）。而&rdquo;一致可积 $+$ 依测度收敛&rdquo;就能推出 $\int f_k\to\int f$，这就是 Vitali 收敛定理：它把 DCT 从&rdquo;逐点收敛 $+$ 逐点控制&rdquo;放宽到&rdquo;依测度收敛 $+$ 一致可积&rdquo;。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>A comparison table:</strong>
+| Theorem | Monotonicity | Nonnegativity | Mode of convergence | Domination | Conclusion |
+|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|
+| MCT (3.11) | increasing required | nonnegative required | pointwise a.e. | none | $\int f_k\uparrow\int f$ |
+| Fatou | not required | nonnegative required | pointwise a.e. | none | $\int\liminf\le\liminf\int$ |
+| BCT (3.26) | not required | not required | pointwise a.e., $\mu(X)&lt;\infty$ | a constant | $\int f_k\to\int f$ |
+| DCT (3.31) | not required | not required | pointwise a.e. | integrable $g$, independent of $k$ | $\int f_k\to\int f$ |</p></div><div class="bi-zh" lang="zh-CN"><p><strong>一张对照表：</strong> 见上面的 EN 块——MCT 要求递增与非负、不要控制；Fatou 只要求非负、不要控制；BCT 不要单调与符号，但要 $\mu(X)&lt;\infty$ 与常数控制；DCT 只要一个与 $k$ 无关的可积 $g$ 作控制。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">&quot;采样数趋于无穷&quot;到底在收敛什么 / What &quot;samples per pixel $\to\infty$&quot; actually converges to</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The sentence most often written in rendering is &ldquo;as the number of samples per pixel $n\to\infty$ the image converges&rdquo;. Strictly speaking there are <strong>two completely different limits</strong> here, the DCT governs only one of them, and confusing the two is the source of many faulty &ldquo;theory derivations&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>渲染里最常写的一句话是&rdquo;当每像素采样数 $n\to\infty$ 时图像收敛&rdquo;。但严格地说，这里有<strong>两种完全不同的极限</strong>，DCT 只管其中一种，混淆二者是很多&rdquo;理论推导&rdquo;出错的根源。</p></div></div>
+<p>The first is a <strong>limit of random variables</strong>: the estimator
+$$
+\hat I_n=\frac{1}{n}\sum_{i=1}^{n}\frac{h(X_i)}{p(X_i)},\qquad X_i\sim p,
+$$
+satisfies $\mathbb{E}[\hat I_n]=\int h\,d\mu$ for every $n$ (by linearity, <a href="701-期望就是积分.html">701 期望就是积分</a>), while $\hat I_n\to\int h\,d\mu$ as $n\to\infty$ is the <strong>law of large numbers</strong> (<a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>). Nowhere in this chain is a limit exchanged with an integral, so the DCT does not apply.</p>
+<p>The second is a <strong>limit of a sequence of integrands</strong>: replace the integrand in the rendering equation by a sequence $f_n$ (subdivision, prefiltering, truncation, quantization, multi-bounce approximation, &hellip;), each $f_n$ having a well-defined integral, with $f_n\to f$ pointwise. <strong>The question becomes: does $\int f_n\to\int f$ hold?</strong> That is the entire content of §3B. The DCT answers: as long as some integrable $g$ dominates all $|f_n|$, the exchange is legitimate; and in rendering this condition is almost always another way of saying &ldquo;the energy is bounded&rdquo; — scene radiance is bounded and the solid angle measure is finite (<a href="703-立体角与半球测度.html">703 立体角与半球测度</a>), so $g=\text{const}\cdot(\text{hemisphere measure})$ is integrable.</p>
+<p>第一种是<strong>随机变量的极限</strong>：估计量 $\hat I_n=\frac{1}{n}\sum_{i=1}^{n}\frac{h(X_i)}{p(X_i)}$（$X_i\sim p$）满足 $\mathbb{E}[\hat I_n]=\int h\,d\mu$ 对每个 $n$ 都成立（这里用的是 <a href="701-期望就是积分.html">701 期望就是积分</a> 的线性性），而 $n\to\infty$ 时 $\hat I_n\to\int h\,d\mu$ 是<strong>大数定律</strong>的结论（<a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>）。这条链上没有任何&rdquo;交换极限与积分&rdquo;，DCT 用不上。</p>
+<p>第二种是<strong>被积函数序列的极限</strong>：把渲染方程里的被积函数换成一列 $f_n$（细分、预滤波、截断、量化、多级弹射近似……），每个 $f_n$ 都有定义良好的积分，而 $f_n\to f$ 逐点。<strong>问题变成：$\int f_n\to\int f$ 吗？</strong> 这正是 §3B 的全部内容。DCT 的回答是：只要存在一个可积的 $g$ 压住所有 $|f_n|$，就可以交换；而这个条件在渲染里几乎总是&rdquo;能量有界&rdquo;的另一种说法——场景辐射亮度有界、立体角测度有限（<a href="703-立体角与半球测度.html">703 立体角与半球测度</a>），于是 $g=\text{const}\cdot\text{（半球测度）}$ 可积。</p>
+</div>
+<div class="callout tip"><p class="thm-head">逃逸到无穷 = 点光源的测度极限 / Escape to infinity = the measure limit of a point light</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Counterexample B of 3B-7 has an exact counterpart in rendering. Take a sequence of lights of shrinking area and conserved total energy:
+$$
+f_k=\frac{1}{|A_k|}\mathbf{1}_{A_k},\qquad |A_k|\to0 .
+$$
+Outside $A_k$ the function $f_k$ is identically $0$, so at every fixed point $x$ (not belonging to any $A_k$) we have $f_k(x)\to0$ pointwise; yet $\int f_k\,d\lambda\equiv1$. Moving the &ldquo;limit&rdquo; inside the integral gives $\int 0=0$ — a completely black image, while the true energy is $1$. <strong>That is why a point light cannot be treated as &ldquo;the limit of a radiance function&rdquo; and must be treated as a measure (a Dirac measure).</strong></p></div><div class="bi-zh" lang="zh-CN"><p>3B-7 的反例 B 在渲染里有一个精确对应物。取一列面积越来越小、总能量守恒的光源：$f_k=\frac{1}{|A_k|}\mathbf{1}_{A_k}$，$|A_k|\to0$。在 $A_k$ 之外 $f_k$ 恒为 $0$，所以对每个固定点 $x$（不属于任何 $A_k$），$f_k(x)\to0$ 逐点；但 $\int f_k\,d\lambda\equiv1$。若把&rdquo;极限&rdquo;搬进积分，得到 $\int 0=0$——一幅全黑的图，而真实能量是 $1$。<strong>这就是为什么点光源不能当成&rdquo;亮度函数的极限&rdquo;来处理，只能当成测度（Dirac 测度）来处理。</strong> DCT 的诊断同样精确：不存在可积的 $g$ 压住这个函数列，因为任何 $g\ge\sup_k f_k$ 都必须在每个 $A_k$ 上取值 $\ge1/|A_k|$，其积分发散。<strong>&ldquo;逐点收敛 + 能量守恒&rdquo;恰恰是控制函数失效的典型机制</strong>：能量被压缩到越来越小的支撑上，逐点值越来越&rdquo;看不见&rdquo;，总积分却不变。渲染里的 firefly、窄高光、以及&rdquo;把环境光近似成一串采样点&rdquo;的写法，全都活在这个机制上。</p></div></div>
+<p>The DCT&rsquo;s diagnosis is equally precise: no integrable $g$ dominates this sequence, because any $g\ge\sup_k f_k$ must take values $\ge1/|A_k|$ on each $A_k$, whose integral diverges. <strong>&ldquo;Pointwise convergence $+$ conservation of energy&rdquo; is exactly the typical mechanism by which domination fails</strong>: energy is squeezed onto smaller and smaller supports, the pointwise values become more and more &ldquo;invisible&rdquo;, yet the total integral is unchanged. Fireflies, narrow highlights, and the practice of &ldquo;approximating ambient light by a string of sample points&rdquo; all live on this mechanism.</p>
+</div>
+<div class="callout warning"><p class="thm-head">截断（clamp）不是估计量技巧，而是换了一个被积函数 / Clamping changes the integrand</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The standard engineering remedy for fireflies is to clamp sample values to $[0,M]$. In the language of this note: the clamped sequence $\tilde f_k=\min(f_k,M)$ <strong>does</strong> have the integrable dominating function $M$ (on a space of finite measure), so the DCT guarantees $\int\tilde f_k\to\int\tilde f$. But that is not the original integral: $\int\tilde f\ne\int f$ in general. <strong>The DCT guarantees that &ldquo;the integral you compute converges&rdquo;, not that &ldquo;you computed the right integral&rdquo;.</strong> To get the right one, $g$ itself must be integrable (for instance importance sampling making $h/p$ bounded) rather than clipping the excess after the fact.</p></div><div class="bi-zh" lang="zh-CN"><p>工程上对付 firefly 的常用手段是把样本值 clamp 到 $[0,M]$。用本篇的语言看：clamp 后的序列 $\tilde f_k=\min(f_k,M)$ <strong>确实</strong>有可积控制函数 $M$（在有限测度空间上），所以 DCT 保证 $\int\tilde f_k\to\int\tilde f$。但那不是原来的积分：$\int\tilde f\ne\int f$ 一般成立不了。<strong>DCT 保证的是&rdquo;你算的那个积分收敛&rdquo;，不是&rdquo;你算对了那个积分&rdquo;。</strong> 想算对，必须让 $g$ 本身可积（例如重要性采样让 $h/p$ 有界），而不是事后砍掉超出的部分。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3.29 的渲染版本：能量住在有限立体角里 / The rendering version of 3.29</p>
+<div class="bi"><div class="bi-en" lang="en"><p>3.29 says that $99\%$ of the mass of an integrable function lives on a set of finite measure. In path tracing: the contribution of a given light to a given pixel comes overwhelmingly from the small patch of solid angle that light subtends on the hemisphere (<a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a>). Adaptive sampling, light sampling, and the strategy &ldquo;keep subdividing only the important region&rdquo; are all implementations of that one contraction in 3.29: first find an $E$ of finite measure with enough contribution, spend the budget on $E$, and make the contribution of $X\setminus E$ smaller than a given threshold. And 3.28 (&ldquo;integrals on small sets are small&rdquo;) guarantees that this truncation is controllable: as soon as $\mu(B)&lt;\delta$ the contribution is $&lt;\varepsilon$, independent of the shape of $B$.</p></div><div class="bi-zh" lang="zh-CN"><p>3.29 说可积函数的 $99\%$ 质量住在一个有限测度集上。对应到路径追踪：某个光源对某个像素的贡献，绝大部分来自它在半球上占据的那一小块立体角（<a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a>）。自适应采样、光源采样、以及&rdquo;只对重要区域继续细分&rdquo;的策略，本质上都是在实现 3.29 的那次收缩：先找到一个测度有限、贡献足够的 $E$，把预算花在 $E$ 上，并让 $X\setminus E$ 的贡献小于给定阈值。而 3.28（&rdquo;小集上的积分小&rdquo;）保证了这个截断是可控的：只要 $\mu(B)&lt;\delta$，贡献就 $&lt;\varepsilon$，与 $B$ 的形状无关。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">渐进式渲染：收敛的是积分，不是每一条光路 / In progressive rendering the integral converges, not each path</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A progressive renderer increases the sample count every frame; the &ldquo;noise goes down&rdquo; seen on screen is <strong>the estimator of the integral</strong> converging, not &ldquo;the sequence of integrands converging&rdquo;. The easy mistake here is to take &ldquo;the limit of per-pixel averages&rdquo; for &ldquo;pointwise convergence&rdquo; and then invoke the DCT — that runs in the wrong direction. The DCT is used at the other end: when you replace the integrand by a sequence of approximations for speed (truncating $K$ bounces into the set of paths with at most $K$ bounces, approximating an area light by finitely many sample points, prefiltering a texture with mipmaps), <strong>that sequence</strong> is the DCT&rsquo;s $f_k$. The &ldquo;dominating function&rdquo; there is &ldquo;scene radiance is bounded above $+$ the solid angle measure is finite&rdquo;, whence $\int f_k\to\int f$, i.e. &ldquo;the rendering result of the truncated/prefiltered sequence converges to the true result&rdquo;. If the scene contains delta lights (point lights, directional lights), the supports of $f_k$ shrink to a point, the dominating function disappears, and the limit must be phrased in the language of measures; the sequence-of-functions route is closed.</p></div><div class="bi-zh" lang="zh-CN"><p>渐进式渲染器每帧增加采样数，屏幕上看到的&rdquo;噪点变少&rdquo;是<strong>积分的估计量</strong>在收敛，而不是&rdquo;被积函数列在收敛&rdquo;。这里容易犯的错是把&rdquo;逐像素平均值的极限&rdquo;当成&rdquo;逐点收敛&rdquo;，然后套 DCT——方向反了。DCT 的用途是另一头：当你为了加速而把被积函数换成一列近似（把 $K$ 次弹射截断成不超过 $K$ 次的路径集合、把面积光近似成有限个采样点、把纹理做 mipmap 预滤波），<strong>那一列</strong>才是 DCT 的 $f_k$。此时的&rdquo;控制函数&rdquo;就是&rdquo;场景辐射亮度有上界 $+$ 立体角测度有限&rdquo;，于是 $\int f_k\to\int f$，即&rdquo;截断/预滤波后的渲染结果收敛到真实结果&rdquo;。若场景里有 delta 光（点光、方向光），$f_k$ 的支撑会缩成一点，控制函数消失，极限必须改用测度语言，不能走函数列这条路。 同理，多级弹射的截断误差有一个天然的可加预算：第 $K$ 级之后的总能量被&rdquo;反射率上界 $\rho^{K}$ 乘以入射能量&rdquo;压住，这个几何级数就是可积的控制函数。这就是为什么路径追踪的截断误差可以用 $\rho^{K}$ 估计，而不是靠&rdquo;看起来收敛了&rdquo;。</p></div></div>
+<p>In the same spirit, the truncation error of multi-bounce rendering has a natural additive budget: the total energy beyond bounce $K$ is bounded by &ldquo;the albedo bound $\rho^{K}$ times the incoming energy&rdquo;, and that geometric series is the integrable dominating function. That is why the truncation error of path tracing can be estimated by $\rho^{K}$ instead of by &ldquo;it looks converged&rdquo;.</p>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：为什么说 BCT 是 DCT 的特例？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Why is the BCT a special case of the DCT?</p></div><div class="bi-zh" lang="zh-CN"><p>在有界收敛定理中取 $g\equiv c$（常数函数）。则 $\int g\,d\mu=c\,\mu(X)$，由 $\mu(X)&lt;\infty$ 得 $\int g\,d\mu&lt;\infty$；而 $|f_k|\le c=g$ 正是 BCT 的一致有界假设。DCT 的其余假设（逐点收敛、可测性）与 BCT 相同，于是 DCT 直接给出结论。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The key is to recognize that &ldquo;$\int g&lt;\infty$&rdquo; for a constant function is equivalent to &ldquo;$\mu(X)&lt;\infty$&rdquo;. The four &ldquo;relaxations&rdquo; of the DCT correspond to: dropping nonnegativity (use $f^{+}-f^{-}$ and $|f_k|\le g$ to keep integrability), dropping monotonicity (use Egorov to get uniform convergence), dropping $\mu(X)&lt;\infty$ (use 3.29 to contract to a set of finite measure), dropping uniform boundedness (replace the constant by an integrable $g$).</p></div><div class="bi-zh" lang="zh-CN"><p>关键是认出&rdquo;$\int g&lt;\infty$&rdquo;在常函数情形下等价于&rdquo;$\mu(X)&lt;\infty$&rdquo;。DCT 的四种&rdquo;放宽&rdquo;分别对应：去掉非负性（用 $f^{+}-f^{-}$ 与 $|f_k|\le g$ 保证可积）、去掉单调性（用 Egorov 换一致收敛）、去掉 $\mu(X)&lt;\infty$（用 3.29 收缩到有限测度集）、去掉一致有界（用可积的 $g$ 代替常数）。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：若 $f_k\to0$ 逐点且 $|f_k|\le1$，是否必有 $\int f_k\,d\mu\to0$？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f_k\to0$ pointwise and $|f_k|\le1$, must $\int f_k\,d\mu\to0$?</p></div><div class="bi-zh" lang="zh-CN"><p>不一定。缺的是 $\mu(X)&lt;\infty$ 或&rdquo;$1$ 可积&rdquo;。取反例 B 的三角峰：$|f_k|\le1$、逐点 $\to0$，但 $\int f_k\,d\lambda=k\to\infty$。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\mu(X)&lt;\infty$, take $g\equiv1$ to get $\int g=\mu(X)&lt;\infty$ and the DCT gives $\int f_k\to0$. If $\mu(X)=\infty$ but $1$ is not integrable, the conclusion can fail; yet if some other integrable $g$ dominates the whole sequence (e.g. $|f_k|\le g$ with $\int g&lt;\infty$), the conclusion still holds. <strong>&ldquo;Uniform boundedness&rdquo; must be paired with &ldquo;finite measure&rdquo; to be equivalent to &ldquo;integrable domination&rdquo;.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>若 $\mu(X)&lt;\infty$，取 $g\equiv1$ 即得 $\int g=\mu(X)&lt;\infty$，DCT 给出 $\int f_k\to0$。若 $\mu(X)=\infty$ 但 $1$ 不可积，结论可失效；此时若另有可积的 $g$ 压住整个序列（例如 $|f_k|\le g$ 且 $\int g&lt;\infty$），结论仍然成立。<strong>&ldquo;一致有界&rdquo;必须配上&rdquo;有限测度&rdquo;才等价于&rdquo;可积控制&rdquo;。</strong></p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：DCT 证明中为什么必须先确认 $\int f\,d\mu$ 有定义？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the proof of the DCT, why must one first check that $\int f\,d\mu$ is defined?</p></div><div class="bi-zh" lang="zh-CN"><p>因为 $f$ 只是逐点极限，可能出现 $\int f^{+}=\int f^{-}=\infty$ 的情形，此时 $\int f\,d\mu$ 按定义为&rdquo;没有定义&rdquo;，写 $\lim_k\int f_k=\int f$ 就是无意义的式子。证明中用 $|f_k|\le g$ 取极限得到 $|f|\le g$，从而 $\int|f|\le\int g&lt;\infty$，这一步是必须写出来的。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The order is: first let the dominating function guarantee $f\in L^{1}$, then talk about the equality. Axler&rsquo;s proof, right after &ldquo;Suppose $g$ satisfies the hypotheses&rdquo;, uses $|f|\le g$ implicitly; this vault writes it out explicitly in order to avoid a hidden &ldquo;$\infty-\infty$&rdquo; error.</p></div><div class="bi-zh" lang="zh-CN"><p>顺序是：先由控制函数保证 $f\in L^{1}$，再谈等式。原文证明的第一句&rdquo;Suppose $g$ satisfies the hypotheses&rdquo;之后立即隐含地使用了 $|f|\le g$；本库把它显式写出来，是为了避免&rdquo;$\infty-\infty$&rdquo;的隐性错误。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：3.28 中的 $\delta$ 能否依赖于集合 $B$？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>May the $\delta$ in 3.28 depend on the set $B$?</p></div><div class="bi-zh" lang="zh-CN"><p>不行。结论要求<strong>同一个</strong> $\delta$ 对所有满足 $\mu(B)&lt;\delta$ 的 $B$ 通用。证明中 $\delta$ 只由 $h$ 的上界 $H$ 与 $\varepsilon$ 决定，与 $B$ 无关。DCT 情形 1 里正是把这个统一的 $\delta$ 交给 Egorov 定理使用。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\delta$ were allowed to depend on $B$, the statement would degenerate into &ldquo;the integral is small on each small set&rdquo;, which is trivial for every integrable function (indeed for every locally finite but non-integrable one too) and could not support the proof of the DCT.</p></div><div class="bi-zh" lang="zh-CN"><p>若允许 $\delta$ 依赖 $B$，命题退化为&rdquo;每个小集上积分小&rdquo;，那对任何可积函数都平凡（甚至对不可积但局部有限的函数也成立），无法支撑 DCT 的证明。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：用 DCT 计算 $\displaystyle\lim_{k\to\infty}\int_0^1 (1-x)^{k}\cos\frac{k}{x}\sqrt{x}\,dx$。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Use the DCT to compute $\displaystyle\lim_{k\to\infty}\int_0^1 (1-x)^{k}\cos\frac{k}{x}\sqrt{x}\,dx$.</p></div><div class="bi-zh" lang="zh-CN"><p>在 $(0,1]$ 上 $|f_k(x)|\le\sqrt{x}$，而 $\int_0^1\sqrt{x}\,dx=2/3&lt;\infty$，故 $g=\sqrt{x}$ 是可积控制函数。又对每个 $x\in(0,1)$，$(1-x)^{k}\to0$ 且 $|\cos|\le1$，故 $f_k(x)\to0$。由 DCT，极限为 $\int_0^1 0\,dx=0$。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The dominating function is $g(x)=\sqrt{x}\in L^{1}([0,1])$; the integrand being undefined at $x=0$ does not affect the integral. Note that replacing $\sqrt{x}$ by $1/\sqrt{x}$ still leaves an integrable dominating function on $[0,1]$ and the conclusion is unchanged; but if the integrand contained a singularity of type $1/x$, a new dominating function would have to be found.</p></div><div class="bi-zh" lang="zh-CN"><p>控制函数取 $g(x)=\sqrt{x}\in L^{1}([0,1])$；被积函数在 $x=0$ 处无定义不影响积分。注意若把 $\sqrt{x}$ 换成 $1/\sqrt{x}$，控制函数仍在 $[0,1]$ 上可积，结论不变；但若被积函数含 $1/x$ 型奇点，就必须重新找控制函数。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6：反例 B 与反例 C 中，包络 $\sup_k f_k$ 各是什么？为什么都不可积？由此得出&quot;控制&quot;与&quot;积分一致有界&quot;的什么区别？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In counterexamples B and C, what are the envelopes $\sup_k f_k$? Why is neither integrable? What does this say about &ldquo;domination&rdquo; versus &ldquo;uniformly bounded integrals&rdquo;?</p></div><div class="bi-zh" lang="zh-CN"><p>(i) 反例 B：$f_k$ 是中心在 $k$、半宽 $k$ 的三角峰，$\sup_k f_k\equiv1$ 于 $[0,\infty)$，而 $\lambda([0,\infty))=\infty$，故任何 $g\ge\sup_k f_k$ 都有 $\int g\,d\lambda\ge\lambda([0,\infty))=\infty$。 (ii) 反例 C：$f_k(x)=k x^{k}$ 于 $[0,1]$。对固定 $x\in(0,1)$，$k\mapsto k x^{k}$ 在 $k=-1/\ln x$ 处取最大，最大值为 $\dfrac{1}{e\,x\ln(1/x)}$，于是 $\int_0^{1/2}\frac{dx}{e\,x\ln(1/x)}=\frac{1}{e}\int_{\ln2}^{\infty}\frac{du}{u}=\infty$，故 $\sup_k f_k\notin L^{1}([0,1])$。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Both examples satisfy $\sup_k\int|f_k|&lt;\infty$ (namely $1$ and $1$) yet neither admits an integrable dominating function. Conclusion: <strong>domination is a pointwise constraint uniform in $k$, far stronger than &ldquo;uniformly bounded integrals&rdquo;</strong>; $\sup_k\int|f_k|&lt;\infty$ allows the mass to wander freely (position escape in B, scale escape in C). Counterexample C adds that even with $\mu(X)&lt;\infty$, the absence of &ldquo;uniform boundedness / integrable domination&rdquo; still defeats the BCT and the DCT.</p></div><div class="bi-zh" lang="zh-CN"><p>两例都满足 $\sup_k\int|f_k|&lt;\infty$（分别是 $1$ 与 $1$），但都不存在可积控制函数。结论：<strong>&ldquo;控制&rdquo;是逐点的、对全体 $k$ 一致的约束，比&rdquo;积分一致有界&rdquo;强得多</strong>；$\sup_k\int|f_k|&lt;\infty$ 完全允许质量四处游走（$B$ 是位置逃逸，$C$ 是尺度逃逸）。反例 C 还额外说明：即使 $\mu(X)&lt;\infty$，缺了&rdquo;一致有界/可积控制&rdquo;，BCT 与 DCT 仍然失效。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Six threads run out of this note; the first two carry the main mathematical load, the last two are where the material is used.</p></div><div class="bi-zh" lang="zh-CN"><p>从本篇向外有六条线索；前两条承担主要的数学重量，后两条是这套材料的用处。</p></div></div>
+<ul>
+<li><strong>EN</strong>  <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a> — the MCT is the other half of the foundation: every inference &ldquo;$\int g$ is finite&rdquo; in the DCT rests on the definition of $L^{1}$ and the linearity built by the MCT.
+  <strong>ZH</strong>  <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a> —— MCT 是 DCT 的另一半地基：DCT 证明里所有&rdquo;$\int g$ 有限&rdquo;的推断都靠 $L^{1}$ 的定义与 MCT 建立的线性性。</li>
+<li><strong>EN</strong>  <a href="201-非负函数积分.html">201 非负函数积分</a> — the proofs of 3.28 and 3.29 use directly the construction &ldquo;simple functions approximate a nonnegative measurable function from below&rdquo; (3.9 in Axler).
+  <strong>ZH</strong>  <a href="201-非负函数积分.html">201 非负函数积分</a> —— 3.28 与 3.29 的证明直接用&rdquo;简单函数从下方逼近非负可测函数&rdquo;这条构造（原文 3.9）。</li>
+<li><strong>EN</strong>  <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> — the next note, which uses the Bounded Convergence Theorem of this one to match $\int f^{L}$, $\int f^{U}$ with the lower and upper Riemann integrals, obtaining &ldquo;Riemann integrable $\iff$ the discontinuity set is null&rdquo;.
+  <strong>ZH</strong>  <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> —— 下一篇，用本节的有界收敛定理把 $\int f^{L}$、$\int f^{U}$ 与上下 Riemann 积分对接，得到&rdquo;Riemann 可积 $\iff$ 不连续点集零测&rdquo;。</li>
+<li><strong>EN</strong>  <a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a> — Markov&rsquo;s inequality and the maximal inequality are the other family of tools that &ldquo;use an integral to control a measure&rdquo;, alongside the DCT; the proof of the Lebesgue Differentiation Theorem in §4B uses both 3.28 from this note and 4.8 from that one.
+  <strong>ZH</strong>  <a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a> —— Markov 不等式与极大不等式是 DCT 之外的另一类&rdquo;用积分控制测度&rdquo;的工具；4B 的 Lebesgue 微分定理证明同时用到本篇的 3.28、3.48 与那里的 4.8。</li>
+<li><strong>EN</strong>  <a href="105-收敛模式.html">105 收敛模式</a> — the note where Egorov&rsquo;s Theorem lives; understanding &ldquo;pointwise $\to$ almost uniform&rdquo; is the prerequisite for reading 3.26 and case 1 of 3.31.
+  <strong>ZH</strong>  <a href="105-收敛模式.html">105 收敛模式</a> —— Egorov 定理所在的笔记；理解&rdquo;逐点 $\to$ 几乎一致&rdquo;是读懂 3.26 与 3.31 情形 1 的前提。</li>
+<li><strong>EN</strong>  <a href="803-定理速查.html">803 定理速查</a> — a one-page lookup for 3.24–3.31.
+  <strong>ZH</strong>  <a href="803-定理速查.html">803 定理速查</a> —— 按编号查 3.24–3.31 的一页速查。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="202-单调收敛定理与实值积分.html">← 202 单调收敛定理与实值积分</a></span><span><a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="201-非负函数积分.html">201</a><a class="chip" href="202-单调收敛定理与实值积分.html">202</a><a class="chip" href="204-Riemann-积分与-Lebesgue-积分.html">204</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

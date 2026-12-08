@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材质、着色与外观 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>材质、着色与外观</span></div>
+<p class="kicker">渲染与光传输 · Materials, Shading &amp; Appearance</p>
+<h1>材质、着色与外观</h1>
+<p class="lede">材质、着色与外观研究光线如何与表面相互作用：从 BRDF/BSDF 的定义与微表面理论，到分层、测量与生产级材质模型，再到面光源与海量光源的高效求值。它既是真实感渲染的物理基础，也是实时渲染中决定物体“看起来是什么材质”的核心。</p>
+<p class="meta-line">131 篇论文 · 28 条推荐 · 6 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>131</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>6</b><span>2020 年后论文</span></div><div class="fig"><b>2</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">微积分与概率论</span><span class="chip">几何光学基础</span><span class="chip">光照与辐射度量学</span></div>
+<div class="callout quote">先借 PBRT 与 BRDF 综述建立辐射度量、微表面与能量守恒的术语体系；再沿 Cook-Torrance→GGX→多重散射、Lightcuts→聚类→LTC 两条主线精读。每篇都建议实现对应 BRDF 并做白炉（white furnace）测试，最后用 Disney/UE4 的生产取舍检验自己是否真正掌握。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">8 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Physically%20Based%20Rendering-%20From%20Theory%20to%20Implementation%2C%20Third%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Physically Based Rendering- From Theory to Implementation, Third Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2016</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">系统教材：反射模型章节完整推导 BRDF 与渲染方程，配套采样章节可直接动手；先通读建立物理渲染的整体框架。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1977%20-%20Geometric%20Considerations%20and%20Nomenclature%20for%20Reflectance%20%28NBS%29.pdf" target="_blank" rel="noopener">Geometric Considerations and Nomenclature for Reflectance</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1977</span><span>·</span><span>NBS</span></p>
+    <p class="entry-note">BRDF 术语与几何定义的规范出处（方向、立体角、互易性、归一化）；先校准概念，再读任何模型论文都不会歧义。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1975%20-%20Illumination%20for%20Computer%20Generated%20Pictures%20%28ACM%29.pdf" target="_blank" rel="noopener">Illumination for Computer Generated Pictures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1975</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">Phong 光照模型原始论文：环境/漫反射/镜面三项与法线插值；作为所有经验模型的基准，注意它并不物理守恒。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1977%20-%20Models%20of%20Light%20Reflection%20for%20Computer%20Synthesized%20Pictures%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Models of Light Reflection for Computer Synthesized Pictures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1977</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Blinn 引入半角向量与微表面法线分布雏形；理解高光指数与粗糙度关系的起源，为读 Cook-Torrance 铺路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2000%20-%20The%20Secret%20Life%20of%20Lights%20and%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Secret Life of Lights and Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程，梳理光照与表面外观的建模分类；比教材轻，适合先建立“哪些模型解决什么问题”的地图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20A%20Field%20Guide%20to%20BRDF%20Models%20%28PCG%29.pdf" target="_blank" rel="noopener">A Field Guide to BRDF Models</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>PCG</span></p>
+    <p class="entry-note">BRDF 模型速查综述：按经验/物理/数据驱动分类并列出参数与适用场景；先通分类，再逐个精读代表模型。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Background-%20Physics%20and%20Math%20of%20Shading%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Background- Physics and Math of Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Naty Hoffman 的 PBR 数学与物理入门：辐射度量、Fresnel、微表面与能量守恒一次讲清；实时 PBR 的标准前置读物。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Introduction%20to%20Real-Time%20Shading%20with%20Many%20Lights%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Introduction to Real-Time Shading with Many Lights</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把多光源问题拆成光源采样、重要度与聚类；先建立面光源/多光源的工程约束，再进入 Tiled、Clustered 与 LTC。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1981%20-%20A%20Reflectance%20Model%20for%20Computer%20Graphics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Reflectance Model for Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1981</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Cook-Torrance 微表面模型奠基：D/G/F 三项与粗糙表面反射；重点读几何遮蔽项与能量守恒假设，后续 GGX 都在改它。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1994%20-%20An%20Inexpensive%20BRDF%20Model%20for%20Physically%20Based%20Rendering%20%28CGF%29.pdf" target="_blank" rel="noopener">An Inexpensive BRDF Model for Physically Based Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1994</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">Schlick 的 Fresnel 与廉价高光近似，把物理模型压到可实时求值；它是 UE4、Disney 模型的公共零件。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20Lightcuts-%20A%20Scalable%20Approach%20to%20Illumination%20%28ACM%29.pdf" target="_blank" rel="noopener">Lightcuts- A Scalable Approach to Illumination</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用 light tree 与误差驱动的 cut 处理海量光源；理解多光源可扩展性的起点，后续光照采样与聚类都沿用这个框架。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Microfacet%20Models%20for%20Refraction%20through%20Rough%20Surfaces%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Microfacet Models for Refraction through Rough Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">GGX 微表面折射与粗糙透射的关键论文；读 Trowbridge-Reitz 分布与 Smith 遮蔽的配对，它是今天实时 PBR 的默认分布。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Virtual%20Spherical%20Lights%20for%20Many-Light%20Rendering%20of%20Glossy%20Scenes%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Virtual Spherical Lights for Many-Light Rendering of Glossy Scenes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把面光源虚化成球光源并按聚类求值，解决 glossy 场景的多光源；注意近似误差来自光源与 BRDF 的哪一级简化。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Clustered%20Deferred%20and%20Forward%20Shading%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Clustered Deferred and Forward Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">聚簇着色把光源按视锥体分簇，是 Forward+ 路线的代表作；重点看簇划分、深度切片与每簇光源列表的数据结构。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Physically%20Based%20Shading%20at%20Disney%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Physically Based Shading at Disney</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Disney 原则化 BRDF：少量直觉参数覆盖大量材质，强调 artist-friendly 与能量守恒的折中；生产 PBR 的分水岭。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Real%20Shading%20in%20Unreal%20Engine%204%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real Shading in Unreal Engine 4</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">实时 PBR 的工程落地：GGX + Schlick + 环境光近似与预算控制；想实现一个可用的实时材质系统就先读这篇。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Understanding%20the%20Masking-Shadowing%20Function%20in%20Microfacet-Based%20BRDFs%20%28JCGT%29%20%5Bdup2%5D.pdf" target="_blank" rel="noopener">Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">系统梳理微表面遮蔽-阴影函数与 Smith 模型，纠正可见性与归一化错误；读完能自己推导能量守恒的微表面 BRDF。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Real-Time%20Polygonal-Light%20Shading%20with%20Linearly%20Transformed%20Cosines%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">线性变换余弦把任意 BRDF 变换成余弦分布，从而解析求值多边形面光源；面光源实时的核心技巧，务必配合实现。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Multiple-Scattering%20Microfacet%20BSDFs%20with%20the%20Smith%20Model%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Multiple-Scattering Microfacet BSDFs with the Smith Model</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Smith 模型下的多重散射补偿，修复粗糙金属变暗问题；微表面理论的现代收尾，接能量补偿与白炉测试。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">9 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20A%20Comprehensive%20Framework%20for%20Rendering%20Layered%20Materials%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Comprehensive Framework for Rendering Layered Materials</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">分层材质的通用框架（Belcour &amp; Barla），处理层间多次反射与透射；读它理解清漆、皮肤、布料为何不能简单叠加。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20The%20SGGX%20Microflake%20Distribution%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The SGGX Microflake Distribution</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">微片（microflake）分布把微表面推广到纤维/体积材质；理解 NDF 的椭球表示与投影，为布料、毛发与薄片材质打基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20A%20Practical%20Extension%20to%20Microfacet%20Theory%20for%20the%20Modeling%20of%20Varying%20Iridescence%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Practical Extension to Microfacet Theory for the Modeling of Varying Iridescence</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把薄膜干涉与微表面结合的可变虹彩模型；波动光学进入实时 BRDF 的代表作，注意光谱积分是如何被近似的。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Practical%20Multilayered%20Materials%20in%20Call%20of%20Duty%20Infinite%20Warfare%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Practical Multilayered Materials in Call of Duty Infinite Warfare</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">《无限战争》生产中的多层材质方案，展示分层模型如何在性能预算内落地；对照 2014 框架看工程取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Analytic%20Spherical%20Harmonic%20Coefficients%20for%20Polygonal%20Area%20Lights%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Analytic Spherical Harmonic Coefficients for Polygonal Area Lights</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">多边形面光源球谐系数的解析式，适合低频 glossy 与探针求值；注意 SH 截断对高频高光丢失的影响。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20BRDF%20Importance%20Sampling%20for%20Polygonal%20Lights%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">BRDF Importance Sampling for Polygonal Lights</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">多边形光源的 BRDF 重要度采样，降低 LTC 近似带来的方差；配合 2016 LTC 读，理解“近似求值”与“精确采样”两条路线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20Sparse%20Ellipsometry%20Portable%20Acquisition%20of%20Polarimetric%20SVBRDF%20and%20Sh%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Sparse Ellipsometry Portable Acquisition of Polarimetric SVBRDF and Sh</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">便携式偏振 SVBRDF 与位移采集，把测量材质推向实用；关注偏振如何分离镜面/漫反射，以及采集装置为何能被简化。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20Neural%20Importance%20Sampling%20of%20Many%20Lights%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Neural Importance Sampling of Many Lights</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用神经网络学习多光源重要度采样，是 light tree/ReSTIR 之后的新方向；看它如何训练估计器并保持无偏。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20Real-Time%20Knit%20Deformation%20and%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-Time Knit Deformation and Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">针织材质的实时形变与渲染，把微几何、纤维着色与动画结合；代表“外观 + 几何”一体化的最新工业实践。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/07-materials-brdf.html">
+  <span class="card-num">Category</span>
+  <h3>材质 / BRDF / 着色</h3>
+  <p class="card-en">01-real-time-rendering/07-materials-brdf</p>
+  <p class="card-desc">BRDF / BSDF、微表面模型、反射模型、分层材质、SVBRDF、着色模型与材质测量。</p>
+  <p class="card-meta"><span><b>97</b> 篇论文</span></p>
+</a><a class="card" href="../library/01-real-time-rendering/02-area-lights-many-lights.html">
+  <span class="card-num">Category</span>
+  <h3>面光源与多光源</h3>
+  <p class="card-en">01-real-time-rendering/02-area-lights-many-lights</p>
+  <p class="card-desc">面光源、多边形光源、大量光源的采样与剔除、LTC、light cut、集群光照。</p>
+  <p class="card-meta"><span><b>34</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=materials-shading">在论文库中检索本领域全部 131 篇论文</a></p>
+<div class="entry-nav"><a href="global-illumination.html"><span class="dir">上一领域</span>← 全局光照与光传输</a><a href="volumetric-rendering.html" style="text-align:right"><span class="dir">下一领域</span>体积渲染与参与介质 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

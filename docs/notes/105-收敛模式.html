@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收敛模式</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 收敛模式</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 105 · Axler 2E</p><h1>收敛模式 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#measure">测度论 · 测度的构造</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §2E Convergence of Measurable Functions, p.62–72</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-1">测度与可测性</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#2e-1-pointwise-and-uniform-convergence">2E-1 逐点收敛与一致收敛 / Pointwise and Uniform Convergence</a></li><li><a href="#2e-2-egorov-egorovs-theorem">2E-2 Egorov 定理 / Egorov’s Theorem</a></li><li><a href="#2e-3-approximation-by-simple-functions">2E-3 用简单函数逼近 / Approximation by Simple Functions</a></li><li><a href="#2e-4-luzin-luzins-theorem">2E-4 Luzin 定理 / Luzin’s Theorem</a></li><li><a href="#2e-5-lebesgue-lebesgue-measurable-functions">2E-5 Lebesgue 可测函数 / Lebesgue Measurable Functions</a></li><li><a href="#2e-6-2e-exercises-2e">2E-6 习题 2E（原文全译，仅列编号与题意 / Exercises 2E）</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> discussed measurable functions at a stage when no
+measure was available, so those theorems were purely set-theoretic. This note plugs the
+measure back in and studies <strong>the convergence of sequences of measurable functions</strong> — the
+only function-theoretic part of Chapter 2 in which the measure plays the leading role.</p></div><div class="bi-zh" lang="zh-CN"><p><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> 讨论可测函数时还没有测度可用，所以那批定理纯是集合论的。本篇把测度重新接回来，研究<strong>可测函数列的收敛</strong>——这是整个第二章唯一&rdquo;以测度为主角&rdquo;的函数论部分。
+三个层次：先是逐点收敛与一致收敛（2.82–2.84）；再是 <strong>Egorov 定理</strong>（2.85）：有限测度空间上逐点收敛&rdquo;几乎&rdquo;是一致收敛，即除一个任意小测度的集合外一致；然后是 <strong>Luzin 定理</strong>（2.91、2.93）：Borel 可测函数&rdquo;几乎&rdquo;连续，即限制到一个大闭集上连续。
+两个技术支柱穿插其间：<strong>简单函数逼近</strong>（2.88–2.90，每个可测函数都是简单函数的逐点极限，且有界时一致收敛）与<strong>连续延拓</strong>（2.92）。最后定义 Lebesgue 可测函数（2.94），并证明它几乎就是 Borel 可测函数（2.95）。
+记住本篇的一句话总结：<strong>逐点收敛 + 有限测度 $\Rightarrow$ 几乎一致收敛；可测 + 零测集可以随便改 $\Rightarrow$ 几乎连续。</strong></p></div></div>
+<p>Three levels: first pointwise and uniform convergence (2.82–2.84); then <strong>Egorov&rsquo;s
+theorem</strong> (2.85): on a space of finite measure, pointwise convergence is &ldquo;almost&rdquo; uniform,
+that is, uniform outside a set of arbitrarily small measure; then <strong>Luzin&rsquo;s theorem</strong>
+(2.91, 2.93): a Borel measurable function is &ldquo;almost&rdquo; continuous, that is, continuous when
+restricted to a large closed set.</p>
+<p>Two technical pillars run through the middle: <strong>approximation by simple functions</strong>
+(2.88–2.90: every measurable function is a pointwise limit of simple functions, and
+uniformly so when it is bounded) and <strong>continuous extension</strong> (2.92). Finally Lebesgue
+measurable functions are defined (2.94) and shown to be almost the same thing as Borel
+measurable functions (2.95).</p>
+<p>One-sentence summary: <strong>pointwise convergence + finite measure $\Rightarrow$ almost uniform convergence; measurable + freedom on null sets $\Rightarrow$ almost continuous.</strong></p>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This note closes Chapter 2 and uses every tool of the three preceding notes. Before
+starting, confirm these six items:</p></div><div class="bi-zh" lang="zh-CN"><p>本篇是第二章的收尾，它把前面三篇的工具全部用一遍。开工前请确认以下六件事：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Measurable spaces and measurable functions</strong> (<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>):
+$(X,\mathcal{S})$ is a measurable space, and $f:X\to\mathbb{R}$ is $\mathcal{S}$-measurable
+if and only if $f^{-1}(B)\in\mathcal{S}$ for every Borel set $B\subset\mathbb{R}$. One equivalent form is used repeatedly here: for every $a\in\mathbb{R}$, $\{x:f(x)&gt;a\}\in\mathcal{S}$.</li>
+<li><strong>Two key technical lemmas</strong>: 2.48 (the pointwise limit of a sequence of measurable
+functions is measurable) and Exercise 14(b) of Section 2B (the set
+$\{x:\lim_k f_k(x)\ \text{exists}\}$ is measurable). The proof of 2.95 quotes both.</li>
+<li><strong>Continuity and subadditivity of a measure</strong> (<a href="103-测度.html">103 测度</a>): 2.58 (countable
+subadditivity, used in the Egorov proof to split $\mu(X\setminus E)$ into an infinite sum),
+2.59 (continuity for increasing unions, the first line of the Egorov proof), 2.57(a)
+(monotonicity).</li>
+<li><strong>Lebesgue measure and measurable sets</strong> (<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>): 2.65 (approximating a
+Borel set from below by closed sets) and 2.71 (seven equivalent conditions; the proof of
+Luzin&rsquo;s theorem uses both (b) and (e)). <strong>Luzin&rsquo;s theorem below rests entirely on 2.71</strong>;
+without 2.71 at one&rsquo;s fingertips, the proof of 2.91 is unreadable.</li>
+<li><strong>Two-level bookkeeping with $\varepsilon$ and $\varepsilon'$</strong>: both the Egorov and the
+Luzin proof use an outer $\varepsilon$ to control the bad set and an inner $\varepsilon'$ (or $1/n$) to control the uniform error. The two epsilons must not be mixed up, and mixing
+them is the most common error in these two proofs.</li>
+<li><strong>Functions with values in $[-\infty,\infty]$</strong>: the $f$ in 2.89 takes values in $[-\infty,\infty]$, two points more than $\mathbb{R}$. This does not affect the approximation construction, but the reader must accept the truncation at $\pm\infty$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>可测空间与可测函数</strong>（<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>）：$(X,\mathcal{S})$ 是可测空间，$f:X\to\mathbb{R}$ 是 $\mathcal{S}$-可测的当且仅当对每个 Borel 集 $B\subset\mathbb{R}$ 有 $f^{-1}(B)\in\mathcal{S}$。本篇反复用到它的一个等价形式：对每个 $a\in\mathbb{R}$，$\{x:f(x)&gt;a\}\in\mathcal{S}$。</li>
+<li><strong>2 个关键的技术引理</strong>：2.48（可测函数列的逐点极限仍可测）与习题 2B 第 14(b) 题（$\{x:\lim_k f_k(x)\ \text{存在}\}$ 是可测集）。2.95 的证明直接引用这两条。</li>
+<li><strong>测度的连续性与次可加性</strong>（<a href="103-测度.html">103 测度</a>）：2.58（可数次可加，Egorov 证明里用来把 $\mu(X\setminus E)$ 拆成无穷和）、2.59（增并连续，Egorov 证明的第一行）、2.57(a)（单调性）。</li>
+<li><strong>Lebesgue 测度与可测集</strong>（<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>）：2.65（用闭集从下方逼近 Borel 集）、2.71（七条等价条件，Luzin 定理的证明要同时用 (b) 与 (e)）。<strong>本篇的 Luzin 定理完全建立在 2.71 之上</strong>，若 2.71 不熟，2.91 的证明会读不动。</li>
+<li><strong>$\varepsilon$ 与 $\varepsilon'$ 的双层记账</strong>：Egorov 与 Luzin 的证明都是&rdquo;外层用 $\varepsilon$ 控制坏集、内层用 $\varepsilon'$（或 $1/n$）控制一致误差&rdquo;。两个 $\varepsilon$ 不能混用，混用是这两个证明最常见的错误。</li>
+<li><strong>$[-\infty,\infty]$ 值函数</strong>：2.89 里的 $f$ 取值在 $[-\infty,\infty]$，比 $\mathbb{R}$ 值多两个点。这不影响逼近构造，但要求读者接受&rdquo;$\pm\infty$ 处截断&rdquo;的处理方式。</li>
+</ul></div></div>
+<h2 id="2e-1-pointwise-and-uniform-convergence">2E-1 逐点收敛与一致收敛 / Pointwise and Uniform Convergence</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Recall that a measurable space is the pair $(X,\mathcal{S})$, where $X$ is a set and $\mathcal{S}$ is a σ-algebra on $X$. We call $f:X\to\mathbb{R}$ $\mathcal{S}$-<strong>measurable</strong>
+if $f^{-1}(B)\in\mathcal{S}$ for every Borel set $B\subset\mathbb{R}$. In Section 2B we proved several results about $\mathcal{S}$-measurable functions; at that time no notion of
+measure had been introduced.</p></div><div class="bi-zh" lang="zh-CN"><p>回忆可测空间是二元组 $(X,\mathcal{S})$，其中 $X$ 是集合、$\mathcal{S}$ 是 $X$ 上的 $\sigma$-代数。我们把函数 $f:X\to\mathbb{R}$ 定义为 $\mathcal{S}$-<strong>可测的</strong>，若对每个 Borel 集 $B\subset\mathbb{R}$ 都有 $f^{-1}(B)\in\mathcal{S}$。在 2B 节中我们证明了关于 $\mathcal{S}$-可测函数的一些结果；那时还没有引入测度的概念。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This section returns to the study of measurable functions, but concentrates on results that
+depend on a measure. The climax of the section is the proof of <strong>Egorov&rsquo;s theorem</strong> and
+<strong>Luzin&rsquo;s theorem</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>本节回到可测函数的研究，但重点放在依赖测度的结果上。本节的高潮是 <strong>Egorov 定理</strong>与 <strong>Luzin 定理</strong>的证明。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The section begins with some definitions you have probably met in earlier courses.</p></div><div class="bi-zh" lang="zh-CN"><p>本节先给出一些你大概在先前课程中见过的定义。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.82（逐点收敛；一致收敛 / pointwise convergence; uniform convergence）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $X$ is a set, $f_1,f_2,\dots$ is a sequence of functions from $X$ to $\mathbb{R}$, and $f$ is a function from $X$ to $\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是集合，$f_1,f_2,\dots$ 是从 $X$ 到 $\mathbb{R}$ 的函数列，$f$ 是从 $X$ 到 $\mathbb{R}$ 的函数。</p></div></div>
+<ul>
+<li>若对每个 $x\in X$ 都有
+$$
+\lim_{k\to\infty}f_k(x)=f(x),
+$$
+则称序列 $f_1,f_2,\dots$ <strong>在 $X$ 上逐点收敛</strong>（converges pointwise）于 $f$。换句话说，$f_1,f_2,\dots$ 在 $X$ 上逐点收敛于 $f$，若对每个 $x\in X$ 与每个 $\varepsilon&gt;0$，存在 $n\in\mathbb{Z}^{+}$，使得对一切整数 $k\ge n$ 都有 $|f_k(x)-f(x)|&lt;\varepsilon$。</li>
+<li>若对每个 $\varepsilon&gt;0$，存在 $n\in\mathbb{Z}^{+}$，使得对一切整数 $k\ge n$ 与一切 $x\in X$ 都有 $|f_k(x)-f(x)|&lt;\varepsilon$，则称序列 $f_1,f_2,\dots$ <strong>在 $X$ 上一致收敛</strong>（converges uniformly）于 $f$。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The two definitions differ only in the order of the quantifiers, and the consequence is
+fundamental. Pointwise convergence is</p></div><div class="bi-zh" lang="zh-CN"><p>这两个定义的差别只在量词的顺序，但后果是根本的。逐点收敛是</p></div></div>
+$$
+\forall x\ \forall\varepsilon\ \exists n\ \forall k\ge n:\ |f_k(x)-f(x)|&lt;\varepsilon,
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>where $n$ depends on $x$ and on $\varepsilon$; uniform convergence is</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $n$ 依赖于 $x$ 与 $\varepsilon$；一致收敛是</p></div></div>
+$$
+\forall\varepsilon\ \exists n\ \forall x\ \forall k\ge n:\ |f_k(x)-f(x)|&lt;\varepsilon,
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>where $n$ depends only on $\varepsilon$. Moving $\forall x$ from the right of $\exists n$
+to the left upgrades &ldquo;each point has its own rate of convergence&rdquo; into &ldquo;there is one
+uniform rate of convergence&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $n$ 只依赖于 $\varepsilon$。把 $\forall x$ 从 $\exists n$ 的右边搬到左边，就是把&rdquo;每点各有自己的收敛速度&rdquo;升级为&rdquo;存在一个统一的收敛速度&rdquo;。</p></div></div>
+<div class="callout example"><p class="thm-head">例 2.83（逐点收敛但不一致收敛的序列 / a sequence that converges pointwise but not uniformly）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f_k:[-1,1]\to\mathbb{R}$ is the function described as follows: $f_k$ equals $1$ on $[-1,-\frac1k]\cup[\frac1k,1]$, equals $2$ at $x=0$, and rises linearly from $1$ to $2$ on $(-\frac1k,0)\cup(0,\frac1k)$ (a spike of width $2/k$ and height $1$, peaking at $0$). Let $f:[-1,1]\to\mathbb{R}$ be defined by</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f_k:[-1,1]\to\mathbb{R}$ 是图像如下描述的函数：$f_k$ 在 $[-1,-\frac1k]\cup[\frac1k,1]$ 上等于 $1$，在 $x=0$ 处等于 $2$，在 $(-\frac1k,0)\cup(0,\frac1k)$ 上线性地由 $1$ 升到 $2$（即一个宽度 $2/k$、高差 $1$ 的&rdquo;尖峰&rdquo;，峰顶在 $0$ 处）。设 $f:[-1,1]\to\mathbb{R}$ 定义为
+$$
+f(x)=
+\begin{cases}
+1, &amp; x\neq0,\\
+2, &amp; x=0.
+\end{cases}
+$$
+则 $f_1,f_2,\dots$ 在 $[-1,1]$ 上逐点收敛于 $f$，但 $f_1,f_2,\dots$ 在 $[-1,1]$ 上不一致收敛于 $f$，这一点你应当自行验证。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The verification has two steps. <strong>Pointwise convergence</strong>: fix $x\neq0$; for $k&gt;1/|x|$ we have $x\notin(-\frac1k,\frac1k)$, hence $f_k(x)=1=f(x)$, while at $x=0$ we have $f_k(0)=2=f(0)$ for every $k$. Both cases converge. <strong>Failure of uniform convergence</strong>: take $\varepsilon=\frac12$. For any $n$, take $k=n$ and $x=\frac{1}{2k}\in(0,\frac1k)$; then $f_k(x)=1+\frac12=\frac32$ while $f(x)=1$, so $|f_k(x)-f(x)|=\frac12\not&lt;\varepsilon$. In
+other words, the spike becomes narrower and narrower but <strong>its height difference is always
+$1$</strong>, so at every stage some point is &ldquo;far off&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>验证分两步。<strong>逐点收敛</strong>：固定 $x\neq0$，当 $k&gt;1/|x|$ 时 $x\notin(-\frac1k,\frac1k)$，故 $f_k(x)=1=f(x)$；而 $x=0$ 时 $f_k(0)=2=f(0)$ 对一切 $k$ 成立。两种情况都收敛。<strong>不一致收敛</strong>：取 $\varepsilon=\frac12$。对任意 $n$，取 $k=n$ 并取 $x=\frac{1}{2k}\in(0,\frac1k)$，则 $f_k(x)=1+\frac12=\frac32$ 而 $f(x)=1$，故 $|f_k(x)-f(x)|=\frac12\not&lt;\varepsilon$。也就是说，尖峰虽然越来越窄，但<strong>高度差始终是 $1$</strong>，每一层都有点&rdquo;差得远&rdquo;。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点：一致收敛是&quot;整体&quot;性质 / Pitfall: uniform convergence is a global property</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Example 2.83 shows that <strong>after removing a single point</strong>, $f_k$ does converge uniformly to $f$ on $[-1,1]\setminus\{0\}$ (there $f_k\equiv1=f$ for all sufficiently large $k$ — in fact for all $k$). So the failure of uniformity is concentrated on a single point, and that singleton has Lebesgue measure $0$. This observation is the seed of Egorov&rsquo;s theorem: <strong>the bad set of non-uniformity can be small, as small as measure $0$</strong>. Egorov&rsquo;s theorem says
+that on a space of finite measure this &ldquo;the bad set can be arbitrarily small&rdquo; is a general
+phenomenon.</p></div><div class="bi-zh" lang="zh-CN"><p>例 2.83 说明：<strong>去掉一个点之后</strong>，$f_k$ 在 $[-1,1]\setminus\{0\}$ 上确实一致收敛于 $f$（因为那里 $f_k\equiv1=f$ 对充分大的 $k$ 成立——其实对一切 $k$ 成立）。所以不一致性完全集中在一个单点集上，而这个单点集的 Lebesgue 测度为 $0$。这个观察正是 Egorov 定理的种子：<strong>不一致的坏集可以很小，小到测度为 $0$</strong>。Egorov 定理说，在有限测度空间上，这种&rdquo;坏集可以任意小&rdquo;是普遍现象。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Just as with continuity versus uniform continuity, the difference between pointwise and
+uniform convergence lies in the order of the quantifiers. Spend a moment checking the two
+definitions carefully. If a sequence of functions converges uniformly on a set, it also
+converges pointwise there; the converse fails, as Example 2.83 shows.</p></div><div class="bi-zh" lang="zh-CN"><p>与连续性和一致连续性的差别一样，逐点收敛与一致收敛的差别在于量词的顺序。请花一点时间仔细检查这两个定义。若一个函数列在某个集合上一致收敛，则它在该集合上也逐点收敛；反之不然，如例 2.83 所示。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Example 2.83 also shows that a pointwise limit of continuous functions need not be
+continuous. The next result, however, tells us that a uniform limit of continuous functions
+is continuous.</p></div><div class="bi-zh" lang="zh-CN"><p>例 2.83 还说明：连续函数的逐点极限不必连续。然而下一个结果告诉我们：连续函数的一致极限是连续的。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.84（连续函数的一致极限连续 / a uniform limit of continuous functions is continuous）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $B\subset\mathbb{R}$, $f_1,f_2,\dots$ is a sequence of functions from $B$ to $\mathbb{R}$ converging uniformly on $B$ to a function $f:B\to\mathbb{R}$, and $b\in B$. Suppose that $f_k$ is continuous at $b$ for every $k\in\mathbb{Z}^{+}$. Then $f$ is continuous at $b$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $B\subset\mathbb{R}$，$f_1,f_2,\dots$ 是从 $B$ 到 $\mathbb{R}$ 的函数列，且在 $B$ 上一致收敛于函数 $f:B\to\mathbb{R}$。设 $b\in B$，且对每个 $k\in\mathbb{Z}^{+}$，$f_k$ 在 $b$ 处连续。则 $f$ 在 $b$ 处连续。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\varepsilon&gt;0$. Take $n\in\mathbb{Z}^{+}$ such that $|f_n(x)-f(x)|&lt;\frac{\varepsilon}{3}$ for every $x\in B$. Because $f_n$ is continuous at $b$, there is $\delta&gt;0$ such that $|f_n(x)-f_n(b)|&lt;\frac{\varepsilon}{3}$ for every $x\in(b-\delta,b+\delta)\cap B$. Now let $x\in(b-\delta,b+\delta)\cap B$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\varepsilon&gt;0$。取 $n\in\mathbb{Z}^{+}$ 使对一切 $x\in B$ 都有 $|f_n(x)-f(x)|&lt;\frac{\varepsilon}{3}$。 因为 $f_n$ 在 $b$ 处连续，存在 $\delta&gt;0$ 使对一切 $x\in(b-\delta,b+\delta)\cap B$ 都有 $|f_n(x)-f_n(b)|&lt;\frac{\varepsilon}{3}$。 现在设 $x\in(b-\delta,b+\delta)\cap B$。则
+$$
+\begin{aligned}
+|f(x)-f(b)|
+&amp;\le|f(x)-f_n(x)|+|f_n(x)-f_n(b)|+|f_n(b)-f(b)|\\
+&amp;&lt;\varepsilon .
+\end{aligned}
+$$
+故 $f$ 在 $b$ 处连续。 $\blacksquare$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This is the most classical &ldquo;$\varepsilon/3$ argument&rdquo; in analysis; the three $\varepsilon/3$
+terms correspond to three sources of error:</p></div><div class="bi-zh" lang="zh-CN"><p>这是分析学里最经典的&rdquo;$\varepsilon/3$ 论证&rdquo;，三个 $\varepsilon/3$ 分别对应三项误差：</p></div></div>
+$$
+\underbrace{|f(x)-f_n(x)|}_{\text{一致收敛控制},\ \forall x}+\underbrace{|f_n(x)-f_n(b)|}_{\text{$f_n$ 的连续性}}+\underbrace{|f_n(b)-f(b)|}_{\text{同一点处的收敛}}.
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Note that the three errors are <strong>controlled in different ways</strong>: the first by uniform
+convergence (holding simultaneously for every $x$), the second by continuity of $f_n$ at $b$ ($\delta$ depends on $n$ and $b$), the third being a single number (no $x$ involved). With only pointwise convergence, the bounds for the first and third terms would depend on $x$, and no uniform $\delta$ could be assembled — which is exactly why the proof of 2.84 has to
+demand uniformity.</p></div><div class="bi-zh" lang="zh-CN"><p>请注意三个误差<strong>控制方式不同</strong>：第一项靠一致收敛（对一切 $x$ 同时成立），第二项靠 $f_n$ 在 $b$ 处的连续性（$\delta$ 依赖于 $n$ 与 $b$），第三项只是一个数值（不需要任何 $x$）。若只有逐点收敛，第一项与第三项的界都依赖于 $x$，无法合成一个统一的 $\delta$——这就是 2.84 的证明为什么必须要求&rdquo;一致&rdquo;。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点：2.84 只需要在 $b$ 处连续，不需要 $f_k$ 处处连续 / Pitfall: 2.84 needs continuity only at $b$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The hypothesis is &ldquo;$f_k$ is continuous at $b$&rdquo;, not &ldquo;$f_k$ is continuous on $B$&rdquo;. The proof uses continuity only at $b$ (together with uniform convergence, which is a requirement on all of $B$). This detail is useful in applications: continuity may be verified at a single point. Conversely, the choice of $\delta$ depends on $n$, and $n$ depends on $\varepsilon$; so $\delta$ ultimately depends on $\varepsilon$, which is consistent with the
+definition of continuity.</p></div><div class="bi-zh" lang="zh-CN"><p>定理的假设是&rdquo;$f_k$ 在 $b$ 处连续&rdquo;，而不是&rdquo;$f_k$ 在 $B$ 上连续&rdquo;。证明里也只用了 $b$ 处的连续性（以及一致收敛，那是对全 $B$ 的要求）。这个细节在应用时很有用：例如可以只在一个点上验证连续性。但反过来，$\delta$ 的选取依赖于 $n$，而 $n$ 依赖于 $\varepsilon$；所以 $\delta$ 最终依赖于 $\varepsilon$，这与连续性的定义相容。</p></div></div>
+</div>
+<h2 id="2e-2-egorov-egorovs-theorem">2E-2 Egorov 定理 / Egorov&rsquo;s Theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Dmitri Egorov (1869–1931) proved the following theorem in 1911. Some books spell his name
+Egoroff.</p></div><div class="bi-zh" lang="zh-CN"><p>Dmitri Egorov（1869–1931）于 1911 年证明了下述定理。你可能会遇到一些书把他的姓拼成 Egoroff。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A pointwise convergent sequence of functions need not converge uniformly. The next result
+says that on a measure space of <strong>finite total measure</strong>, a pointwise convergent sequence
+converges <strong>almost uniformly</strong> — meaning that it converges uniformly outside a set of
+arbitrarily small measure.</p></div><div class="bi-zh" lang="zh-CN"><p>逐点收敛的函数列不必一致收敛。然而下一个结果说：在<strong>总测度有限</strong>的测度空间上，逐点收敛的函数列<strong>几乎一致收敛</strong>——意思是除了一个测度可以任意小的集合之外，它一致收敛。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>As an example for the next result, consider Lebesgue measure $\lambda$ on $[-1,1]$ together with the sequence $f_1,f_2,\dots$ of Example 2.83, which converges pointwise but not uniformly on $[-1,1]$. Let $\varepsilon&gt;0$. Take</p></div><div class="bi-zh" lang="zh-CN"><p>作为下一个结果的一个例子，考虑区间 $[-1,1]$ 上的 Lebesgue 测度 $\lambda$，以及例 2.83 中在 $[-1,1]$ 上逐点收敛但不一致收敛的函数列 $f_1,f_2,\dots$。设 $\varepsilon&gt;0$。取</p></div></div>
+$$
+E=\Big[-1,-\frac{\varepsilon}{4}\Big]\cup\Big[\frac{\varepsilon}{4},1\Big],
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Then $\lambda([-1,1]\setminus E)&lt;\varepsilon$, and $f_1,f_2,\dots$ converges uniformly on $E$, exactly as the conclusion of the next result asserts.</p></div><div class="bi-zh" lang="zh-CN"><p>则 $\lambda([-1,1]\setminus E)&lt;\varepsilon$，且 $f_1,f_2,\dots$ 在 $E$ 上一致收敛，正如下一个结果的结论所说。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This example is worth checking: on $E$, a discrepancy between $f_k$ and $f$ can only occur in $(-\frac1k,\frac1k)\cap E$, a set of diameter $2/k$ and height difference at most $1$. Hence for $k&gt;4/\varepsilon$ there are no spike points left in $E$, so $f_k|_E\equiv f|_E$
+and the convergence is uniform (indeed eventually constant). <strong>The bad set is precisely the
+ever narrower window occupied by the spike</strong>, whose measure tends to $0$ — the geometric
+picture of Egorov&rsquo;s theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>这个例子值得核对：在 $E$ 上，$f_k$ 与 $f$ 的差别只可能出现在 $(-\frac1k,\frac1k)\cap E$ 中，而这个集合的直径是 $2/k$，高度差至多 $1$。于是对 $k&gt;4/\varepsilon$，$E$ 中根本没有尖峰的点，$f_k|_E\equiv f|_E$，一致收敛（甚至最终恒定）。<strong>坏集就是尖峰所在的那个越来越窄的窗口</strong>，它的测度趋于 $0$，这正是 Egorov 定理的几何图像。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.85（Egorov 定理 / Egorov's theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space with $\mu(X)&lt;\infty$. Suppose $f_1,f_2,\dots$ is a sequence of $\mathcal{S}$-measurable functions from $X$ to $\mathbb{R}$ converging pointwise on $X$ to a function $f:X\to\mathbb{R}$. Then for every $\varepsilon&gt;0$ there is a set $E\in\mathcal{S}$ such that</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是满足 $\mu(X)&lt;\infty$ 的测度空间。设 $f_1,f_2,\dots$ 是从 $X$ 到 $\mathbb{R}$ 的 $\mathcal{S}$-可测函数列，且在 $X$ 上逐点收敛于函数 $f:X\to\mathbb{R}$。则对每个 $\varepsilon&gt;0$，存在集合 $E\in\mathcal{S}$ 使
+$$
+\mu(X\setminus E)&lt;\varepsilon,
+$$
+且 $f_1,f_2,\dots$ 在 $E$ 上一致收敛于 $f$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\varepsilon&gt;0$. Temporarily fix $n\in\mathbb{Z}^{+}$. The definition of pointwise
+convergence implies</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\varepsilon&gt;0$。暂时固定 $n\in\mathbb{Z}^{+}$。逐点收敛的定义蕴涵
+$$
+\bigcup_{m=1}^{\infty}\bigcap_{k=m}^{\infty}\Big\{x\in X:\ |f_k(x)-f(x)|&lt;\frac{1}{n}\Big\}=X .
+\tag{2.86}
+$$
+对 $m\in\mathbb{Z}^{+}$，令
+$$
+A_{m,n}=\bigcap_{k=m}^{\infty}\Big\{x\in X:\ |f_k(x)-f(x)|&lt;\frac{1}{n}\Big\}.
+$$
+则显然 $A_{1,n}\subset A_{2,n}\subset\cdots$ 是递增的集合列，且 2.86 可改写为
+$$
+\bigcup_{m=1}^{\infty}A_{m,n}=X .
+$$
+上式蕴涵（由 2.59）
+$$
+\lim_{m\to\infty}\mu(A_{m,n})=\mu(X).
+$$
+于是存在 $m_n\in\mathbb{Z}^{+}$ 使
+$$
+\mu(X)-\mu(A_{m_n,n})&lt;\frac{\varepsilon}{2^{n}} .
+\tag{2.87}
+$$
+现在令
+$$
+E=\bigcap_{n=1}^{\infty}A_{m_n,n}.
+$$
+则
+$$
+\begin{aligned}
+\mu(X\setminus E)
+&amp;=\mu\Big(X\setminus\bigcap_{n=1}^{\infty}A_{m_n,n}\Big)\\
+&amp;=\mu\Big(\bigcup_{n=1}^{\infty}(X\setminus A_{m_n,n})\Big)\\
+&amp;\le\sum_{n=1}^{\infty}\mu(X\setminus A_{m_n,n})\\
+&amp;&lt;\varepsilon,
+\end{aligned}
+$$
+其中最后一个不等式来自 2.87。</p></div></div>
+<p>为完成证明，必须验证 $f_1,f_2,\dots$ 在 $E$ 上一致收敛于 $f$。为此设 $\varepsilon'&gt;0$。取 $n\in\mathbb{Z}^{+}$ 使 $\frac{1}{n}&lt;\varepsilon'$。则 $E\subset A_{m_n,n}$，这蕴涵
+$$
+|f_k(x)-f(x)|&lt;\frac{1}{n}&lt;\varepsilon'
+$$
+对一切 $k\ge m_n$ 与一切 $x\in E$ 成立。故 $f_1,f_2,\dots$ 确实在 $E$ 上一致收敛于 $f$。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This proof is the most delicate passage in the chapter and deserves to be dissected layer by
+layer. It has <strong>two independent $\varepsilon$ layers</strong>, and mixing them ruins everything:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明是本章最精巧的一段，值得逐层解剖。它有<strong>两个独立的 $\varepsilon$ 层</strong>，混用就全错：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Layer one: the uniform error is measured by $1/n$.</strong> Why not simply say &ldquo;$|f_k-f|&lt;\varepsilon'$&rdquo;? Because <strong>countably</strong> many good sets $A_{m,n}$ must be built, so the error threshold has to range over the countable set $\{1/n\}$ rather than the continuum $(0,\infty)$. This is the standard device &ldquo;trade a continuous quantifier for a countable one to gain measurability&rdquo;: $n$ runs over $\mathbb{Z}^{+}$, so $E=\bigcap_n A_{m_n,n}$ is a countable intersection, still in $\mathcal{S}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一层：一致误差用 $1/n$ 度量。</strong> 为什么不直接说&rdquo;$|f_k-f|&lt;\varepsilon'$&rdquo;？因为要构造<strong>可数</strong>多个好集 $A_{m,n}$，必须让误差门限取一个可数的集合 $\{1/n\}$ 而不是连续的 $(0,\infty)$。这是&rdquo;用量词的可数化换取可测性&rdquo;的标准手法：$n$ 遍历 $\mathbb{Z}^{+}$，于是 $E=\bigcap_n A_{m_n,n}$ 是可数交，仍在 $\mathcal{S}$ 中。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Layer two: the measure of the bad set is budgeted by $\varepsilon/2^n$.</strong> Each $n$ gives a bad set $X\setminus A_{m_n,n}$ of measure $&lt;\varepsilon/2^n$; summing with 2.58 makes the total bad set $&lt;\varepsilon$. This is the same budget as in the proof of 2.65.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第二层：坏集测度用 $\varepsilon/2^n$ 预算。</strong> 每个 $n$ 对应一个坏集 $X\setminus A_{m_n,n}$，其测度 $&lt;\varepsilon/2^n$；用 2.58 求和得总坏集 $&lt;\varepsilon$。这与 2.65 的证明用的是同一套预算。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now look at where each $A_{m,n}$ comes from:</p></div><div class="bi-zh" lang="zh-CN"><p>现在看每个 $A_{m,n}$ 的来历：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>The set identity 2.86 is a precise translation of pointwise convergence.</strong> Take $x\in X$. Membership on the left means: there is $m$ such that $|f_k(x)-f(x)|&lt;1/n$ for all $k\ge m$. That is exactly &ldquo;$\lim_k f_k(x)=f(x)$&rdquo; at the threshold $1/n$. Since pointwise convergence holds at every $x$, the countable union of intersections on the left equals $X$.</li>
+<li><strong>The $A_{m,n}$ increase</strong>: a larger $m$ means fewer constraints in the intersection (from $k\ge m$ to $k\ge m+1$ drops one constraint), so $A_{m,n}\subset A_{m+1,n}$. This
+monotonicity is indispensable, since otherwise 2.59 could not be used.</li>
+<li><strong>2.59 gives $\lim_m\mu(A_{m,n})=\mu(X)$.</strong> Note that $\mu(X)&lt;\infty$ is <strong>needed</strong> here:
+2.59 itself does not require finiteness, but the next step writes
+$\mu(X)-\mu(A_{m_n,n})$, which is a subtraction in 2.57(b) and therefore requires $\mu(A_{m_n,n})&lt;\infty$ — guaranteed by $\mu(X)&lt;\infty$ and monotonicity. <strong>This is the only place where Egorov&rsquo;s theorem needs $\mu(X)&lt;\infty$</strong>, and it is where Exercise 5 asks the
+reader to build a counterexample.</li>
+<li><strong>The existence in 2.87</strong>: $\mu(A_{m,n})\to\mu(X)$ means $\mu(X)-\mu(A_{m,n})\to0$, so some $m_n$ makes it less than $\varepsilon/2^n$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>2.86 的集合等式是逐点收敛的精确翻译。</strong> 取 $x\in X$。$x$ 在左边意味着：存在 $m$，使得对一切 $k\ge m$ 都有 $|f_k(x)-f(x)|&lt;1/n$。这恰好是&rdquo;$\lim_k f_k(x)=f(x)$&rdquo;在门限 $1/n$ 下的表述。因为逐点收敛对每个 $x$ 成立，左边的并可数多个交等于 $X$。</li>
+<li><strong>$A_{m,n}$ 递增</strong>：$m$ 变大意味着交的条件变少（从 $k\ge m$ 变成 $k\ge m+1$，少一个约束），故 $A_{m,n}\subset A_{m+1,n}$。递增是必需的，否则 2.59 不能用。</li>
+<li><strong>2.59 给出 $\lim_m\mu(A_{m,n})=\mu(X)$。</strong> 注意这里<strong>必须</strong> $\mu(X)&lt;\infty$：2.59 本身不需要有限性，但下一步要写 $\mu(X)-\mu(A_{m_n,n})$，这就需要在 2.57(b) 中做减法，而它要求 $\mu(A_{m_n,n})&lt;\infty$——由 $\mu(X)&lt;\infty$ 与单调性保证。<strong>这就是 Egorov 定理需要 $\mu(X)&lt;\infty$ 的唯一位置</strong>，也是习题 5 要读者造反例的地方。</li>
+<li><strong>2.87 的存在性</strong>：$\mu(A_{m,n})\to\mu(X)$ 意味着 $\mu(X)-\mu(A_{m,n})\to0$，故存在 $m_n$ 使其小于 $\varepsilon/2^n$。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The last paragraph verifies uniform convergence: given $\varepsilon'&gt;0$, take $n&gt;1/\varepsilon'$. Since $E\subset A_{m_n,n}$ ($E$ is a countable intersection, hence contained in each factor) and $A_{m_n,n}$ is by definition the set where $|f_k-f|&lt;1/n$ for all $k\ge m_n$, on $E$ we have $|f_k-f|&lt;1/n&lt;\varepsilon'$ uniformly for all $k\ge m_n$.
+<strong>Note that $m_n$ depends only on $n$</strong> (hence not on $x$) — that uniformity is the literal
+meaning of &ldquo;uniform convergence&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>最后一段验证一致收敛：给定 $\varepsilon'&gt;0$，取 $n&gt;1/\varepsilon'$。因为 $E\subset A_{m_n,n}$（$E$ 是可数交，当然含于每个因子），而 $A_{m_n,n}$ 的定义是&rdquo;对一切 $k\ge m_n$ 都有 $|f_k-f|&lt;1/n$&rdquo;，故在 $E$ 上对所有 $k\ge m_n$ 一致地有 $|f_k-f|&lt;1/n&lt;\varepsilon'$。<strong>注意 $m_n$ 只依赖于 $n$（因而不依赖于 $x$）</strong>——这一致性正是&rdquo;一致收敛&rdquo;的字面含义。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点：$E$ 不能取成 $\bigcap_n A_{m_n,n}$ 之外的什么&quot;极限集&quot; / Pitfall: $E$ cannot be taken to be some other &quot;limit set&quot;</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A common misunderstanding is that &ldquo;$E$ should be $\{x:f_k(x)\to f(x)\}$&rdquo;. But that set is all of $X$ and is useless. The substance of Egorov&rsquo;s theorem is: <strong>find a large subset inside $X$</strong> on which the convergence is <strong>uniform</strong>. Uniformity is achieved by binding the
+threshold $1/n$ of layer $n$ to a starting index $m_n$; as $n\to\infty$ the threshold tends to $0$ and $m_n$ grows with it, and the two cooperate to produce uniform convergence.</p></div><div class="bi-zh" lang="zh-CN"><p>一个常见的误解是&rdquo;$E$ 应当是 $\{x:f_k(x)\to f(x)\}$&rdquo;。但那个集合就是 $X$，没有用。Egorov 定理的实质是：<strong>在 $X$ 内部找一个大的子集</strong>，使收敛在该子集上<strong>一致</strong>。一致性是靠&rdquo;把 $n$ 层的门限 $1/n$ 与起始下标 $m_n$ 绑定&rdquo;实现的；一旦 $n\to\infty$，门限趋于 $0$，而 $m_n$ 也随之增大，两者配合产生一致收敛。</p></div></div>
+<p>另一个易错点：$E$ 依赖 $\varepsilon$，也依赖整个函数列 $f_1,f_2,\dots$。习题 8 特意指出：在 $\mathbb{Z}^{+}$ 上取特定测度时，可以找到<strong>只依赖 $\varepsilon$</strong> 的 $E$，那是更强的结论，不是 Egorov 定理的推论。</p>
+</div>
+<h2 id="2e-3-approximation-by-simple-functions">2E-3 用简单函数逼近 / Approximation by Simple Functions</h2>
+<div class="callout definition"><p class="thm-head">定义 2.88（简单函数；simple function / simple function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A function is called <strong>simple</strong> if it takes only finitely many values.</p></div><div class="bi-zh" lang="zh-CN"><p>一个函数称为<strong>简单的</strong>（simple），若它只取有限多个值。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $(X,\mathcal{S})$ be a measurable space, $f:X\to\mathbb{R}$ a simple function, and $c_1,\dots,c_n$ the distinct nonzero values of $f$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间，$f:X\to\mathbb{R}$ 是简单函数，$c_1,\dots,c_n$ 是 $f$ 的互不相同的非零值。则</p></div></div>
+$$
+f=c_1\mathbf{1}_{E_1}+\cdots+c_n\mathbf{1}_{E_n},
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>where $E_k=f^{-1}(\{c_k\})$. Hence $f$ is $\mathcal{S}$-measurable if and only if
+$E_1,\dots,E_n\in\mathcal{S}$ (a point you should verify yourself).</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $E_k=f^{-1}(\{c_k\})$。于是这个函数 $f$ 是 $\mathcal{S}$-可测的，当且仅当 $E_1,\dots,E_n\in\mathcal{S}$（这一点你应当自行验证）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The verification is short: if each $E_k\in\mathcal{S}$, then $f^{-1}(B)=\bigcup_{k:c_k\in B}E_k$ is a finite union and lies in $\mathcal{S}$; conversely, if $f$ is measurable then $E_k=f^{-1}(\{c_k\})$ is the preimage of the Borel set $\{c_k\}$ and lies in $\mathcal{S}$. This representation &ldquo;simple function = finite linear combination
+of indicator functions&rdquo; is the starting point of the integral in Chapter 3: first define
+$\int\sum c_k\mathbf{1}_{E_k}\,d\mu=\sum c_k\mu(E_k)$, then use 2.89 to extend the definition
+to every measurable function. <strong>Without 2.89 the definition of the integral has nowhere to
+stand.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>验证很短：若各 $E_k\in\mathcal{S}$，则 $f^{-1}(B)=\bigcup_{k:c_k\in B}E_k$ 是有限并，属于 $\mathcal{S}$；反之若 $f$ 可测，则 $E_k=f^{-1}(\{c_k\})$ 是 Borel 集 $\{c_k\}$ 的原像，属于 $\mathcal{S}$。这个&rdquo;简单函数 = 指示函数的有限线性组合&rdquo;的表示是第三章积分定义的起点：先定义 $\int\sum c_k\mathbf{1}_{E_k}\,d\mu=\sum c_k\mu(E_k)$，再用 2.89 把定义推广到一切可测函数。<strong>没有 2.89，积分的定义就无处落脚。</strong></p></div></div>
+<div class="callout theorem"><p class="thm-head">2.89（用简单函数逼近 / approximation by simple functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space and $f:X\to[-\infty,\infty]$ is $\mathcal{S}$-measurable. Then there is a sequence $f_1,f_2,\dots$ of functions from $X$ to $\mathbb{R}$ such that</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间，$f:X\to[-\infty,\infty]$ 是 $\mathcal{S}$-可测的。则存在从 $X$ 到 $\mathbb{R}$ 的函数列 $f_1,f_2,\dots$，使得
+<strong>(a)</strong> 每个 $f_k$ 是简单的 $\mathcal{S}$-可测函数；
+<strong>(b)</strong> $|f_k(x)|\le|f_{k+1}(x)|\le|f(x)|$ 对一切 $k\in\mathbb{Z}^{+}$ 与一切 $x\in X$ 成立；
+<strong>(c)</strong> $\lim_{k\to\infty}f_k(x)=f(x)$ 对每个 $x\in X$ 成立；
+<strong>(d)</strong> 若 $f$ 有界，则 $f_1,f_2,\dots$ 在 $X$ 上一致收敛于 $f$。</p>
+<!-- 原文抽取有损：此处英文原文作 measure space，按上下文（未使用任何测度）应为 measurable space，公式按上下文重建 --></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The idea of the proof: for each $k\in\mathbb{Z}^{+}$ and $n\in\mathbb{Z}$, divide the interval $[n,n+1)$ into $2^{k}$ equal half-open subintervals. If $f(x)\in[0,k)$, let $f_k(x)$ be the <strong>left</strong> endpoint of the subinterval containing $f(x)$; if $f(x)\in(-k,0)$, let $f_k(x)$ be the <strong>right</strong> endpoint of that subinterval; if $|f(x)|\ge k$, let $f_k(x)=\pm k$. Explicitly, put</p></div><div class="bi-zh" lang="zh-CN"><p>证明的想法是：对每个 $k\in\mathbb{Z}^{+}$ 与 $n\in\mathbb{Z}$，把区间 $[n,n+1)$ 分成 $2^{k}$ 个等长的半开子区间。若 $f(x)\in[0,k)$，我们令 $f_k(x)$ 为 $f(x)$ 所在子区间的<strong>左</strong>端点；若 $f(x)\in(-k,0)$，我们令 $f_k(x)$ 为 $f(x)$ 所在子区间的<strong>右</strong>端点；若 $|f(x)|\ge k$，我们令 $f_k(x)=\pm k$。具体地，令
+$$
+f_k(x)=
+\begin{cases}
+\dfrac{m}{2^{k}}, &amp; 0\le f(x)&lt;k\ \text{且}\ m\in\mathbb{Z}\ \text{满足}\ f(x)\in\Big[\dfrac{m}{2^{k}},\dfrac{m+1}{2^{k}}\Big),\\[8pt]
+\dfrac{m+1}{2^{k}}, &amp; -k&lt;f(x)&lt;0\ \text{且}\ m\in\mathbb{Z}\ \text{满足}\ f(x)\in\Big[\dfrac{m}{2^{k}},\dfrac{m+1}{2^{k}}\Big),\\[8pt]
+k, &amp; f(x)\ge k,\\[4pt]
+-k, &amp; f(x)\le-k .
+\end{cases}
+$$</p>
+<!-- 原文抽取有损，公式按上下文重建 -->
+<p>每个 $f^{-1}\big(\big[\frac{m}{2^{k}},\frac{m+1}{2^{k}}\big)\big)\in\mathcal{S}$，因为 $f$ 是 $\mathcal{S}$-可测函数。故每个 $f_k$ 是 $\mathcal{S}$-可测的简单函数；换句话说，(a) 成立。</p></div></div>
+<p>又 (b) 成立，这由我们定义 $f_k$ 的方式直接得到。</p>
+<p>$f_k$ 的定义蕴涵
+$$
+|f_k(x)-f(x)|\le\frac{1}{2^{k}}
+\tag{2.90}
+$$
+对一切满足 $f(x)\in[-k,k]$ 的 $x\in X$ 成立。于是我们看到 (c) 成立。</p>
+<p>最后，2.90 表明 (d) 成立。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This construction is worth recording as a table. Cut $\mathbb{R}$ into three layers:</p></div><div class="bi-zh" lang="zh-CN"><p>这个构造值得画一张表来记。把 $\mathbb{R}$ 切成三层：</p></div></div>
+<table>
+<thead>
+<tr>
+<th>区间</th>
+<th>$f_k(x)$ 的取法</th>
+<th>误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$[0,k)$</td>
+<td>所在格子的<strong>左</strong>端点（向下取整到 $2^{-k}$ 网格）</td>
+<td>$\le 2^{-k}$</td>
+</tr>
+<tr>
+<td>$(-k,0)$</td>
+<td>所在格子的<strong>右</strong>端点（向上取整）</td>
+<td>$\le 2^{-k}$</td>
+</tr>
+<tr>
+<td>$[k,\infty]$</td>
+<td>$k$</td>
+<td>随 $k$ 增大而消失</td>
+</tr>
+<tr>
+<td>$[-\infty,-k]$</td>
+<td>$-k$</td>
+<td>随 $k$ 增大而消失</td>
+</tr>
+</tbody>
+</table>
+<div class="bi"><div class="bi-en" lang="en"><p>Checking the four conclusions one by one:</p></div><div class="bi-zh" lang="zh-CN"><p>三条结论逐一核对：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a) Simplicity.</strong> The function $f_k$ takes values only in the finite set</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(a) 简单性。</strong> $f_k$ 只取值于有限集</p></div></div>
+$$
+\Big\{-k,-k+\tfrac{1}{2^k},\dots,-\tfrac{1}{2^k},0,\tfrac{1}{2^k},\dots,k-\tfrac{1}{2^k},k\Big\},
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>$2k\cdot2^k+1$ values in all. Measurability comes from each cell having a preimage in $\mathcal{S}$ — this is exactly the definition of &ldquo;$f$ is measurable&rdquo; plus closure of $\mathcal{S}$ under finite unions. Note that $f$ takes values in $[-\infty,\infty]$ while $f_k$ takes values in $\mathbb{R}$: $\pm\infty$ are truncated to $\pm k$.</p></div><div class="bi-zh" lang="zh-CN"><p>共 $2k\cdot2^k+1$ 个值。可测性来自每个格子的原像属于 $\mathcal{S}$——这正是&rdquo;$f$ 可测&rdquo;的定义加上 $\mathcal{S}$ 对有限并封闭。注意 $f$ 取值在 $[-\infty,\infty]$，但 $f_k$ 取值在 $\mathbb{R}$：$\pm\infty$ 被截断为 $\pm k$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(b) Monotonicity and control of the absolute value.</strong> Why is $|f_k|\le|f_{k+1}|$? Because a larger $k$ gives a finer grid ($2^{-(k+1)}$ is finer) and moves the truncation points from $\pm k$ to $\pm(k+1)$, both of which bring $f_k$ closer to $|f|$. Why &ldquo;closer&rdquo; rather than
+&ldquo;past&rdquo;? Because the left endpoint is taken on the positive half-line and the right endpoint
+on the negative half-line — <strong>both round toward zero</strong> — so $|f_k|\le|f|$. This rounding toward zero is the crucial detail: rounding left everywhere would give $|f_k|\ge|f|$ on the
+negative half-line and (b) would be false.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(b) 单调性与绝对值控制。</strong> 为什么 $|f_k|\le|f_{k+1}|$？因为 $k$ 增大时网格变细（$2^{-(k+1)}$ 更细），且截断点从 $\pm k$ 移到 $\pm(k+1)$，两处都让 $f_k$ 更靠近 $|f|$。为什么是&rdquo;靠近&rdquo;而不是&rdquo;越过&rdquo;？因为正半轴上取左端点、负半轴上取右端点——<strong>都朝零的方向取</strong>，所以 $|f_k|\le|f|$。这个&rdquo;朝零取整&rdquo;的细节是关键：若统一取左端点，负半轴会得到 $|f_k|\ge|f|$，(b) 就假了。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(c) Pointwise convergence.</strong> Fix $x$. If $f(x)\in\mathbb{R}$, take $k&gt;|f(x)|$; then 2.90 gives $|f_k(x)-f(x)|\le2^{-k}\to0$. If $f(x)=\infty$, then $f(x)\ge k$ for every $k$, so $f_k(x)=k\to\infty=f(x)$. The case $f(x)=-\infty$ is similar. The three cases are
+exhaustive.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(c) 逐点收敛。</strong> 固定 $x$。若 $f(x)\in\mathbb{R}$，取 $k&gt;|f(x)|$，则 2.90 给出 $|f_k(x)-f(x)|\le2^{-k}\to0$。若 $f(x)=\infty$，则 $f(x)\ge k$ 对一切 $k$ 成立，故 $f_k(x)=k\to\infty=f(x)$。若 $f(x)=-\infty$ 同理。三种情形穷尽。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(d) Uniform convergence in the bounded case.</strong> If $|f(x)|\le M$ for every $x$, then for $k&gt;M$ we have $f(x)\in[-k,k]$, so 2.90 holds uniformly in $x$ with error $\le2^{-k}$. Taking $k$ large enough gives uniform convergence. <strong>The uniformity comes from the bound $2^{-k}$ in 2.90 being independent of $x$</strong> — which is exactly why the grid was chosen so carefully.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(d) 有界时一致收敛。</strong> 若 $|f(x)|\le M$ 对一切 $x$ 成立，则对 $k&gt;M$ 有 $f(x)\in[-k,k]$，故 2.90 对一切 $x$ 一致地成立，误差 $\le2^{-k}$。取 $k$ 足够大即得一致收敛。<strong>注意一致性来自 2.90 的界 $2^{-k}$ 与 $x$ 无关</strong>——这正是我们精心选择网格的理由。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点：2.89 的 (b) 不是&quot;$f_k$ 递增&quot; / Pitfall: (b) of 2.89 is not &quot;$f_k$ increasing&quot;</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(b) says that the <strong>absolute value</strong> increases: $|f_k(x)|\le|f_{k+1}(x)|$. The $f_k$ themselves need not increase. For example, with $f\equiv-1$ we get $f_1=-1$, $f_2=-1$, $f_k=-1$, which is indeed increasing (constant); but with $f(x)=-3$ we get $f_1=-1$, $f_2=-2$, $f_3=-3$, $f_4=-3$, so $f_k$ is <strong>decreasing</strong>. The correct invariant is &ldquo;$|f_k|$ increases and never exceeds $|f|$&rdquo;, and this is the form that must be used in Chapter 3 when proving the monotone convergence theorem (apply it to $|f_k|$, not to $f_k$).</p></div><div class="bi-zh" lang="zh-CN"><p>(b) 说的是<strong>绝对值</strong>递增：$|f_k(x)|\le|f_{k+1}(x)|$。$f_k$ 本身并不递增。例如 $f\equiv-1$：$f_1=-1$，$f_2=-1$，$f_k=-1$，此时确实递增（常数）；取 $f(x)=-3$ 则 $f_1=-1$、$f_2=-2$、$f_3=-3$、$f_4=-3$，可见 $f_k$ 是<strong>递减</strong>的。所以正确的不变式是&rdquo;$|f_k|$ 递增且不超过 $|f|$&rdquo;，在第三章证明单调收敛定理时必须用这个形式（对 $|f_k|$ 用单调收敛，而不是对 $f_k$）。</p></div></div>
+</div>
+<h2 id="2e-4-luzin-luzins-theorem">2E-4 Luzin 定理 / Luzin&rsquo;s Theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Nikolai Luzin (1883–1950) proved the following theorem in 1912. Most English mathematical
+literature calls it Lusin&rsquo;s theorem. However, Luzin is the correct transliteration from the
+Russian, while Lusin is the transliteration from the German.</p></div><div class="bi-zh" lang="zh-CN"><p>Nikolai Luzin（1883–1950）于 1912 年证明了下述定理。大多数英文数学文献把下面这个结果称为 Lusin 定理。然而，Luzin 才是从俄文转写成英文的正确拼法；Lusin 是转写成德文的拼法。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result is surprising. It says that an arbitrary Borel measurable function is
+<strong>almost continuous</strong>, meaning that it becomes continuous when restricted to a &ldquo;large&rdquo;
+closed set. Here &ldquo;large closed set&rdquo; means that the complement can be given arbitrarily small
+measure.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果令人惊讶。它说一个任意的 Borel 可测函数是<strong>几乎连续的</strong>，意思是它限制到一个&rdquo;大&rdquo;闭集上是连续的。这里&rdquo;大闭集&rdquo;是指：我们可以让这个闭集的补集具有任意小的测度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Beware of how the phrase &ldquo;$f|_B$ is a continuous function on $B$&rdquo; in the conclusion of Luzin&rsquo;s theorem is to be read. It does <strong>not</strong> say that $f$ (on its original domain) is continuous at every point of $B$. For example $\mathbf{1}_{\mathbb{Q}}$ is discontinuous at every point of $\mathbb{R}$. Yet $\mathbf{1}_{\mathbb{Q}}|_{\mathbb{R}\setminus\mathbb{Q}}$ is a continuous function on $\mathbb{R}\setminus\mathbb{Q}$ (it is identically $0$ on its
+domain).</p></div><div class="bi-zh" lang="zh-CN"><p>要小心 Luzin 定理结论中&rdquo;$f|_B$ 是 $B$ 上的连续函数&rdquo;这一说法的解释。这<strong>不</strong>等于说 $f$（在其原定义域上）在 $B$ 的每一点处连续。例如 $\mathbf{1}_{\mathbb{Q}}$ 在 $\mathbb{R}$ 的每一点处都不连续。然而 $\mathbf{1}_{\mathbb{Q}}|_{\mathbb{R}\setminus\mathbb{Q}}$ 是 $\mathbb{R}\setminus\mathbb{Q}$ 上的连续函数（因为这个函数在其定义域上恒等于 $0$）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This warning is extremely important and worth expanding. Let $F$ be a closed set and $g:\mathbb{R}\to\mathbb{R}$ arbitrary. The statement &ldquo;$g|_F$ is continuous on $F$&rdquo; means</p></div><div class="bi-zh" lang="zh-CN"><p>这个警告极为重要，值得展开。设 $F$ 是闭集，$g:\mathbb{R}\to\mathbb{R}$ 任意。&rdquo;$g|_F$ 在 $F$ 上连续&rdquo;的意思是</p></div></div>
+$$
+\forall x_0\in F\ \forall\varepsilon&gt;0\ \exists\delta&gt;0:\ x\in F,\ |x-x_0|&lt;\delta\ \Rightarrow\ |g(x)-g(x_0)|&lt;\varepsilon .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Note that $x$ is confined to $F$. So $g$ may jump arbitrarily outside $F$, as long as the jumps are invisible from inside $F$. The function $\mathbf{1}_{\mathbb{Q}}$ is the best example: it is discontinuous everywhere on $\mathbb{R}$, yet its restriction to $\mathbb{R}\setminus\mathbb{Q}$ is identically $0$, hence continuous. <strong>That is the precise
+meaning of &ldquo;almost continuous&rdquo;: not &ldquo;continuous almost everywhere&rdquo;, but &ldquo;continuous on a
+large set, as a function on that set&rdquo;.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>注意 $x$ 被限制在 $F$ 内。所以 $g$ 可以在 $F$ 外任意跳跃，只要 $F$ 内部看不到这种跳跃。$\mathbf{1}_{\mathbb{Q}}$ 就是最好的例子：它在 $\mathbb{R}$ 上处处不连续，但限制到 $\mathbb{R}\setminus\mathbb{Q}$ 上恒为 $0$，当然连续。<strong>这就是&rdquo;几乎连续&rdquo;的准确含义：不是&rdquo;几乎处处连续&rdquo;，而是&rdquo;在一个大集合上（作为该集合上的函数）连续&rdquo;。</strong></p></div></div>
+<div class="callout theorem"><p class="thm-head">2.91（Luzin 定理 / Luzin's theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $g:\mathbb{R}\to\mathbb{R}$ is a Borel measurable function. Then for every $\varepsilon&gt;0$ there is a closed set $F\subset\mathbb{R}$ such that</p></div><div class="bi-zh" lang="zh-CN"><p>设 $g:\mathbb{R}\to\mathbb{R}$ 是 Borel 可测函数。则对每个 $\varepsilon&gt;0$，存在闭集 $F\subset\mathbb{R}$ 使
+$$
+|\mathbb{R}\setminus F|&lt;\varepsilon
+$$
+且 $g|_F$ 是 $F$ 上的连续函数。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>First consider the special case $g=d_1\mathbf{1}_{D_1}+\cdots+d_n\mathbf{1}_{D_n}$, where $d_1,\dots,d_n\in\mathbb{R}$ are distinct and nonzero and $D_1,\dots,D_n\subset\mathbb{R}$
+are pairwise disjoint Borel sets.</p></div><div class="bi-zh" lang="zh-CN"><p>先考虑特殊情形：$g=d_1\mathbf{1}_{D_1}+\cdots+d_n\mathbf{1}_{D_n}$，其中 $d_1,\dots,d_n\in\mathbb{R}$ 互不相同且非零，$D_1,\dots,D_n\subset\mathbb{R}$ 是两两不交的 Borel 集。</p></div></div>
+<p>设 $\varepsilon&gt;0$。对每个 $k\in\{1,\dots,n\}$，由 2.71 存在闭集 $F_k\subset D_k$ 与开集 $G_k\supset D_k$ 使
+$$
+|G_k\setminus D_k|&lt;\frac{\varepsilon}{2n}
+\qquad\text{且}\qquad
+|D_k\setminus F_k|&lt;\frac{\varepsilon}{2n}.
+$$
+因为 $G_k\setminus F_k=(G_k\setminus D_k)\cup(D_k\setminus F_k)$，我们有 $|G_k\setminus F_k|&lt;\frac{\varepsilon}{n}$ 对每个 $k\in\{1,\dots,n\}$ 成立。</p>
+<p>令
+$$
+F=\Big(\bigcup_{k=1}^{n}F_k\Big)\cup\Big(\bigcap_{k=1}^{n}(\mathbb{R}\setminus G_k)\Big).
+$$</p>
+<!-- 原文抽取有损，公式按上下文重建 -->
+<p>则 $F$ 是 $\mathbb{R}$ 的闭子集，且 $\mathbb{R}\setminus F=\bigcup_{k=1}^{n}(G_k\setminus F_k)$。故 $|\mathbb{R}\setminus F|&lt;\varepsilon$。</p>
+<p>因为 $F_k\subset D_k$，我们看到 $g$ 在 $F_k$ 上恒等于 $d_k$。故 $g|_{F_k}$ 对每个 $k\in\{1,\dots,n\}$ 连续。又因为
+$$
+\bigcap_{k=1}^{n}(\mathbb{R}\setminus G_k)\subset\bigcap_{k=1}^{n}(\mathbb{R}\setminus D_k),
+$$
+我们看到 $g$ 在 $\bigcap_{k=1}^{n}(\mathbb{R}\setminus G_k)$ 上恒等于 $0$。故 $g|_{\bigcap_{k=1}^{n}(\mathbb{R}\setminus G_k)}$ 连续。</p>
+<p>把这一切放在一起，我们断言 $g|_F$ 连续（用本节习题 9），这就完成了特殊情形的证明。</p>
+<p>现在考虑任意的 Borel 可测函数 $g:\mathbb{R}\to\mathbb{R}$。由 2.89，存在从 $\mathbb{R}$ 到 $\mathbb{R}$ 的函数列 $g_1,g_2,\dots$，在 $\mathbb{R}$ 上逐点收敛于 $g$，其中每个 $g_k$ 是简单的 Borel 可测函数。</p>
+<p>设 $\varepsilon&gt;0$。由已证的特殊情形，对每个 $k\in\mathbb{Z}^{+}$ 存在闭集 $C_k\subset\mathbb{R}$ 使 $|\mathbb{R}\setminus C_k|&lt;\frac{\varepsilon}{2^{k+1}}$ 且 $g_k|_{C_k}$ 连续。令
+$$
+C=\bigcap_{k=1}^{\infty}C_k .
+$$
+则 $C$ 是闭集，且 $g_k|_C$ 对每个 $k\in\mathbb{Z}^{+}$ 连续。注意
+$$
+\mathbb{R}\setminus C=\bigcup_{k=1}^{\infty}(\mathbb{R}\setminus C_k),
+$$
+故 $|\mathbb{R}\setminus C|&lt;\frac{\varepsilon}{2}$。</p>
+<p>对每个 $m\in\mathbb{Z}$，序列 $g_1|_{(m,m+1)},g_2|_{(m,m+1)},\dots$ 在 $(m,m+1)$ 上逐点收敛于 $g|_{(m,m+1)}$。于是由 Egorov 定理（2.85），对每个 $m\in\mathbb{Z}$，存在 Borel 集 $E_m\subset(m,m+1)$，使得 $g_1,g_2,\dots$ 在 $E_m$ 上一致收敛于 $g$，且
+$$
+|(m,m+1)\setminus E_m|&lt;\frac{\varepsilon}{2^{|m|+3}} .
+$$
+于是 $g_1,g_2,\dots$ 对每个 $m\in\mathbb{Z}$ 在 $C\cap E_m$ 上一致收敛于 $g$。因为每个 $g_k|_C$ 连续，我们断言（用 2.84）$g|_{C\cap E_m}$ 对每个 $m\in\mathbb{Z}$ 连续。故 $g|_D$ 连续，其中
+$$
+D=\bigcup_{m\in\mathbb{Z}}(C\cap E_m).
+$$
+因为
+$$
+\mathbb{R}\setminus D\subset\mathbb{Z}\cup\Big(\bigcup_{m\in\mathbb{Z}}\big((m,m+1)\setminus E_m\big)\Big)\cup(\mathbb{R}\setminus C),
+$$
+我们有 $|\mathbb{R}\setminus D|&lt;\varepsilon$。</p>
+<p>由 2.65，存在闭集 $F\subset D$ 使 $|D\setminus F|&lt;\varepsilon-|\mathbb{R}\setminus D|$。现在
+$$
+|\mathbb{R}\setminus F|=|(\mathbb{R}\setminus D)\cup(D\setminus F)|\le|\mathbb{R}\setminus D|+|D\setminus F|&lt;\varepsilon .
+$$
+因为连续函数限制到更小的定义域上仍然连续，$g|_F$ 连续，这就完成了证明。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This proof has two stages, and the structure is worth remembering in full:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明分两个阶段，结构值得完整记住：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Stage one: simple functions (the case of finitely many values).</strong> The core is to
+approximate each &ldquo;layer&rdquo; $D_k$ from below by a closed set $F_k$ and from above by an open set $G_k$ at the same time. Why <strong>both directions</strong>? Because the set $F$ that will be
+constructed is a union of two kinds of regions:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>阶段一：简单函数（有限值情形）。</strong> 核心是把每个&rdquo;层&rdquo; $D_k$ 同时从下方用闭集 $F_k$ 逼近、从上方用开集 $G_k$ 逼近。为什么要<strong>两个方向</strong>？因为构造的 $F$ 要把两种区域拼起来：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>$F_k$: the &ldquo;inside&rdquo; of $D_k$, where $g\equiv d_k$ is constant, hence continuous;</li>
+<li>$\mathbb{R}\setminus G_k$: the &ldquo;depth&rdquo; outside $D_k$, where $g\equiv0$ (since $g$ is nonzero only on $\bigcup D_k$ and $\mathbb{R}\setminus G_k\subset\mathbb{R}\setminus D_k$),
+hence also continuous.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>$F_k$：$D_k$ 的&rdquo;内部&rdquo;，在其上 $g\equiv d_k$ 是常数，当然连续；</li>
+<li>$\mathbb{R}\setminus G_k$：$D_k$ 之外的&rdquo;深处&rdquo;，在其上 $g\equiv0$（因为 $g$ 只在 $\bigcup D_k$ 上非零，而 $\mathbb{R}\setminus G_k\subset\mathbb{R}\setminus D_k$），也连续。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>So $F$ is the union of the two kinds of sets. Countability: here $n$ is <strong>finite</strong>, so the unions and intersections are finite — the easiest part of stage one. Error budget: each $k$ uses $\varepsilon/(2n)$ twice, giving $|G_k\setminus F_k|&lt;\varepsilon/n$, and $n$ of those sum to $&lt;\varepsilon$. <strong>Note that $n$ appears in the denominator</strong>: this is characteristic of the finite case, and stage two switches to $2^{-k}$ when countably many sets are involved.</p></div><div class="bi-zh" lang="zh-CN"><p>于是 $F$ 取这两类集合的并。可数性：这里的 $n$ 是<strong>有限</strong>的，所以并和交都是有限的——这是阶段一最简单的部分。误差预算：每个 $k$ 用 $\varepsilon/(2n)$ 两次，得 $|G_k\setminus F_k|&lt;\varepsilon/n$，$n$ 个加起来 $&lt;\varepsilon$。<strong>注意 $n$ 出现在分母里</strong>，这是有限情形的特征；阶段二处理可数多个时改用 $2^{-k}$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The key set identity $\mathbb{R}\setminus F=\bigcup_k(G_k\setminus F_k)$ needs verification:</p></div><div class="bi-zh" lang="zh-CN"><p>关键集合等式 $\mathbb{R}\setminus F=\bigcup_k(G_k\setminus F_k)$ 需要验证：</p></div></div>
+$$
+x\notin F\iff x\notin\bigcup_k F_k\ \text{且}\ x\notin\bigcap_k(\mathbb{R}\setminus G_k)
+\iff \exists k:\ x\notin F_k\ \text{且}\ \exists j:\ x\in G_j .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>There is a subtlety here: the index $k$ with $x\notin F_k$ and the index $j$ with $x\in G_j$ need not be the same. But if $x\in G_j$, $x\notin F_k$ and $k\neq j$, then $x\in G_j\setminus F_k$, which is <strong>not</strong> in $\bigcup(G_k\setminus F_k)$. So the identity above needs a finer argument. The right route uses the pairwise disjointness of the $D_k$: if $x\in G_j\setminus D_j$ (i.e. $x$ lies in some $G_j$ but not in the corresponding $D_j$), then $x\notin\bigcup F_k$ (because $F_k\subset D_k$ and $x\notin D_j$; and if $x$ lay in some $D_k$ with $k\neq j$ then $x\notin G_j$, contradicting $x\in G_j$). Combining these gives $\mathbb{R}\setminus F\subset\bigcup_k(G_k\setminus F_k)$, and the reverse inclusion is
+obvious.</p></div><div class="bi-zh" lang="zh-CN"><p>这里有个细节：$x\notin F_k$ 的那个 $k$ 与 $x\in G_j$ 的那个 $j$ 未必相同。但若 $x\in G_j$ 而 $x\notin F_k$ 且 $k\neq j$，则 $x\in G_j\setminus F_k$，这<strong>不在</strong> $\bigcup(G_k\setminus F_k)$ 中。所以上面的等式需要更细致的论证——正确的做法是用 $D_k$ 两两不交这一事实：若 $x\in G_j\setminus D_j$（即在某个 $G_j$ 中但不在对应的 $D_j$ 中），则 $x\notin\bigcup F_k$（因为 $F_k\subset D_k$，而 $x\notin D_j$，且 $x$ 若在 $D_k$（$k\neq j$）中则 $x\notin G_j$ 与之矛盾——这一步用到 $x\in G_j$）。综合可得 $\mathbb{R}\setminus F\subset\bigcup_k(G_k\setminus F_k)$，反向包含是明显的。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Stage two: an arbitrary Borel measurable function.</strong> This route has three steps:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>阶段二：一般 Borel 可测函数。</strong> 这条路线的三步是：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li>Use 2.89 to write $g$ as a pointwise limit of simple functions $g_k\to g$;</li>
+<li>Apply stage one to each $g_k$, obtaining a closed set $C_k$ with $|\mathbb{R}\setminus C_k|&lt;\varepsilon/2^{k+1}$ and $g_k|_{C_k}$ continuous. Set $C=\bigcap_k C_k$: it is closed, $|\mathbb{R}\setminus C|&lt;\varepsilon/2$, and every $g_k|_C$ is continuous (restricting to a smaller set preserves continuity);</li>
+<li>On $C$, the convergence $g_k\to g$ is <strong>pointwise</strong> but not necessarily uniform. So cut $\mathbb{R}$ into the unit intervals $(m,m+1)$ and apply <strong>Egorov&rsquo;s theorem</strong> on each (each $(m,m+1)$ has measure $1&lt;\infty$, meeting Egorov&rsquo;s finiteness hypothesis), obtaining $E_m$ on which $g_k\to g$ <strong>uniformly</strong>. Then 2.84 (a uniform limit of continuous functions is
+continuous) makes $g|_{C\cap E_m}$ continuous.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>用 2.89 把 $g$ 写成简单函数的逐点极限 $g_k\to g$；</li>
+<li>对每个 $g_k$ 用阶段一，得到闭集 $C_k$ 使 $|\mathbb{R}\setminus C_k|&lt;\varepsilon/2^{k+1}$ 且 $g_k|_{C_k}$ 连续。取 $C=\bigcap_k C_k$：闭集、$|\mathbb{R}\setminus C|&lt;\varepsilon/2$、每个 $g_k|_C$ 连续（限制到更小的集合仍连续）；</li>
+<li>在 $C$ 上，$g_k\to g$ <strong>逐点</strong>但不必一致。于是把 $\mathbb{R}$ 切成单位区间 $(m,m+1)$，在每个区间上用 <strong>Egorov 定理</strong>（注意每个 $(m,m+1)$ 的测度是 $1&lt;\infty$，满足 Egorov 的有限性假设），得到 $E_m$ 使 $g_k\to g$ 在 $E_m$ 上<strong>一致</strong>。再由 2.84（连续函数的一致极限连续），$g|_{C\cap E_m}$ 连续。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The final cleanup needs attention in two places:</p></div><div class="bi-zh" lang="zh-CN"><p>最后的收尾有两处需要留意：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>The index $m$ runs over $\mathbb{Z}$, not $\mathbb{Z}^{+}$</strong>, so the error budget uses
+$2^{|m|+3}$. The $|m|$ makes $\sum_{m\in\mathbb{Z}}2^{-|m|}$ converge: that sum equals $1+2\sum_{m\ge1}2^{-m}=3$, so $\sum_m\varepsilon/2^{|m|+3}=\varepsilon/8\cdot3&lt;\varepsilon/2$. Adding $|\mathbb{R}\setminus C|&lt;\varepsilon/2$ keeps the total below $\varepsilon$.</li>
+<li><strong>The final &ldquo;approximate from below by a closed set&rdquo;</strong> (2.65) replaces $D$ (a Borel set) by a closed set $F$ and spends the remaining part of the budget, $\varepsilon-|\mathbb{R}\setminus D|$. This step cannot be skipped, because Luzin&rsquo;s theorem demands that $F$ be <strong>closed</strong>, whereas $D=\bigcup_m(C\cap E_m)$ is merely Borel.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>$m$ 遍历 $\mathbb{Z}$ 而不是 $\mathbb{Z}^{+}$</strong>，所以误差预算要用 $2^{|m|+3}$。取 $|m|$ 是为了让 $\sum_{m\in\mathbb{Z}}2^{-|m|}$ 收敛：这个和等于 $1+2\sum_{m\ge1}2^{-m}=3$，于是 $\sum_m\varepsilon/2^{|m|+3}=\varepsilon/8\cdot3&lt;\varepsilon/2$。再加上 $|\mathbb{R}\setminus C|&lt;\varepsilon/2$，总共 $&lt;\varepsilon$。</li>
+<li><strong>最后的&rdquo;闭集从下方逼近&rdquo;</strong>（2.65）用来把 $D$（Borel 集）换成闭集 $F$，并把误差预算的剩余额度 $\varepsilon-|\mathbb{R}\setminus D|$ 用掉。这一步不能省，因为 Luzin 定理要求 $F$ <strong>闭</strong>，而 $D=\bigcup_m(C\cap E_m)$ 只是 Borel 集。</li>
+</ul></div></div>
+<div class="callout warning"><p class="thm-head">易错点：Luzin 定理不是&quot;几乎处处连续&quot; / Pitfall: Luzin's theorem is not &quot;continuous almost everywhere&quot;</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A widely circulated misreading is &ldquo;a Borel measurable function is continuous almost
+everywhere&rdquo;. That is <strong>false</strong>: $\mathbf{1}_{\mathbb{Q}}$ is nowhere continuous, yet it is Borel measurable and Luzin&rsquo;s theorem applies to it (take $F$ to be any large closed set containing no rational, so that $\mathbf{1}_{\mathbb{Q}}|_F\equiv0$). The correct statement
+is &ldquo;continuous when restricted to a large closed set&rdquo;. The difference: the former would
+require $F$ to be a dense open set in $\mathbb{R}$ (almost everywhere), the latter only requires the complement of $F$ to have small measure — $F$ may even be nowhere dense (for
+instance what remains after removing small intervals around every rational).</p></div><div class="bi-zh" lang="zh-CN"><p>一个流传很广的误读是&rdquo;Borel 可测函数几乎处处连续&rdquo;。这是<strong>假</strong>的：$\mathbf{1}_{\mathbb{Q}}$ 处处不连续，但它是 Borel 可测的，且 Luzin 定理对它成立（取 $F$ 为任意不含有理数的大闭集即可，$\mathbf{1}_{\mathbb{Q}}|_F\equiv0$ 连续）。正确的陈述是&rdquo;限制到一个大闭集上连续&rdquo;。两者的差别在于：前者要求 $F$ 是 $\mathbb{R}$ 中的一个稠密开集（几乎处处），后者只要求 $F$ 的补集测度小——$F$ 可以是完全无处稠密的（例如把 $\mathbb{Q}$ 附近的小区间挖掉后剩下的部分）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>We need the next result in order to obtain another version of Luzin&rsquo;s theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>我们需要下一个结果来得到 Luzin 定理的另一个版本。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.92（连续函数的连续延拓 / continuous extension of continuous functions）</p>
+<div class="bi bi-single"></div>
+<ul>
+<li>Every continuous function on a closed subset of $\mathbb{R}$ can be extended to a continuous function on $\mathbb{R}$.</li>
+<li>More precisely: if $F\subset\mathbb{R}$ is closed and $g:F\to\mathbb{R}$ is continuous, then there is a continuous function $h:\mathbb{R}\to\mathbb{R}$ with $h|_F=g$.</li>
+</ul>
+<div class="bi bi-single"></div>
+<ul>
+<li>$\mathbb{R}$ 的闭子集上的每个连续函数都可以延拓成 $\mathbb{R}$ 上的连续函数。</li>
+</ul>
+<div class="bi bi-single"><p>More precisely: if $F\subset\mathbb{R}$ is closed and $g:F\to\mathbb{R}$ is continuous, then there is a continuous function $h:\mathbb{R}\to\mathbb{R}$ with $h|_F=g$.</p></div>
+<ul>
+<li>更精确地：若 $F\subset\mathbb{R}$ 是闭集，$g:F\to\mathbb{R}$ 连续，则存在连续函数 $h:\mathbb{R}\to\mathbb{R}$ 使 $h|_F=g$。</li>
+</ul>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $F\subset\mathbb{R}$ be closed and $g:F\to\mathbb{R}$ continuous. Then $\mathbb{R}\setminus F$ is a union of a family $\{I_k\}$ of pairwise disjoint open intervals. For each interval of the form $(a,\infty)$ or $(-\infty,a)$, set $h(x)=g(a)$ for all $x$ in that interval. For each interval $I_k=(b,c)$ with $b&lt;c$ in $\mathbb{R}$, define $h$ on $[b,c]$ to be the <strong>linear</strong> function satisfying $h(b)=g(b)$ and $h(c)=g(c)$. For every $x\in\mathbb{R}$ not yet assigned a value by the two paragraphs above, set $h(x)=g(x)$. Then $h:\mathbb{R}\to\mathbb{R}$ is continuous and $h|_F=g$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $F\subset\mathbb{R}$ 是闭集，$g:F\to\mathbb{R}$ 连续。于是 $\mathbb{R}\setminus F$ 是一族两两不交开区间 $\{I_k\}$ 的并。 对每个形如 $(a,\infty)$ 或 $(-\infty,a)$ 的区间，在该区间上令 $h(x)=g(a)$ 对一切 $x$ 成立。 对每个形如 $(b,c)$（$b&lt;c$，$b,c\in\mathbb{R}$）的区间 $I_k$，在 $[b,c]$ 上把 $h$ 定义为满足 $h(b)=g(b)$ 与 $h(c)=g(c)$ 的<strong>线性</strong>函数。 对所有前述两段尚未定义 $h(x)$ 的 $x\in\mathbb{R}$，令 $h(x)=g(x)$。则 $h:\mathbb{R}\to\mathbb{R}$ 连续且 $h|_F=g$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This proof relies on two facts: that an open subset of $\mathbb{R}$ decomposes uniquely into
+countably many disjoint open intervals; and that piecing functions together continuously
+works. The latter needs verification:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明依赖两个事实：$\mathbb{R}$ 的开集可唯一分解为可数多个不交开区间；以及&rdquo;分段拼接的连续性&rdquo;。后者需要验证：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>On the interior of $\mathbb{R}\setminus F$ (i.e. the interior of each $I_k$), $h$ is
+constant or linear, hence continuous;</li>
+<li>At an interior point of $F$, $h=g$ and $g$ is continuous, so $h$ is continuous;</li>
+<li>At a boundary point (a boundary point of $F$, i.e. an endpoint of some $I_k$), the left and right limits must agree. If the endpoint is $b\in F$, the linear extension of $h$ on $(b,c)$ satisfies $h(b)=g(b)$ and $h(x)\to h(b)$ as $x\to b^+$; from the $F$ side the continuity of $g$ gives the same limit. Hence $h$ is continuous.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>在 $\mathbb{R}\setminus F$ 的内部（即各 $I_k$ 的内部），$h$ 是常数或线性函数，连续；</li>
+<li>在 $F$ 的内点处，$h=g$ 且 $g$ 连续，故 $h$ 连续；</li>
+<li>在边界点（$F$ 的边界，也就是某些 $I_k$ 的端点），需要检查左右极限一致。若端点是 $b\in F$，则 $h$ 在 $(b,c)$ 上的线性延拓满足 $h(b)=g(b)$，且当 $x\to b^+$ 时 $h(x)\to h(b)$；$F$ 一侧由 $g$ 的连续性给出同样的极限。故连续。</li>
+</ul></div></div>
+<div class="callout warning"><p class="thm-head">易错点：2.92 的&quot;$F$ 闭&quot;不能删 / Pitfall: &quot;$F$ closed&quot; cannot be dropped from 2.92</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $F$ is not closed the conclusion fails. Take $F=(0,1)$ and $g(x)=1/x$: $g$ is continuous on $F$, but it is unbounded near $0$ and cannot be extended to a continuous (hence finite-valued) function on $\mathbb{R}$. Exercises 10 and 11 turn on exactly this hypothesis: Exercise 10 says that &ldquo;every continuous function extends&rdquo; implies $F$ closed; Exercise 11 asks whether requiring only that every <strong>bounded</strong> continuous function on $F$ extends also forces $F$ to be closed (the answer is no, and the counterexample uses the construction of bounded continuous extensions on $F$).</p></div><div class="bi-zh" lang="zh-CN"><p>若 $F$ 不闭，结论会失败。取 $F=(0,1)$、$g(x)=1/x$：$g$ 在 $F$ 上连续，但它在 $0$ 附近无界，不可能延拓成 $\mathbb{R}$ 上的连续（因而有限值）函数。习题 10 与习题 11 正是围绕这条假设做文章：习题 10 说&rdquo;每个连续函数都能延拓&rdquo;蕴涵 $F$ 闭；习题 11 则问&rdquo;只要求有界连续函数能延拓&rdquo;是否也蕴涵 $F$ 闭（答案是否定的，反例要用到 $F$ 上有界连续函数必有界延拓的构造）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result gives a slightly modified version of Luzin&rsquo;s theorem. This version can be
+read as: the values of a Borel measurable function may be altered on a set of small
+Lebesgue measure so as to produce a continuous function.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果给出 Luzin 定理的一个稍加修改的表述。你可以把这个版本理解为：Borel 可测函数的取值可以在一个 Lebesgue 测度很小的集合上改动，从而产生一个连续函数。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.93（Luzin 定理，第二版 / Luzin's theorem, second version）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E\subset\mathbb{R}$ and $g:E\to\mathbb{R}$ is Borel measurable. Then for every $\varepsilon&gt;0$ there are a closed set $F\subset E$ and a continuous function $h:\mathbb{R}\to\mathbb{R}$ such that</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E\subset\mathbb{R}$，$g:E\to\mathbb{R}$ 是 Borel 可测函数。则对每个 $\varepsilon&gt;0$，存在闭集 $F\subset E$ 与连续函数 $h:\mathbb{R}\to\mathbb{R}$ 使
+$$
+|E\setminus F|&lt;\varepsilon
+\qquad\text{且}\qquad
+h|_F=g|_F .
+$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\varepsilon&gt;0$. Extend $g$ to a function $\tilde{g}:\mathbb{R}\to\mathbb{R}$ by</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\varepsilon&gt;0$。把 $g$ 延拓成函数 $\tilde{g}:\mathbb{R}\to\mathbb{R}$，定义为
+$$
+\tilde{g}(x)=
+\begin{cases}
+g(x), &amp; x\in E,\\
+0, &amp; x\in\mathbb{R}\setminus E .
+\end{cases}
+$$
+由 Luzin 定理的第一版（2.91），存在闭集 $C\subset\mathbb{R}$ 使 $|\mathbb{R}\setminus C|&lt;\varepsilon$ 且 $\tilde{g}|_C$ 是 $C$ 上的连续函数。由 2.65，存在闭集 $F\subset C\cap E$ 使
+$$
+|(C\cap E)\setminus F|&lt;\varepsilon-|\mathbb{R}\setminus C| .
+$$
+于是
+$$
+|E\setminus F|\le\big|(C\cap E)\setminus F\big|+|\mathbb{R}\setminus C|&lt;\varepsilon .
+$$
+现在 $\tilde{g}|_F$ 是 $F$ 上的连续函数。又 $\tilde{g}|_F=g|_F$（因为 $F\subset E$）。用 2.92 把 $\tilde{g}|_F$ 延拓成连续函数 $h:\mathbb{R}\to\mathbb{R}$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The key to this proof is the pair of operations <strong>extend and cut out</strong>:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明的关键是<strong>延拓 + 截取</strong>两个动作：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li>First extend $g$ from $E$ to all of $\mathbb{R}$ (by $0$ outside $E$). This extension need not be continuous, but it is Borel measurable (because $E$ is a Borel set and $\tilde{g}^{-1}(B)=g^{-1}(B)\cup(\mathbb{R}\setminus E\ \text{when}\ 0\in B)$, still a Borel
+set). So be careful: the extension is only there to make 2.91 applicable on all of
+$\mathbb{R}$, not to buy continuity.</li>
+<li>Use 2.91 to get a large closed set $C$ on which $\tilde{g}$ is continuous; then take a closed set $F$ inside $C\cap E$, spending the rest of the error budget. Hence $F\subset E$, and on $F$ we have $\tilde{g}=g$, continuous.</li>
+<li>Finally use 2.92 to extend $g|_F$ to a continuous function $h$ on $\mathbb{R}$.
+<strong>This is where the second version is stronger than the first</strong>: the first version only says
+&ldquo;$g$ restricted to $F$ is continuous&rdquo;, while the second says &ldquo;$g$ agrees on $F$ with some continuous function on $\mathbb{R}$&rdquo;.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>先把 $g$ 从 $E$ 延拓到整个 $\mathbb{R}$（在 $E$ 外令其为 $0$）。这个延拓<strong>未必连续</strong>，但它 Borel 可测（因为 $E$ 是 Borel 集，$\tilde{g}^{-1}(B)=(g^{-1}(B))\cup(\mathbb{R}\setminus E\ \text{当}\ 0\in B)$ 仍是 Borel 集）。所以要小心：这里的延拓只是为了&rdquo;能在整个 $\mathbb{R}$ 上用 2.91&rdquo;，不是为了连续性。</li>
+<li>用 2.91 得到大闭集 $C$，在其上 $\tilde{g}$ 连续；再在 $C\cap E$ 内部取闭集 $F$，把误差预算的剩余部分用掉。于是 $F\subset E$ 且 $F$ 上 $\tilde{g}=g$ 且连续。</li>
+<li>最后用 2.92 把 $g|_F$ 延拓成 $\mathbb{R}$ 上的连续函数 $h$。<strong>这一步是第二版比第一版强的地方</strong>：第一版只给出&rdquo;$g$ 限制在 $F$ 上连续&rdquo;，第二版给出&rdquo;$g$ 在 $F$ 上与某个 $\mathbb{R}$ 上的连续函数一致&rdquo;。</li>
+</ol></div></div>
+<div class="callout tip"><p class="thm-head">两版 Luzin 定理的用法分工 / how to choose between the two versions of Luzin's theorem</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The first version (2.91) suits &ldquo;doing local analysis on $F$&rdquo;: since $g|_F$ is continuous, all the tools for continuous functions are available on $F$ (intermediate value theorem, uniform continuity, Riemann integrability, and so on). The second version (2.93) suits &ldquo;replacing $g$ by a continuous function&rdquo;: the resulting $h$ is defined on all of $\mathbb{R}$ and can be
+integrated, differentiated, convolved directly. Chapter 5 uses the second version to prove
+that continuous functions are dense in $L^1$.</p></div><div class="bi-zh" lang="zh-CN"><p>第一版（2.91）适合&rdquo;在 $F$ 上做局部分析&rdquo;：既然 $g|_F$ 连续，就可以在 $F$ 上使用连续函数的全部工具（介值定理、一致连续、Riemann 可积等）。第二版（2.93）适合&rdquo;把 $g$ 换成一个连续函数&rdquo;：所得 $h$ 定义在整个 $\mathbb{R}$ 上，可以直接积分、求导、做卷积。第五章证明 $L^1$ 中连续函数稠密时用的是第二版。</p></div></div>
+</div>
+<h2 id="2e-5-lebesgue-lebesgue-measurable-functions">2E-5 Lebesgue 可测函数 / Lebesgue Measurable Functions</h2>
+<div class="callout definition"><p class="thm-head">定义 2.94（Lebesgue 可测函数 / Lebesgue measurable function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A function $f:A\to\mathbb{R}$ (with $A\subset\mathbb{R}$) is called <strong>Lebesgue measurable</strong> if $f^{-1}(B)$ is a Lebesgue measurable set for every Borel set $B\subset\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>函数 $f:A\to\mathbb{R}$（其中 $A\subset\mathbb{R}$）称为 <strong>Lebesgue 可测的</strong>（Lebesgue measurable），若对每个 Borel 集 $B\subset\mathbb{R}$，$f^{-1}(B)$ 都是 Lebesgue 可测集。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f:A\to\mathbb{R}$ is Lebesgue measurable, then $A$ is a Lebesgue measurable subset of $\mathbb{R}$ [because $A=f^{-1}(\mathbb{R})$]. Conversely, if $A$ is a Lebesgue measurable subset of $\mathbb{R}$, the definition above is just the standard definition of an $\mathcal{S}$-measurable function, where $\mathcal{S}$ is the σ-algebra of all Lebesgue measurable subsets of $A$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f:A\to\mathbb{R}$ 是 Lebesgue 可测函数，则 $A$ 是 $\mathbb{R}$ 的 Lebesgue 可测子集［因为 $A=f^{-1}(\mathbb{R})$］。若 $A$ 是 $\mathbb{R}$ 的 Lebesgue 可测子集，则上面的定义就是 $\mathcal{S}$-可测函数的标准定义，其中 $\mathcal{S}$ 是 $A$ 的一切 Lebesgue 可测子集构成的 $\sigma$-代数。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Note the asymmetry in the definition</strong>: preimages are taken of <strong>Borel</strong> sets, not of
+Lebesgue measurable sets. Why? Because allowing $B$ to range over all Lebesgue measurable sets would make the condition stronger ($\mathcal{L}$ is larger than $\mathcal{B}$), and that
+stronger condition is unnecessary — every &ldquo;natural&rdquo; function satisfies it. The consequence of
+this choice is: the class of Lebesgue measurable functions = &ldquo;functions whose preimages of
+Borel sets lie in $\mathcal{L}$&rdquo;. By (d) of 2.71 this is equivalent to &ldquo;equal almost
+everywhere to a Borel function&rdquo;, which is exactly the content of 2.95.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>注意定义中的不对称</strong>：原像取的是 <strong>Borel</strong> 集，而不是 Lebesgue 可测集。为什么？因为若允许 $B$ 取一切 Lebesgue 可测集，条件会变强（$\mathcal{L}$ 比 $\mathcal{B}$ 大），而这个更强的条件不必要——任何&rdquo;自然的&rdquo;函数都满足它。这个选择的后果是：Lebesgue 可测函数类 = &ldquo;对 Borel 集取原像落在 $\mathcal{L}$ 中的函数&rdquo;。用 2.71 的 (d)，这等价于&rdquo;存在 Borel 函数与它几乎处处相等&rdquo;（这正是 2.95 的内容）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The following list summarizes and reviews some key definitions and results:</p></div><div class="bi-zh" lang="zh-CN"><p>以下清单总结并复习一些关键的定义与结果：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>A <strong>Borel set</strong> is an element of the smallest σ-algebra on $\mathbb{R}$ containing every
+open subset.</li>
+<li>A <strong>Lebesgue measurable set</strong> is an element of the smallest σ-algebra on $\mathbb{R}$ containing every open subset and every subset of $\mathbb{R}$ of outer measure $0$.</li>
+<li><strong>The term &ldquo;Lebesgue set&rdquo;</strong> would have been a natural parallel to &ldquo;Borel set&rdquo;. However,
+&ldquo;Lebesgue set&rdquo; already has another meaning, so we are stuck with &ldquo;Lebesgue measurable set&rdquo;.</li>
+<li>Every Lebesgue measurable set differs from some Borel set by a set of outer measure $0$.
+That Borel set may be taken either inside the Lebesgue measurable set or containing it.</li>
+<li>Outer measure restricted to the σ-algebra of Borel sets is called <strong>Lebesgue measure</strong>.</li>
+<li>Outer measure restricted to the σ-algebra of Lebesgue measurable sets is <strong>also</strong> called
+Lebesgue measure.</li>
+<li>Outer measure is <strong>not</strong> a measure on the σ-algebra of all subsets of $\mathbb{R}$.</li>
+<li>A function $f:A\to\mathbb{R}$ (with $A\subset\mathbb{R}$) is <strong>Borel measurable</strong> if $f^{-1}(B)$ is a Borel set for every Borel set $B\subset\mathbb{R}$.</li>
+<li>A function $f:A\to\mathbb{R}$ (with $A\subset\mathbb{R}$) is <strong>Lebesgue measurable</strong> if $f^{-1}(B)$ is a Lebesgue measurable set for every Borel set $B\subset\mathbb{R}$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>Borel 集</strong>是 $\mathbb{R}$ 上包含一切开子集的最小 $\sigma$-代数中的元素。</li>
+<li><strong>Lebesgue 可测集</strong>是 $\mathbb{R}$ 上包含一切开子集与一切外测度为 $0$ 的 $\mathbb{R}$ 子集的最小 $\sigma$-代数中的元素。</li>
+<li><strong>&ldquo;Lebesgue 集&rdquo;这个术语</strong>本来会与&rdquo;Borel 集&rdquo;平行、很好理解。然而&rdquo;Lebesgue 集&rdquo;另有含义，所以我们只能用&rdquo;Lebesgue 可测集&rdquo;。</li>
+<li>每个 Lebesgue 可测集都与某个 Borel 集只差一个外测度为 $0$ 的集合。这个 Borel 集既可以取成含于该 Lebesgue 可测集之内，也可以取成包含它。</li>
+<li>外测度限制在 Borel 集构成的 $\sigma$-代数上，称为 <strong>Lebesgue 测度</strong>。</li>
+<li>外测度限制在 Lebesgue 可测集构成的 $\sigma$-代数上，<strong>也</strong>称为 Lebesgue 测度。</li>
+<li>外测度<strong>不是</strong> $\mathbb{R}$ 的一切子集构成的 $\sigma$-代数上的测度。</li>
+<li>函数 $f:A\to\mathbb{R}$（$A\subset\mathbb{R}$）称为 <strong>Borel 可测的</strong>，若对每个 Borel 集 $B\subset\mathbb{R}$，$f^{-1}(B)$ 是 Borel 集。</li>
+<li>函数 $f:A\to\mathbb{R}$（$A\subset\mathbb{R}$）称为 <strong>Lebesgue 可测的</strong>，若对每个 Borel 集 $B\subset\mathbb{R}$，$f^{-1}(B)$ 是 Lebesgue 可测集。</li>
+</ul></div></div>
+<div class="callout note"><p class="thm-head">原文引语（Barry Simon / quotation from Barry Simon）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>&ldquo;The passage from Borel measurable functions to Lebesgue measurable functions is the devil&rsquo;s
+work. Don&rsquo;t even think about it!&rdquo; — Barry Simon (recipient of the AMS Steele Prize for
+Lifetime Achievement), from his five-volume A Comprehensive Course in Analysis.</p></div><div class="bi-zh" lang="zh-CN"><p>&ldquo;从 Borel 可测函数过渡到 Lebesgue 可测函数是魔鬼的工作。想都不要想！&rdquo;
+——Barry Simon（美国数学会 Steele 终身成就奖得主），语出其五卷本《A Comprehensive Course in Analysis》。</p></div></div>
+<p>Simon 的意思是：Lebesgue 可测函数相对于 Borel 可测函数没有任何技术上的好处，却带来额外的簿记负担。本章的 2.95 会严格证明这个劝告的合理性：Lebesgue 可测函数与某个 Borel 可测函数<strong>几乎处处相等</strong>，而在测度论里零测集上的差别无关紧要。所以&rdquo;只用 Borel 可测函数&rdquo;不会损失任何实质内容。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Although Lebesgue measurable sets that are not Borel sets exist, you are unlikely ever to
+meet one. Likewise, a Lebesgue measurable function that is not Borel measurable is unlikely
+to turn up in anything you do. To dispel the potential confusion created by defining
+&ldquo;Lebesgue measurable function&rdquo; via preimages of Borel sets, a good habit is to <strong>consider
+only Borel measurable functions</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>虽然存在不是 Borel 集的 Lebesgue 可测集，但你不太可能遇到一个。同样地，不是 Borel 可测的 Lebesgue 可测函数也不太可能在你做的任何事情中出现。要简化&rdquo;Lebesgue 可测函数由 Borel 集的原像定义&rdquo;所带来的潜在混淆，一个好办法是<strong>只考虑 Borel 可测函数</strong>。</p></div></div>
+<div class="callout note"><p class="thm-head">原文引语（莎士比亚 / quotation from Shakespeare）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>&ldquo;He professes to have received no sinister measure.&rdquo; — Measure for Measure, William
+Shakespeare.</p></div><div class="bi-zh" lang="zh-CN"><p>&ldquo;He professes to have received no sinister measure.&rdquo;
+——《一报还一报》（Measure for Measure），William Shakespeare。</p></div></div>
+<p>原文在此处插这句双关（measure 既指&rdquo;度量&rdquo;也指&rdquo;手段&rdquo;），与数学无关，仅供消遣。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result says: if we adopt the philosophy that &ldquo;what happens on sets of outer measure
+$0$ does not matter&rdquo;, then we may as well restrict attention to Borel measurable functions.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果说：如果我们采纳&rdquo;外测度为 $0$ 的集合上发生的事无关紧要&rdquo;这一哲学，那么我们还不如把注意力限制在 Borel 可测函数上。</p></div></div>
+<div class="callout theorem"><p class="thm-head">2.95（每个 Lebesgue 可测函数都几乎 Borel 可测 / every Lebesgue measurable function is almost Borel measurable）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f:\mathbb{R}\to\mathbb{R}$ is Lebesgue measurable. Then there is a Borel measurable function $g:\mathbb{R}\to\mathbb{R}$ such that</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f:\mathbb{R}\to\mathbb{R}$ 是 Lebesgue 可测函数。则存在 Borel 可测函数 $g:\mathbb{R}\to\mathbb{R}$ 使
+$$
+\big|\{x\in\mathbb{R}:\ g(x)\neq f(x)\}\big|=0 .
+$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>By 2.89 there is a sequence $f_1,f_2,\dots$ of Lebesgue measurable simple functions from $\mathbb{R}$ to $\mathbb{R}$ converging pointwise on $\mathbb{R}$ to $f$. Let $k\in\mathbb{Z}^{+}$. Then there are $c_1,\dots,c_n\in\mathbb{R}$ and pairwise disjoint Lebesgue measurable sets $A_1,\dots,A_n\subset\mathbb{R}$ with</p></div><div class="bi-zh" lang="zh-CN"><p>由 2.89，存在从 $\mathbb{R}$ 到 $\mathbb{R}$ 的 Lebesgue 可测简单函数列 $f_1,f_2,\dots$，在 $\mathbb{R}$ 上逐点收敛于 $f$。设 $k\in\mathbb{Z}^{+}$。则存在 $c_1,\dots,c_n\in\mathbb{R}$ 与两两不交的 Lebesgue 可测集 $A_1,\dots,A_n\subset\mathbb{R}$ 使
+$$
+f_k=c_1\mathbf{1}_{A_1}+\cdots+c_n\mathbf{1}_{A_n}.
+$$
+对每个 $j\in\{1,\dots,n\}$，存在 Borel 集 $B_j\subset A_j$ 使 $|A_j\setminus B_j|=0$［由 2.71 中 (a) 与 (d) 的等价性］。令
+$$
+g_k=c_1\mathbf{1}_{B_1}+\cdots+c_n\mathbf{1}_{B_n}.
+$$
+则 $g_k$ 是 Borel 可测函数，且 $\big|\{x\in\mathbb{R}:g_k(x)\neq f_k(x)\}\big|=0$。</p></div></div>
+<p>若 $x\notin\bigcup_{k=1}^{\infty}\{x\in\mathbb{R}:g_k(x)\neq f_k(x)\}$，则 $g_k(x)=f_k(x)$ 对一切 $k\in\mathbb{Z}^{+}$ 成立，从而 $\lim_{k\to\infty}g_k(x)=f(x)$。令
+$$
+E=\Big\{x\in\mathbb{R}:\ \lim_{k\to\infty}g_k(x)\ \text{在}\ \mathbb{R}\ \text{中存在}\Big\}.
+$$
+则 $E$ 是 $\mathbb{R}$ 的 Borel 子集［由 2B 节习题 14(b)］。又
+$$
+\mathbb{R}\setminus E\subset\bigcup_{k=1}^{\infty}\{x\in\mathbb{R}:g_k(x)\neq f_k(x)\},
+$$
+故 $|R\setminus E|=0$。对 $x\in\mathbb{R}$，令
+$$
+g(x)=\lim_{k\to\infty}(\mathbf{1}_{E}g_k)(x).
+\tag{2.96}
+$$
+若 $x\in E$，则上式中的极限由 $E$ 的定义存在；若 $x\in\mathbb{R}\setminus E$，则上式中的极限存在，因为 $(\mathbf{1}_{E}g_k)(x)=0$ 对一切 $k\in\mathbb{Z}^{+}$ 成立。</p>
+<p>对每个 $k\in\mathbb{Z}^{+}$，函数 $\mathbf{1}_{E}g_k$ 是 Borel 可测的。故 2.96 蕴涵 $g$ 是 Borel 可测函数（由 2.48）。因为
+$$
+\{x\in\mathbb{R}:g(x)\neq f(x)\}\subset\bigcup_{k=1}^{\infty}\{x\in\mathbb{R}:g_k(x)\neq f_k(x)\},
+$$
+我们有 $\big|\{x\in\mathbb{R}:g(x)\neq f(x)\}\big|=0$，这就完成了证明。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This proof has four steps, each using one tool from earlier; it is worth tabulating:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明有四步，每一步都用了前面的一件工具，值得做成索引：</p></div></div>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>内容</th>
+<th>用到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>把 $f$ 写成简单函数列的逐点极限</td>
+<td>2.89</td>
+</tr>
+<tr>
+<td>2</td>
+<td>每个 $f_k$ 的&rdquo;骨架&rdquo; $A_j$ 换成 Borel 集 $B_j$</td>
+<td>2.71 的 (a)$\Leftrightarrow$(d)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>可数多个零测集的并仍为零测集</td>
+<td>2.58</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Borel 可测函数列的逐点极限仍 Borel 可测</td>
+<td>2.48</td>
+</tr>
+</tbody>
+</table>
+<div class="bi"><div class="bi-en" lang="en"><p>Three details must be pointed out:</p></div><div class="bi-zh" lang="zh-CN"><p>三个细节必须点明：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(1) Why use $\mathbf{1}_{E}g_k$ rather than simply taking the limit of $g_k$.</strong> Because $g_k$ may <strong>fail to converge</strong> on $\mathbb{R}\setminus E$: there $g_k\neq f_k$, while $f_k\to f$, yet $g_k$ may not converge at all. After multiplying by $\mathbf{1}_E$, every term is $0$ on $\mathbb{R}\setminus E$, so the limit is $0$ and $g$ is defined and Borel measurable. This is the standard device of &ldquo;forcibly pinning a function to $0$ on the bad set&rdquo;. <strong>Note that this changes the values of $g$ on $\mathbb{R}\setminus E$, but that set has measure $0$, so the conclusion is unaffected.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>(1) 为什么要用 $\mathbf{1}_{E}g_k$ 而不是直接取 $g_k$ 的极限。</strong> 因为 $g_k$ 在 $\mathbb{R}\setminus E$ 上可能<strong>不收敛</strong>——那里 $g_k$ 与 $f_k$ 不等，而 $f_k$ 收敛到 $f$，$g_k$ 却可能不收敛。乘上 $\mathbf{1}_E$ 之后，在 $\mathbb{R}\setminus E$ 上每一项都是 $0$，极限为 $0$，于是 $g$ 有定义且 Borel 可测。这是&rdquo;在坏集上把函数强行按死为 $0$&rdquo;的标准手法。<strong>注意这会改变 $g$ 在 $\mathbb{R}\setminus E$ 上的值，但那个集合测度为 $0$，所以不影响结论。</strong></p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(2) The equivalence (a)$\Leftrightarrow$(d) of 2.71 is the core.</strong> It says: every Lebesgue measurable set $A_j$ contains a Borel subset $B_j$, the two differing by a null set. So &ldquo;replacing $A_j$ by $B_j$&rdquo; changes values only on a null set. <strong>Note the direction</strong>: what is wanted here is $B_j\subset A_j$ (contained inside), not $B_j\supset A_j$. Why? Because the difference set of the indicators $\mathbf{1}_{B_j}$ and $\mathbf{1}_{A_j}$ is $A_j\triangle B_j$ either way; but the form (d) is the most convenient to quote in the proof
+chain of 2.71.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(2) 2.71(a)$\Leftrightarrow$(d) 是核心。</strong> 它给出：每个 Lebesgue 可测集 $A_j$ 都含有一个 Borel 子集 $B_j$，两者只差一个零测集。于是&rdquo;用 $B_j$ 换掉 $A_j$&rdquo;只改变了零测集上的取值。<strong>注意方向</strong>：这里要的是 $B_j\subset A_j$（含于内部），而不是 $B_j\supset A_j$。为什么？因为指示函数 $\mathbf{1}_{B_j}$ 与 $\mathbf{1}_{A_j}$ 的差异集是 $A_j\triangle B_j$，无论用哪个方向都一样；但 (d) 的形式在 2.71 的证明链里最方便引用。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(3) The Borel measurability of $E$ comes from Exercise 14(b) of Section 2B.</strong> That exercise says: if $g_1,g_2,\dots$ are Borel measurable functions, then $\{x:\lim_k g_k(x)\ \text{exists}\}$ is a Borel set. This set can be written as</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(3) $E$ 的 Borel 性来自 2B 节习题 14(b)。</strong> 该题说：若 $g_1,g_2,\dots$ 是 Borel 可测函数，则 $\{x:\lim_k g_k(x)\ \text{存在}\}$ 是 Borel 集。这个集合可以写成</p></div></div>
+$$
+\bigcap_{n=1}^{\infty}\bigcup_{m=1}^{\infty}\bigcap_{j,k\ge m}\Big\{x:|g_j(x)-g_k(x)|&lt;\frac1n\Big\},
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>i.e. a pointwise version of the Cauchy criterion; it is a countable intersection of unions,
+hence Borel. This formula is a sibling of 2.86: both translate &ldquo;convergence&rdquo; using countable
+operations.</p></div><div class="bi-zh" lang="zh-CN"><p>即&rdquo;Cauchy 判据的逐点化&rdquo;，是可数交并，故为 Borel 集。这个式子是 2.86 的同类：都是用可数运算翻译&rdquo;收敛&rdquo;。</p></div></div>
+<div class="callout tip"><p class="thm-head">2.95 的哲学含义：$\mathcal{L}$ 上没有新函数 / what 2.95 means philosophically: no new functions on $\mathcal{L}$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>2.95 says: <strong>Lebesgue measurable function = Borel measurable function + arbitrary changes on
+a null set</strong>. So Simon&rsquo;s advice now has a rigorous basis: any theorem about Lebesgue
+measurable functions whose conclusion &ldquo;tolerates failure on a null set&rdquo; can be proved for
+Borel measurable functions only, and then transported to the general case by 2.95.</p></div><div class="bi-zh" lang="zh-CN"><p>2.95 说：<strong>Lebesgue 可测函数 = Borel 可测函数 + 零测集上的任意改动</strong>。于是 Simon 的劝告有了严格依据：任何关于 Lebesgue 可测函数的定理，只要结论&rdquo;允许在零测集上失效&rdquo;，就可以只在 Borel 可测函数上证明，然后靠 2.95 搬到一般情形。
+这也解释了为什么本书后面（第三章积分、第四章收敛定理）几乎只谈 Borel 可测函数或 $\mathcal{S}$-可测函数：真正的分析内容都在那里，而 $\mathcal{L}$ 带来的额外函数只是&rdquo;零测集上的噪声&rdquo;。</p></div></div>
+</div>
+<h2 id="2e-6-2e-exercises-2e">2E-6 习题 2E（原文全译，仅列编号与题意 / Exercises 2E）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The exercises of the source: 1. Suppose $X$ is a finite set. Explain why every sequence of functions from $X$ to $\mathbb{R}$ that converges pointwise on $X$ also converges uniformly on $X$. 2. Give an example of a sequence of functions from $\mathbb{Z}^{+}$ to $\mathbb{R}$ that converges pointwise but not uniformly on $\mathbb{Z}^{+}$. 3. Give an example of a sequence of continuous functions $f_1,f_2,\dots:[0,1]\to\mathbb{R}$ converging pointwise to an
+<strong>unbounded</strong> function $f:[0,1]\to\mathbb{R}$. 4. Prove or give a counterexample: if $A\subset\mathbb{R}$, $f_1,f_2,\dots$ is a sequence of uniformly continuous functions from $A$ to $\mathbb{R}$ converging uniformly to $f:A\to\mathbb{R}$, then $f$ is uniformly continuous on $A$. 5. Give an example showing that Egorov&rsquo;s theorem can fail if the hypothesis $\mu(X)&lt;\infty$ is dropped. 6. Suppose $(X,\mathcal{S},\mu)$ is a measure space with $\mu(X)&lt;\infty$ and $f_1,f_2,\dots$ is a sequence of $\mathcal{S}$-measurable functions
+with $\lim_k f_k(x)=\infty$ for every $x\in X$. Prove that for every $\varepsilon&gt;0$ there is $E\in\mathcal{S}$ with $\mu(X\setminus E)&lt;\varepsilon$ such that $f_1,f_2,\dots$ converges uniformly to $\infty$ on $E$ (meaning: for every $t&gt;0$ there is $n$ such that $f_k(x)&gt;t$ for all $k\ge n$ and all $x\in E$). 7. Suppose $F$ is a closed bounded subset of $\mathbb{R}$ and $g_1,g_2,\dots$ is an increasing sequence of real-valued continuous functions on $F$ (i.e. $g_1(x)\le g_2(x)\le\cdots$) with $\sup\{g_1(x),g_2(x),\dots\}&lt;\infty$ for every $x\in F$. Define $g(x)=\lim_k g_k(x)$. Prove that $g$ is continuous on $F$ if and only if $g_1,g_2,\dots$ converges uniformly to $g$ on $F$. [This result is called <strong>Dini&rsquo;s theorem</strong>.] 8. Let $\mu$ be the measure on $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ defined by $\mu(E)=\sum_{n\in E}2^{-n}$. Prove that for every $\varepsilon&gt;0$ there is $E\subset\mathbb{Z}^{+}$ with $\mu(\mathbb{Z}^{+}\setminus E)&lt;\varepsilon$ such that <strong>every</strong> sequence $f_1,f_2,\dots:\mathbb{Z}^{+}\to\mathbb{R}$ converging pointwise on $\mathbb{Z}^{+}$ converges uniformly on $E$. [This cannot be deduced from Egorov&rsquo;s theorem, since $E$ here depends only on $\varepsilon$; in Egorov&rsquo;s theorem $E$ depends on both $\varepsilon$ and the sequence.] 9. Suppose $F_1,\dots,F_n$ are pairwise disjoint closed subsets of $\mathbb{R}$. Prove that if $g:F_1\cup\cdots\cup F_n\to\mathbb{R}$ satisfies that each $g|_{F_k}$ is continuous ($k=1,\dots,n$), then $g$ is continuous. 10. Suppose $F\subset\mathbb{R}$ has the property that every continuous function from $F$ to $\mathbb{R}$ extends to a continuous function from $\mathbb{R}$ to $\mathbb{R}$. Prove that $F$ is a closed subset of $\mathbb{R}$. 11. Prove or give a counterexample: if $F\subset\mathbb{R}$ has the property that every <strong>bounded</strong> continuous function from $F$ to $\mathbb{R}$ extends to a continuous function from $\mathbb{R}$ to $\mathbb{R}$, then $F$ is a closed subset of $\mathbb{R}$. 12. Give an example of a Borel measurable function $f:\mathbb{R}\to\mathbb{R}$ such that there is no set $B\subset\mathbb{R}$ with $|\mathbb{R}\setminus B|=0$ and $f|_B$ continuous on $B$. 13. Prove or give a counterexample: if for every $t\in\mathbb{R}$, $f_t:\mathbb{R}\to\mathbb{R}$ is Borel measurable and $f:\mathbb{R}\to(-\infty,\infty]$ is defined by $f(x)=\sup\{f_t(x):t\in\mathbb{R}\}$, then $f$ is Borel measurable. 14. Let $b_1,b_2,\dots$ be a sequence of real numbers. Define $f:\mathbb{R}\to[0,\infty]$ by $f(x)=\sum_{k=1}^{\infty}\frac{1}{4^{k}|x-b_k|}$ for $x\notin\{b_1,b_2,\dots\}$ and $f(x)=\infty$ for $x\in\{b_1,b_2,\dots\}$. Prove that $\big|\{x\in\mathbb{R}:f(x)&lt;1\}\big|=\infty$. [This is a variant of a problem considered by Borel; if $b_1,b_2,\dots$ lists all rationals, even &ldquo;$\{x:f(x)&lt;\infty\}\neq\varnothing$&rdquo; is not obvious.] 15. Suppose $B$ is a Borel set and $f:B\to\mathbb{R}$ is Lebesgue measurable. Prove that there is a Borel measurable function $g:B\to\mathbb{R}$ with $\big|\{x\in B:g(x)\neq f(x)\}\big|=0$.</p></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>设 $X$ 是有限集。解释为什么从 $X$ 到 $\mathbb{R}$ 的函数列若在 $X$ 上逐点收敛，则也在 $X$ 上一致收敛。</li>
+<li>给出一个从 $\mathbb{Z}^{+}$ 到 $\mathbb{R}$ 的函数列的例子，它在 $\mathbb{Z}^{+}$ 上逐点收敛但不一致收敛。</li>
+<li>给出连续函数列 $f_1,f_2,\dots:[0,1]\to\mathbb{R}$ 的例子，它逐点收敛于一个<strong>无界</strong>函数 $f:[0,1]\to\mathbb{R}$。</li>
+<li>证明或举反例：若 $A\subset\mathbb{R}$，$f_1,f_2,\dots$ 是从 $A$ 到 $\mathbb{R}$ 的一致连续函数列，且一致收敛于 $f:A\to\mathbb{R}$，则 $f$ 在 $A$ 上一致连续。</li>
+<li>举例说明：去掉 $\mu(X)&lt;\infty$ 这一假设后，Egorov 定理可以失效。</li>
+<li>设 $(X,\mathcal{S},\mu)$ 是 $\mu(X)&lt;\infty$ 的测度空间，$f_1,f_2,\dots$ 是 $\mathcal{S}$-可测函数列且对每个 $x\in X$ 有 $\lim_k f_k(x)=\infty$。证明：对每个 $\varepsilon&gt;0$ 存在 $E\in\mathcal{S}$ 使 $\mu(X\setminus E)&lt;\varepsilon$ 且 $f_1,f_2,\dots$ 在 $E$ 上一致收敛于 $\infty$（意思是：对每个 $t&gt;0$ 存在 $n$ 使一切 $k\ge n$ 与一切 $x\in E$ 都有 $f_k(x)&gt;t$）。［这是&rdquo;逐点收敛到 $\infty$&rdquo;版本的 Egorov 型定理。］</li>
+<li>设 $F$ 是 $\mathbb{R}$ 的闭有界子集，$g_1,g_2,\dots$ 是 $F$ 上实值连续函数的递增列（即 $g_1(x)\le g_2(x)\le\cdots$），且对每个 $x\in F$ 有 $\sup\{g_1(x),g_2(x),\dots\}&lt;\infty$。定义 $g(x)=\lim_k g_k(x)$。证明：$g$ 在 $F$ 上连续当且仅当 $g_1,g_2,\dots$ 在 $F$ 上一致收敛于 $g$。［这个结果称为 <strong>Dini 定理</strong>。］</li>
+<li>设 $\mu$ 是 $(\mathbb{Z}^{+},2^{\mathbb{Z}^{+}})$ 上由 $\mu(E)=\sum_{n\in E}2^{-n}$ 定义的测度。证明：对每个 $\varepsilon&gt;0$ 存在 $E\subset\mathbb{Z}^{+}$ 使 $\mu(\mathbb{Z}^{+}\setminus E)&lt;\varepsilon$，且对<strong>每个</strong>在 $\mathbb{Z}^{+}$ 上逐点收敛的函数列 $f_1,f_2,\dots:\mathbb{Z}^{+}\to\mathbb{R}$，该列都在 $E$ 上一致收敛。［这个结果不能由 Egorov 定理推出，因为这里要求 $E$ 只依赖 $\varepsilon$。在 Egorov 定理中，$E$ 依赖 $\varepsilon$ 与函数列两者。］</li>
+<li>设 $F_1,\dots,F_n$ 是 $\mathbb{R}$ 的两两不交闭子集。证明：若 $g:F_1\cup\cdots\cup F_n\to\mathbb{R}$ 满足每个 $g|_{F_k}$ 连续（$k=1,\dots,n$），则 $g$ 连续。</li>
+<li>设 $F\subset\mathbb{R}$ 具有性质：从 $F$ 到 $\mathbb{R}$ 的每个连续函数都能延拓成从 $\mathbb{R}$ 到 $\mathbb{R}$ 的连续函数。证明 $F$ 是 $\mathbb{R}$ 的闭子集。</li>
+<li>证明或举反例：若 $F\subset\mathbb{R}$ 具有性质&rdquo;从 $F$ 到 $\mathbb{R}$ 的每个<strong>有界</strong>连续函数都能延拓成从 $\mathbb{R}$ 到 $\mathbb{R}$ 的连续函数&rdquo;，则 $F$ 是 $\mathbb{R}$ 的闭子集。</li>
+<li>给出 Borel 可测函数 $f:\mathbb{R}\to\mathbb{R}$ 的例子，使得不存在集合 $B\subset\mathbb{R}$ 满足 $|\mathbb{R}\setminus B|=0$ 且 $f|_B$ 是 $B$ 上的连续函数。</li>
+<li>证明或举反例：若对每个 $t\in\mathbb{R}$，$f_t:\mathbb{R}\to\mathbb{R}$ 是 Borel 可测函数，$f:\mathbb{R}\to(-\infty,\infty]$ 定义为 $f(x)=\sup\{f_t(x):t\in\mathbb{R}\}$，则 $f$ 是 Borel 可测函数。</li>
+<li>设 $b_1,b_2,\dots$ 是实数列。定义 $f:\mathbb{R}\to[0,\infty]$ 为
+$$
+f(x)=
+\begin{cases}
+\displaystyle\sum_{k=1}^{\infty}\frac{1}{4^{k}|x-b_k|}, &amp; x\notin\{b_1,b_2,\dots\},\\[8pt]
+\infty, &amp; x\in\{b_1,b_2,\dots\}.
+\end{cases}
+$$
+证明 $\big|\{x\in\mathbb{R}:f(x)&lt;1\}\big|=\infty$。［这是 Borel 原先考虑的一个问题的变体。若 $b_1,b_2,\dots$ 包含全部有理数，那么连&rdquo;$\{x:f(x)&lt;\infty\}\neq\varnothing$&rdquo;都不显然。］</li>
+</ol></div></div>
+<ol start="15">
+<li>设 $B$ 是 Borel 集，$f:B\to\mathbb{R}$ 是 Lebesgue 可测函数。证明存在 Borel 可测函数 $g:B\to\mathbb{R}$ 使 $\big|\{x\in B:g(x)\neq f(x)\}\big|=0$。</li>
+</ol>
+<div class="callout example"><p class="thm-head">三道题的完整解答（供自查 / complete solutions to three of the exercises）</p>
+<p><strong>习题 5（Egorov 去掉 $\mu(X)&lt;\infty$ 会失效）。</strong> 取 $X=\mathbb{Z}^{+}$、$\mathcal{S}=2^{\mathbb{Z}^{+}}$、$\mu$ 为计数测度，则 $\mu(X)=\infty$。令 $f_k=\mathbf{1}_{\{k\}}$。对每个固定的 $x$，当 $k\neq x$ 时 $f_k(x)=0$，故 $f_k\to0$ 逐点（在 $x$ 处，第 $x$ 项为 $1$，之后全为 $0$）。设 $\varepsilon=\frac12$。若 $E$ 满足 $\mu(X\setminus E)&lt;\frac12$，则 $X\setminus E=\varnothing$，即 $E=X$。但在 $E=X$ 上 $\sup_{x\in X}|f_k(x)-0|=1$ 对一切 $k$ 成立，故 $f_k$ 在 $E$ 上不一致收敛于 $0$。于是 Egorov 的结论对 $\varepsilon=\frac12$ 不成立。<strong>失效的机制</strong>：证明中用 $\mu(X)-\mu(A_{m,n})$ 做减法，而 $\mu(X)=\infty$ 时这个表达式无意义；换句话说，坏集的测度可以&rdquo;永远是 $1$&rdquo;，无法被压到 $\varepsilon$ 以下（因为空间总量无限，$1$ 不算小）。</p>
+<p><strong>习题 7（Dini 定理）。</strong> 设 $F$ 闭有界（紧），$g_k$ 连续、递增、逐点收敛到有限值 $g$。
+<em>($\Leftarrow$)</em> 若 $g_k\rightrightarrows g$，则由 2.84（每个 $g_k$ 连续）得 $g$ 连续。
+<em>($\Rightarrow$)</em> 设 $g$ 连续而 $g_k$ 不一致收敛。则存在 $\varepsilon&gt;0$，使得对每个 $n$ 都存在 $k_n\ge n$ 与 $x_n\in F$ 满足
+$$
+g(x_n)-g_{k_n}(x_n)\ge\varepsilon .
+$$
+由 $F$ 紧，取子列 $x_{n_j}\to x^{*}\in F$。对任意固定的 $m$，当 $j$ 充分大时 $k_{n_j}\ge m$，故由 $g_k$ 递增
+$$
+g(x_{n_j})-g_m(x_{n_j})\ge g(x_{n_j})-g_{k_{n_j}}(x_{n_j})\ge\varepsilon .
+$$
+让 $j\to\infty$，用 $g_m$ 与 $g$ 的连续性得 $g(x^{*})-g_m(x^{*})\ge\varepsilon$ 对一切 $m$ 成立。但 $g_m(x^{*})\to g(x^{*})$，矛盾。故 $g_k\rightrightarrows g$。</p>
+<p><strong>习题 12（不存在&rdquo;去掉零测集后连续&rdquo;的 Borel 函数）。</strong> 取
+$$
+A=\bigcup_{k\in\mathbb{Z}}[2k,2k+1],\qquad f=\mathbf{1}_{A}.
+$$
+$f$ 是 Borel 可测的，且在 $\mathbb{R}$ 上处处不连续。设 $B\subset\mathbb{R}$ 满足 $|\mathbb{R}\setminus B|=0$。则对每个非空开区间 $I$，$|I\setminus B|=0$，从而 $|B\cap A\cap I|=|A\cap I|&gt;0$ 且 $|B\cap(\mathbb{R}\setminus A)\cap I|=|(\mathbb{R}\setminus A)\cap I|&gt;0$（因为 $A$ 与 $\mathbb{R}\setminus A$ 在每个区间中都占正测度）。取 $x_0\in B$。若 $f|_B$ 在 $x_0$ 连续，则存在 $\delta&gt;0$ 使 $f$ 在 $B\cap(x_0-\delta,x_0+\delta)$ 上恒等于 $f(x_0)$；但该集合与 $A$ 及与 $\mathbb{R}\setminus A$ 的交都有正测度，故其中既有 $f=1$ 的点也有 $f=0$ 的点，矛盾。所以 $f|_B$ 在 $B$ 上处处不连续。<strong>结论</strong>：Luzin 定理中的&rdquo;大闭集&rdquo;不能换成&rdquo;零测补集&rdquo;——闭集可以很小（无处稠密），但只要它足够&rdquo;厚&rdquo;就能承载连续性；而&rdquo;去掉零测集&rdquo;要求的连续性太强，一般不可能。</p>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">图形学视角：收敛模式就是渲染器的停机判据 / Why it matters for graphics: convergence modes are the renderer's stopping criterion</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The three theorems of this note (Egorov, simple-function approximation, Luzin) each have a
+precise counterpart in rendering, and all of them answer the same engineering question: <strong>has
+this frame converged yet?</strong></p></div><div class="bi-zh" lang="zh-CN"><p>本篇的三个定理（Egorov、简单函数逼近、Luzin）在渲染里各有一个精确对应物，而且它们回答的是同一个工程问题：<strong>&ldquo;这一帧算收敛了吗？&rdquo;</strong></p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(1) Egorov&rsquo;s theorem = progressive rendering &ldquo;converges everywhere except for the
+fireflies&rdquo;.</strong> In progressive rendering the estimate $f_k(x)$ of each pixel $x$ converges pointwise to the true value $f(x)$ as the sample count $k$ grows — exactly the hypothesis of
+2.85. Egorov says: as long as the total measure is finite (the image has finite area,
+obviously), then for every $\varepsilon$ there is a set $E$ of pixels covering more than $1-\varepsilon$ of the area on which the convergence is <strong>uniform</strong>. The engineering meaning
+is immediate: <strong>&ldquo;the image converges globally but a few pixels are fireflies&rdquo; is not a bug,
+it is the necessary shape of Egorov&rsquo;s theorem</strong>. Convergence rates cannot be uniform in
+space unless uniformity is given up; all one can guarantee is &ldquo;the total area of bad pixels
+is arbitrarily small&rdquo;. So the correct adaptive-sampling criterion is not &ldquo;every pixel has
+converged&rdquo; but &ldquo;the total area of bad pixels is $&lt;\varepsilon$&rdquo; — the latter is what measure
+theory permits one to demand. Conversely, Exercise 5 shows that this conclusion <strong>requires</strong>
+$\mu(X)&lt;\infty$: if the image area were infinite (for instance integrating an environment map
+as an unbounded direction domain), Egorov fails and the bad set may keep positive proportion
+for ever.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（1）Egorov 定理 = 渐进式渲染的&rdquo;除了 firefly 都收敛&rdquo;。</strong> 渐进式渲染里，每个像素 $x$ 的估计 $f_k(x)$ 随样本数 $k$ 逐点收敛于真值 $f(x)$——这正是 2.85 的假设。Egorov 说：只要总测度有限（图像面积有限，显然），那么对任意 $\varepsilon$，存在一个面积占比 $&gt;1-\varepsilon$ 的像素集 $E$，在 $E$ 上收敛是<strong>一致</strong>的。工程含义极其直接：<strong>&ldquo;整体收敛但少数像素有 firefly&rdquo;不是 bug，而是 Egorov 定理的必然形态</strong>。收敛速度在空间上不可能均匀，除非你放弃一致性；你只能保证&rdquo;坏像素的总面积任意小&rdquo;。因此正确的自适应采样判据不是&rdquo;每个像素都收敛&rdquo;，而是&rdquo;坏像素的总面积 $&lt;\varepsilon$&rdquo;——后者才是测度论允许你要求的。反过来，习题 5 告诉我们这个结论<strong>必须</strong>有 $\mu(X)&lt;\infty$：若图像面积无限（例如把环境贴图当作无界方向域来积分），Egorov 失效，坏集可能永远占正比例。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(2) Simple-function approximation, 2.89 = quantization / bit depth / layering.</strong> 2.89
+approximates $f$ by a function $f_k$ with finitely many values, with error $\le2^{-k}$. That is exactly the quantization of a framebuffer: a $k$-bit fixed-point number with error
+$2^{-k}$; also block-constant approximation in texture compression (BC/ETC/ASTC); also
+layered transmission (send low resolution first, then residuals). The three conclusions each
+have an engineering meaning: <strong>(b)</strong> $|f_k|\le|f_{k+1}|\le|f|$ says &ldquo;quantization must not
+exceed the true value&rdquo; — the discrete counterpart of &ldquo;quantize from below / truncate
+energy-conservingly&rdquo;, i.e. in radiance transport each layer&rsquo;s residual is nonnegative and
+the total never overshoots, so progressive accumulation cannot overshoot; <strong>(c)</strong> pointwise
+convergence says &ldquo;the error vanishes as the bit depth tends to infinity&rdquo;; <strong>(d)</strong> <strong>uniform</strong>
+convergence in the bounded case says &ldquo;if the dynamic range of the scene is bounded ($f$
+bounded), then the quantization error has a uniform bound independent of the pixel&rdquo; — the
+mathematical basis of &ldquo;a fixed bit depth suffices&rdquo;. <strong>If the scene is unbounded (a light
+source of $10^6$), (d) fails</strong>, and HDR variable bit depth or log encoding is required; this
+explains why an LDR renderer bands near strong lights.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（2）简单函数逼近 2.89 = 量化 / 位深 / 分层。</strong> 2.89 用一个取有限多值的函数 $f_k$ 逼近 $f$，误差 $\le 2^{-k}$。这就是帧缓冲的量化：$k$ 位定点数、误差 $2^{-k}$；也是纹理压缩（BC/ETC/ASTC）的分块常值近似；还是分层传输（先发低分辨率、再发残差）。三条结论各有工程含义：</p></div></div>
+<ul>
+<li><strong>(b)</strong> $|f_k|\le|f_{k+1}|\le|f|$ 说&rdquo;量化不能超过真值&rdquo;——对应&rdquo;下界量化 / 能量守恒的截断&rdquo;，在辐射度传输里就是&rdquo;每层残差非负、总量不超原值&rdquo;，保证渐进累加不会过冲。</li>
+<li><strong>(c)</strong> 逐点收敛说&rdquo;位深趋于无穷时误差消失&rdquo;。</li>
+<li><strong>(d)</strong> 有界时<strong>一致</strong>收敛说&rdquo;若场景动态范围有界（$f$ 有界），则量化误差有一个与像素无关的统一上界&rdquo;——这正是&rdquo;用固定位深就够&rdquo;的数学依据。<strong>若场景无界（含 $10^6$ 亮度的光源），(d) 失败</strong>，必须用 HDR 的可变位深或对数编码。这条结论可以直接解释为什么 LDR 渲染器在强光源处会出现 banding。</li>
+</ul>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(3) Luzin&rsquo;s theorem = the &ldquo;almost continuity&rdquo; of a shader.</strong> Every Borel measurable
+shading function (including <code>step</code>, <code>floor</code>, texture sampling, alpha test) satisfies: there
+is a closed set of arbitrarily large area on which it is continuous. Engineering meaning:
+<strong>discontinuities are always concentrated on boundaries of lower dimension or measure zero</strong>
+(silhouettes, texture jumps, alpha thresholds). This explains two things: why antialiasing
+only has to handle edges (the boundary is a null set, &ldquo;unimportant&rdquo; in the sense of measure
+theory, yet all of the discontinuity lives there — here &ldquo;small measure&rdquo; and &ldquo;perceptually
+important&rdquo; are exact opposites, the point beginners confuse most); and why replacing
+<code>step(a,b)</code> with <code>smoothstep</code> merely &ldquo;spreads the discontinuity into a thin band&rdquo; without
+removing the error: Luzin&rsquo;s theorem says the original function was already continuous on a
+large closed set, and the problem lies solely on that null boundary; <code>smoothstep</code> thickens
+the boundary at the cost of introducing bias in regions that were continuous. <strong>What must
+really be controlled is the measure of the boundary</strong> (pixel coverage), not the smoothness
+of the function itself.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（3）Luzin 定理 = shader 的&rdquo;几乎连续&rdquo;。</strong> 任何 Borel 可测的着色函数（含 <code>step</code>、<code>floor</code>、纹理采样、alpha test）都满足：存在一个面积任意大的闭集，在其上它是连续的。工程含义：<strong>不连续性总是集中在低维/零测的边界上</strong>（几何轮廓、纹理跳变、alpha 阈值）。这解释了两件事：</p></div></div>
+<ul>
+<li>为什么抗锯齿只需处理边缘：边界是零测集，测度论意义上&rdquo;不重要&rdquo;，但在<strong>视觉</strong>上极其重要——因为它是不连续性的全部所在。这里&rdquo;测度小&rdquo;与&rdquo;感知重要&rdquo;正好相反，是初学者最容易混淆的地方。</li>
+<li>为什么把 <code>step(a,b)</code> 换成 <code>smoothstep</code> 只是&rdquo;把不连续点摊成一个薄带&rdquo;，并没有真正消除误差：Luzin 定理说原函数本来就在一个大闭集上连续，问题只出在那个零测边界上；<code>smoothstep</code> 做的是&rdquo;把边界加厚&rdquo;，代价是在原本连续的区域引入偏差。<strong>真正需要控制的是边界的测度</strong>（像素覆盖率），而不是函数本身的光滑性。</li>
+</ul>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(4) 2.95 = ignoring NaN / Inf pixels is legitimate.</strong> 2.95 says a Lebesgue measurable
+function agrees almost everywhere with some Borel measurable function. The engineering
+version: whatever a renderer does on floating-point exceptions (NaN, Inf, negative values)
+affects only a null set (a few pixels or samples in extreme cases), so <strong>as long as those
+exceptions do not spread, the integral is unchanged</strong>. That is why &ldquo;clamp the NaN away and
+keep accumulating&rdquo; is mathematically safe. But note that 2.95 assumes &ldquo;almost everywhere&rdquo;:
+if fireflies occupy positive measure (say a whole tile overflows), the set is no longer
+null, and clamping then biases the result systematically; a robust estimator
+(median-of-means, for instance) is required instead — see &ldquo;303 方差缩减&rdquo; in
+<code>vaults/graphics-math</code>.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（4）2.95 = 忽略 NaN / Inf 像素是合法的。</strong> 2.95 说 Lebesgue 可测函数与某个 Borel 可测函数几乎处处相等。工程版本：一个渲染器在浮点异常（NaN、Inf、负值）上的行为只影响一个零测集（极端情形下的少数像素/样本），因此<strong>只要这些异常不扩散，积分值不变</strong>。这就是&rdquo;clamp 掉 NaN 再累加&rdquo;在数学上安全的理由。但注意 2.95 的前提是&rdquo;几乎处处&rdquo;，而 firefly 若占据正测度（例如整个 tile 都溢出），就不再是零测集——那时 clamp 会系统性偏移结果，必须改用鲁棒估计（例如 median-of-means），见 <code>vaults/graphics-math</code> 的「303 方差缩减」。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(5) A table of convergence modes.</strong> Engineering talk about &ldquo;convergence&rdquo; may mean four
+completely different things:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（5）收敛模式对照表。</strong> 工程上常说&rdquo;收敛&rdquo;，但它可能指四种完全不同的东西：</p></div></div>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>数学表述</th>
+<th>渲染中的含义</th>
+<th>严格程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐点收敛</td>
+<td>$\forall x:\ f_k(x)\to f(x)$</td>
+<td>每个像素最终收敛</td>
+<td>最弱</td>
+</tr>
+<tr>
+<td>一致收敛</td>
+<td>$\sup_x|f_k-f|\to0$</td>
+<td>全图最大误差趋于 $0$</td>
+<td>最强</td>
+</tr>
+<tr>
+<td>几乎一致收敛</td>
+<td>除测度 $&lt;\varepsilon$ 的集合外一致（Egorov）</td>
+<td>除少数 firefly 外全图收敛</td>
+<td>中等</td>
+</tr>
+<tr>
+<td>依测度收敛</td>
+<td>$\forall\varepsilon:\ \mu\{|f_k-f|&gt;\varepsilon\}\to0$</td>
+<td>误差超阈的像素面积趋于 $0$</td>
+<td>中等</td>
+</tr>
+</tbody>
+</table>
+<p>渲染器实际能保证的通常只是&rdquo;依测度收敛&rdquo;或&rdquo;几乎一致收敛&rdquo;，而不是一致收敛——因为一致收敛要求<strong>最坏像素</strong>也收敛，而最坏像素往往是那些极低概率事件（caustics、间接光多次弹射）的样本，它们的收敛速度由重尾分布控制，可能任意慢。<strong>这就是为什么&rdquo;最大误差&rdquo;指标在实践中不可靠，而&rdquo;误差超过阈值的像素比例&rdquo;才是可用的判据。</strong></p>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：写出 2.82 中两个定义的量词形式，并指出哪一个量词被交换了。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 1. Write the quantifier forms of the two definitions in 2.82 and say which
+quantifiers are exchanged.</strong> Hint: write out the order of &ldquo;for every $x$&rdquo; and &ldquo;there exists $n$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：把&rdquo;对每个 $x$&rdquo;与&rdquo;存在 $n$&rdquo;的先后写出来。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>逐点收敛：$\forall x\in X\ \forall\varepsilon&gt;0\ \exists n\in\mathbb{Z}^{+}\ \forall k\ge n:\ |f_k(x)-f(x)|&lt;\varepsilon$。 一致收敛：$\forall\varepsilon&gt;0\ \exists n\in\mathbb{Z}^{+}\ \forall x\in X\ \forall k\ge n:\ |f_k(x)-f(x)|&lt;\varepsilon$。 差别在于 $\forall x$ 与 $\exists n$ 的次序：逐点收敛中 $n=n(x,\varepsilon)$，一致收敛中 $n=n(\varepsilon)$。这与&rdquo;连续 vs 一致连续&rdquo;的差别完全同构（那里交换的是 $\forall x$ 与 $\exists\delta$）。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：Egorov 定理的证明中，$\mu(X)&lt;\infty$ 在哪一步被用到？给出一个不用它的替代假设。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 2. In the proof of Egorov&rsquo;s theorem, where is $\mu(X)&lt;\infty$ used? Give an
+alternative hypothesis that avoids it.</strong> Hint: look at the subtraction after 2.87.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：看 2.87 之后的那次减法。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>用在 2.87：由 $\lim_m\mu(A_{m,n})=\mu(X)$ 推出 $\mu(X)-\mu(A_{m_n,n})&lt;\varepsilon/2^n$，这里需要 $\mu(A_{m_n,n})&lt;\infty$ 才能做减法（2.57(b)）。由单调性，$\mu(A_{m_n,n})\le\mu(X)$，故 $\mu(X)&lt;\infty$ 保证减法合法。 替代假设：只需 $\mu(X)&lt;\infty$ 之外的某个条件使&rdquo;$\mu(X\setminus A_{m,n})\to0$&rdquo;能写成减法，例如要求 $\mu$ 是<strong>有限测度</strong>（即 $X$ 是有限个有限测度集之并，且每个 $A_{m,n}$ 落在其中一个里）。但注意：若 $\mu(X)=\infty$，逐点收敛仍然给出 $\bigcup_m A_{m,n}=X$，只是 $\mu(A_{m,n})\to\mu(X)=\infty$ 不提供任何&rdquo;补集变小&rdquo;的信息。习题 5 的反例正是利用了这一点。另一种可行的替代是&rdquo;存在有限测度集 $X_0$ 使 $f_k$ 在 $X\setminus X_0$ 上一致收敛&rdquo;——那就是把定理拆成有限部分与一致部分。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：2.89 中为什么在负半轴要取子区间的**右**端点？</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 3. In 2.89, why must the right endpoint of the subinterval be taken on the
+negative half-line?</strong> Hint: check the absolute-value inequality in (b).</p></div><div class="bi-zh" lang="zh-CN"><p>提示：检查 (b) 的绝对值不等式。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>因为 (b) 要求 $|f_k(x)|\le|f(x)|$，即 $f_k$ 必须比 $f$ <strong>更靠近零</strong>。在正半轴（$f(x)\ge0$）上，所在格子的左端点 $\le f(x)$，故 $0\le f_k\le f$，满足要求。在负半轴（$f(x)&lt;0$）上，所在格子的左端点 $m/2^k&lt;f(x)$ 意味着 $|m/2^k|&gt;|f(x)|$，即 $f_k$ <strong>离零更远</strong>，违反 (b)。取右端点 $(m+1)/2^k$ 则 $f(x)\le(m+1)/2^k\le0$，故 $|f_k|\le|f(x)|$。所以两条分支的取整方向必须相反，这不是笔误而是 (b) 的强制要求。若统一取左端点，则 (b) 只在正半轴成立，后面用单调收敛定理处理负值部分时会出错。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：证明 Luzin 定理中&quot;$g|_F$ 连续&quot;不蕴涵&quot;$g$ 在 $F$ 的每点连续&quot;。</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 4. Prove that &ldquo;$g|_F$ is continuous&rdquo; in Luzin&rsquo;s theorem does not imply that $g$ is continuous at every point of $F$.</strong> Hint: use $\mathbf{1}_{\mathbb{Q}}$.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：用 $\mathbf{1}_{\mathbb{Q}}$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>取 $g=\mathbf{1}_{\mathbb{Q}}$、$F=\mathbb{R}\setminus\mathbb{Q}$。$F$ 是闭集吗？不是——$\mathbb{Q}$ 稠密，故 $\mathbb{R}\setminus\mathbb{Q}$ 不是闭集。改用 $F=[0,1]\setminus\bigcup_{q\in\mathbb{Q}}(q-\delta_q,q+\delta_q)$ 这种&rdquo;挖掉有理数附近开区间&rdquo;的构造，可使 $F$ 闭、测度任意接近 $1$，且 $F$ 不含有理数。于是 $g|_F\equiv0$ 在 $F$ 上连续。但 $g$ 在 $F$ 的每一点都不连续：$F$ 的每点都是 $\mathbb{Q}$ 的聚点（因为 $\mathbb{Q}$ 稠密），故 $g$ 在该点的任意邻域内既取 $0$ 又取 $1$。<strong>结论</strong>：$g|_F$ 的连续性只涉及 $F$ 内部的点与 $F$ 内部的比较，与 $g$ 在 $F$ 外的行为无关。这正是 2.91 前那段警告的内容。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：为什么 2.95 里要用 $\mathbf{1}_E g_k$ 而不是 $g_k$ 直接取极限？</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 5. Why does 2.95 use $\mathbf{1}_E g_k$ rather than taking the limit of $g_k$ directly?</strong> Hint: does $g_k$ converge on $\mathbb{R}\setminus E$?</p></div><div class="bi-zh" lang="zh-CN"><p>提示：$g_k$ 在 $\mathbb{R}\setminus E$ 上收敛吗？</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>不一定。$g_k$ 与 $f_k$ 只在 $\bigcup_k\{g_k\neq f_k\}$ 之外相等，而在 $E$ 之外 $g_k$ 可能完全不收敛（$E$ 的定义就是&rdquo;$g_k$ 收敛的点&rdquo;）。若直接写 $g=\lim_k g_k$，则在 $\mathbb{R}\setminus E$ 上无定义，$g$ 就不是 $\mathbb{R}$ 上的函数了。乘上 $\mathbf{1}_E$ 后，$\mathbb{R}\setminus E$ 上每项都是 $0$，极限存在且为 $0$；而在 $E$ 上 $\mathbf{1}_E g_k=g_k$，极限就是 $\lim_k g_k$。于是 $g$ 在整个 $\mathbb{R}$ 上有定义。<strong>代价</strong>：在 $\mathbb{R}\setminus E$ 上 $g$ 被强行改成 $0$，可能与 $f$ 相差很大——但 $|\mathbb{R}\setminus E|=0$，而 2.95 的结论只要求&rdquo;几乎处处相等&rdquo;，所以这个改动是允许的。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6：Egorov 定理与 Luzin 定理的证明都用到了&quot;$\varepsilon/2^n$ 型预算&quot;，它们的用途有何不同？</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Self-check 6. The proofs of Egorov&rsquo;s theorem and Luzin&rsquo;s theorem both use an
+&ldquo;$\varepsilon/2^n$-type budget&rdquo;. How do their purposes differ?</strong> Hint: one controls the bad
+set, the other controls the approximation error.</p></div><div class="bi-zh" lang="zh-CN"><p>提示：一个是控制坏集、一个是控制逼近误差。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p><strong>Egorov</strong>：对每个 $n$（误差门限 $1/n$）取一个&rdquo;好集&rdquo; $A_{m_n,n}$，其补集测度 $&lt;\varepsilon/2^n$；可数多个补集求并（2.58）得总坏集 $&lt;\varepsilon$。这里 $\varepsilon/2^n$ 是在<strong>空间</strong>上分配&rdquo;允许坏多少&rdquo;。
+<strong>Luzin</strong>：对每个 $k$（简单函数逼近的层数）取闭集 $C_k$ 使补集 $&lt;\varepsilon/2^{k+1}$，可数交得 $C$ 使补集 $&lt;\varepsilon/2$；再对每个 $m\in\mathbb{Z}$ 用 Egorov 得 $E_m$ 使补集 $&lt;\varepsilon/2^{|m|+3}$，可数并得总补集 $&lt;\varepsilon/2$；最后用 2.65 把 $D$ 换成闭集 $F$，花掉剩余额度。这里 $\varepsilon/2^n$ 是在<strong>两个维度</strong>（层数 $k$ 与区间指标 $m$）上分配预算，并且必须让 $\sum_{m\in\mathbb{Z}}2^{-|m|}$ 收敛（故用 $|m|$）。
+共同点：凡是对<strong>可数</strong>多个对象做误差预算，就必须让误差可求和；几何级数是标准选择。不同点：Egorov 的预算是&rdquo;一维&rdquo;的，Luzin 的是&rdquo;二维且双向&rdquo;的。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> —— 2.48（可测函数列的极限可测）是 2.95 的最后一步；&rdquo;$f$ 可测 $\Leftrightarrow$ 各层原像可测&rdquo;是 2.88–2.89 的基础；习题 2B 第 14(b) 题给出 $\{x:\lim_k g_k(x)\ \text{存在}\}$ 的可测性。</li>
+<li><a href="103-测度.html">103 测度</a> —— 2.59（增并连续）是 Egorov 证明的第一行；2.58（次可加）用于把可数多个坏集的测度加总；2.57(b) 的可减性解释了为什么 Egorov 需要 $\mu(X)&lt;\infty$。</li>
+<li><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> —— 2.65（闭集从下方逼近 Borel 集）与 2.71（七条等价条件）是 Luzin 定理的支柱；2.71(a)$\Leftrightarrow$(d) 是 2.95 第 2 步的依据。</li>
+<li><a href="201-非负函数积分.html">201 非负函数积分</a> —— 2.89 的简单函数逼近是积分定义的入口：先对 $\sum c_k\mathbf{1}_{E_k}$ 定义积分，再用 (b)(c) 与单调收敛定理推广到一切非负可测函数。没有 2.89，(b) 的绝对值单调性就无法保证单调收敛定理可用。</li>
+<li><a href="203-控制收敛定理.html">203 控制收敛定理</a> —— Egorov 与 Luzin 是&rdquo;几乎处处&rdquo;与&rdquo;几乎一致&rdquo;两种收敛模式的代表；控制收敛定理处理的是&rdquo;几乎处处 + 被控制&rdquo;，与 Egorov 的&rdquo;几乎一致&rdquo;是同一族思想的不同侧面。</li>
+<li><a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> —— 2.84（连续函数的一致极限连续）是 Riemann 可积性理论的核心工具；Luzin 定理则给出&rdquo;可测函数 ≈ 连续函数&rdquo;的定量版本。</li>
+<li><a href="801-Folland-对照.html">801 Folland 对照</a> —— Folland 的 Egorov 定理（Prop. 2.20）与 Lusin 定理（Thm. 2.24）与本篇 2.85、2.91 一一对应，可对照阅读两种证明风格。</li>
+<li><a href="803-定理速查.html">803 定理速查</a> —— 按编号查 2.82–2.96 的速查条目。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="104-Lebesgue-测度.html">← 104 Lebesgue 测度</a></span><span><a href="201-非负函数积分.html">201 非负函数积分 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="101-外测度.html">101</a><a class="chip" href="102-σ-代数与可测函数.html">102</a><a class="chip" href="103-测度.html">103</a><a class="chip" href="104-Lebesgue-测度.html">104</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

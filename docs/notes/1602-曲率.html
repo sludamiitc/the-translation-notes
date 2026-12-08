@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲率</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 曲率</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1602 · 几何</p><h1>曲率 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#geometry">几何 / 微分几何 / 李群</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">do Carmo, Differential Geometry of Curves and Surfaces, Ch.3</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-16">几何</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#32-gauss-the-gauss-map-and-its-fundamental-properties">3.2 Gauss 映射的定义与基本性质 / The Gauss map and its fundamental properties</a></li><li><a href="#33-gauss-the-gauss-map-in-local-coordinates">3.3 局部坐标下的 Gauss 映射 / The Gauss map in local coordinates</a></li><li><a href="#34-vector-fields-optional">3.4 向量场（略读）/ Vector fields (optional)</a></li><li><a href="#35-ruled-surfaces-and-minimal-surfaces">3.5 直纹面与极小曲面 / Ruled surfaces and minimal surfaces</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chapter 3 measures how a surface bends. The Gauss map $N:S\to S^2$ sends each point to its unit normal; its differential $dN_p$ is a self-adjoint operator on $T_pS$, and everything else is spectral theory of that operator: the second fundamental form $II_p$, normal curvature, principal curvatures $k_1,k_2$, Gaussian curvature $K=k_1k_2=\det dN_p$ and mean curvature $H=(k_1+k_2)/2$. In local coordinates these become $K=(eg-f^2)/(EG-F^2)$ and $H=(eG-2fF+gE)/2(EG-F^2)$. The chapter ends with ruled surfaces ($K\leq0$) and minimal surfaces ($H\equiv0$).</p></div><div class="bi-zh" lang="zh-CN"><p>第 3 章度量曲面&rdquo;弯多少&rdquo;。Gauss 映射 $N:S\to S^2$ 把每点送到其单位法向量；它的微分 $dN_p$ 是 $T_pS$ 上的自伴算子，其余一切都是这个算子的谱理论：第二基本形式 $II_p$、法曲率、主曲率 $k_1,k_2$、Gauss 曲率 $K=k_1k_2=\det dN_p$ 与平均曲率 $H=(k_1+k_2)/2$。在局部坐标下它们成为 $K=(eg-f^2)/(EG-F^2)$ 与 $H=(eG-2fF+gE)/2(EG-F^2)$。本章以直纹面（$K\leq0$）与极小曲面（$H\equiv0$）收尾。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<ul>
+<li><a href="1601-曲线与曲面.html">1601 曲线与曲面</a>：正则曲面（§2-2 定义 1）、切平面 $T_pS$（§2-4 命题 1）、第一基本形式 $(E,F,G)$（§2-5 定义 1）、可定向性（§2-6）。本篇每一步都在这些概念上做一次求导。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>：对称（自伴）算子的谱定理、二次形式的极值与特征值的关系。§3-2 命题 1 之后的一切（主曲率的存在性、Euler 公式、$K,H$ 与特征值的关系）都是它的一次应用。</li>
+<li>记号约定：$N$ 专指单位法向量场（Gauss 映射），$n$ 指曲线上主法向量；$II_p$ 记第二基本形式，$I_p$ 记第一基本形式；$e,f,g$ 是 $II$ 在基 $\{x_u,x_v\}$ 下的系数，$E,F,G$ 是 $I$ 的系数。</li>
+</ul>
+<h2 id="32-gauss-the-gauss-map-and-its-fundamental-properties">3.2 Gauss 映射的定义与基本性质 / The Gauss map and its fundamental properties</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Given a parametrization $x:U\subset\mathbb{R}^2\to S$ of a regular surface $S$ at $p\in S$, we can choose a unit normal vector at each point of $x(U)$ by the rule $N(q)=x_u\wedge x_v/|x_u\wedge x_v|(q)$, $q\in x(U)$. Thus we have a differentiable map $N:x(U)\to\mathbb{R}^3$ associating to each $q$ a unit normal vector. More generally, if $V\subset S$ is open and $N:V\to\mathbb{R}^3$ is differentiable and associates to each $q\in V$ a unit normal vector at $q$, we say that $N$ is a differentiable field of unit normal vectors on $V$. It is a striking fact that not all surfaces admit such a field on the whole surface: on the Möbius strip one cannot define one, since going around once along the middle circle the field would come back as $-N$, contradicting continuity. We say that $S$ is orientable if it admits a differentiable field of unit normal vectors on the whole surface; the choice of such a field is an orientation of $S$.</p></div><div class="bi-zh" lang="zh-CN"><p>给定正则曲面 $S$ 在 $p\in S$ 处的参数化 $x:U\subset\mathbb{R}^2\to S$，可用 $N(q)=x_u\wedge x_v/|x_u\wedge x_v|(q)$（$q\in x(U)$）在 $x(U)$ 的每点选出一个单位法向量。于是得到可微映射 $N:x(U)\to\mathbb{R}^3$，把每个 $q$ 送到一个单位法向量。更一般地，若 $V\subset S$ 开、$N:V\to\mathbb{R}^3$ 可微且对每个 $q\in V$ 给出 $q$ 处的单位法向量，则称 $N$ 是 $V$ 上的<strong>可微单位法向量场</strong>。值得注意的是：并非所有曲面都在整体上容许这样的场——Möbius 带上就定义不出，因为沿中线走一圈场会变成 $-N$，与连续性矛盾。若 $S$ 在整体上容许可微单位法向量场，称 $S$ <strong>可定向</strong>；这样一场的选取称为 $S$ 的一个<strong>定向</strong>。</p></div></div>
+<div class="callout definition"><p class="thm-head">§3-2 定义 1（Gauss 映射 / The Gauss map）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $S\subset\mathbb{R}^3$ be a surface with an orientation $N$. The map $N:S\to\mathbb{R}^3$ takes its values in the unit sphere $S^2=\{(x,y,z)\in\mathbb{R}^3;x^2+y^2+z^2=1\}$. The map $N:S\to S^2$ thus defined is called the Gauss map of $S$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $S\subset\mathbb{R}^3$ 是带定向 $N$ 的曲面。映射 $N:S\to\mathbb{R}^3$ 取值于单位球面 $S^2=\{(x,y,z)\in\mathbb{R}^3;x^2+y^2+z^2=1\}$。这样定义的映射 $N:S\to S^2$ 称为 $S$ 的 <strong>Gauss 映射</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>It is straightforward to verify that the Gauss map is differentiable. The differential $dN_p$ of $N$ at $p\in S$ is a linear map from $T_pS$ to $T_{N(p)}(S^2)$; since $T_pS$ and $T_{N(p)}(S^2)$ are the same vector spaces, $dN_p$ can be looked upon as a linear map on $T_pS$. It operates as follows: for each parametrized curve $\alpha(t)$ in $S$ with $\alpha(0)=p$, consider the curve $N\circ\alpha(t)=N(t)$ in $S^2$; this amounts to restricting $N$ to $\alpha(t)$. The tangent vector $N'(0)=dN_p(\alpha'(0))$ is a vector in $T_pS$, and it measures the rate of change of $N$ restricted to $\alpha(t)$ at $t=0$. Thus $dN_p$ measures how $N$ pulls away from $N(p)$ in a neighborhood of $p$. In the case of curves this measure is given by a number, the curvature; in the case of surfaces it is characterized by a linear map.</p></div><div class="bi-zh" lang="zh-CN"><p>容易验证 Gauss 映射可微。$N$ 在 $p\in S$ 处的微分 $dN_p$ 是从 $T_pS$ 到 $T_{N(p)}(S^2)$ 的线性映射；由于 $T_pS$ 与 $T_{N(p)}(S^2)$ 是同一个向量空间，可把 $dN_p$ 看作 $T_pS$ 上的线性映射。它的作用如下：对 $S$ 中每条满足 $\alpha(0)=p$ 的参数曲线 $\alpha(t)$，考虑 $S^2$ 中的曲线 $N\circ\alpha(t)=N(t)$，即把 $N$ 限制到 $\alpha(t)$ 上。切向量 $N'(0)=dN_p(\alpha'(0))$ 是 $T_pS$ 中的向量，它度量限制后的 $N$ 在 $t=0$ 处的变化率。于是 $dN_p$ 度量 $N$ 在 $p$ 邻域内偏离 $N(p)$ 的快慢。对曲线而言这个量是一个数（曲率）；对曲面而言它由一个线性映射刻画。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">§3-2 例 1–3（平面、球面、柱面 / Plane, sphere, cylinder）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Example 1.</strong> For a plane $P$ given by $ax+by+cz+d=0$, the unit normal $N=(a,b,c)/\sqrt{a^2+b^2+c^2}$ is constant, hence $dN\equiv0$. <strong>Example 2.</strong> For $S^2$, if $\alpha(t)=(x(t),y(t),z(t))$ lies in $S^2$ then $2xx'+2yy'+2zz'=0$, so $(x,y,z)$ is normal to the sphere at $(x,y,z)$. Both $\bar N=(x,y,z)$ and $N=(-x,-y,-z)$ are fields of unit normals; fix the orientation by taking $N=(-x,-y,-z)$, which points toward the center. Then $dN(x'(t),y'(t),z'(t))=N'(t)=(-x'(t),-y'(t),-z'(t))$, that is, $dN_p(v)=-v$ for all $p\in S^2$ and all $v\in T_pS^2$. With the opposite orientation one would obtain $d\bar N_p(v)=v$. <strong>Example 3.</strong> For the cylinder $x^2+y^2=1$, $\bar N=(x,y,0)$ and $N=(-x,-y,0)$ are unit normals; fix $N=(-x,-y,0)$. Along a curve in the cylinder, $dN(x',y',z')=(-x',-y',0)$. Hence if $v$ is tangent to the cylinder and parallel to the $z$ axis, $dN(v)=0=0v$; if $w$ is tangent and parallel to the $xy$ plane, $dN(w)=-w$. Thus $v$ and $w$ are eigenvectors of $dN$ with eigenvalues $0$ and $-1$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>例 1.</strong> 对由 $ax+by+cz+d=0$ 给出的平面 $P$，单位法向量 $N=(a,b,c)/\sqrt{a^2+b^2+c^2}$ 是常向量，故 $dN\equiv0$。<strong>例 2.</strong> 对 $S^2$，若 $\alpha(t)=(x(t),y(t),z(t))$ 位于 $S^2$ 上，则 $2xx'+2yy'+2zz'=0$，故 $(x,y,z)$ 是球面在 $(x,y,z)$ 处的法向量。$\bar N=(x,y,z)$ 与 $N=(-x,-y,-z)$ 都是单位法向量场；取 $N=(-x,-y,-z)$（指向球心）作为定向。则 $dN(x',y',z')=N'=(-x',-y',-z')$，即对一切 $p\in S^2$、$v\in T_pS^2$ 有 $dN_p(v)=-v$。取相反定向则得 $d\bar N_p(v)=v$。<strong>例 3.</strong> 对柱面 $x^2+y^2=1$，$\bar N=(x,y,0)$ 与 $N=(-x,-y,0)$ 都是单位法向量；取 $N=(-x,-y,0)$。沿柱面上任一曲线有 $dN(x',y',z')=(-x',-y',0)$。于是若 $v$ 切于柱面且平行于 $z$ 轴，则 $dN(v)=0=0v$；若 $w$ 切于柱面且平行于 $xy$ 平面，则 $dN(w)=-w$。故 $v,w$ 是 $dN$ 的特征向量，特征值分别为 $0$ 与 $-1$。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">§3-2 例 4–5（双曲抛物面与抛物面的特征值 / Eigenvalues at a saddle and a paraboloid）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Example 4.</strong> Consider $p=(0,0,0)$ on the hyperbolic paraboloid $z=y^2-x^2$, with $x(u,v)=(u,v,v^2-u^2)$. Then $x_u=(1,0,-2u)$, $x_v=(0,1,2v)$, and
+$$N=\Big(\frac{u}{\sqrt{u^2+v^2+\tfrac14}},\ \frac{-v}{\sqrt{u^2+v^2+\tfrac14}},\ \frac{\tfrac12}{\sqrt{u^2+v^2+\tfrac14}}\Big).$$
+At $p$, $x_u$ and $x_v$ agree with the unit vectors along the $x$ and $y$ axes, so a tangent vector at $p$ has coordinates $(u'(0),v'(0),0)$; restricting $N$ to the curve gives $N'(0)=(2u'(0),-2v'(0),0)$. Hence, at $p$, $dN_p(u'(0),v'(0),0)=(2u'(0),-2v'(0),0)$: the vectors $(1,0,0)$ and $(0,1,0)$ are eigenvectors of $dN_p$ with eigenvalues $2$ and $-2$. <strong>Example 5.</strong> The same method applied to $p=(0,0,0)$ of $z=x^2+ky^2$ ($k&gt;0$) shows that the unit vectors of the $x$ and $y$ axes are eigenvectors of $dN_p$ with eigenvalues $2$ and $2k$ (assuming $N$ points outward).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>例 4.</strong> 考察双曲抛物面 $z=y^2-x^2$ 上的 $p=(0,0,0)$，取 $x(u,v)=(u,v,v^2-u^2)$。则 $x_u=(1,0,-2u)$、$x_v=(0,1,2v)$，
+$$N=\Big(\frac{u}{\sqrt{u^2+v^2+\tfrac14}},\ \frac{-v}{\sqrt{u^2+v^2+\tfrac14}},\ \frac{\tfrac12}{\sqrt{u^2+v^2+\tfrac14}}\Big).$$
+在 $p$ 处 $x_u$、$x_v$ 分别与沿 $x$、$y$ 轴的单位向量一致，故 $p$ 处的切向量坐标为 $(u'(0),v'(0),0)$；把 $N$ 限制到该曲线上得 $N'(0)=(2u'(0),-2v'(0),0)$。于是在 $p$ 处 $dN_p(u'(0),v'(0),0)=(2u'(0),-2v'(0),0)$：向量 $(1,0,0)$ 与 $(0,1,0)$ 是 $dN_p$ 的特征向量，特征值分别为 $2$ 与 $-2$。<strong>例 5.</strong> 对 $z=x^2+ky^2$（$k&gt;0$）的 $p=(0,0,0)$ 用同样方法可知，沿 $x$ 轴与 $y$ 轴的单位向量是 $dN_p$ 的特征向量，特征值为 $2$ 与 $2k$（设 $N$ 指向抛物面所围区域的外部）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">§3-2 命题 1（$dN_p$ 自伴 / $dN_p$ is self-adjoint）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The differential $dN_p:T_pS\to T_pS$ of the Gauss map is a self-adjoint linear map.</p></div><div class="bi-zh" lang="zh-CN"><p>Gauss 映射的微分 $dN_p:T_pS\to T_pS$ 是自伴线性映射。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><em>Proof.</em> Since $dN_p$ is linear, it suffices to verify $\langle dN_p(w_1),w_2\rangle=\langle w_1,dN_p(w_2)\rangle$ for a basis $\{w_1,w_2\}$ of $T_pS$. Let $x(u,v)$ be a parametrization at $p$ with associated basis $\{x_u,x_v\}$. If $\alpha(t)=x(u(t),v(t))$ with $\alpha(0)=p$, then
+$$dN_p(\alpha'(0))=dN_p(x_uu'(0)+x_vv'(0))=\frac{d}{dt}N(u(t),v(t))\Big|_{t=0}=N_uu'(0)+N_vv'(0);$$
+in particular $dN_p(x_u)=N_u$ and $dN_p(x_v)=N_v$. So it suffices to show $\langle N_u,x_v\rangle=\langle x_u,N_v\rangle$. Taking derivatives of $\langle N,x_u\rangle=0$ and $\langle N,x_v\rangle=0$ with respect to $v$ and $u$ gives $\langle N_v,x_u\rangle+\langle N,x_{uv}\rangle=0$ and $\langle N_u,x_v\rangle+\langle N,x_{vu}\rangle=0$; hence $\langle N_u,x_v\rangle=-\langle N,x_{uv}\rangle=\langle N_v,x_u\rangle$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p><em>证明.</em> 由于 $dN_p$ 线性，只需对 $T_pS$ 的一组基 $\{w_1,w_2\}$ 验证 $\langle dN_p(w_1),w_2\rangle=\langle w_1,dN_p(w_2)\rangle$。取 $p$ 处的参数化 $x(u,v)$ 及相伴基 $\{x_u,x_v\}$。若 $\alpha(t)=x(u(t),v(t))$、$\alpha(0)=p$，则
+$$dN_p(\alpha'(0))=dN_p(x_uu'(0)+x_vv'(0))=\frac{d}{dt}N(u(t),v(t))\Big|_{t=0}=N_uu'(0)+N_vv'(0),$$
+特别地 $dN_p(x_u)=N_u$、$dN_p(x_v)=N_v$。故只需证 $\langle N_u,x_v\rangle=\langle x_u,N_v\rangle$。对 $\langle N,x_u\rangle=0$ 关于 $v$ 求导、对 $\langle N,x_v\rangle=0$ 关于 $u$ 求导，得 $\langle N_v,x_u\rangle+\langle N,x_{uv}\rangle=0$ 与 $\langle N_u,x_v\rangle+\langle N,x_{vu}\rangle=0$，故 $\langle N_u,x_v\rangle=-\langle N,x_{uv}\rangle=\langle N_v,x_u\rangle$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§3-2 定义 2–3（第二基本形式；法曲率 / Second fundamental form; normal curvature）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Definition 2.</strong> The quadratic form $II_p$, defined on $T_pS$ by $II_p(v)=-\langle dN_p(v),v\rangle$, is called the second fundamental form of $S$ at $p$. <strong>Definition 3.</strong> Let $C$ be a regular curve in $S$ passing through $p\in S$, $k$ the curvature of $C$ at $p$, and $\cos\theta=\langle n,N\rangle$, where $n$ is the normal vector to $C$ and $N$ the normal vector to $S$ at $p$. The number $k_n=k\cos\theta$ is then called the normal curvature of $C\subset S$ at $p$. In other words, $k_n$ is the length of the projection of the vector $kn$ over the normal to the surface at $p$, with a sign given by the orientation $N$ of $S$ at $p$. The normal curvature of $C$ does not depend on the orientation of $C$, but changes sign with a change of orientation for the surface.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>定义 2.</strong> 在 $T_pS$ 上由 $II_p(v)=-\langle dN_p(v),v\rangle$ 定义的二次形式 $II_p$ 称为 $S$ 在 $p$ 处的<strong>第二基本形式</strong>。<strong>定义 3.</strong> 设 $C$ 是 $S$ 中过 $p\in S$ 的正则曲线，$k$ 是 $C$ 在 $p$ 处的曲率，$\cos\theta=\langle n,N\rangle$（$n$ 为 $C$ 的法向量，$N$ 为 $S$ 在 $p$ 处的法向量）。数 $k_n=k\cos\theta$ 称为 $C\subset S$ 在 $p$ 处的<strong>法曲率</strong>。换言之，$k_n$ 是向量 $kn$ 在曲面法向上的投影长度，符号由 $S$ 在 $p$ 处的定向 $N$ 确定。法曲率不依赖 $C$ 的定向，但随曲面定向的改变而变号。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>To interpret $II_p$, consider a regular curve $C\subset S$ parametrized by arc length $\alpha(s)$ with $\alpha(0)=p$ and let $N(s)$ be the restriction of $N$ to $\alpha(s)$. Since $\langle N(s),\alpha'(s)\rangle=0$, we get $\langle N(s),\alpha''(s)\rangle=-\langle N'(s),\alpha'(s)\rangle$. Therefore
+$$II_p(\alpha'(0))=-\langle dN_p(\alpha'(0)),\alpha'(0)\rangle=-\langle N'(0),\alpha'(0)\rangle=\langle N(0),\alpha''(0)\rangle=\langle N,kn\rangle(p)=k_n(p).$$
+In other words, the value of $II_p$ at a unit vector $v\in T_pS$ equals the normal curvature of a regular curve through $p$ tangent to $v$.</p></div><div class="bi-zh" lang="zh-CN"><p>为解释 $II_p$，考虑以弧长 $\alpha(s)$ 参数化的正则曲线 $C\subset S$（$\alpha(0)=p$），并令 $N(s)$ 为 $N$ 在 $\alpha(s)$ 上的限制。由 $\langle N(s),\alpha'(s)\rangle=0$ 得 $\langle N(s),\alpha''(s)\rangle=-\langle N'(s),\alpha'(s)\rangle$。因此
+$$II_p(\alpha'(0))=-\langle dN_p(\alpha'(0)),\alpha'(0)\rangle=-\langle N'(0),\alpha'(0)\rangle=\langle N(0),\alpha''(0)\rangle=\langle N,kn\rangle(p)=k_n(p).$$
+换言之，$II_p$ 在单位向量 $v\in T_pS$ 处的值，等于过 $p$ 且切于 $v$ 的正则曲线的法曲率。</p></div></div>
+<div class="callout theorem"><p class="thm-head">§3-2 命题 2（Meusnier / Meusnier's theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>All curves lying on a surface $S$ and having at a given point $p\in S$ the same tangent line have at this point the same normal curvatures.</p></div><div class="bi-zh" lang="zh-CN"><p>位于曲面 $S$ 上、在给定点 $p\in S$ 有相同切线的所有曲线，在 $p$ 处有相同的法曲率。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This allows us to speak of the normal curvature along a given direction at $p$. Given a unit vector $v\in T_pS$, the intersection of $S$ with the plane containing $v$ and $N(p)$ is called the normal section of $S$ at $p$ along $v$. In a neighborhood of $p$ a normal section is a regular plane curve on $S$ whose normal vector at $p$ is $\pm N(p)$ or zero; its curvature is therefore the absolute value of the normal curvature along $v$. With this terminology, Meusnier&rsquo;s proposition says that the absolute value of the normal curvature at $p$ of a curve $\alpha(s)$ equals the curvature of the normal section of $S$ at $p$ along $\alpha'(0)$.</p></div><div class="bi-zh" lang="zh-CN"><p>这使我们能谈&rdquo;$p$ 处沿某方向的法曲率&rdquo;。给定单位向量 $v\in T_pS$，$S$ 与&rdquo;含 $v$ 与 $N(p)$ 的平面&rdquo;之交称为 $S$ 在 $p$ 处沿 $v$ 的<strong>法截线</strong>。在 $p$ 的邻域内，法截线是 $S$ 上的正则平面曲线，其在 $p$ 处的法向量为 $\pm N(p)$ 或零；故其曲率等于沿 $v$ 的法曲率的绝对值。用这个术语，Meusnier 命题说的是：曲线 $\alpha(s)$ 在 $p$ 处法曲率的绝对值，等于 $S$ 在 $p$ 处沿 $\alpha'(0)$ 的法截线的曲率。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">§3-2 例 6–7（$dN_p=0$ 的一个曲面；平面与球面 / A flat point; plane and sphere）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Example 6.</strong> Consider the surface of revolution obtained by rotating $z=y^4$ about the $z$ axis. At $p=(0,0,0)$, $dN_p=0$: the curvature of $z=y^4$ at $p$ is zero, and since the $xy$ plane is tangent to the surface at $p$, the normal $N(p)$ is parallel to the $z$ axis; every normal section at $p$ is obtained from $z=y^4$ by rotation, hence has curvature zero. <strong>Example 7.</strong> In the plane all normal sections are straight lines, so all normal curvatures are zero and $II\equiv0$, consistent with $dN\equiv0$. In the sphere $S^2$ with $N$ as orientation the normal sections through $p$ are circles of radius $1$, so all normal curvatures equal $1$ and $II_p(v)=1$ for all unit $v$. In the cylinder the normal sections vary from a circle perpendicular to the axis (curvature $1$) to a straight line parallel to the axis (curvature $0$), passing through a family of ellipses; the extreme values $1$ and $0$ are attained along the eigenvectors of $dN_p$ with eigenvalues $-1$ and $0$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>例 6.</strong> 考察把 $z=y^4$ 绕 $z$ 轴旋转所得的旋转曲面。在 $p=(0,0,0)$ 处 $dN_p=0$：$z=y^4$ 在 $p$ 处曲率为零；又 $xy$ 平面在 $p$ 处与曲面相切，故 $N(p)$ 平行于 $z$ 轴；于是 $p$ 处每个法截线都由 $z=y^4$ 旋转得到，曲率为零。<strong>例 7.</strong> 平面中所有法截线都是直线，故法曲率全为零、$II\equiv0$，与 $dN\equiv0$ 一致。球面 $S^2$ 取 $N$ 为定向时，过 $p$ 的法截线是半径 $1$ 的圆，故法曲率全为 $1$，且对一切单位 $v$ 有 $II_p(v)=1$。柱面上法截线从垂直于轴的圆（曲率 $1$）连续变到平行于轴的直线（曲率 $0$），中间是一族椭圆；极值 $1$ 与 $0$ 在 $dN_p$ 的特征向量（特征值 $-1$ 与 $0$）处取到。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Since $dN_p:T_pS\to T_pS$ is self-adjoint, the spectral theorem gives an orthonormal basis $\{e_1,e_2\}$ of $T_pS$ such that $dN_p(e_1)=-k_1e_1$, $dN_p(e_2)=-k_2e_2$. Moreover $k_1\geq k_2$ are the maximum and minimum of $II_p$ restricted to the unit circle of $T_pS$; that is, they are the extreme values of the normal curvature at $p$.</p></div><div class="bi-zh" lang="zh-CN"><p>由于 $dN_p:T_pS\to T_pS$ 自伴，谱定理给出 $T_pS$ 的正交基 $\{e_1,e_2\}$，使 $dN_p(e_1)=-k_1e_1$、$dN_p(e_2)=-k_2e_2$。此外 $k_1\geq k_2$ 是 $II_p$ 限制在 $T_pS$ 单位圆上的最大值与最小值，即 $p$ 处法曲率的极值。</p></div></div>
+<div class="callout definition"><p class="thm-head">§3-2 定义 4–5（主曲率、主方向；曲率线 / Principal curvatures; lines of curvature）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Definition 4.</strong> The maximum normal curvature $k_1$ and the minimum normal curvature $k_2$ are called the principal curvatures at $p$; the corresponding directions, that is, the directions given by the eigenvectors $e_1,e_2$, are called principal directions at $p$. <strong>Definition 5.</strong> If a regular connected curve $C$ on $S$ is such that for all $p\in C$ the tangent line of $C$ is a principal direction at $p$, then $C$ is said to be a line of curvature of $S$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>定义 4.</strong> 最大法曲率 $k_1$ 与最小法曲率 $k_2$ 称为 $p$ 处的<strong>主曲率</strong>；相应的方向（即特征向量 $e_1,e_2$ 给出的方向）称为 $p$ 处的<strong>主方向</strong>。<strong>定义 5.</strong> 若 $S$ 上的正则连通曲线 $C$ 对一切 $p\in C$ 都使 $C$ 的切线是 $p$ 处的主方向，则称 $C$ 是 $S$ 的<strong>曲率线</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For instance, in the plane all directions at all points are principal directions; the same happens on a sphere. In both cases the second fundamental form restricted to unit vectors is constant, so all directions are extremals. In the cylinder, the two eigenvectors give the principal directions with principal curvatures $0$ and $1$. On the hyperbolic paraboloid of Example 4, the $x$ and $y$ axes are along the principal directions with principal curvatures $-2$ and $2$.</p></div><div class="bi-zh" lang="zh-CN"><p>例如平面中所有点处所有方向都是主方向；球面亦然。两种情形下第二基本形式在单位向量上的取值都是常数，故所有方向都是极值方向。柱面上两个特征向量给出主曲率 $0$ 与 $1$ 的主方向。在例 4 的双曲抛物面上，$x$ 轴与 $y$ 轴沿主曲率 $-2$ 与 $2$ 的主方向。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">§3-2 命题 3（Olinde Rodrigues / Rodrigues' characterization）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A necessary and sufficient condition for a connected regular curve $C$ on $S$ to be a line of curvature of $S$ is that
+$$N'(t)=\lambda(t)\alpha'(t)$$
+for any parametrization $\alpha(t)$ of $C$, where $N(t)=N\circ\alpha(t)$ and $\lambda(t)$ is a differentiable function of $t$. In this case $-\lambda(t)$ is the (principal) curvature along $\alpha'(t)$.</p></div><div class="bi-zh" lang="zh-CN"><p>连通的正则曲线 $C$ 是 $S$ 的曲率线，当且仅当对 $C$ 的任一参数化 $\alpha(t)$ 有
+$$N'(t)=\lambda(t)\alpha'(t),$$
+其中 $N(t)=N\circ\alpha(t)$，$\lambda(t)$ 是 $t$ 的可微函数。此时 $-\lambda(t)$ 就是沿 $\alpha'(t)$ 的（主）曲率。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><em>Proof.</em> It suffices to observe that if $\alpha'(t)$ lies in a principal direction then $\alpha'(t)$ is an eigenvector of $dN$ and $dN(\alpha'(t))=N'(t)=\lambda(t)\alpha'(t)$; the converse is immediate. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p><em>证明.</em> 只需注意：若 $\alpha'(t)$ 位于主方向，则 $\alpha'(t)$ 是 $dN$ 的特征向量，且 $dN(\alpha'(t))=N'(t)=\lambda(t)\alpha'(t)$；反之显然。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The knowledge of the principal curvatures at $p$ allows us to compute the normal curvature along a given direction. Let $v\in T_pS$ with $|v|=1$; since $e_1,e_2$ form an orthonormal basis, $v=e_1\cos\theta+e_2\sin\theta$, where $\theta$ is the angle from $e_1$ to $v$. Then
+$$k_n=II_p(v)=-\langle dN_p(v),v\rangle=\langle e_1k_1\cos\theta+e_2k_2\sin\theta,\ e_1\cos\theta+e_2\sin\theta\rangle=k_1\cos^2\theta+k_2\sin^2\theta.$$
+This expression is classically known as the <strong>Euler formula</strong>; it is just the expression of the second fundamental form in the basis $\{e_1,e_2\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>知道 $p$ 处的主曲率就能算出沿任一方向的法曲率。设 $v\in T_pS$、$|v|=1$；由于 $e_1,e_2$ 构成正交基，$v=e_1\cos\theta+e_2\sin\theta$，其中 $\theta$ 是从 $e_1$ 到 $v$ 的角。于是
+$$k_n=II_p(v)=-\langle dN_p(v),v\rangle=\langle e_1k_1\cos\theta+e_2k_2\sin\theta,\ e_1\cos\theta+e_2\sin\theta\rangle=k_1\cos^2\theta+k_2\sin^2\theta.$$
+这个表达式经典地称为 <strong>Euler 公式</strong>；它不过是第二基本形式在基 $\{e_1,e_2\}$ 下的写法。</p></div></div>
+<div class="callout definition"><p class="thm-head">§3-2 定义 6（Gauss 曲率与平均曲率 / Gaussian and mean curvature）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Definition 6.</strong> Let $p\in S$ and let $dN_p:T_pS\to T_pS$ be the differential of the Gauss map. The determinant of $dN_p$ is the Gaussian curvature $K$ of $S$ at $p$. The negative of half of the trace of $dN_p$ is called the mean curvature $H$ of $S$ at $p$. In terms of the principal curvatures,
+$$K=k_1k_2,\qquad H=\frac{k_1+k_2}{2}.$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>定义 6.</strong> 设 $p\in S$，$dN_p:T_pS\to T_pS$ 是 Gauss 映射的微分。$dN_p$ 的行列式称为 $S$ 在 $p$ 处的 <strong>Gauss 曲率</strong> $K$；$dN_p$ 的迹的一半的相反数称为 $S$ 在 $p$ 处的<strong>平均曲率</strong> $H$。用主曲率表示即
+$$K=k_1k_2,\qquad H=\frac{k_1+k_2}{2}.$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The determinant of $dN$ is $(-k_1)(-k_2)=k_1k_2$ and the trace is $-(k_1+k_2)$. If we change the orientation of the surface, the determinant does not change (the fact that the dimension is even is essential here), while the trace changes sign.</p></div><div class="bi-zh" lang="zh-CN"><p>$dN$ 的行列式是 $(-k_1)(-k_2)=k_1k_2$，迹是 $-(k_1+k_2)$。改变曲面定向时，行列式不变（这里维数为偶数是本质的），而迹变号。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§3-2 定义 7（点的分类 / Classification of points）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Definition 7.</strong> A point of a surface $S$ is called (1) elliptic if $\det(dN_p)&gt;0$; (2) hyperbolic if $\det(dN_p)&lt;0$; (3) parabolic if $\det(dN_p)=0$ with $dN_p\neq0$; (4) planar if $dN_p=0$. This classification does not depend on the choice of the orientation. At an elliptic point the Gaussian curvature is positive; both principal curvatures have the same sign, and therefore all curves through the point have their normal vectors pointing toward the same side of the tangent plane.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>定义 7.</strong> 曲面 $S$ 上的点称为 (1) <strong>椭圆点</strong>，若 $\det(dN_p)&gt;0$；(2) <strong>双曲点</strong>，若 $\det(dN_p)&lt;0$；(3) <strong>抛物点</strong>，若 $\det(dN_p)=0$ 而 $dN_p\neq0$；(4) <strong>平面点</strong>，若 $dN_p=0$。这个分类不依赖定向的选取。椭圆点处 Gauss 曲率为正；两个主曲率同号，因此过该点的所有曲线的法向量都指向切平面的同一侧。</p></div></div>
+</div>
+<h2 id="33-gauss-the-gauss-map-in-local-coordinates">3.3 局部坐标下的 Gauss 映射 / The Gauss map in local coordinates</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>All parametrizations $x:U\subset\mathbb{R}^2\to S$ in this section are assumed compatible with the orientation $N$ of $S$; that is, in $x(U)$,
+$$N=\frac{x_u\wedge x_v}{|x_u\wedge x_v|}.$$
+Let $\alpha(t)=x(u(t),v(t))$ be a curve on $S$ with $\alpha(0)=p$; all functions below denote their values at $p$. The tangent vector is $\alpha'=x_uu'+x_vv'$ and
+$$dN(\alpha')=N'(u(t),v(t))=N_uu'+N_vv'.$$
+Since $N_u,N_v\in T_pS$ we may write
+$$N_u=a_{11}x_u+a_{21}x_v,\qquad N_v=a_{12}x_u+a_{22}x_v, \tag{1}$$
+hence
+$$dN\begin{pmatrix}u'\\ v'\end{pmatrix}=\begin{pmatrix}a_{11}&amp;a_{12}\\ a_{21}&amp;a_{22}\end{pmatrix}\begin{pmatrix}u'\\ v'\end{pmatrix}.$$
+This shows that in the basis $\{x_u,x_v\}$ the differential $dN$ is given by the matrix $(a_{ij})$, $i,j=1,2$. This matrix is not necessarily symmetric unless $\{x_u,x_v\}$ is orthonormal.</p></div><div class="bi-zh" lang="zh-CN"><p>本节所考虑的参数化 $x:U\subset\mathbb{R}^2\to S$ 都假定与 $S$ 的定向 $N$ 相容，即在 $x(U)$ 中
+$$N=\frac{x_u\wedge x_v}{|x_u\wedge x_v|}.$$
+设 $\alpha(t)=x(u(t),v(t))$ 是 $S$ 上的曲线、$\alpha(0)=p$；下文所有函数都指其在 $p$ 处的值。切向量为 $\alpha'=x_uu'+x_vv'$，且
+$$dN(\alpha')=N'(u(t),v(t))=N_uu'+N_vv'.$$
+由于 $N_u,N_v\in T_pS$，可写
+$$N_u=a_{11}x_u+a_{21}x_v,\qquad N_v=a_{12}x_u+a_{22}x_v, \tag{1}$$
+于是
+$$dN\begin{pmatrix}u'\\ v'\end{pmatrix}=\begin{pmatrix}a_{11}&amp;a_{12}\\ a_{21}&amp;a_{22}\end{pmatrix}\begin{pmatrix}u'\\ v'\end{pmatrix}.$$
+这说明在基 $\{x_u,x_v\}$ 下 $dN$ 由矩阵 $(a_{ij})$ 给出。除非 $\{x_u,x_v\}$ 正交，这个矩阵不一定对称。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The expression of the second fundamental form in the basis $\{x_u,x_v\}$ is
+$$II_p(\alpha')=-\langle dN(\alpha'),\alpha'\rangle=-\langle N_uu'+N_vv',\ x_uu'+x_vv'\rangle=e(u')^2+2fu'v'+g(v')^2,$$
+where, since $\langle N,x_u\rangle=\langle N,x_v\rangle=0$,
+$$e=-\langle N_u,x_u\rangle=\langle N,x_{uu}\rangle,\quad f=-\langle N_v,x_u\rangle=\langle N,x_{uv}\rangle=\langle N,x_{vu}\rangle=-\langle N_u,x_v\rangle,\quad g=-\langle N_v,x_v\rangle=\langle N,x_{vv}\rangle.$$
+Relations (1) give, in matrix form,
+$$-\begin{pmatrix}e&amp;f\\ f&amp;g\end{pmatrix}=\begin{pmatrix}a_{11}&amp;a_{21}\\ a_{12}&amp;a_{22}\end{pmatrix}\begin{pmatrix}E&amp;F\\ F&amp;G\end{pmatrix}, \tag{3}$$
+hence
+$$\begin{pmatrix}a_{11}&amp;a_{21}\\ a_{12}&amp;a_{22}\end{pmatrix}=-\begin{pmatrix}e&amp;f\\ f&amp;g\end{pmatrix}\begin{pmatrix}E&amp;F\\ F&amp;G\end{pmatrix}^{-1},\qquad \begin{pmatrix}E&amp;F\\ F&amp;G\end{pmatrix}^{-1}=\frac{1}{EG-F^2}\begin{pmatrix}G&amp;-F\\ -F&amp;E\end{pmatrix},$$
+whence
+$$a_{11}=\frac{fF-eG}{EG-F^2},\quad a_{12}=\frac{gF-fG}{EG-F^2},\quad a_{21}=\frac{eF-fE}{EG-F^2},\quad a_{22}=\frac{fF-gE}{EG-F^2}.$$
+Relations (1) with these values are known as the equations of Weingarten.</p></div><div class="bi-zh" lang="zh-CN"><p>第二基本形式在基 $\{x_u,x_v\}$ 下的表达式为
+$$II_p(\alpha')=-\langle dN(\alpha'),\alpha'\rangle=-\langle N_uu'+N_vv',\ x_uu'+x_vv'\rangle=e(u')^2+2fu'v'+g(v')^2,$$
+其中（利用 $\langle N,x_u\rangle=\langle N,x_v\rangle=0$）
+$$e=-\langle N_u,x_u\rangle=\langle N,x_{uu}\rangle,\quad f=-\langle N_v,x_u\rangle=\langle N,x_{uv}\rangle=\langle N,x_{vu}\rangle=-\langle N_u,x_v\rangle,\quad g=-\langle N_v,x_v\rangle=\langle N,x_{vv}\rangle.$$
+关系 (1) 写成矩阵形式给出
+$$-\begin{pmatrix}e&amp;f\\ f&amp;g\end{pmatrix}=\begin{pmatrix}a_{11}&amp;a_{21}\\ a_{12}&amp;a_{22}\end{pmatrix}\begin{pmatrix}E&amp;F\\ F&amp;G\end{pmatrix}, \tag{3}$$
+故
+$$\begin{pmatrix}a_{11}&amp;a_{21}\\ a_{12}&amp;a_{22}\end{pmatrix}=-\begin{pmatrix}e&amp;f\\ f&amp;g\end{pmatrix}\begin{pmatrix}E&amp;F\\ F&amp;G\end{pmatrix}^{-1},\qquad \begin{pmatrix}E&amp;F\\ F&amp;G\end{pmatrix}^{-1}=\frac{1}{EG-F^2}\begin{pmatrix}G&amp;-F\\ -F&amp;E\end{pmatrix},$$
+于是
+$$a_{11}=\frac{fF-eG}{EG-F^2},\quad a_{12}=\frac{gF-fG}{EG-F^2},\quad a_{21}=\frac{eF-fE}{EG-F^2},\quad a_{22}=\frac{fF-gE}{EG-F^2}.$$
+取这些值的关系 (1) 称为 <strong>Weingarten 方程</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>From (3) we immediately obtain
+$$K=\det(a_{ij})=\frac{eg-f^2}{EG-F^2}. \tag{4}$$
+To compute the mean curvature, recall that $-k_1,-k_2$ are the eigenvalues of $dN$; hence $k_1,k_2$ satisfy $dN(v)=-kv$ for some $v\neq0$, so $dN+kI$ is not invertible and
+$$\det\begin{pmatrix}a_{11}+k&amp;a_{12}\\ a_{21}&amp;a_{22}+k\end{pmatrix}=0,\qquad\text{i.e.}\qquad k^2+k(a_{11}+a_{22})+a_{11}a_{22}-a_{21}a_{12}=0.$$
+Since $k_1,k_2$ are the roots of this quadratic,
+$$H=\tfrac12(k_1+k_2)=-\tfrac12(a_{11}+a_{22})=\frac{1}{2}\frac{eG-2fF+gE}{EG-F^2}; \tag{5}$$
+hence $k^2-2Hk+K=0$ and therefore
+$$k=H\pm\sqrt{H^2-K}. \tag{6}$$
+It follows that, choosing $k_1(q)\geq k_2(q)$, the functions $k_1,k_2$ are continuous on $S$, and differentiable except perhaps at the umbilical points ($H^2=K$) of $S$.</p></div><div class="bi-zh" lang="zh-CN"><p>由 (3) 立即得
+$$K=\det(a_{ij})=\frac{eg-f^2}{EG-F^2}. \tag{4}$$
+为算平均曲率，注意 $-k_1,-k_2$ 是 $dN$ 的特征值；故 $k_1,k_2$ 满足：存在 $v\neq0$ 使 $dN(v)=-kv$，即 $dN+kI$ 不可逆，于是
+$$\det\begin{pmatrix}a_{11}+k&amp;a_{12}\\ a_{21}&amp;a_{22}+k\end{pmatrix}=0,\qquad\text{即}\qquad k^2+k(a_{11}+a_{22})+a_{11}a_{22}-a_{21}a_{12}=0.$$
+由于 $k_1,k_2$ 是这个二次方程的根，
+$$H=\tfrac12(k_1+k_2)=-\tfrac12(a_{11}+a_{22})=\frac{1}{2}\frac{eG-2fF+gE}{EG-F^2}; \tag{5}$$
+于是 $k^2-2Hk+K=0$，从而
+$$k=H\pm\sqrt{H^2-K}. \tag{6}$$
+由此可知：若取 $k_1(q)\geq k_2(q)$，则 $k_1,k_2$ 在 $S$ 上连续，且除 $S$ 的脐点（$H^2=K$）外可微。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In the computations of this chapter it is convenient to write $\langle u\wedge v,w\rangle=(u,v,w)$ for $u,v,w\in\mathbb{R}^3$; this is merely the determinant of the $3\times3$ matrix whose columns are the components of $u,v,w$ in the canonical basis.</p></div><div class="bi-zh" lang="zh-CN"><p>本章计算中方便地把 $\langle u\wedge v,w\rangle$ 写作 $(u,v,w)$（$u,v,w\in\mathbb{R}^3$）；它不过是&rdquo;以 $u,v,w$ 在标准基下的分量为列&rdquo;的 $3\times3$ 矩阵的行列式。</p></div></div>
+<div class="callout example"><p class="thm-head">§3-3 例 1（环面的 Gauss 曲率 / Gaussian curvature of the torus）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For the torus $x(u,v)=((a+r\cos u)\cos v,(a+r\cos u)\sin v,r\sin u)$ with $0&lt;u,v&lt;2\pi$, we have
+$$x_u=(-r\sin u\cos v,-r\sin u\sin v,r\cos u),\qquad x_v=(-(a+r\cos u)\sin v,(a+r\cos u)\cos v,0),$$
+$$x_{uu}=(-r\cos u\cos v,-r\cos u\sin v,-r\sin u),\quad x_{uv}=(r\sin u\sin v,-r\sin u\cos v,0),$$
+$$x_{vv}=(-(a+r\cos u)\cos v,-(a+r\cos u)\sin v,0),$$
+whence $E=r^2$, $F=0$, $G=(a+r\cos u)^2$. Since $|x_u\wedge x_v|=\sqrt{EG-F^2}=r(a+r\cos u)$,
+$$e=\frac{(x_u,x_v,x_{uu})}{r(a+r\cos u)}=r,\qquad f=\frac{(x_u,x_v,x_{uv})}{r(a+r\cos u)}=0,\qquad g=\frac{(x_u,x_v,x_{vv})}{r(a+r\cos u)}=\cos u\,(a+r\cos u).$$
+Finally
+$$K=\frac{eg-f^2}{EG-F^2}=\frac{\cos u}{r(a+r\cos u)}.$$
+It follows that $K=0$ along the parallels $u=\pi/2$ and $u=3\pi/2$, whose points are parabolic. In the region $\pi/2&lt;u&lt;3\pi/2$ we have $K&lt;0$ (hyperbolic points), and in $0&lt;u&lt;\pi/2$ or $3\pi/2&lt;u&lt;2\pi$ we have $K&gt;0$ (elliptic points).</p></div><div class="bi-zh" lang="zh-CN"><p>对环面 $x(u,v)=((a+r\cos u)\cos v,(a+r\cos u)\sin v,r\sin u)$（$0&lt;u,v&lt;2\pi$），有
+$$x_u=(-r\sin u\cos v,-r\sin u\sin v,r\cos u),\qquad x_v=(-(a+r\cos u)\sin v,(a+r\cos u)\cos v,0),$$
+$$x_{uu}=(-r\cos u\cos v,-r\cos u\sin v,-r\sin u),\quad x_{uv}=(r\sin u\sin v,-r\sin u\cos v,0),$$
+$$x_{vv}=(-(a+r\cos u)\cos v,-(a+r\cos u)\sin v,0),$$
+故 $E=r^2$、$F=0$、$G=(a+r\cos u)^2$。由 $|x_u\wedge x_v|=\sqrt{EG-F^2}=r(a+r\cos u)$，
+$$e=\frac{(x_u,x_v,x_{uu})}{r(a+r\cos u)}=r,\qquad f=\frac{(x_u,x_v,x_{uv})}{r(a+r\cos u)}=0,\qquad g=\frac{(x_u,x_v,x_{vv})}{r(a+r\cos u)}=\cos u\,(a+r\cos u).$$
+最后
+$$K=\frac{eg-f^2}{EG-F^2}=\frac{\cos u}{r(a+r\cos u)}.$$
+于是沿纬线 $u=\pi/2$ 与 $u=3\pi/2$ 有 $K=0$（抛物点）；在 $\pi/2&lt;u&lt;3\pi/2$ 区域 $K&lt;0$（双曲点）；在 $0&lt;u&lt;\pi/2$ 或 $3\pi/2&lt;u&lt;2\pi$ 区域 $K&gt;0$（椭圆点）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">§3-3 命题 1（椭圆／双曲点处曲面相对切平面的位置 / Position relative to the tangent plane）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $p\in S$ be an elliptic point of a surface $S$. Then there exists a neighborhood $V$ of $p$ in $S$ such that all points in $V$ belong to the same side of the tangent plane $T_pS$. Let $p\in S$ be a hyperbolic point. Then in each neighborhood of $p$ there exist points of $S$ on both sides of $T_pS$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $p\in S$ 是曲面 $S$ 的椭圆点，则存在 $p$ 在 $S$ 中的邻域 $V$，使 $V$ 中所有点都在切平面 $T_pS$ 的同一侧。设 $p\in S$ 是双曲点，则 $p$ 的每个邻域中都有 $S$ 的点位于 $T_pS$ 的两侧。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><em>Proof.</em> Let $x(u,v)$ be a parametrization at $p$ with $x(0,0)=p$. The distance from $q=x(u,v)$ to $T_pS$ is $d=\langle x(u,v)-x(0,0),N(p)\rangle$. By Taylor&rsquo;s formula,
+$$x(u,v)=x(0,0)+x_uu+x_vv+\tfrac12(x_{uu}u^2+2x_{uv}uv+x_{vv}v^2)+\bar R,\qquad \lim_{(u,v)\to(0,0)}\bar R/\sqrt{u^2+v^2}=0,$$
+so that
+$$d=\tfrac12\big\{\langle x_{uu},N(p)\rangle u^2+2\langle x_{uv},N(p)\rangle uv+\langle x_{vv},N(p)\rangle v^2\big\}+R=\tfrac12\big(eu^2+2fuv+gv^2\big)+R=\tfrac12II_p(w)+R,$$
+where $w=x_uu+x_vv$, $R=\langle\bar R,N(p)\rangle$ and $\lim_{w\to0}R/|w|^2=0$. For an elliptic point $II_p(w)$ has a fixed sign, so for all $(u,v)$ near $p$, $d$ has the same sign as $II_p(w)$; all such points lie on the same side of $T_pS$. For a hyperbolic point, in each neighborhood of $p$ there are $(u,v)$ and $(\bar u,\bar v)$ such that $II_p(w/|w|)$ and $II_p(\bar w/|\bar w|)$ have opposite signs, and such points lie on distinct sides. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p><em>证明.</em> 取 $p$ 处的参数化 $x(u,v)$，$x(0,0)=p$。点 $q=x(u,v)$ 到 $T_pS$ 的距离为 $d=\langle x(u,v)-x(0,0),N(p)\rangle$。由 Taylor 公式
+$$x(u,v)=x(0,0)+x_uu+x_vv+\tfrac12(x_{uu}u^2+2x_{uv}uv+x_{vv}v^2)+\bar R,\qquad \lim_{(u,v)\to(0,0)}\bar R/\sqrt{u^2+v^2}=0,$$
+得
+$$d=\tfrac12\big\{\langle x_{uu},N(p)\rangle u^2+2\langle x_{uv},N(p)\rangle uv+\langle x_{vv},N(p)\rangle v^2\big\}+R=\tfrac12\big(eu^2+2fuv+gv^2\big)+R=\tfrac12II_p(w)+R,$$
+其中 $w=x_uu+x_vv$、$R=\langle\bar R,N(p)\rangle$、$\lim_{w\to0}R/|w|^2=0$。对椭圆点，$II_p(w)$ 有固定符号，故 $p$ 附近的一切 $(u,v)$ 使 $d$ 与 $II_p(w)$ 同号，这些点都在 $T_pS$ 同侧。对双曲点，$p$ 的每个邻域中存在 $(u,v)$ 与 $(\bar u,\bar v)$ 使 $II_p(w/|w|)$ 与 $II_p(\bar w/|\bar w|)$ 反号，相应点位于 $T_pS$ 的不同侧。$\blacksquare$</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">§3-3 例 2（猴鞍：平面点但两侧都有曲面 / The monkey saddle)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The &ldquo;monkey saddle&rdquo; is given by $x=u$, $y=v$, $z=u^3-3v^2u$. A direct computation shows that at $(0,0)$ the coefficients of the second fundamental form are $e=f=g=0$; the point $(0,0)$ is therefore planar. In any neighborhood of this point, however, there are points on both sides of its tangent plane.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>猴鞍</strong>由 $x=u$、$y=v$、$z=u^3-3v^2u$ 给出。直接计算表明在 $(0,0)$ 处第二基本形式的系数为 $e=f=g=0$，故 $(0,0)$ 是平面点。然而在该点的每个邻域内，都有点位于其切平面的两侧。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>No such statement as Prop. 1 can be made near a parabolic or a planar point: in the parabolic and planar examples above the surface lies on one side of the tangent plane and may have a line in common with it, while the monkey saddle shows that an entirely different situation may occur.</p></div><div class="bi-zh" lang="zh-CN"><p>在抛物点或平面点附近，无法作出命题 1 那样的断言：上面抛物与平面的例子中曲面位于切平面一侧且可能与切平面有公共直线，而猴鞍表明完全不同的情形也会发生。</p></div></div>
+</div>
+<h2 id="34-vector-fields-optional">3.4 向量场（略读）/ Vector fields (optional)</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Section 3-4 proves that at each point of a regular surface there exists an orthogonal parametrization, that is, a parametrization whose coordinate curves meet orthogonally, and develops the necessary technique (differentiable vector fields, trajectories). For a short course it is convenient to assume these results and omit the section; nothing in the present note depends on it.</p></div><div class="bi-zh" lang="zh-CN"><p>§3-4 证明正则曲面在每点附近存在<strong>正交参数化</strong>（坐标曲线正交相交），并发展所需技术（可微向量场、轨线）。短课程中可直接引用其结论而略去该节；本篇不依赖它。</p></div></div>
+<h2 id="35-ruled-surfaces-and-minimal-surfaces">3.5 直纹面与极小曲面 / Ruled surfaces and minimal surfaces</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>A (differentiable) one-parameter family of (straight) lines $\{\alpha(t),w(t)\}$ is a correspondence assigning to each $t\in I$ a point $\alpha(t)\in\mathbb{R}^3$ and a vector $w(t)\in\mathbb{R}^3$, $w(t)\neq0$, both depending differentiably on $t$. For each $t$, the line $L_t$ through $\alpha(t)$ parallel to $w(t)$ is the line of the family at $t$. Given such a family, the parametrized surface
+$$x(t,v)=\alpha(t)+vw(t),\qquad t\in I,\ v\in\mathbb{R},$$
+is called the ruled surface generated by $\{\alpha(t),w(t)\}$. The lines $L_t$ are the rulings and the curve $\alpha(t)$ is a directrix. We allow $x$ to have singular points, that is, points where $x_t\wedge x_v=0$; this is necessary in order to include tangent surfaces and cones.</p></div><div class="bi-zh" lang="zh-CN"><p>（可微）<strong>单参数直线族</strong> $\{\alpha(t),w(t)\}$ 是一种对应：对每个 $t\in I$ 配上点 $\alpha(t)\in\mathbb{R}^3$ 与向量 $w(t)\in\mathbb{R}^3$（$w(t)\neq0$），二者都随 $t$ 可微变化。对每个 $t$，过 $\alpha(t)$ 且平行于 $w(t)$ 的直线 $L_t$ 称为该族在 $t$ 处的直线。给定这样的族，参数曲面
+$$x(t,v)=\alpha(t)+vw(t),\qquad t\in I,\ v\in\mathbb{R}$$
+称为由 $\{\alpha(t),w(t)\}$ 生成的<strong>直纹面</strong>。直线 $L_t$ 称为<strong>直母线</strong>，曲线 $\alpha(t)$ 称为<strong>准线</strong>。我们允许 $x$ 有奇点（即 $x_t\wedge x_v=0$ 的点），这是为了把切曲面与锥面纳入其中。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Examples: the tangent surfaces to a regular curve, the cylinders (with $\alpha(I)$ in a plane $P$ and $w(t)$ parallel to a fixed direction) and the cones (with $\alpha(I)\subset P$ and all rulings passing through a point $p\notin P$). A less trivial example: for the unit circle $\alpha(s)$ parametrized by arc length and $w(s)=\alpha'(s)+e_3$,
+$$x(s,v)=\alpha(s)+v(\alpha'(s)+e_3)=(\cos s-v\sin s,\ \sin s+v\cos s,\ v)$$
+satisfies $x^2+y^2-z^2=1+v^2-v^2=1$, so its trace is a hyperboloid of revolution; taking $w(s)=-\alpha'(s)+e_3$ gives the same surface, which shows that the hyperboloid has two sets of rulings.</p></div><div class="bi-zh" lang="zh-CN"><p>例子：正则曲线的切曲面、柱面（$\alpha(I)$ 在某平面 $P$ 内而 $w(t)$ 平行于固定方向）、锥面（$\alpha(I)\subset P$ 而所有直母线过某点 $p\notin P$）。一个不那么平凡的例子：取单位圆 $\alpha(s)$ 按弧长参数化、$w(s)=\alpha'(s)+e_3$，
+$$x(s,v)=\alpha(s)+v(\alpha'(s)+e_3)=(\cos s-v\sin s,\ \sin s+v\cos s,\ v)$$
+满足 $x^2+y^2-z^2=1+v^2-v^2=1$，故其迹是旋转双曲面；取 $w(s)=-\alpha'(s)+e_3$ 得到同一曲面，这说明该双曲面有两族直母线。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Assume $|w(t)|=1$ and the nontrivial condition $w'(t)\neq0$ for all $t\in I$; such a ruled surface is called noncylindrical. We want a curve $\beta(t)=\alpha(t)+u(t)w(t)$ on the trace with $\langle\beta'(t),w'(t)\rangle=0$. Since $\beta'=\alpha'+u'w+uw'$ and $\langle w,w'\rangle=0$,
+$$0=\langle\beta',w'\rangle=\langle\alpha',w'\rangle+u\langle w',w'\rangle,\qquad\text{hence}\qquad u=-\frac{\langle\alpha',w'\rangle}{\langle w',w'\rangle}. \tag{3}$$
+Defining $\beta$ by these relations gives the required curve. One shows that $\beta$ does not depend on the choice of the directrix $\alpha$; $\beta$ is called the line of striction and its points the central points of the ruled surface.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $|w(t)|=1$ 且满足非平凡条件 $w'(t)\neq0$（$t\in I$）；这样的直纹面称为<strong>非柱面</strong>。我们要在迹上找一条曲线 $\beta(t)=\alpha(t)+u(t)w(t)$ 使 $\langle\beta'(t),w'(t)\rangle=0$。由 $\beta'=\alpha'+u'w+uw'$ 与 $\langle w,w'\rangle=0$，
+$$0=\langle\beta',w'\rangle=\langle\alpha',w'\rangle+u\langle w',w'\rangle,\qquad\text{故}\qquad u=-\frac{\langle\alpha',w'\rangle}{\langle w',w'\rangle}. \tag{3}$$
+按此定义 $\beta$ 即得所需曲线。可以证明 $\beta$ 不依赖准线 $\alpha$ 的选取；$\beta$ 称为<strong>严格线</strong>（line of striction），其上的点称为直纹面的<strong>中心点</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Taking the line of striction as directrix, write $x(t,u)=\beta(t)+uw(t)$. Then $x_t=\beta'+uw'$, $x_u=w$ and $x_t\wedge x_u=\beta'\wedge w+uw'\wedge w$. Since $\langle w',w\rangle=0$ and $\langle w',\beta'\rangle=0$, we get $\beta'\wedge w=\lambda w'$ for some function $\lambda=\lambda(t)$, hence
+$$|x_t\wedge x_u|^2=|\lambda w'+uw'\wedge w|^2=(\lambda^2+u^2)|w'|^2.$$
+It follows that the only singular points of the ruled surface lie along the line of striction $u=0$, and they occur exactly when $\lambda(t)=0$. Note also that $\lambda=(\beta',w,w')/|w'|^2$. Computing the second fundamental form ($x_{uu}=0$, so $g=0$) gives
+$$K=\frac{eg-f^2}{EG-F^2}=-\frac{\lambda^2|w'|^4}{(\lambda^2+u^2)^2|w'|^4}=-\frac{\lambda^2}{(\lambda^2+u^2)^2}. \tag{6}$$
+This shows that at regular points the Gaussian curvature of a ruled surface satisfies $K\leq0$, and $K$ is zero only along those rulings which meet the line of striction at a singular point. The function $\lambda(t)$ is the distribution parameter of $x$; if $\theta$ is the angle which the normal at a point of a ruling makes with the normal at the central point, then $\tan\theta=u/|\lambda|$ (7), so $\tan\theta$ is proportional to the distance to the central point with constant of proportionality $1/|\lambda|$.</p></div><div class="bi-zh" lang="zh-CN"><p>以严格线为准线，写 $x(t,u)=\beta(t)+uw(t)$。则 $x_t=\beta'+uw'$、$x_u=w$、$x_t\wedge x_u=\beta'\wedge w+uw'\wedge w$。由 $\langle w',w\rangle=0$ 与 $\langle w',\beta'\rangle=0$ 得 $\beta'\wedge w=\lambda w'$（$\lambda=\lambda(t)$ 为某函数），于是
+$$|x_t\wedge x_u|^2=|\lambda w'+uw'\wedge w|^2=(\lambda^2+u^2)|w'|^2.$$
+由此，直纹面的奇点只出现在严格线 $u=0$ 上，且恰在 $\lambda(t)=0$ 时出现。又注意 $\lambda=(\beta',w,w')/|w'|^2$。计算第二基本形式（$x_{uu}=0$，故 $g=0$）得
+$$K=\frac{eg-f^2}{EG-F^2}=-\frac{\lambda^2|w'|^4}{(\lambda^2+u^2)^2|w'|^4}=-\frac{\lambda^2}{(\lambda^2+u^2)^2}. \tag{6}$$
+这说明直纹面在正则点处的 Gauss 曲率满足 $K\leq0$，且 $K$ 只在&rdquo;与严格线交于奇点&rdquo;的那些直母线上为零。函数 $\lambda(t)$ 称为 $x$ 的<strong>分布参数</strong>；若 $\theta$ 是某条直母线上一点的法向量与中心点法向量的夹角，则 $\tan\theta=u/|\lambda|$ (7)，即 $\tan\theta$ 与该点到中心点的距离成正比，比例常数为 $1/|\lambda|$。</p></div></div>
+<div class="callout example"><p class="thm-head">§3-5 例 3（双曲抛物面是直纹面 / A hyperbolic paraboloid is ruled）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $S$ be the hyperbolic paraboloid $z=kxy$, $k\neq0$. The lines $y=z/tk$, $x=t$ (for each $t\neq0$) belong to $S$, so $S$ is ruled: taking the intersection with $z=0$ as directrix and vectors $w(t)$ parallel to those lines,
+$$\alpha(t)=(t,0,0),\qquad w(t)=\frac{(0,1,kt)}{\sqrt{1+k^2t^2}},\qquad x(t,v)=\Big(t,\ \frac{v}{\sqrt{1+k^2t^2}},\ \frac{vkt}{\sqrt{1+k^2t^2}}\Big),$$
+whose trace agrees with $S$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $S$ 是双曲抛物面 $z=kxy$（$k\neq0$）。对每个 $t\neq0$，直线 $y=z/tk$、$x=t$ 都在 $S$ 上，故 $S$ 是直纹面：以与 $z=0$ 的交线为准线、取与这些直线平行的向量 $w(t)$，
+$$\alpha(t)=(t,0,0),\qquad w(t)=\frac{(0,1,kt)}{\sqrt{1+k^2t^2}},\qquad x(t,v)=\Big(t,\ \frac{v}{\sqrt{1+k^2t^2}},\ \frac{vkt}{\sqrt{1+k^2t^2}}\Big),$$
+其迹与 $S$ 一致。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>We turn to minimal surfaces. For an arbitrary parametrized regular surface introduce the mean curvature vector $H=HN$. The first variation of area under a normal variation with speed $h$ is
+$$A'(0)=-2\iint_{\bar D}\langle H,h\rangle\sqrt{EG-F^2}\,du\,dv .$$
+Choosing $h=H$ gives $A'(0)=-2\iint\langle H,H\rangle\sqrt{EG-F^2}\,du\,dv&lt;0$: deforming in the direction of $H$ initially decreases area. A surface with $H\equiv0$ is called minimal, and indeed it is a critical point of the area functional.</p></div><div class="bi-zh" lang="zh-CN"><p>转向极小曲面。对任意参数化正则曲面引入<strong>平均曲率向量</strong> $H=HN$。在速度为 $h$ 的法向变分下，面积的第一变分为
+$$A'(0)=-2\iint_{\bar D}\langle H,h\rangle\sqrt{EG-F^2}\,du\,dv .$$
+取 $h=H$ 得 $A'(0)=-2\iint\langle H,H\rangle\sqrt{EG-F^2}\,du\,dv&lt;0$：沿 $H$ 的方向变形会使面积一开始就减小。满足 $H\equiv0$ 的曲面称为<strong>极小曲面</strong>，它确实是面积泛函的临界点。</p></div></div>
+<div class="callout theorem"><p class="thm-head">§3-5 命题 2 与推论（等温参数下的极小性 / Minimality in isothermal parameters）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A regular parametrized surface $x=x(u,v)$ is said to be isothermal if $\langle x_u,x_u\rangle=\langle x_v,x_v\rangle$ and $\langle x_u,x_v\rangle=0$. <strong>Proposition 2.</strong> If $x$ is isothermal, then
+$$x_{uu}+x_{vv}=2\lambda^2H,\qquad \lambda^2=\langle x_u,x_u\rangle=\langle x_v,x_v\rangle.$$
+<em>Proof.</em> Since $x$ is isothermal, differentiating $\langle x_u,x_u\rangle=\langle x_v,x_v\rangle$ and $\langle x_u,x_v\rangle=0$ gives $\langle x_{uu},x_u\rangle=\langle x_{vu},x_v\rangle=-\langle x_u,x_{vv}\rangle$; hence $\langle x_{uu}+x_{vv},x_u\rangle=0$ and similarly $\langle x_{uu}+x_{vv},x_v\rangle=0$, so $x_{uu}+x_{vv}$ is parallel to $N$. Since $x$ is isothermal, $H=(g+e)/2\lambda^2$; thus $2\lambda^2H=g+e=\langle N,x_{uu}+x_{vv}\rangle$, whence the claim. $\blacksquare$ <strong>Corollary.</strong> Let $x(u,v)=(x(u,v),y(u,v),z(u,v))$ be isothermal. Then $x$ is minimal if and only if its coordinate functions $x,y,z$ are harmonic, i.e. $\Delta x=\Delta y=\Delta z=0$ where $\Delta f=\partial^2f/\partial u^2+\partial^2f/\partial v^2$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\langle x_u,x_u\rangle=\langle x_v,x_v\rangle$ 且 $\langle x_u,x_v\rangle=0$，称正则参数曲面 $x=x(u,v)$ 是<strong>等温</strong>的。<strong>命题 2.</strong> 若 $x$ 等温，则
+$$x_{uu}+x_{vv}=2\lambda^2H,\qquad \lambda^2=\langle x_u,x_u\rangle=\langle x_v,x_v\rangle.$$
+<em>证明.</em> 由等温性，对 $\langle x_u,x_u\rangle=\langle x_v,x_v\rangle$ 与 $\langle x_u,x_v\rangle=0$ 求导得 $\langle x_{uu},x_u\rangle=\langle x_{vu},x_v\rangle=-\langle x_u,x_{vv}\rangle$，故 $\langle x_{uu}+x_{vv},x_u\rangle=0$，同理 $\langle x_{uu}+x_{vv},x_v\rangle=0$，于是 $x_{uu}+x_{vv}$ 平行于 $N$。又由等温性 $H=(g+e)/2\lambda^2$，故 $2\lambda^2H=g+e=\langle N,x_{uu}+x_{vv}\rangle$，即得结论。$\blacksquare$ <strong>推论.</strong> 设 $x(u,v)=(x(u,v),y(u,v),z(u,v))$ 等温，则 $x$ 极小当且仅当其坐标函数 $x,y,z$ 调和，即 $\Delta x=\Delta y=\Delta z=0$（其中 $\Delta f=\partial^2f/\partial u^2+\partial^2f/\partial v^2$）。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">§3-5 例 5（悬链面 / The catenoid）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The catenoid is
+$$x(u,v)=(a\cosh v\cos u,\ a\cosh v\sin u,\ av),\qquad 0&lt;u&lt;2\pi,\ -\infty&lt;v&lt;\infty,$$
+the surface generated by rotating the catenary $y=a\cosh(z/a)$ about the $z$ axis. One checks that $E=G=a^2\cosh^2v$, $F=0$ and that $x_{uu}+x_{vv}=0$; thus the catenoid is minimal, and it can be characterized as the only surface of revolution which is minimal.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>悬链面</strong>为
+$$x(u,v)=(a\cosh v\cos u,\ a\cosh v\sin u,\ av),\qquad 0&lt;u&lt;2\pi,\ -\infty&lt;v&lt;\infty,$$
+即把悬链线 $y=a\cosh(z/a)$ 绕 $z$ 轴旋转所得的曲面。容易验证 $E=G=a^2\cosh^2v$、$F=0$，且 $x_{uu}+x_{vv}=0$；故悬链面是极小曲面，并可刻画为唯一的极小旋转曲面。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3-5 注 2（Plateau 问题 / Plateau's problem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The connection between minimal surfaces and soap films motivated Plateau&rsquo;s problem: to prove that for each closed curve $C\subset\mathbb{R}^3$ there exists a surface $S$ of minimum area with $C$ as boundary. Making the problem precise (which curves and surfaces are allowed, what &ldquo;boundary&rdquo; means) is itself a nontrivial part of the problem. A version was solved simultaneously by Douglas and Radó in 1930.</p></div><div class="bi-zh" lang="zh-CN"><p>极小曲面与肥皂膜的联系引出了 <strong>Plateau 问题</strong>：证明对每条闭曲线 $C\subset\mathbb{R}^3$ 都存在以 $C$ 为边界、面积最小的曲面 $S$。把问题精确化（允许哪些曲线与曲面、&rdquo;边界&rdquo;何所指）本身就是问题中不平凡的一部分。它的一个版本由 Douglas 与 Radó 于 1930 年同时解决。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">关于&quot;测地线&quot; / A note on geodesics</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The present chapter does not treat geodesics. In do Carmo geodesics appear in §4-4 (together with the geodesic equations and the theorem on geodesic curvature), and the related notion of geodesic torsion appears in Exercise 19 of §3-2, where $\tau_g=\langle dN/ds,h\rangle=(k_1-k_2)\cos\phi\sin\phi$ and the lines of curvature are characterized by $\tau_g\equiv0$. Anyone looking for the geodesic equation in this chapter should be redirected to §4-4; no material has been invented here to fill the gap.</p></div><div class="bi-zh" lang="zh-CN"><p>本章不讨论测地线。在 do Carmo 书中测地线出现在 §4-4（连同测地线方程与测地曲率定理），而与之相关的<strong>测地挠率</strong>概念出现在 §3-2 习题 19：$\tau_g=\langle dN/ds,h\rangle=(k_1-k_2)\cos\phi\sin\phi$，且曲率线恰由 $\tau_g\equiv0$ 刻画。若要在本章找测地线方程，应转向 §4-4；此处不虚构内容来填补这个空缺。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>1. A normal map is a discretized Gauss map, and its Jacobian is the curvature tensor.</strong> Definition 1 and Proposition 1 of §3-2 say: the Gauss map $N:S\to S^2$ is differentiable, and $dN_p$ is self-adjoint, hence diagonalizable with real eigenvalues $-k_1,-k_2$. A tangent-space normal map stores, per texel, exactly the perturbation of $N$; the surface&rsquo;s bending is recovered by differentiating the stored normals in $u$ and $v$. That differentiation is a numerical estimate of $dN_p$, and the eigenvalues of the resulting $2\times2$ matrix are the principal curvatures. This is what curvature-from-normal-map filters compute, and it is why normal maps amplify quantization noise: differentiating a piecewise-constant normal field produces spikes that read as spurious high curvature along texel boundaries.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>1. 法线贴图就是离散化的 Gauss 映射，它的 Jacobian 是曲率张量。</strong> §3-2 定义 1 与命题 1 说：Gauss 映射 $N:S\to S^2$ 可微，$dN_p$ 自伴，故可对角化、特征值为实数 $-k_1,-k_2$。切空间法线贴图逐纹素存储的正是 $N$ 的扰动；对存下的法线在 $u,v$ 方向求导即可恢复曲面的弯曲。这个求导就是对 $dN_p$ 的数值估计，所得 $2\times2$ 矩阵的特征值就是主曲率。这正是&rdquo;从法线贴图算曲率&rdquo;的滤波器在做的事，也是法线贴图会放大量化噪声的原因：对分片常值的法线场求导会产生尖峰，在纹素边界处被读成虚假的高曲率。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2. $K$ and $H$ are the two numbers a mesh simplifier and a subdivision scheme both want.</strong> Definition 6 of §3-2 defines $K=\det dN_p=k_1k_2$ and $H=-\tfrac12\operatorname{tr}dN_p=(k_1+k_2)/2$. A quadric-error-metric simplifier accumulates a quadratic form per vertex; its eigenvalues are exactly the two principal curvatures and its eigenvectors the principal directions, so QEM is doing local spectral analysis of $dN_p$. A subdivision scheme&rsquo;s limit-surface analysis is a statement about the spectrum of the subdivision matrix, and the limit&rsquo;s $K,H$ at an extraordinary vertex are computed from that spectrum. Both tools are operating on the same object: the eigenstructure of a self-adjoint operator on a tangent plane.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2. $K$ 与 $H$ 是网格简化与细分曲面都想要的两个数。</strong> §3-2 定义 6 定义 $K=\det dN_p=k_1k_2$ 与 $H=-\tfrac12\operatorname{tr}dN_p=(k_1+k_2)/2$。基于二次误差度量（QEM）的简化器为每个顶点累积一个二次形式；它的特征值恰是两个主曲率、特征向量是主方向，故 QEM 实质上是对 $dN_p$ 做局部谱分析。细分曲面的极限曲面分析则是关于细分矩阵谱的陈述，而极限曲面在奇异顶点处的 $K,H$ 正是由该谱算出。两件工具作用在同一个对象上：切平面上一个自伴算子的特征结构。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>3. Developable surfaces are exactly $K\equiv0$, and that is the cloth constraint.</strong> Equation (6) of §3-5 gives $K=-\lambda^2/(\lambda^2+u^2)^2\leq0$ for a ruled surface, with equality only on degenerate rulings; a cylinder or a cone (with $w'$ not identically zero but $(\beta',w,w')\equiv0$) has $K\equiv0$ and can be flattened without stretching. In cloth simulation the bending constraint is precisely &ldquo;do not change $K$&rdquo;, and the reason a sheet of paper can be rolled into a cylinder but not into a sphere is that rolling preserves $K=0$ while spherifying would require $K&gt;0$. $\S2$-5&rsquo;s Example 2 (plane and cylinder share $(E,F,G)=(1,0,1)$) is the quantitative form of the same fact: same first fundamental form means same intrinsic geometry, i.e. flattenable without stretching.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>3. 可展曲面恰是 $K\equiv0$，而这正是布料的约束。</strong> §3-5 的式 (6) 给出直纹面 $K=-\lambda^2/(\lambda^2+u^2)^2\leq0$，等号只在退化直母线上成立；柱面或锥面（$w'$ 不恒为零但 $(\beta',w,w')\equiv0$）有 $K\equiv0$，可无拉伸地展平。布料模拟中的弯曲约束正是&rdquo;不改变 $K$&rdquo;；一张纸能卷成柱面却卷不成球面，原因就是卷曲保持 $K=0$，而变成球面需要 $K&gt;0$。§2-5 例 2（平面与柱面共享 $(E,F,G)=(1,0,1)$）是同一事实的定量形式：第一基本形式相同即内蕴几何相同，也就是可无拉伸展平。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>4. Minimal surfaces are the equilibrium of a soap film, and the mean curvature vector is the gradient of area.</strong> The first-variation formula $A'(0)=-2\iint\langle H,h\rangle\sqrt{EG-F^2}\,du\,dv$ says that $H$ is (up to a factor) the $L^2$ gradient of the area functional: deforming in the direction $H$ decreases area fastest. This is exactly the gradient-descent statement a mesh fairing or a shrink-wrap algorithm implements, and the equilibrium condition $H\equiv0$ is what a soap film satisfies. The catenoid of Example 5 and the isothermal characterization ($\Delta x=0$) of the Corollary connect this to harmonic-map methods: a minimal surface is a conformal harmonic map, which is why harmonic-parameterization and mesh-fairing codes keep reappearing in the same places.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>4. 极小曲面是肥皂膜的平衡态，平均曲率向量是面积的梯度。</strong> 第一变分公式 $A'(0)=-2\iint\langle H,h\rangle\sqrt{EG-F^2}\,du\,dv$ 说：$H$（差一个因子）就是面积泛函的 $L^2$ 梯度——沿 $H$ 方向变形使面积下降最快。这正是网格光顺或收缩包裹算法所实现的梯度下降，而平衡条件 $H\equiv0$ 就是肥皂膜满足的条件。例 5 的悬链面与推论中的等温刻画（$\Delta x=0$）把这件事连到调和映射方法：极小曲面是共形调和映射，这就是为什么调和参数化与网格光顺的代码总在同一处反复出现。</p></div></div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1 / Check 1</p>
+<p>用 §3-2 的定义直接计算球面 $S^2$（取外法向）与柱面的 $K$ 与 $H$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p><strong>球面</strong>：取 $N=(-x,-y,-z)/|(x,y,z)|=(x,y,z)$（单位球上 $|p|=1$，外法向即位置向量）。例 2 给出 $dN_p(v)=v$（取外法向时与文中内法向差一符号），故 $dN_p=I$，$\det=1$、$\operatorname{tr}=2$，于是 $K=1$、$H=1$。这也与&rdquo;主曲率 $k_1=k_2=1$&rdquo;一致（半径为 $r$ 的球则 $K=1/r^2$、$H=1/r$）。<strong>柱面</strong>：例 3 给出特征值 $0$ 与 $-1$（内法向），故 $\det=0$、$\operatorname{tr}=-1$，于是 $K=0$、$H=1/2$。$K=0$ 说明柱面可展；$H\neq0$ 说明它不是极小曲面（这与会缩成更小的柱面一致）。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2 / Check 2</p>
+<p>证明：脐点（$k_1=k_2$）处所有方向的法曲率相同；并说明 $H^2=K$ 为什么刻画脐点。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>由 Euler 公式 $k_n=k_1\cos^2\theta+k_2\sin^2\theta$，若 $k_1=k_2=k$ 则 $k_n=k(\cos^2\theta+\sin^2\theta)=k$ 与 $\theta$ 无关。反之若所有方向 $k_n$ 相同，取 $\theta=0,\pi/2$ 得 $k_1=k_2$。而
+$$H^2-K=\Big(\frac{k_1+k_2}{2}\Big)^2-k_1k_2=\frac{(k_1-k_2)^2}{4}\geq0,$$
+故 $H^2=K$ 当且仅当 $k_1=k_2$，即脐点。这也解释了式 (6) $k=H\pm\sqrt{H^2-K}$ 在脐点处退化为重根 $k=H$：两个主曲率合并，主方向不再唯一。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3 / Check 3</p>
+<p>用 §3-3 的公式验证：若 $f=0$（参数正交），则主曲率就是 $e/E$ 与 $g/G$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$F=f=0$ 时 $EG-F^2=EG$，且
+$$a_{11}=\frac{fF-eG}{EG-F^2}=-\frac{e}{E},\qquad a_{22}=\frac{fF-gE}{EG-F^2}=-\frac{g}{G},\qquad a_{12}=a_{21}=0 .$$
+故 $dN$ 在正交基 $\{x_u,x_v\}$ 下已对角化，特征值为 $-e/E$ 与 $-g/G$，即主曲率 $k_1=e/E$、$k_2=g/G$。于是
+$$K=\frac{eg}{EG},\qquad H=\frac12\Big(\frac{e}{E}+\frac{g}{G}\Big),$$
+与式 (4)(5) 在 $F=f=0$ 时的特例一致。这解释了为什么工程上总希望用正交（甚至等温）参数化：曲率公式会退化成一维的两个比值。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4 / Check 4</p>
+<p>证明直纹面（非柱面）在正则点处 $K\leq0$，并解释为什么双曲抛物面与单叶双曲面都是负曲率或零曲率曲面。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>由式 (6)，$K=-\lambda^2/(\lambda^2+u^2)^2\leq0$（$\lambda,u$ 为实数）。等号当且仅当 $\lambda=0$，即该直母线与严格线交于奇点。双曲抛物面 $z=kxy$ 与单叶双曲面都是直纹面（例 3 与 §3-5 的旋转双曲面例子），故其正则点处 $K\leq0$；事实上双曲抛物面处处 $K&lt;0$（除个别退化点），单叶双曲面也是负曲率曲面。直观上：直纹面沿直母线方向是&rdquo;直&rdquo;的，该方向法曲率为 $0$，故 $K=k_1k_2$ 只能 $\leq0$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5 / Check 5</p>
+<p>为什么悬链面是极小曲面？用 §3-5 的命题 2 与推论各给一个论证。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p><strong>用命题 2</strong>：对悬链面 $E=G=a^2\cosh^2v$、$F=0$，即等温参数，且直接计算得 $x_{uu}+x_{vv}=0$。由 $x_{uu}+x_{vv}=2\lambda^2H$（$\lambda^2=a^2\cosh^2v&gt;0$）得 $H=0$。<strong>用推论</strong>：等温参数下 $x$ 极小 $\iff$ 坐标函数调和。悬链面的坐标函数为 $x=a\cosh v\cos u$、$y=a\cosh v\sin u$、$z=av$，验证
+$$\Delta(a\cosh v\cos u)=a\cosh v\cos u-a\cosh v\cos u=0,$$
+同理 $\Delta y=0$，而 $\Delta(av)=0$，故三个坐标函数都调和，$H\equiv0$。两个论证等价，因为推论正是命题 2 的直接结果。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6 / Check 6</p>
+<p>说明为什么&rdquo;曲率&rdquo;在渲染里必须区分 $K$ 与 $H$，并举出一个两者行为不同的例子。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$K=k_1k_2$ 是<strong>内蕴</strong>量（Gauss 绝妙定理：只依赖第一基本形式，故等距变形不变），$H=(k_1+k_2)/2$ 是<strong>外蕴</strong>量（依赖曲面在 $\mathbb{R}^3$ 中的嵌入方式）。柱面与平面内蕴相同（都是 $K=0$、可展），但 $H$ 分别是 $1/2$ 与 $0$——把平面卷成柱面不改变 $K$，却改变了 $H$。工程含义：判断&rdquo;能否无拉伸地展开&rdquo;看 $K$（UV 展开、布料、钣金），判断&rdquo;是否极小／肥皂膜&rdquo;看 $H$（网格光顺、张拉膜结构）。混用这两个量会导致错误结论，例如以为柱面与平面&rdquo;曲率相同&rdquo;就不该有明暗差异——实际光照正比于 $H$ 而非 $K$。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1601-曲线与曲面.html">1601 曲线与曲面</a> —— 本篇的第 3 章建立在第 1、2 章之上：$dN_p$ 是切平面上的算子（§2-4），$e,f,g$ 与 $E,F,G$ 的公式（§3-3）需要第一基本形式，Meusnier 定理需要曲线的曲率与 Frenet 标架（§1-5）。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— §3-2 命题 1（$dN_p$ 自伴）之后的一切都是谱定理的应用：正交特征基 $\{e_1,e_2\}$ 的存在、$k_1,k_2$ 是 $II_p$ 在单位圆上的极值、$K=\det$、$H=-\tfrac12\operatorname{tr}$ 都是矩阵不变量。</li>
+<li><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a> —— 本篇用 $\mathbb{R}^3$ 中的参数化定义 $dN_p$；流形语言把它写成&rdquo;切丛之间的映照&rdquo;，并引入第二基本形式作为第二基本张量（shape operator $S=-dN$）。</li>
+<li><a href="1605-离散微分几何.html">1605 离散微分几何</a> —— 把 $K,H$ 离散化到三角网格：角亏（angle defect）给出离散 Gauss 曲率，余切 Laplace 算子给出离散平均曲率；两者分别是 $\int K\,dA$ 与 $\int H\,dA$ 的极限。</li>
+<li><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a> —— 微表面模型把法线分布 $D(\mathbf{m})$ 当成统计意义上的 Gauss 映射：粗糙度控制的是法线在球面上的<strong>扩散</strong>，与 $dN_p$ 的&rdquo;局部变化率&rdquo;是同一件事的统计版本。</li>
+<li><a href="1902-定理速查.html">1902 定理速查</a> —— 本篇涉及的 §3-2 定义 1–7 与命题 1–3、§3-3 命题 1、§3-5 命题 2 及式 (4)(5)(6)(7) 均已按原书编号登记。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1601-曲线与曲面.html">← 1601 曲线与曲面</a></span><span><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1601-曲线与曲面.html">1601</a><a class="chip" href="1603-光滑流形与切空间.html">1603</a><a class="chip" href="1604-微分形式与积分.html">1604</a><a class="chip" href="1605-离散微分几何.html">1605</a><a class="chip" href="1606-计算拓扑.html">1606</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

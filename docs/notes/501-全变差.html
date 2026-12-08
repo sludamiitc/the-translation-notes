@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全变差</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 全变差</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 501 · Axler 9A</p><h1>全变差 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#signed-measure">测度论 · 符号测度</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §9A, p.275–285</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-5">符号测度</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#9a-1-properties-of-real-and-complex-measures">9A-1 实测度与复测度的基本性质 / Properties of Real and Complex Measures</a></li><li><a href="#9a-2-the-total-variation-measure">9A-2 全变差测度 / The Total Variation Measure</a></li><li><a href="#9a-3-banach-the-banach-space-of-measures">9A-3 测度的 Banach 空间 / The Banach Space of Measures</a></li><li><a href="#9a-exercises-9a">习题 9A / Exercises 9A</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#1-total-variation-as-the-total-weight-budget">1. 全变差 = 「总权重预算」 / Total variation as the total weight budget</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#2-math1665-math1666-math1667-is-the-absolute-mass-of-a-signed-density">2. $|\nu|(E)$ 是「带符号密度在 $E$ 上的绝对质量」 / $|\nu|(E)$ is the absolute mass of a signed density</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#3-total-variation-distance-total-variation-distance-and-sampling-quality">3. 全变差距离（total variation distance）与采样质量 / Total variation distance and sampling quality</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#4-math1708-917-why-math1709-has-to-be-finite">4. 为什么 $\|\nu\|$ 必须是有限数（9.17 的实际意义） / Why $\|\nu\|$ has to be finite</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#5-interfaces-with-the-following-notes">5. 与后续笔记的接口 / Interfaces with the following notes</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the preceding eight chapters the value of a &ldquo;measure&rdquo; was always confined to $[0,\infty]$. This chapter lifts that restriction: we let countably additive functions take values in $\mathbb{R}$ or $\mathbb{C}$, which yields real measures and complex measures. The price is that $|\nu(E)|$ is no longer a measure as a function of $E$, so we must manufacture a new object — the total variation measure $|\nu|$ — to gauge how much mass $\nu$ carries on $E$. The main line of the note runs in three steps: first define $|\nu|$ by a supremum (Definition 9.8), then prove that it really is a (nonnegative) measure (9.11), and finally prove $\|\nu\|=|\nu|(X)&lt;\infty$ (9.17), so that $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ becomes a <strong>Banach space</strong> under $\|\cdot\|$ (9.18). Total variation is the metric tool for everything that follows: the Hahn decomposition needs $\|\nu\|&lt;\infty$, the Jordan decomposition writes $|\nu|=\nu^{+}+\nu^{-}$, and the Hilbert-space argument inside $L^{2}(\nu+\mu)$ in the proof of the Radon–Nikodym Theorem cannot do without it either.</p></div><div class="bi-zh" lang="zh-CN"><p>前面八章里「测度」的取值始终在 $[0,\infty]$ 内。本章放开这个限制：允许可数加性函数取值于 $\mathbb{R}$ 或 $\mathbb{C}$，得到<strong>实测度</strong>与<strong>复测度</strong>。代价是「$|\nu(E)|$ 关于 $E$ 不再是测度」，于是必须造一个新对象——<strong>全变差测度</strong> $|\nu|$——来度量「$\nu$ 在 $E$ 上有多少质量」。 本篇的主线是三步：先用 sup 定义 $|\nu|$（定义 9.8），再证明它真的是一个（非负）测度（9.11），最后证明 $\|\nu\|=|\nu|(X)&lt;\infty$（9.17），从而 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 在 $\|\cdot\|$ 下是 <strong>Banach 空间</strong>（9.18）。 全变差是后面一切的度量工具：Hahn 分解要用 $\|\nu\|&lt;\infty$，Jordan 分解要写 $|\nu|=\nu^{+}+\nu^{-}$，Radon–Nikodym 定理的证明要在 $L^{2}(\nu+\mu)$ 里做 Hilbert 空间论证，也离不了它。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Before reading this note you should already hold the following four tools. Miss any one of them and the proofs below snap at a critical step.</p></div><div class="bi-zh" lang="zh-CN"><p>读本篇前需要手里已经握有以下四件工具。缺任何一件，后面的证明都会在关键一步断掉。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>Countable additivity and the definition of a measure</strong> (<a href="103-测度.html">103 测度</a>). This note constantly uses &ldquo;the measure of a disjoint countable union equals the sum of the measures&rdquo;, together with its corollaries: taking limits along increasing sequences and along decreasing sequences.</li>
+<li><strong>The Dominated Convergence Theorem</strong> (<a href="203-控制收敛定理.html">203 控制收敛定理</a>, 3.31 in the book). The proof of 9.4 hands the interchange of integral and series entirely to the Dominated Convergence Theorem; the complex-measure half of 9.10 approximates by simple functions and therefore also needs the density of simple functions in $L^{1}$ (3.44 in the book). Note carefully: what approximates $h$ in $L^{1}$ are simple functions, not step functions.</li>
+<li><strong>Hölder&rsquo;s inequality</strong> and the basic facts about $L^{p}$ spaces (<a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> can serve as a review of the $L^{2}$ part). This note only really uses them after 9.18 and again in 9.42 of the third note, but the completeness of $L^{1}$ is an implicit hypothesis in 9.4 and in 9.10.</li>
+<li><strong>Working habits with suprema</strong>: for a quantity defined by $\sup$, proving &ldquo;$\le$&rdquo; only requires bounding every candidate from above, whereas proving &ldquo;$\ge$&rdquo; requires producing one good candidate. Every proof about total variation is an alternation of these two moves.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>可数加性与测度的定义</strong>（<a href="103-测度.html">103 测度</a>）。本篇反复使用「不交可数并的测度等于测度之和」以及它的推论：单调增序列取极限、单调降序列取极限。</li>
+<li><strong>控制收敛定理</strong>（<a href="203-控制收敛定理.html">203 控制收敛定理</a>，原书 3.31）。9.4 的证明把「积分与级数交换」这件事完全交给控制收敛定理处理；9.10 的复测度部分则用简单函数逼近，也要用到 $L^{1}$ 中简单函数的稠密性（原书 3.44）。这里必须注意：$L^{1}$ 里逼近 $h$ 的是简单函数，不是阶梯函数。</li>
+<li><strong>Hölder 不等式</strong>与 $L^{p}$ 空间的基本事实（<a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>可作为 $L^{2}$ 部分的复习）。本篇只在 9.18 之后、以及第三篇的 9.42 里真正用到，但 $L^{1}$ 的完备性在 9.4 与 9.10 里是隐含前提。</li>
+<li><strong>上确界的操作习惯</strong>：$\sup$ 定义出来的量，证明「$\le$」只要对每个候选元控制住，证明「$\ge$」要构造一个好候选元。全变差的每一个证明都是这两招的交替。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Notation (consistent with <a href="020-符号与约定.html">020 符号与约定</a>, with two additions):</p></div><div class="bi-zh" lang="zh-CN"><p>记号约定（与 <a href="020-符号与约定.html">020 符号与约定</a> 一致，另补两条）：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>The book writes $\mathsf{F}$ for &ldquo;$\mathbb{R}$ or $\mathbb{C}$&rdquo;. This note writes $\mathbb{F}$ throughout and stipulates $\mathbb{F}\in\{\mathbb{R},\mathbb{C}\}$.</li>
+<li>The book uses $\subset$ for &ldquo;contained in, equality allowed&rdquo; (that is, $\subseteq$). This note always writes $\subseteq$, and reserves $\subsetneq$ for proper containment.</li>
+<li>$(X,\mathcal{S})$ always denotes a measurable space; &ldquo;(nonnegative) measure&rdquo; means a measure in the sense of Chapter 2 of the book, taking values in $[0,\infty]$.</li>
+<li>$\lambda$ denotes Lebesgue measure on $\mathbb{R}$; $|E|$ in examples such as 9.29 means $\lambda(E)$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>原书用 $\mathsf{F}$ 表示「$\mathbb{R}$ 或 $\mathbb{C}$」。本笔记统一写作 $\mathbb{F}$，并约定 $\mathbb{F}\in\{\mathbb{R},\mathbb{C}\}$。</li>
+<li>原书用 $\subset$ 表示「包含，允许相等」（即 $\subseteq$）。本笔记一律写作 $\subseteq$，真包含写作 $\subsetneq$。</li>
+<li>$(X,\mathcal{S})$ 恒指可测空间；「（非负）测度」指原书第 2 章意义下的测度，取值于 $[0,\infty]$。</li>
+<li>$\lambda$ 指 $\mathbb{R}$ 上的 Lebesgue 测度；$|E|$ 在 9.29 一类例子中指 $\lambda(E)$。</li>
+</ul></div></div>
+<div class="callout warning"><p class="thm-head">术语陷阱：positive measure 其实是「非负测度」/ Terminological trap: a &quot;positive measure&quot; is really a nonnegative one</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The book itself concedes that the name is unfortunate: to call the function $\mu(E)=0$ that vanishes identically a &ldquo;positive measure&rdquo; is absurd, since it is neither positive nor negative. The apter name is <strong>nonnegative measure</strong>. Tradition nonetheless wins, so this note keeps &ldquo;(nonnegative) measure&rdquo; and puts <em>positive</em> in parentheses, as a reminder that the word is an optional modifier rather than a mathematical condition. A second layer of confusion comes from the literature: some authors use the word &ldquo;measure&rdquo; as a hypernym covering real and complex measures, while others let a real measure take the values $\pm\infty$ (but not both at once, so as to avoid $\infty-\infty$). This note, like the book, <strong>does not allow</strong> $\pm\infty$, for the reason given in 9.18: only when all values are finite can $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ become a Banach space under $\|\cdot\|$. Were $+\infty$ admissible, $\nu_{1}-\nu_{2}$ could equal $\infty-\infty$ on some set, and addition would collapse.</p></div><div class="bi-zh" lang="zh-CN"><p>原书自己承认这个命名不理想：把恒等于 $0$ 的函数 $\mu(E)=0$ 叫「正测度」是荒谬的，它既不正也不负。更贴切的名字是 <strong>nonnegative measure</strong>。但文献传统如此，本篇沿用「（非负）测度」，并把 positive 放在括号里，提醒读者它是可选修饰而非数学条件。</p></div></div>
+<p>另一层混乱来自文献：有些作者把「measure」一词用作包含实测度与复测度的上位词，另一些作者则让实测度允许取值 $\pm\infty$（但不同时取，以避免 $\infty-\infty$）。本篇（以及原书）<strong>不允许</strong> $\pm\infty$，理由见 9.18：只有取值全有限，$\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 才能在 $\|\cdot\|$ 下成为 Banach 空间。若允许 $+\infty$ 作为取值，$\nu_{1}-\nu_{2}$ 可能在某集合上等于 $\infty-\infty$，加法就失效了。</p>
+</div>
+<h2 id="9a-1-properties-of-real-and-complex-measures">9A-1 实测度与复测度的基本性质 / Properties of Real and Complex Measures</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Recall that a measurable space is a pair $(X,\mathcal{S})$, where $\mathcal{S}$ is a σ-algebra on $X$, and that a <strong>measure</strong> on $(X,\mathcal{S})$ is a countably additive function from $\mathcal{S}$ to $[0,\infty]$ that takes $\varnothing$ to $0$. Countably additive functions taking values in $\mathbb{R}$ or $\mathbb{C}$ give us the new objects of this chapter.</p></div><div class="bi-zh" lang="zh-CN"><p>回忆可测空间是二元组 $(X,\mathcal{S})$，其中 $\mathcal{S}$ 是 $X$ 上的 σ-代数；$(X,\mathcal{S})$ 上的<strong>测度</strong>是可数加性函数 $\mathcal{S}\to[0,\infty]$ 且把 $\varnothing$ 送到 $0$。若把取值域换成 $\mathbb{R}$ 或 $\mathbb{C}$，得到的就是本章的新对象。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 9.1（实测度与复测度 / real and complex measures）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间。</p></div></div>
+<ul>
+<li>A function $\nu:\mathcal{S}\to\mathbb{F}$ is called <strong>countably additive</strong> if, for every disjoint sequence $E_{1},E_{2},\dots$ of sets in $\mathcal{S}$, the identity displayed below holds.</li>
+<li>A <strong>real measure</strong> on $(X,\mathcal{S})$ is a countably additive function $\nu:\mathcal{S}\to\mathbb{R}$.</li>
+<li>
+<p>A <strong>complex measure</strong> on $(X,\mathcal{S})$ is a countably additive function $\nu:\mathcal{S}\to\mathbb{C}$.</p>
+</li>
+<li>
+<p>函数 $\nu:\mathcal{S}\to\mathbb{F}$ 称为<strong>可数加性</strong>（countably additive），若对 $\mathcal{S}$ 中任意不交序列 $E_{1},E_{2},\dots$ 都有
+  $$\nu\Big(\bigcup_{k=1}^{\infty}E_{k}\Big)=\sum_{k=1}^{\infty}\nu(E_{k}).$$</p>
+</li>
+<li>$(X,\mathcal{S})$ 上的<strong>实测度</strong>（real measure）是可数加性函数 $\nu:\mathcal{S}\to\mathbb{R}$。</li>
+<li>$(X,\mathcal{S})$ 上的<strong>复测度</strong>（complex measure）是可数加性函数 $\nu:\mathcal{S}\to\mathbb{C}$。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Observe that the definition does not require $\nu(\varnothing)=0$; this is the crucial difference from the definition of a (nonnegative) measure. The reason becomes clear in 9.3 below: for a (nonnegative) measure one must write $\mu(\varnothing)=0$ into the definition, since otherwise the function sending <strong>every</strong> set (the empty set included) to $\infty$ would be countably additive; but $\infty$ is not an admissible value for a real or complex measure, and so $\nu(\varnothing)=0$ turns into a <strong>theorem</strong> rather than part of the definition.</p></div><div class="bi-zh" lang="zh-CN"><p>注意定义里没有要求 $\nu(\varnothing)=0$，这是与（非负）测度定义的关键差别。原因在下面 9.3 会说清：对（非负）测度，必须把 $\mu(\varnothing)=0$ 写进定义，否则「把所有集合（包括空集）都送到 $\infty$」的函数会满足可数加性；而 $\infty$ 不是实/复测度的允许取值，于是 $\nu(\varnothing)=0$ 会变成<strong>定理</strong>而不是定义的一部分。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Two immediate consequences deserve to be recorded at once:</p></div><div class="bi-zh" lang="zh-CN"><p>两个直接推论先记下：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Every real measure is a complex measure</strong> (view $\mathbb{R}$ as a subset of $\mathbb{C}$).</li>
+<li>Let $\mu$ be a (nonnegative) measure on $(X,\mathcal{S})$. Then $\mu$ is a real measure <strong>if and only if</strong> $\mu(X)&lt;\infty$: if $\mu(X)&lt;\infty$ then monotonicity gives $\mu(E)\le\mu(X)&lt;\infty$ for every $E$, so all values lie in $\mathbb{R}$; conversely, if $\mu$ is a real measure then $\mu(X)\in\mathbb{R}$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>每个实测度都是复测度</strong>（把 $\mathbb{R}$ 看成 $\mathbb{C}$ 的子集）。</li>
+<li>设 $\mu$ 是 $(X,\mathcal{S})$ 上的（非负）测度，则 $\mu$ 是实测度 <strong>当且仅当</strong> $\mu(X)&lt;\infty$。因为若 $\mu(X)&lt;\infty$ 则由单调性 $\mu(E)\le\mu(X)&lt;\infty$，取值全在 $\mathbb{R}$ 内；反之若 $\mu$ 是实测度则 $\mu(X)\in\mathbb{R}$。</li>
+</ul></div></div>
+<div class="callout example"><p class="thm-head">例 9.2（实测度与复测度的例子 / real and complex measures）</p>
+<div class="bi bi-single"></div>
+<ul>
+<li>Let $\lambda$ denote Lebesgue measure on $[-1,1]$ and define $\nu$ on the Borel subsets of $[-1,1]$ by the displayed formula below. Then $\nu$ is a real measure. Intuitively, $\nu$ records length on the positive half-line with a plus sign and length on the negative half-line with a minus sign, so that $\nu\big([-1,1]\big)=1-1=0$ while $\nu\big([0,1]\big)=1$ and $\nu\big([-1,0)\big)=-1$. This is &ldquo;length with signs&rdquo;.</li>
+<li>If $\mu_{1}$ and $\mu_{2}$ are <strong>finite</strong> (nonnegative) measures, then $\mu_{1}-\mu_{2}$ is a real measure, and $\alpha_{1}\mu_{1}+\alpha_{2}\mu_{2}$ is a complex measure for all $\alpha_{1},\alpha_{2}\in\mathbb{C}$. The reason is that a linear combination of two finite-valued, countably additive, complex-valued functions is again countably additive and again finite-valued.</li>
+<li>If $\nu$ is a complex measure, then $\operatorname{Re}\nu$ and $\operatorname{Im}\nu$ are real measures, where $\operatorname{Re}\nu$ denotes the function $E\mapsto\operatorname{Re}\big(\nu(E)\big)$. Countable additivity follows from &ldquo;the real part of a finite sum is the sum of the real parts&rdquo;, together with the fact that convergence of a series in $\mathbb{C}$ forces convergence of the series of real parts — but note that the latter is the <strong>absolute convergence guaranteed by 9.3(b)</strong>; without it the series of real parts might converge conditionally, or not at all. This is precisely why 9.3 has to be proved.</li>
+</ul>
+<div class="bi bi-single"></div>
+<ul>
+<li>设 $\lambda$ 是 $[-1,1]$ 上的 Lebesgue 测度。在 $[-1,1]$ 的 Borel 子集上定义
+  $$\nu(E)=\lambda\big(E\cap[0,1]\big)-\lambda\big(E\cap[-1,0)\big).$$
+  则 $\nu$ 是实测度。直观上，$\nu$ 把正半轴上的长度记为正、负半轴上的长度记为负，于是 $\nu\big([-1,1]\big)=1-1=0$，而 $\nu\big([0,1]\big)=1$、$\nu\big([-1,0)\big)=-1$。这就是「带符号的长度」。</li>
+<li>若 $\mu_{1},\mu_{2}$ 是<strong>有限</strong>（非负）测度，则 $\mu_{1}-\mu_{2}$ 是实测度，且对任意 $\alpha_{1},\alpha_{2}\in\mathbb{C}$，$\alpha_{1}\mu_{1}+\alpha_{2}\mu_{2}$ 是复测度。这是因为两个取值有限的复值可数加性函数作线性组合后仍然可数加性、仍然取值有限。</li>
+<li>若 $\nu$ 是复测度，则 $\operatorname{Re}\nu$ 与 $\operatorname{Im}\nu$ 是实测度。这里 $\operatorname{Re}\nu$ 指函数 $E\mapsto\operatorname{Re}\big(\nu(E)\big)$。可数加性来自「有限和的实部等于实部之和」以及级数在 $\mathbb{C}$ 中收敛蕴含实部级数收敛——但要注意后者是<strong>由 9.3(b) 保证的绝对收敛</strong>，否则实部级数可能条件收敛甚至发散。这一点正是 9.3 存在的意义。</li>
+</ul>
+</div>
+<div class="callout warning"><p class="thm-head">为什么原书用 real measure 而不是 signed measure / Why the book says real measure, not signed measure</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Many textbooks use <strong>signed measure</strong> for what this note calls a real measure; others allow a signed measure to take the value $+\infty$ or $-\infty$ (one of the two, never both). The book chooses the strictly finite-valued version, and the reason is that we want a Banach space: addition must be a binary operation defined everywhere, and $\infty-\infty$ is not defined. This note follows the book: <strong>a real measure takes values in $\mathbb{R}$ and never in $\pm\infty$</strong>. If you meet a signed measure that is allowed to equal $+\infty$, no Banach-space conclusion of the kind in 9.18 can be drawn there.</p></div><div class="bi-zh" lang="zh-CN"><p>不少教材用 <strong>signed measure</strong>（符号测度）指称本篇的实测度，另一些教材允许符号测度取 $+\infty$ 或 $-\infty$ 之一（不同时取）。原书选择「取值严格有限」的版本，理由是要做 Banach 空间：加法必须是处处定义的二元运算，而 $\infty-\infty$ 没有定义。本笔记沿用原书口径：<strong>实测度取值于 $\mathbb{R}$，绝不允许 $\pm\infty$</strong>。若你在别处看到允许 $+\infty$ 的 signed measure，那里就做不出 9.18 那样的 Banach 空间结论。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">9.3（不交并上的绝对收敛 / absolute convergence for a disjoint union）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. Then (a) $\nu(\varnothing)=0$; (b) the series displayed below converges for every disjoint sequence $E_{1},E_{2},\dots$ of sets in $\mathcal{S}$, that is, the sum of the absolute values of $\nu(E_{k})$ is finite.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。则 (a) $\nu(\varnothing)=0$； (b) 对 $\mathcal{S}$ 中任意不交序列 $E_{1},E_{2},\dots$ 都有
+$$\sum_{k=1}^{\infty}\big|\nu(E_{k})\big|&lt;\infty.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a)</strong> Note that $\varnothing,\varnothing,\dots$ is a disjoint sequence of sets in $\mathcal{S}$ whose union equals $\varnothing$. Countable additivity therefore gives the first displayed equation below. Its right-hand side makes sense as an element of $\mathbb{R}$ or $\mathbb{C}$ only when $\nu(\varnothing)=0$: if $c=\nu(\varnothing)\neq0$ the partial sums $Nc$ diverge, whereas Definition 9.1 demands that the series be a definite number. Hence $\nu(\varnothing)=0$, which proves (a).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(a)</strong> 注意 $\varnothing,\varnothing,\dots$ 是 $\mathcal{S}$ 中一列不交集合，其并等于 $\varnothing$。由可数加性，
+$$\nu(\varnothing)=\sum_{k=1}^{\infty}\nu(\varnothing).$$
+上式右端作为 $\mathbb{R}$ 或 $\mathbb{C}$ 中的元素要有意义，只有 $\nu(\varnothing)=0$ 才可能：若 $c=\nu(\varnothing)\neq 0$，则部分和 $Nc$ 不收敛；而定义 9.1 要求 $\sum_{k=1}^{\infty}\nu(\varnothing)$ 是一个确定的数。故 $\nu(\varnothing)=0$。</p></div></div>
+<p><strong>(b)</strong> Let $E_{1},E_{2},\dots$ be a disjoint sequence of sets in $\mathcal{S}$, and first suppose that $\nu$ is a <strong>real measure</strong>. Split the index set into the positive and negative parts by setting $P$ and $N$ as displayed below. Since $\{E_{k}\}_{k\in P}$ is still a disjoint family, countable additivity gives the next two displayed identities, one for $P$ and one for $N$, and both right-hand sides consist of nonnegative terms equal to the corresponding absolute values. Because $\nu$ assigns a <strong>real number</strong> to every set in $\mathcal{S}$, those right-hand sides are finite; adding the two identities and using that $P$ and $N$ are disjoint yields the final displayed inequality of the real case.</p>
+<p>Now let $\nu$ be a <strong>complex measure</strong>. Estimating term by term with the triangle inequality gives the last displayed estimate below, where the final inequality applies the already proved real case to the real measures $\operatorname{Re}\nu$ and $\operatorname{Im}\nu$.</p>
+<p><strong>(b)</strong> 设 $E_{1},E_{2},\dots$ 是 $\mathcal{S}$ 中不交序列。先设 $\nu$ 是<strong>实测度</strong>。令
+$$P=\{k:\nu(E_{k})&gt;0\},\qquad N=\{k:\nu(E_{k})&lt;0\}.$$
+由于 $P$ 对应的集合族 $\{E_{k}\}_{k\in P}$ 仍然不交，由可数加性
+$$\nu\Big(\bigcup_{k\in P}E_{k}\Big)=\sum_{k\in P}\nu(E_{k})=\sum_{k\in P}\big|\nu(E_{k})\big|,$$
+同理
+$$-\nu\Big(\bigcup_{k\in N}E_{k}\Big)=-\sum_{k\in N}\nu(E_{k})=\sum_{k\in N}\big|\nu(E_{k})\big|.$$
+因为 $\nu$ 对 $\mathcal{S}$ 中每个集合取值都是<strong>实数</strong>，上面两式的右端都是有限数（这里用到：可数加性级数本身收敛，而右端是同一个级数在非负项情形下的值，故收敛）。于是
+$$\sum_{k=1}^{\infty}\big|\nu(E_{k})\big|=\sum_{k\in P}\big|\nu(E_{k})\big|+\sum_{k\in N}\big|\nu(E_{k})\big|&lt;\infty.$$</p>
+<p>现设 $\nu$ 是<strong>复测度</strong>。由三角不等式逐项估计，
+$$\sum_{k=1}^{\infty}\big|\nu(E_{k})\big|\le\sum_{k=1}^{\infty}\Big(\big|(\operatorname{Re}\nu)(E_{k})\big|+\big|(\operatorname{Im}\nu)(E_{k})\big|\Big)&lt;\infty,$$
+最后的不等号是把已证的实测度结论分别用于实测度 $\operatorname{Re}\nu$ 与 $\operatorname{Im}\nu$。$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">9.3(b) 的读法 / How to read 9.3(b)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>What (b) says is that <strong>a complex measure is a countably additive function that is absolutely convergent</strong>. Compare a (nonnegative) measure, where the series always has a value in $[0,\infty]$ and may well diverge to $\infty$; a complex measure is not allowed to diverge, so countable additivity upgrades itself to absolute convergence for free. The place where this is used over and over is the proof of 9.18: there one needs, for a given $\nu_{m}$, an index $n$ with tail $\sum_{k\ge n}|\nu_{m}(E_{k})|\le\varepsilon$, and that is exactly what 9.3(b) supplies, because the tail of a convergent series can be made arbitrarily small.</p></div><div class="bi-zh" lang="zh-CN"><p>这一条说的是：<strong>复测度是「绝对收敛」的可数加性函数</strong>。对比（非负）测度，那里级数总在 $[0,\infty]$ 中有值，可能发散到 $\infty$；而复测度不允许发散，于是可数加性自动升级为绝对收敛。这条性质在后面被反复使用的地方是 9.18 的证明：那里需要「对给定的 $\nu_{m}$ 找一个 $n$ 使得尾巴 $\sum_{k\ge n}|\nu_{m}(E_{k})|\le\varepsilon$」，而这正是 9.3(b) 提供的（收敛级数的尾巴可以任意小）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next definition supplies an important class of examples of real and complex measures: integrals of $L^{1}$ functions against a (nonnegative) measure.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个定义给出一大类实测度与复测度的来源：用 $L^{1}$ 函数对（非负）测度积分。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">9.4（由 $L^{1}$ 函数决定的测度 / measure determined by an $L^{1}$-function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mu$ is a (nonnegative) measure on a measurable space $(X,\mathcal{S})$ and $h\in L^{1}(\mu)$. Define $\nu:\mathcal{S}\to\mathbb{F}$ by the displayed integral below. Then $\nu$ is a real measure on $(X,\mathcal{S})$ if $\mathbb{F}=\mathbb{R}$, and a complex measure on $(X,\mathcal{S})$ if $\mathbb{F}=\mathbb{C}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu$ 是可测空间 $(X,\mathcal{S})$ 上的（非负）测度，$h\in L^{1}(\mu)$。定义 $\nu:\mathcal{S}\to\mathbb{F}$ 为
+$$\nu(E)=\int_{E}h\,d\mu.$$
+则当 $\mathbb{F}=\mathbb{R}$ 时 $\nu$ 是 $(X,\mathcal{S})$ 上的实测度；当 $\mathbb{F}=\mathbb{C}$ 时 $\nu$ 是 $(X,\mathcal{S})$ 上的复测度。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E_{1},E_{2},\dots$ is a disjoint sequence of sets in $\mathcal{S}$. Then the chain of equalities labelled (9.5) below holds. The first equality holds because the sets $E_{1},E_{2},\dots$ are disjoint: for each $x$ at most one term of the sum $\sum_{k}\chi_{E_{k}}(x)h(x)$ is nonzero, and that term equals $\chi_{\bigcup_{k}E_{k}}(x)h(x)$. The second equality follows from the estimate displayed immediately after (9.5), which, together with the assumption $h\in L^{1}(\mu)$, allows us to interchange the integral and the limit of the partial sums by the Dominated Convergence Theorem (3.31).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E_{1},E_{2},\dots$ 是 $\mathcal{S}$ 中不交序列。则
+$$
+\begin{aligned}
+\nu\Big(\bigcup_{k=1}^{\infty}E_{k}\Big)
+&amp;=\int\Big(\sum_{k=1}^{\infty}\chi_{E_{k}}(x)\,h(x)\Big)\,d\mu(x)\\
+&amp;=\sum_{k=1}^{\infty}\int\chi_{E_{k}}h\,d\mu
+=\sum_{k=1}^{\infty}\nu(E_{k}),
+\end{aligned}
+\tag{9.5}
+$$
+其中第一个等号成立是因为集合 $E_{1},E_{2},\dots$ 不交（于是对每个 $x$，和 $\sum_{k}\chi_{E_{k}}(x)h(x)$ 中至多一项非零，且等于 $\chi_{\bigcup_{k}E_{k}}(x)h(x)$）；第二个等号来自估计
+$$\Big|\sum_{k=1}^{m}\chi_{E_{k}}(x)\,h(x)\Big|\le|h(x)|,$$
+它连同假设 $h\in L^{1}(\mu)$ 一起允许我们用<strong>控制收敛定理</strong>（3.31）把积分与部分和的极限交换。</p></div></div>
+<p>The countable additivity exhibited in 9.5 means that $\nu$ is a real or complex measure.</p>
+<p>9.5 所示的可数加性意味着 $\nu$ 是实测度或复测度。$\blacksquare$</p>
+</div>
+<div class="callout warning"><p class="thm-head">交换积分与级数这一步不能省 / The interchange of integral and series cannot be skipped</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $h\notin L^{1}(\mu)$, the second equality in 9.5 can fail. Counterexample: take $X=\mathbb{Z}^{+}$, let $\mu$ be counting measure and put $h(k)=(-1)^{k}/k$. Then $h\notin L^{1}$, yet $\nu(E)=\sum_{k\in E}h(k)$ is defined for every finite $E$. Taking $E_{k}=\{k\}$ gives $\sum_{k}|\nu(E_{k})|=\sum_{k}1/k=\infty$, in conflict with 9.3(b), so this $\nu$ is not a complex measure. In other words, the hypothesis $h\in L^{1}$ is essential rather than technical.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $h\notin L^{1}(\mu)$，9.5 的第二个等号可能失效。反例：取 $X=\mathbb{Z}^{+}$、$\mu$ 为计数测度、$h(k)=(-1)^{k}/k$。这时 $h\notin L^{1}$，但 $\nu(E)=\sum_{k\in E}h(k)$ 对有限集 $E$ 有定义。取 $E_{k}=\{k\}$，则 $\sum_{k}|\nu(E_{k})|=\sum_{k}1/k=\infty$，与 9.3(b) 冲突，所以 $\nu$ 不是复测度。也就是说，$h\in L^{1}$ 这个假设是本质的，不是技术性的。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">定义 9.6（记号 $h\,d\mu$ / the notation $h\,d\mu$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mu$ is a (nonnegative) measure on a measurable space $(X,\mathcal{S})$ and $h\in L^{1}(\mu)$. Then $h\,d\mu$ denotes the real or complex measure on $(X,\mathcal{S})$ defined by the displayed equation. In this notation the symbol $d$ has no separate meaning — it functions only to separate $h$ and $\mu$. When a measure of the form $h\,d\mu$ is under discussion, one often writes $d\nu$ in place of $h\,d\mu$; that is, $d\nu=h\,d\mu$ and $\nu=h\,d\mu$ mean the same thing.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu$ 是可测空间 $(X,\mathcal{S})$ 上的（非负）测度，$h\in L^{1}(\mu)$。则 $h\,d\mu$ 表示 $(X,\mathcal{S})$ 上由
+$$(h\,d\mu)(E)=\int_{E}h\,d\mu$$
+定义的实测度或复测度。</p></div></div>
+<p>在这个记号里，符号 $d$ <strong>没有独立含义</strong>，它的作用只是把 $h$ 与 $\mu$ 隔开。书写形如 $h\,d\mu$ 的测度时，也常把 $h\,d\mu$ 记作 $d\nu$，即 $d\nu=h\,d\mu$ 与 $\nu=h\,d\mu$ 是同义的。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that if $h\in L^{1}(\mu)$ takes values in $[0,\infty)$, then $h\,d\mu$ is a <strong>finite (nonnegative) measure</strong>: indeed $(h\,d\mu)(X)=\int h\,d\mu=\|h\|_{1}&lt;\infty$, while nonnegativity is inherited set by set.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $h\in L^{1}(\mu)$ 取值于 $[0,\infty)$，则 $h\,d\mu$ 是一个<strong>有限（非负）测度</strong>：因为 $(h\,d\mu)(X)=\int h\,d\mu=\|h\|_{1}&lt;\infty$，且非负性逐集合继承。</p></div></div>
+<div class="callout theorem"><p class="thm-head">9.7（复测度的基本性质 / properties of complex measures）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. Then (a) $\nu(E\setminus D)=\nu(E)-\nu(D)$ for all $D,E\in\mathcal{S}$ with $D\subseteq E$; (b) $\nu(D\cup E)=\nu(D)+\nu(E)-\nu(D\cap E)$ for all $D,E\in\mathcal{S}$; (c) $\nu\big(\bigcup_{k=1}^{\infty}E_{k}\big)=\lim_{k\to\infty}\nu(E_{k})$ for every increasing sequence $E_{1}\subseteq E_{2}\subseteq\cdots$ of sets in $\mathcal{S}$; (d) $\nu\big(\bigcap_{k=1}^{\infty}E_{k}\big)=\lim_{k\to\infty}\nu(E_{k})$ for every decreasing sequence $E_{1}\supseteq E_{2}\supseteq\cdots$ of sets in $\mathcal{S}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。则 (a) $\nu(E\setminus D)=\nu(E)-\nu(D)$，对任意 $D,E\in\mathcal{S}$ 且 $D\subseteq E$； (b) $\nu(D\cup E)=\nu(D)+\nu(E)-\nu(D\cap E)$，对任意 $D,E\in\mathcal{S}$； (c) $\nu\Big(\bigcup_{k=1}^{\infty}E_{k}\Big)=\lim_{k\to\infty}\nu(E_{k})$，对 $\mathcal{S}$ 中任意递增序列 $E_{1}\subseteq E_{2}\subseteq\cdots$； (d) $\nu\Big(\bigcap_{k=1}^{\infty}E_{k}\Big)=\lim_{k\to\infty}\nu(E_{k})$，对 $\mathcal{S}$ 中任意递减序列 $E_{1}\supseteq E_{2}\supseteq\cdots$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book gives no proofs here, because the proofs are the same as the proofs of the corresponding results for (nonnegative) measures; specifically, see the proofs of 2.57, 2.61, 2.59 and 2.60. Because complex measures cannot take on the value $\infty$, we do not need to worry about the hypotheses of finite measure that are required of the (nonnegative) measure versions of all but part (c). That is stronger than the nonnegative version: there part (c) needs $\mu(E_{1})&lt;\infty$ before any subtraction can be performed, whereas here every value is finite and subtraction is always legal.</p></div><div class="bi-zh" lang="zh-CN"><p>原书在此不给证明，理由是这些证明与（非负）测度的对应结论逐字相同，具体可参见 2.57、2.61、2.59、2.60 的证明。此外，因为复测度不能取值 $\infty$，除了 (c) 之外各条都不需要额外假设有限测度——这一点比（非负）测度版本更强：非负测度版本的 (c) 需要 $\mu(E_{1})&lt;\infty$ 才能做减法，而复测度版本因为处处有限，自动满足。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For completeness, the four proofs are carried out below in the spirit of the book.</p></div><div class="bi-zh" lang="zh-CN"><p>为完整起见，这里把四条证明按原书精神落地：</p></div></div>
+<div class="callout proof"><p class="thm-head">9.7 的证明 / Proof of 9.7（按原书 2.57/2.59/2.60/2.61 的思路复述 / following 2.57, 2.59, 2.60, 2.61）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a)</strong> The set $E$ is the disjoint union of $D$ and $E\setminus D$; padding the sequence with $\varnothing,\varnothing,\dots$ and using countable additivity gives $\nu(E)=\nu(D)+\nu(E\setminus D)$, and transposing terms proves (a). Transposition is legal here precisely because $\nu(D)\in\mathbb{C}$ is finite.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(a)</strong> $E=D\sqcup(E\setminus D)$ 是不交并，由可数加性（补一个 $\varnothing,\varnothing,\dots$）得 $\nu(E)=\nu(D)+\nu(E\setminus D)$，移项即得。注意移项之所以合法，正是因为 $\nu(D)\in\mathbb{C}$ 有限。</p></div></div>
+<p><strong>(b)</strong> Split $D\cup E$ into the three disjoint pieces $D\setminus E$, $E\setminus D$ and $D\cap E$, as displayed below. Applying (a) to $D\setminus E$ and to $E\setminus D$ and substituting proves (b).</p>
+<p><strong>(c)</strong> Put $D_{1}=E_{1}$ and $D_{k}=E_{k}\setminus E_{k-1}$ for $k\ge2$. Then the $D_{k}$ are disjoint, the union of $D_{1},\dots,D_{n}$ equals $E_{n}$, and the union of all $D_{k}$ equals the union of all $E_{k}$. Countable additivity followed by the definition of the sum of a series gives the displayed chain; the middle step is legitimate because 9.3(b) guarantees absolute convergence, hence convergence of the partial sums.</p>
+<p><strong>(d)</strong> Put $F_{k}=E_{1}\setminus E_{k}$. Then $F_{1}\subseteq F_{2}\subseteq\cdots$ is increasing and its union is $E_{1}\setminus\bigcap_{k}E_{k}$. Applying (c) and then (a) gives the next display, and cancelling the finite number $\nu(E_{1})$ yields (d).</p>
+<p><strong>(b)</strong> 把 $D\cup E$ 拆成三个不交块：$D\setminus E$、$E\setminus D$、$D\cap E$。则
+$$\nu(D\cup E)=\nu(D\setminus E)+\nu(E\setminus D)+\nu(D\cap E).$$
+又由 (a)，$\nu(D\setminus E)=\nu(D)-\nu(D\cap E)$、$\nu(E\setminus D)=\nu(E)-\nu(D\cap E)$。代入即得 (b)。</p>
+<p><strong>(c)</strong> 令 $D_{1}=E_{1}$，$D_{k}=E_{k}\setminus E_{k-1}$（$k\ge 2$）。则 $\{D_{k}\}$ 不交、$\bigcup_{k=1}^{n}D_{k}=E_{n}$、$\bigcup_{k=1}^{\infty}D_{k}=\bigcup_{k=1}^{\infty}E_{k}$。于是
+$$\nu\Big(\bigcup_{k=1}^{\infty}E_{k}\Big)=\sum_{k=1}^{\infty}\nu(D_{k})=\lim_{n\to\infty}\sum_{k=1}^{n}\nu(D_{k})=\lim_{n\to\infty}\nu(E_{n}),$$
+中间一步是级数收敛的定义（由 9.3(b) 保证绝对收敛，故部分和收敛）。</p>
+<p><strong>(d)</strong> 令 $F_{k}=E_{1}\setminus E_{k}$，则 $F_{1}\subseteq F_{2}\subseteq\cdots$ 递增且 $\bigcup_{k=1}^{\infty}F_{k}=E_{1}\setminus\bigcap_{k=1}^{\infty}E_{k}$。由 (c) 与 (a)，
+$$\nu\Big(E_{1}\setminus\bigcap_{k=1}^{\infty}E_{k}\Big)=\lim_{k\to\infty}\nu(F_{k})=\lim_{k\to\infty}\big(\nu(E_{1})-\nu(E_{k})\big),$$
+即 $\nu(E_{1})-\nu\big(\bigcap_{k}E_{k}\big)=\nu(E_{1})-\lim_{k}\nu(E_{k})$，消去有限数 $\nu(E_{1})$ 得 (d)。$\blacksquare$</p>
+</div>
+<div class="callout warning"><p class="thm-head">(d) 里的有限性从哪来 / Where the finiteness in (d) comes from</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The analogous statement for nonnegative measures must assume $\mu(E_{1})&lt;\infty$, or else $\infty-\infty$ appears. The complex version needs no such hypothesis, because $\nu(E_{1})$ is itself a finite complex number and subtraction is always legal. This &ldquo;free upgrade&rdquo; is used repeatedly in this chapter — for instance, the proof of 9.17 invokes 9.7(d) without verifying any finiteness at all.</p></div><div class="bi-zh" lang="zh-CN"><p>非负测度的对应结论必须假设 $\mu(E_{1})&lt;\infty$，否则 $\infty-\infty$ 会出现。复测度版本不需要这个假设，因为 $\nu(E_{1})$ 本身是有限复数，减法永远合法。这个「免费升级」是本章反复受益的地方——例如 9.17 的证明用 9.7(d) 时就不必额外验证任何有限性。</p></div></div>
+</div>
+<h2 id="9a-2-the-total-variation-measure">9A-2 全变差测度 / The Total Variation Measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This section first defines $|\nu|$ and only afterwards proves that it is a measure. The book remarks explicitly that it uses the phrase &ldquo;total variation <strong>measure</strong>&rdquo; in advance because 9.11 will show that the object being defined really is a measure.</p></div><div class="bi-zh" lang="zh-CN"><p>本节先把 $|\nu|$ 定义出来，随后才证明它是测度。原书特意说明：之所以提前使用「全变差<strong>测度</strong>」这个称呼，是因为稍后（9.11）会证明被定义的对象确实是测度。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 9.8（全变差测度 / total variation measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. The <strong>total variation measure</strong> is the function $|\nu|:\mathcal{S}\to[0,\infty]$ defined by the supremum displayed below: the supremum runs over all $n\in\mathbb{Z}^{+}$ and all disjoint families $E_{1},\dots,E_{n}$ of sets in $\mathcal{S}$ with $E_{1}\cup\cdots\cup E_{n}\subseteq E$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。<strong>全变差测度</strong>是函数 $|\nu|:\mathcal{S}\to[0,\infty]$，定义为
+$$|\nu|(E)=\sup\Big\{\big|\nu(E_{1})\big|+\cdots+\big|\nu(E_{n})\big|:\ n\in\mathbb{Z}^{+}\ \text{且}\ E_{1},\dots,E_{n}\ \text{是}\ \mathcal{S}\ \text{中不交集合，满足}\ E_{1}\cup\cdots\cup E_{n}\subseteq E\Big\}.$$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The &ldquo;$\subseteq E$&rdquo; rather than &ldquo;$=E$&rdquo; inside the definition matters: a candidate partition need not exhaust $E$, and a leftover piece carrying no mass may simply be wasted. This makes $|\nu|$ monotone in $E$ (a larger $E$ admits more candidates), and it is exactly why $|\nu|$ behaves like an outer measure first and has to be proved to be a measure afterwards.</p></div><div class="bi-zh" lang="zh-CN"><p>定义里的「$\subseteq E$」而非「$=E$」很关键：候选分划不必铺满 $E$，剩下一块不带质量的部分可以浪费掉。这使 $|\nu|$ 关于 $E$ 单调（更大的 $E$ 允许更多候选），也正是把 $|\nu|$ 做成外测度式对象、再证明它是测度的原因。</p></div></div>
+<div class="callout example"><p class="thm-head">例：认识 $|\nu|$ 的三个基本事实 / Three basic facts about $|\nu|$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on $(X,\mathcal{S})$ and $E\in\mathcal{S}$. Then the following three facts hold; verifying them is the quickest way to get used to Definition 9.8.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是 $(X,\mathcal{S})$ 上的复测度，$E\in\mathcal{S}$。则：</p></div></div>
+<p><strong>(i) $|\nu(E)|\le|\nu|(E)$.</strong> Take $n=1$ and $E_{1}=E$; this is an admissible candidate (a one-element family is automatically disjoint, and $E\subseteq E$), so the candidate set is nonempty and contains $|\nu(E)|$, and the supremum is at least that large.</p>
+<p><strong>(ii) If $\nu$ is a finite (nonnegative) measure, then $|\nu|(E)=\nu(E)$.</strong> One inequality is (i). For the other, any disjoint $E_{1},\dots,E_{n}\subseteq E$ satisfies the displayed estimate below, the last step by monotonicity; taking the supremum gives $|\nu|(E)\le\nu(E)$. Hence equality holds. <strong>This says that total variation is a lossless extension of the notion of a nonnegative measure.</strong></p>
+<p><strong>(iii) $|\nu|(E)=0$ if and only if $\nu(A)=0$ for every $A\in\mathcal{S}$ with $A\subseteq E$.</strong> If $|\nu|(E)=0$ and $A\subseteq E$, then (i) and monotonicity give $|\nu(A)|\le|\nu|(A)\le|\nu|(E)=0$, since the candidates inside $A$ form a subfamily of those inside $E$. Conversely, if $\nu(A)=0$ for all such $A$, then every admissible family inside $E$ gives sum zero, so the supremum is zero.</p>
+<p>Consequently $|\nu|(E)=0$ is equivalent to &ldquo;$\nu$ vanishes on all measurable subsets of $E$&rdquo; — not to &ldquo;the contributions happen to cancel&rdquo;. That equivalence is used at the very start of the proof of 9.11 to confirm $|\nu|(\varnothing)=0$.</p>
+<p><strong>(i) $|\nu(E)|\le|\nu|(E)$。</strong> 取 $n=1$、$E_{1}=E$，这是合法的候选（单点族自动不交，且 $E\subseteq E$），故候选集非空且包含 $|\nu(E)|$，上确界不小于它。</p>
+<p><strong>(ii) 若 $\nu$ 是有限（非负）测度，则 $|\nu|(E)=\nu(E)$。</strong> 一方面由 (i)，$|\nu|(E)\ge\nu(E)$；另一方面对任意不交 $E_{1},\dots,E_{n}\subseteq E$，
+$$\sum_{k=1}^{n}\big|\nu(E_{k})\big|=\sum_{k=1}^{n}\nu(E_{k})=\nu\Big(\bigcup_{k=1}^{n}E_{k}\Big)\le\nu(E),$$
+最后一个不等号用单调性。取上确界得 $|\nu|(E)\le\nu(E)$。故相等。<strong>这条说明全变差是「非负测度」这一概念的无损推广</strong>。</p>
+<p><strong>(iii) $|\nu|(E)=0$ 当且仅当对每个满足 $A\subseteq E$ 的 $A\in\mathcal{S}$ 都有 $\nu(A)=0$。</strong> 若 $|\nu|(E)=0$，则对 $A\subseteq E$，(i) 给出 $|\nu(A)|\le|\nu|(A)\le|\nu|(E)=0$（第二个不等号用单调性：$A\subseteq E$ 时 $A$ 的候选族包含于 $E$ 的候选族）。反之若所有这样的 $\nu(A)=0$，则对任意不交 $E_{1},\dots,E_{n}\subseteq E$ 有 $\sum_{k}|\nu(E_{k})|=0$，取 sup 得 $|\nu|(E)=0$。</p>
+<p>结论：$|\nu|(E)=0$ 与「$\nu$ 在 $E$ 的所有可测子集上为零」完全等价。这句话在 9.11 的证明开头就被用来确认 $|\nu|(\varnothing)=0$。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result says that for a <strong>real measure</strong> one may take $n=2$ in Definition 9.8. This is a genuine simplification of the real case over the complex case, and it is what the proof of 9.17 uses when it invokes 9.9 to find the set $A$.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果说：对<strong>实测度</strong>，定义 9.8 里的 $n$ 只需取 $2$。这是实测度相对于复测度的一个实质简化，也是 9.17 证明中「用 9.9 找 $A$」的依据。</p></div></div>
+<div class="callout theorem"><p class="thm-head">9.9（实测度的全变差测度 / total variation measure of a real measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a real measure on a measurable space $(X,\mathcal{S})$ and $E\in\mathcal{S}$. Then $|\nu|(E)$ equals the supremum displayed below, taken over all pairs of disjoint sets $A,B\in\mathcal{S}$ with $A\cup B\subseteq E$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的实测度，$E\in\mathcal{S}$。则
+$$|\nu|(E)=\sup\Big\{\big|\nu(A)\big|+\big|\nu(B)\big|:\ A,B\ \text{是}\ \mathcal{S}\ \text{中不交集合且}\ A\cup B\subseteq E\Big\}.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $n\in\mathbb{Z}^{+}$ and $E_{1},\dots,E_{n}$ are disjoint sets in $\mathcal{S}$ with $E_{1}\cup\cdots\cup E_{n}\subseteq E$. Let $A$ be the union of those $E_{k}$ on which $\nu$ is positive and $B$ the union of those on which it is negative, as displayed below. Then $A$ and $B$ are disjoint sets in $\mathcal{S}$ with $A\cup B\subseteq E$, and countable additivity (a finite union is a countable one, padded with empty sets) gives the next two displays. Because all terms in each of those sums have the same sign, the absolute values may be taken term by term, so that $|\nu(A)|+|\nu(B)|$ equals $\sum_{k=1}^{n}|\nu(E_{k})|$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $n\in\mathbb{Z}^{+}$，$E_{1},\dots,E_{n}$ 是 $\mathcal{S}$ 中不交集合且 $E_{1}\cup\cdots\cup E_{n}\subseteq E$。令
+$$A=\bigcup_{\{k:\ \nu(E_{k})&gt;0\}}E_{k},\qquad B=\bigcup_{\{k:\ \nu(E_{k})&lt;0\}}E_{k}.$$
+则 $A,B$ 是 $\mathcal{S}$ 中不交集合且 $A\cup B\subseteq E$。此外由可数加性（有限并即可数并，补空集）
+$$\nu(A)=\sum_{\{k:\nu(E_{k})&gt;0\}}\nu(E_{k}),\qquad \nu(B)=\sum_{\{k:\nu(E_{k})&lt;0\}}\nu(E_{k}),$$
+且两个和号下的每一项都同号，于是
+$$\big|\nu(A)\big|+\big|\nu(B)\big|=\sum_{k=1}^{n}\big|\nu(E_{k})\big|.$$
+这说明：定义 $|\nu|(E)$ 的上确界中，任何一个 $n$ 元的候选值都能被一个 $n=2$ 的候选值<strong>精确复现</strong>。于是对 $n=2$ 取上确界就够，即 $|\nu|(E)$ 等于右端。$\blacksquare$</p></div></div>
+<p>In other words, every $n$-term candidate value in the supremum defining $|\nu|(E)$ is <strong>reproduced exactly</strong> by a two-term candidate. Hence taking the supremum over $n=2$ already suffices, which is the assertion.</p>
+</div>
+<div class="callout warning"><p class="thm-head">9.9 对复测度不成立 / 9.9 fails for complex measures</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\nu$ is a complex measure, the values $\nu(E_{k})$ point in arbitrary directions of the complex plane and cannot be merged into two real pieces by a &ldquo;positive/negative&rdquo; split. Exercise 9A.9 asks for a counterexample showing that 9.9 fails when the hypothesis &ldquo;real measure&rdquo; is replaced by &ldquo;complex measure&rdquo;. The intuitive picture: split the unit circle into three sectors of $120^{\circ}$; all three carry mass of the same modulus, yet the modulus of any union of two of them is smaller than the sum of the three moduli.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\nu$ 是复测度，$\nu(E_{k})$ 落在复平面的各个方向上，无法用「正/负」两块把它们归并成两个实数。习题 9A.9 要求给出一个反例，说明把 9.9 的假设从「实测度」换成「复测度」后结论失效。直观图景：把单位圆分成三个 $120^{\circ}$ 扇区，三块都带同号「模长」，但任何两块合并后的模长都小于三者模长之和。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result can be restated in one sentence: if $h\in L^{1}(\mu)$, then the total variation measure of $h\,d\mu$ is $|h|\,d\mu$. This identity is the most frequently used computational tool in the whole note, and it is also the source of $|h|=1$ in the proof of 9.41.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果可以改写成一句话：若 $h\in L^{1}(\mu)$，则测度 $h\,d\mu$ 的全变差测度就是 $|h|\,d\mu$。这个等式是全篇最常用的计算工具，也是 9.41 证明中 $|h|=1$ 的来源。</p></div></div>
+<div class="callout theorem"><p class="thm-head">9.10（$h\,d\mu$ 的全变差测度 / total variation measure of $h\,d\mu$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mu$ is a (nonnegative) measure on a measurable space $(X,\mathcal{S})$, $h\in L^{1}(\mu)$, and $d\nu=h\,d\mu$. Then the displayed identity holds for every $E\in\mathcal{S}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu$ 是可测空间 $(X,\mathcal{S})$ 上的（非负）测度，$h\in L^{1}(\mu)$，且 $d\nu=h\,d\mu$。则
+$$|\nu|(E)=\int_{E}|h|\,d\mu$$
+对每个 $E\in\mathcal{S}$ 成立。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $E\in\mathcal{S}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E\in\mathcal{S}$。</p></div></div>
+<p><strong>Step 1: the direction $\le$.</strong> If $E_{1},\dots,E_{n}$ are disjoint sets in $\mathcal{S}$ with $E_{1}\cup\cdots\cup E_{n}\subseteq E$, then the displayed estimate holds: the second inequality is the triangle inequality for integrals, and the third uses that the $E_{k}$ are disjoint with union inside $E$ (monotonicity of the integral of a nonnegative function on subsets). The display shows that $\int_{E}|h|\,d\mu$ is an upper bound for the set of candidate values, hence $|\nu|(E)\le\int_{E}|h|\,d\mu$.</p>
+<p><strong>Step 2: the direction $\ge$ in the case $\mathbb{F}=\mathbb{R}$.</strong> Here $h$ is real valued and $\nu$ is a real measure. Set $A=\{x\in E:h(x)&gt;0\}$ and $B=\{x\in E:h(x)&lt;0\}$, as displayed below. Then $A,B\in\mathcal{S}$ are disjoint with $A\cup B\subseteq E$, and the next display computes $|\nu(A)|+|\nu(B)|$ as $\int_{E}|h|\,d\mu$: the second equality holds because $h=0$ on $E\setminus(A\cup B)$, so that $\int_{E}|h|=\int_{A}|h|+\int_{B}|h|=\int_{A}h-\int_{B}h$. This gives $|\nu|(E)\ge\int_{E}|h|\,d\mu$, and the real case is done.</p>
+<p><strong>Step 3: the direction $\ge$ in the case $\mathbb{F}=\mathbb{C}$.</strong> Here $\nu$ is a complex measure. Let $\varepsilon&gt;0$. By the density of simple functions in $L^{1}(\mu)$ (3.44 in the book) there is a simple function $g\in L^{1}(\mu)$ with $\|g-h\|_{1}&lt;\varepsilon$. There are disjoint sets $E_{1},\dots,E_{n}\in\mathcal{S}$ and numbers $c_{1},\dots,c_{n}\in\mathbb{C}$ with $E_{1}\cup\cdots\cup E_{n}\subseteq E$ and $g$ equal to $\sum_{k}c_{k}\chi_{E_{k}}$ on $E$; the part of $g$ outside $E$ may be discarded, since integrating over $E$ does not see it. The long chain of estimates displayed below then follows line by line: the first line is the definition of $d\nu=h\,d\mu$; the second is the reverse triangle inequality $|a|\ge|b|-|a-b|$ summed over $k$; the third uses $\int_{E_{k}}g=c_{k}\mu(E_{k})$, legitimate because the $E_{k}$ are disjoint and $g$ is constant $c_{k}$ on each; the fourth identifies $\sum_{k}|c_{k}|\mu(E_{k})$ with $\int_{E}|g|\,d\mu$, again because $g=0$ off $\bigcup_{k}E_{k}$; the fifth is the triangle inequality for integrals; and in the last line the first inequality comes from $\big|\int_{E}|g|-\int_{E}|h|\big|\le\int_{E}|g-h|&lt;\varepsilon$ while the second comes from $\sum_{k}\int_{E_{k}}|g-h|\le\|g-h\|_{1}&lt;\varepsilon$, the two together giving $2\varepsilon$.</p>
+<p>The display thus gives $|\nu|(E)\ge\int_{E}|h|\,d\mu-2\varepsilon$. Since $\varepsilon&gt;0$ is arbitrary, $|\nu|(E)\ge\int_{E}|h|\,d\mu$, and the proof is complete.</p>
+<p><strong>第一步：$\le$ 方向。</strong> 若 $E_{1},\dots,E_{n}$ 是 $\mathcal{S}$ 中不交集合且 $E_{1}\cup\cdots\cup E_{n}\subseteq E$，则
+$$\sum_{k=1}^{n}\big|\nu(E_{k})\big|=\sum_{k=1}^{n}\Big|\int_{E_{k}}h\,d\mu\Big|\le\sum_{k=1}^{n}\int_{E_{k}}|h|\,d\mu\le\int_{E}|h|\,d\mu,$$
+第二个不等号是积分的三角不等式，第三个用 $E_{k}$ 不交且并含于 $E$（非负函数在子集上的积分单调）。上式说明 $\int_{E}|h|\,d\mu$ 是候选值集合的一个上界，故 $|\nu|(E)\le\int_{E}|h|\,d\mu$。</p>
+<p><strong>第二步：$\ge$ 方向，$\mathbb{F}=\mathbb{R}$ 的情形。</strong> 此时 $h$ 实值、$\nu$ 是实测度。令
+$$A=\{x\in E:h(x)&gt;0\},\qquad B=\{x\in E:h(x)&lt;0\}.$$
+则 $A,B\in\mathcal{S}$ 不交且 $A\cup B\subseteq E$。于是
+$$\big|\nu(A)\big|+\big|\nu(B)\big|=\int_{A}h\,d\mu-\int_{B}h\,d\mu=\int_{E}|h|\,d\mu,$$
+其中第二个等号成立是因为在 $E\setminus(A\cup B)$ 上 $h=0$，故 $\int_{E}|h|=\int_{A}|h|+\int_{B}|h|=\int_{A}h-\int_{B}h$。这给出 $|\nu|(E)\ge\int_{E}|h|\,d\mu$，实情形证完。</p>
+<p><strong>第三步：$\ge$ 方向，$\mathbb{F}=\mathbb{C}$ 的情形。</strong> 此时 $\nu$ 是复测度。设 $\varepsilon&gt;0$。由 $L^{1}(\mu)$ 中简单函数的稠密性（原书 3.44），存在简单函数 $g\in L^{1}(\mu)$ 使 $\|g-h\|_{1}&lt;\varepsilon$。存在不交集合 $E_{1},\dots,E_{n}\in\mathcal{S}$ 与 $c_{1},\dots,c_{n}\in\mathbb{C}$ 使 $E_{1}\cup\cdots\cup E_{n}\subseteq E$ 且
+$$g|_{E}=\sum_{k=1}^{n}c_{k}\chi_{E_{k}}.$$
+（此处可把 $g$ 在 $E$ 外的部分丢弃，因为在 $E$ 上积分不涉及它们。）现在
+$$
+\begin{aligned}
+\sum_{k=1}^{n}\big|\nu(E_{k})\big|
+&amp;=\sum_{k=1}^{n}\Big|\int_{E_{k}}h\,d\mu\Big|\\
+&amp;\ge\sum_{k=1}^{n}\Big|\int_{E_{k}}g\,d\mu\Big|-\sum_{k=1}^{n}\Big|\int_{E_{k}}(g-h)\,d\mu\Big|\\
+&amp;=\sum_{k=1}^{n}|c_{k}|\,\mu(E_{k})-\sum_{k=1}^{n}\Big|\int_{E_{k}}(g-h)\,d\mu\Big|\\
+&amp;=\int_{E}|g|\,d\mu-\sum_{k=1}^{n}\Big|\int_{E_{k}}(g-h)\,d\mu\Big|\\
+&amp;\ge\int_{E}|g|\,d\mu-\sum_{k=1}^{n}\int_{E_{k}}|g-h|\,d\mu\\
+&amp;\ge\int_{E}|h|\,d\mu-2\varepsilon.
+\end{aligned}
+$$
+逐行说明：第一行是 $d\nu=h\,d\mu$ 的定义；第二行是三角不等式的反向使用 $|a|\ge|b|-|a-b|$ 逐项相加；第三行用 $\int_{E_{k}}g=c_{k}\mu(E_{k})$（$E_{k}$ 不交，$g$ 在其上取常值 $c_{k}$）；第四行把 $\sum_{k}|c_{k}|\mu(E_{k})$ 认成 $\int_{E}|g|\,d\mu$（同样因为 $E_{k}$ 不交且 $E\setminus\bigcup E_{k}$ 上 $g=0$）；第五行是积分的三角不等式；最后一行的<strong>第一个</strong>不等号来自 $\big|\int_{E}|g|-\int_{E}|h|\big|\le\int_{E}|g-h|&lt;\varepsilon$，<strong>第二个</strong>来自 $\sum_{k}\int_{E_{k}}|g-h|\le\|g-h\|_{1}&lt;\varepsilon$，两项相加得 $2\varepsilon$。</p>
+<p>上式说明 $|\nu|(E)\ge\int_{E}|h|\,d\mu-2\varepsilon$。由于 $\varepsilon&gt;0$ 任意，得 $|\nu|(E)\ge\int_{E}|h|\,d\mu$。证完。$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">为什么复情形必须绕这一圈 / Why the complex case needs the detour</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The real case succeeds in one stroke because $h$ has only two signs: taking $A=\{h&gt;0\}$ and $B=\{h&lt;0\}$ sweeps all of $|h|$ into two pieces. In the complex case the argument of $h$ varies continuously and cannot be sorted by finitely many &ldquo;signs&rdquo;; the only way is to approximate $h$ by a simple function that is <strong>piecewise constant</strong>, freezing the phase inside each piece to $c_{k}$, so that $\big|\int_{E_{k}}h\big|\approx|c_{k}|\mu(E_{k})=\int_{E_{k}}|g|$. The error term $-2\varepsilon$ is the price of that approximation. The same idea reappears in the proof of 9.41 ($d\nu=h\,d|\nu|$ with $|h|=1$).</p></div><div class="bi-zh" lang="zh-CN"><p>实情形之所以能一步到位，是因为 $h$ 的符号只有两种，取 $A=\{h&gt;0\}$、$B=\{h&lt;0\}$ 就同时把 $|h|$ 全部收进两块。复情形下 $h$ 的辐角连续变化，无法用有限个「符号」分类；只能用简单函数<strong>分片常值</strong>地近似 $h$，让每片内的相位固定（$c_{k}$），从而 $\big|\int_{E_{k}}h\big|\approx|c_{k}|\mu(E_{k})=\int_{E_{k}}|g|$。误差项 $-2\varepsilon$ 是近似的代价。这条思路在证明 9.41（$d\nu=h\,d|\nu|$ 且 $|h|=1$）时再次出现。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now the name &ldquo;total variation measure&rdquo; is cashed in.</p></div><div class="bi-zh" lang="zh-CN"><p>现在兑现「全变差测度」这个名字。</p></div></div>
+<div class="callout theorem"><p class="thm-head">9.11（全变差测度是测度 / the total variation measure is a measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. Then the total variation function $|\nu|$ is a (nonnegative) measure on $(X,\mathcal{S})$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。则全变差函数 $|\nu|$ 是 $(X,\mathcal{S})$ 上的（非负）测度。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Definition 9.8 together with 9.3(a) implies $|\nu|(\varnothing)=0$: among the candidates inside $\varnothing$, any nonempty disjoint family $\{E_{1},\dots,E_{n}\}$ must have $\nu(E_{j})=0$ for every $j$ (because $E_{j}\subseteq\varnothing$), so all candidate values are zero and the supremum is zero.</p></div><div class="bi-zh" lang="zh-CN"><p>$|\nu|$ 的定义与 9.3(a) 蕴含 $|\nu|(\varnothing)=0$：$\varnothing$ 的候选族中，任何非空不交族 $\{E_{1},\dots,E_{n}\}$ 都必须有 $\nu(E_{j})=0$（因 $E_{j}\subseteq\varnothing$），故候选值全为 $0$，上确界为 $0$。</p></div></div>
+<p>Countable additivity is proved next. Let $A_{1},A_{2},\dots$ be disjoint sets in $\mathcal{S}$.</p>
+<p><strong>Step 1: $\sum_{k}|\nu|(A_{k})\le|\nu|\big(\bigcup_{k}A_{k}\big)$.</strong> Fix $m\in\mathbb{Z}^{+}$. For each $k\in\{1,\dots,m\}$ let $E_{1,k},\dots,E_{n_{k},k}$ be disjoint sets in $\mathcal{S}$ satisfying (9.12) below. Then $\{E_{j,k}:1\le k\le m,\ 1\le j\le n_{k}\}$ is a <strong>pairwise disjoint</strong> family in $\mathcal{S}$ — blocks with different $k$ lie in the disjoint sets $A_{k}$, and blocks with the same $k$ are disjoint by hypothesis — all contained in $\bigcup_{k=1}^{\infty}A_{k}$. Hence, by the definition of $|\nu|$, the first displayed estimate below holds. Taking the supremum of its left side over all families $\{E_{j,k}\}$ satisfying 9.12 (the suprema for different $k$ may be taken independently, since the constraint 9.12 decouples across $k$) gives the second display. That inequality holds for every $m\in\mathbb{Z}^{+}$, hence the third.</p>
+<p><strong>Step 2: the reverse inequality.</strong> Suppose $E_{1},\dots,E_{n}\in\mathcal{S}$ are disjoint with $E_{1}\cup\cdots\cup E_{n}\subseteq\bigcup_{k=1}^{\infty}A_{k}$. The displayed chain below then holds: the first line comes from the definition of $|\nu|(A_{k})$ (for fixed $k$, the family $\{E_{j}\cap A_{k}\}_{j=1}^{n}$ is disjoint inside $A_{k}$), the second from interchanging two sums of nonnegative terms, the third from the triangle inequality (for each fixed $j$ the series $\sum_{k}\nu(E_{j}\cap A_{k})$ converges absolutely by 9.3(b)), and the last from countable additivity of $\nu$: for fixed $j$ the sets $E_{j}\cap A_{k}$ are disjoint with union $E_{j}\cap\bigcup_{k}A_{k}=E_{j}$, because $E_{j}\subseteq\bigcup_{k}A_{k}$.</p>
+<p>The display holds for every candidate family $\{E_{1},\dots,E_{n}\}$. Taking the supremum of the right side — and noting that $|\nu|\big(\bigcup_{k}A_{k}\big)$ is precisely that supremum — gives the final displayed inequality. The two directions together give countable additivity, and the proof is complete.</p>
+<p>下面证可数加性。设 $A_{1},A_{2},\dots$ 是 $\mathcal{S}$ 中不交集合。</p>
+<p><strong>第一步：$\sum_{k}|\nu|(A_{k})\le|\nu|\big(\bigcup_{k}A_{k}\big)$。</strong> 固定 $m\in\mathbb{Z}^{+}$。对每个 $k\in\{1,\dots,m\}$，设 $E_{1,k},\dots,E_{n_{k},k}$ 是 $\mathcal{S}$ 中不交集合，满足
+$$E_{1,k}\cup\cdots\cup E_{n_{k},k}\subseteq A_{k}. \tag{9.12}$$
+则 $\{E_{j,k}:1\le k\le m,\ 1\le j\le n_{k}\}$ 是 $\mathcal{S}$ 中一族<strong>两两不交</strong>的集合（不同 $k$ 的块分别落在不交的 $A_{k}$ 内，同一 $k$ 的块由假设不交），且全部含于 $\bigcup_{k=1}^{\infty}A_{k}$。于是由 $|\nu|$ 的定义，
+$$\sum_{k=1}^{m}\sum_{j=1}^{n_{k}}\big|\nu(E_{j,k})\big|\le\big|\nu\big|\Big(\bigcup_{k=1}^{\infty}A_{k}\Big).$$
+对左端在所有满足 9.12 的 $\{E_{j,k}\}$ 上取上确界（各 $k$ 的上确界可以独立取，因为约束 9.12 对每个 $k$ 解耦），得
+$$\sum_{k=1}^{m}|\nu|(A_{k})\le\big|\nu\big|\Big(\bigcup_{k=1}^{\infty}A_{k}\Big).$$
+上式对一切 $m\in\mathbb{Z}^{+}$ 成立，故
+$$\sum_{k=1}^{\infty}|\nu|(A_{k})\le\big|\nu\big|\Big(\bigcup_{k=1}^{\infty}A_{k}\Big).$$</p>
+<p><strong>第二步：反向不等式。</strong> 设 $E_{1},\dots,E_{n}\in\mathcal{S}$ 不交且 $E_{1}\cup\cdots\cup E_{n}\subseteq\bigcup_{k=1}^{\infty}A_{k}$。则
+$$
+\begin{aligned}
+\sum_{k=1}^{\infty}|\nu|(A_{k})
+&amp;\ge\sum_{k=1}^{\infty}\sum_{j=1}^{n}\big|\nu(E_{j}\cap A_{k})\big|\\
+&amp;=\sum_{j=1}^{n}\sum_{k=1}^{\infty}\big|\nu(E_{j}\cap A_{k})\big|\\
+&amp;\ge\sum_{j=1}^{n}\Big|\sum_{k=1}^{\infty}\nu(E_{j}\cap A_{k})\Big|
+=\sum_{j=1}^{n}\big|\nu(E_{j})\big|,
+\end{aligned}
+$$
+其中第一行来自 $|\nu|(A_{k})$ 的定义（对固定 $k$，$\{E_{j}\cap A_{k}\}_{j=1}^{n}$ 是 $A_{k}$ 内的不交族），第二行是交换两个非负项求和的次序，第三行是三角不等式（对每个固定的 $j$，级数 $\sum_{k}\nu(E_{j}\cap A_{k})$ 绝对收敛由 9.3(b) 保证），最后一行用 $\nu$ 的可数加性：对固定 $j$，$E_{j}\cap A_{k}$（$k=1,2,\dots$）不交且并为 $E_{j}\cap\bigcup_{k}A_{k}=E_{j}$（因为 $E_{j}\subseteq\bigcup_{k}A_{k}$）。</p>
+<p>上式对一切候选 $\{E_{1},\dots,E_{n}\}$ 成立。对右端取上确界，并注意 $|\nu|\big(\bigcup_{k}A_{k}\big)$ 正是这个上确界，得
+$$\sum_{k=1}^{\infty}|\nu|(A_{k})\ge\big|\nu\big|\Big(\bigcup_{k=1}^{\infty}A_{k}\Big).$$
+两个方向合并即得可数加性，证明完成。$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">9.11 的证明结构 / The architecture of the proof of 9.11</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This is the standard pattern for &ldquo;an object defined by a supremum is a measure&rdquo;, and the skeleton is worth memorising:
+1. Direction $\le$: <strong>glue</strong> the candidate families of all the small pieces into one candidate family for the big set (here, the decoupling in Step 1).
+2. Direction $\ge$: <strong>chop</strong> one candidate family of the big set onto the pieces (here $E_{j}\cap A_{k}$) and reassemble the chopped moduli with the triangle inequality.</p></div><div class="bi-zh" lang="zh-CN"><p>这是「$\sup$ 定义的对象是测度」的标准套路，值得记住骨架：
+1. $\le$ 方向：把所有小块的候选族<strong>拼成</strong>大集合的一个候选族（这里是第一步的「解耦」）。
+2. $\ge$ 方向：把大集合的一个候选族<strong>切碎</strong>到大块上（这里是第二步的 $E_{j}\cap A_{k}$），再用三角不等式把切碎后的模长和还原。</p></div></div>
+<p>The same skeleton appears in <a href="101-外测度.html">101 外测度</a> when one proves that the Carathéodory measurable sets form a σ-algebra. The difference: an outer measure only yields subadditivity, and the Carathéodory criterion is needed to upgrade it to additivity; for $|\nu|$ additivity comes for free because <strong>the definition itself takes a supremum over all partitions</strong>. That is what makes total variation &ldquo;better behaved&rdquo; than an outer measure.</p>
+<p>同一骨架在 <a href="101-外测度.html">101 外测度</a> 里证明 Carathéodory 可测集构成 σ-代数时也用过。区别是：外测度只做到「次可加」，还需要 Carathéodory 判据才能得到可加性；而 $|\nu|$ 因为<strong>定义本身就是对所有分划取 sup</strong>，可加性直接到手，不需要额外判据。这是全变差比外测度「更好」的地方。</p>
+</div>
+<h2 id="9a-3-banach-the-banach-space-of-measures">9A-3 测度的 Banach 空间 / The Banach Space of Measures</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>In this subsection we make the set of real or complex measures on a measurable space into a vector space and then into a Banach space. This is where all the later analysis of the chapter comes to rest: the statement of the Radon–Nikodym Theorem — &ldquo;there is $h\in L^{1}(\mu)$ with $d\nu=h\,d\mu$&rdquo; — is at bottom the assertion that $h\mapsto h\,d\mu$ is a surjection of $L^{1}(\mu)$ onto a subspace of $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$, and that assertion cannot even be phrased without the language of Banach spaces.</p></div><div class="bi-zh" lang="zh-CN"><p>本小节把可测空间上的实/复测度全体做成向量空间，再做成 Banach 空间。这一步是本章后半所有分析的落脚点：Radon–Nikodym 定理的陈述「存在 $h\in L^{1}(\mu)$ 使 $d\nu=h\,d\mu$」本质上是在说「$h\mapsto h\,d\mu$ 是 $L^{1}(\mu)$ 到 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 某个子空间的满射」，没有 Banach 空间的语言就说不清楚。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 9.13（测度的加法与数乘 / addition and scalar multiplication of measures）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space. For complex measures $\nu,\mu$ on $(X,\mathcal{S})$ and $\alpha\in\mathbb{F}$, define complex measures $\nu+\mu$ and $\alpha\nu$ on $(X,\mathcal{S})$ by the two displayed equations below.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间。对 $(X,\mathcal{S})$ 上的复测度 $\nu,\mu$ 与 $\alpha\in\mathbb{F}$，定义 $(X,\mathcal{S})$ 上的复测度 $\nu+\mu$ 与 $\alpha\nu$ 为
+$$(\nu+\mu)(E)=\nu(E)+\mu(E),\qquad (\alpha\nu)(E)=\alpha\big(\nu(E)\big).$$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>You should verify that, for $\nu,\mu,\alpha$ as above, $\nu+\mu$ and $\alpha\nu$ really are complex measures on $(X,\mathcal{S})$: countable additivity comes from &ldquo;two convergent series may be added term by term, and the sum of the sums is the sum of the sums&rdquo; together with &ldquo;a constant factor may be pulled out of a series&rdquo;. You should also verify that these natural definitions of addition and scalar multiplication make the set of complex (or real) measures on $(X,\mathcal{S})$ into a <strong>vector space</strong>: the zero element is the measure that vanishes identically, $-\nu$ is $E\mapsto-\nu(E)$, and the eight axioms are checked pointwise.</p></div><div class="bi-zh" lang="zh-CN"><p>应当验证 $\nu+\mu$ 与 $\alpha\nu$ 确实是 $(X,\mathcal{S})$ 上的复测度：可数加性来自「两个收敛级数逐项相加仍收敛且和为和之和」以及「常数因子可以提出级数」。也应验证这两个自然的加法与数乘定义使 $(X,\mathcal{S})$ 上的复（或实）测度全体成为<strong>向量空间</strong>：零元是恒等于 $0$ 的测度，$-\nu$ 是 $E\mapsto-\nu(E)$，八条公理逐点验证即可。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 9.14（$\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ / the space $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space. Then $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ denotes the vector space of real measures on $(X,\mathcal{S})$ if $\mathbb{F}=\mathbb{R}$, and the vector space of complex measures on $(X,\mathcal{S})$ if $\mathbb{F}=\mathbb{C}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间。$\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 表示 $(X,\mathcal{S})$ 上实测度构成的向量空间（当 $\mathbb{F}=\mathbb{R}$），或 $(X,\mathcal{S})$ 上复测度构成的向量空间（当 $\mathbb{F}=\mathbb{C}$）。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">定义 9.15（复测度的全变差范数 / total variation norm of a complex measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. The <strong>total variation norm</strong> of $\nu$, denoted $\|\nu\|$, is defined by the displayed equation, namely as the total variation of $\nu$ evaluated on all of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。$\nu$ 的<strong>全变差范数</strong>（total variation norm）记作 $\|\nu\|$，定义为
+$$\|\nu\|=|\nu|(X).$$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book again announces the name before paying for it: the object is called a total variation <strong>norm</strong> while it has not yet been shown to be a norm — in particular, $\|\nu\|&lt;\infty$ for every complex measure $\nu$ is not obvious at all and is only established in 9.17. This &ldquo;name first, justify later&rdquo; style occurs twice in the chapter ($|\nu|$ and $\|\nu\|$), and the reader may read it as a promise that the next theorem exists to settle the bill.</p></div><div class="bi-zh" lang="zh-CN"><p>原书在此也预先声明：之所以先叫「全变差<strong>范数</strong>」，是因为还没证明它是范数——尤其 $\|\nu\|&lt;\infty$ 对每个复测度 $\nu$ 并不显然（9.17 才证）。这种「先命名后兑现」的写法在本章出现两次（$|\nu|$ 与 $\|\nu\|$），读者不妨把它当作提示：接下来的定理就是为这个名字付账的。</p></div></div>
+<div class="callout example"><p class="thm-head">例 9.16（全变差范数的计算 / total variation norm）</p>
+<div class="bi bi-single"></div>
+<ul>
+<li>If $\mu$ is a finite (nonnegative) measure, then $\|\mu\|=\mu(X)$, as you should verify. This follows directly from &ldquo;a nonnegative measure satisfies $|\mu|(E)=\mu(E)$&rdquo; (see item (ii) of the example in 9A-2).</li>
+<li>If $\mu$ is a (nonnegative) measure, $h\in L^{1}(\mu)$ and $d\nu=h\,d\mu$, then $\|\nu\|=\|h\|_{1}$, which follows from 9.10 by taking $E=X$: the total variation norm is the total variation of $\nu$ on $X$, that is, the integral of $|h|$ over $X$.</li>
+</ul>
+<div class="bi bi-single"></div>
+<ul>
+<li>若 $\mu$ 是有限（非负）测度，则 $\|\mu\|=\mu(X)$。这由「$|\mu|(E)=\mu(E)$ 对非负测度成立」直接得到（见 9A-2 的例 (ii)）。</li>
+<li>若 $\mu$ 是（非负）测度、$h\in L^{1}(\mu)$、$d\nu=h\,d\mu$，则 $\|\nu\|=\|h\|_{1}$。这由 9.10 取 $E=X$ 得到：$\|\nu\|=|\nu|(X)=\int_{X}|h|\,d\mu=\|h\|_{1}$。</li>
+</ul>
+</div>
+<div class="callout theorem"><p class="thm-head">9.17（全变差范数有限 / total variation norm is finite）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space and $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$. Then $\|\nu\|&lt;\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间，$\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$。则 $\|\nu\|&lt;\infty$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The real case $\mathbb{F}=\mathbb{R}$.</strong> Here $\nu$ is a real measure on $(X,\mathcal{S})$. To begin a proof by contradiction, suppose $\|\nu\|=|\nu|(X)=\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>实情形 $\mathbb{F}=\mathbb{R}$。</strong> 此时 $\nu$ 是 $(X,\mathcal{S})$ 上的实测度。反证，设 $\|\nu\|=|\nu|(X)=\infty$。</p></div></div>
+<p>We choose a decreasing sequence $E_{0}\supseteq E_{1}\supseteq E_{2}\supseteq\cdots$ of sets in $\mathcal{S}$ inductively so that both conditions in the first display below hold for every $n\ge0$. Start with $E_{0}=X$: by the contradictory assumption $|\nu|(E_{0})=\infty$, and $|\nu(E_{0})|=|\nu(X)|\ge0$.</p>
+<p>Induction step: suppose $n\ge0$ and $E_{n}\in\mathcal{S}$ has been chosen with $|\nu|(E_{n})=\infty$ and $|\nu(E_{n})|\ge n$. Because $|\nu|(E_{n})=\infty$, 9.9 (the $n=2$ version) and the definition of the supremum provide $A\in\mathcal{S}$ with $A\subseteq E_{n}$ and $|\nu(A)|\ge n+1+|\nu(E_{n})|$, which by 9.7(a) — $\nu(E_{n}\setminus A)=\nu(E_{n})-\nu(A)$, followed by the reverse triangle inequality — implies the estimate displayed next.</p>
+<p>On the other hand, since the total variation measure $|\nu|$ is a (nonnegative) measure (9.11), the following displayed additivity holds, so at least one of $|\nu|(A)$ and $|\nu|(E_{n}\setminus A)$ equals $\infty$. Put $E_{n+1}=A$ if $|\nu|(A)=\infty$ and $E_{n+1}=E_{n}\setminus A$ otherwise, as displayed. Then $E_{n}\supseteq E_{n+1}$, $|\nu|(E_{n+1})=\infty$, and $|\nu(E_{n+1})|\ge n+1$, the last estimate using one of the two preceding paragraphs according to the case. The induction is complete.</p>
+<p>Now 9.7(d) gives the displayed limit for $\nu$ on $\bigcap_{n}E_{n}$. However $|\nu(E_{n})|\ge n$ for each $n\in\mathbb{Z}^{+}$, so that limit <strong>does not exist</strong> in $\mathbb{R}$ (the sequence is unbounded). This contradiction completes the proof of the real case.</p>
+<p><strong>The complex case $\mathbb{F}=\mathbb{C}$.</strong> Here $\nu$ is a complex measure and the next display bounds $|\nu|(X)$ by the total variations of the real measures $\operatorname{Re}\nu$ and $\operatorname{Im}\nu$, whose finiteness is the real case just proved. The first inequality comes from estimating, for any disjoint $E_{1},\dots,E_{n}\subseteq X$, the sum of $|\nu(E_{k})|$ by the sums of the moduli of the real and imaginary parts, and then taking the supremum.</p>
+<p>我们<strong>归纳</strong>地选取 $\mathcal{S}$ 中一列递减集合 $E_{0}\supseteq E_{1}\supseteq E_{2}\supseteq\cdots$，使得对每个 $n\ge 0$
+$$|\nu|(E_{n})=\infty\quad\text{且}\quad\big|\nu(E_{n})\big|\ge n.$$
+起点取 $E_{0}=X$：由反设 $|\nu|(E_{0})=\infty$，且 $|\nu(E_{0})|=|\nu(X)|\ge 0$。</p>
+<p>归纳步：设 $n\ge 0$，$E_{n}\in\mathcal{S}$ 已选好，满足 $|\nu|(E_{n})=\infty$ 与 $|\nu(E_{n})|\ge n$。因为 $|\nu|(E_{n})=\infty$，由 9.9（$n=2$ 版本）的上确界定义，存在 $A\in\mathcal{S}$ 使 $A\subseteq E_{n}$ 且
+$$\big|\nu(A)\big|\ge n+1+\big|\nu(E_{n})\big|,$$
+从而（用 9.7(a)：$\nu(E_{n}\setminus A)=\nu(E_{n})-\nu(A)$，再反向三角不等式）
+$$\big|\nu(E_{n}\setminus A)\big|=\big|\nu(E_{n})-\nu(A)\big|\ge\big|\nu(A)\big|-\big|\nu(E_{n})\big|\ge n+1.$$
+另一方面，因为全变差测度 $|\nu|$ 是（非负）测度（9.11），
+$$\big|\nu\big|(A)+\big|\nu\big|(E_{n}\setminus A)=\big|\nu\big|(E_{n})=\infty.$$
+上式说明 $|\nu|(A)$ 与 $|\nu|(E_{n}\setminus A)$ 中至少有一个是 $\infty$。令
+$$E_{n+1}=\begin{cases}A, &amp; \text{若}\ |\nu|(A)=\infty,\\ E_{n}\setminus A, &amp; \text{若}\ |\nu|(A)&lt;\infty.\end{cases}$$
+则 $E_{n}\supseteq E_{n+1}$、$|\nu|(E_{n+1})=\infty$，且（两种情形分别用上面两段估计）$|\nu(E_{n+1})|\ge n+1$。归纳完成。</p>
+<p>现在 9.7(d) 给出
+$$\nu\Big(\bigcap_{n=1}^{\infty}E_{n}\Big)=\lim_{n\to\infty}\nu(E_{n}).$$
+然而 $|\nu(E_{n})|\ge n$ 对每个 $n\in\mathbb{Z}^{+}$ 成立，故上式中的极限在 $\mathbb{R}$ 中<strong>不存在</strong>（数列无界）。矛盾。实情形证完。</p>
+<p><strong>复情形 $\mathbb{F}=\mathbb{C}$。</strong> 此时 $\nu$ 是复测度，且
+$$|\nu|(X)\le|\operatorname{Re}\nu|(X)+|\operatorname{Im}\nu|(X)&lt;\infty,$$
+最后一个不等号是把已证的实情形分别用于实测度 $\operatorname{Re}\nu$ 与 $\operatorname{Im}\nu$。（第一个不等号来自：对任意不交 $E_{1},\dots,E_{n}\subseteq X$，
+$$\sum_{k}\big|\nu(E_{k})\big|\le\sum_{k}\big|(\operatorname{Re}\nu)(E_{k})\big|+\sum_{k}\big|(\operatorname{Im}\nu)(E_{k})\big|\le|\operatorname{Re}\nu|(X)+|\operatorname{Im}\nu|(X),$$
+再取上确界。）$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">9.17 的反证为什么必须「双边都保持 $\infty$」 / Why the contradiction must preserve $\infty$ on both sides</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The heart of the induction step is this: after cutting $E_{n}$ into $A$ and $E_{n}\setminus A$, the fact that $|\nu|(E_{n})=\infty$ only guarantees that <strong>at least one</strong> of the two pieces has infinite variation, whereas we need to keep two things at once — that $|\nu|$ stays infinite and that the modulus of $\nu$ keeps growing. The book&rsquo;s device: first demand that $|\nu(A)|$ overshoot $|\nu(E_{n})|$ by at least $n+1$ (a candidate $A$ is available precisely because $|\nu|(E_{n})=\infty$), which forces the remaining piece $E_{n}\setminus A$ to satisfy $|\nu|\ge n+1$ automatically; then choose as $E_{n+1}$ whichever of $A$ and $E_{n}\setminus A$ has infinite $|\nu|$. Both requirements are therefore met at once. Without the &ldquo;overshoot&rdquo; design, the remaining piece might carry only a tiny $|\nu|$ and the induction would break.</p></div><div class="bi-zh" lang="zh-CN"><p>归纳步的核心难点是：把 $E_{n}$ 切成 $A$ 与 $E_{n}\setminus A$ 两块后，$|\nu|(E_{n})=\infty$ 只保证<strong>至少一块</strong>有无限变差，而我们需要同时保住「$|\nu|$ 无限」与「$|\nu|$ 的绝对值在长大」两件事。原书的做法是：先要求 $|\nu(A)|$ 比 $|\nu(E_{n})|$ <strong>大出 $n+1$ 以上</strong>（这一步靠 $|\nu|(E_{n})=\infty$ 提供的候选 $A$），于是剩下一块 $E_{n}\setminus A$ 的 $|\nu|$ 值也自动 $\ge n+1$；再在 $A$ 与 $E_{n}\setminus A$ 中挑 $|\nu|$ 为 $\infty$ 的那一块作为 $E_{n+1}$。两条要求（$|\nu|=\infty$ 与 $|\nu|\ge n+1$）因此同时满足。若少了「$|\nu(A)|$ 大幅超前」这个设计，剩下的那块可能只有很小的 $|\nu|$ 值，归纳就断了。</p></div></div>
+<p>Note also that the final step invokes 9.7(d) with no finiteness hypothesis whatsoever — this is the &ldquo;free upgrade&rdquo; of 9.7 over the nonnegative version doing its work.</p>
+<p>另外要留意：最后一步用 9.7(d) 时不需要任何有限性假设，这正是 9.7 相对非负测度版本的「免费升级」在起作用。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>By 9.17, if $(X,\mathcal{S})$ is a measurable space then $\|\nu\|&lt;\infty$ for every $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$. This implies that the total variation norm $\|\cdot\|$ is a <strong>norm</strong> on $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$. The three axioms are checked as follows.</p></div><div class="bi-zh" lang="zh-CN"><p>由 9.17，若 $(X,\mathcal{S})$ 是可测空间，则对一切 $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 都有 $\|\nu\|&lt;\infty$。这蕴含全变差范数 $\|\cdot\|$ 是 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 上的<strong>范数</strong>。逐条验证如下：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Definiteness</strong>: $\|\nu\|=|\nu|(X)\ge0$; and $\|\nu\|=0$ if and only if $|\nu|(X)=0$, which by item (iii) of the example in 9A-2 is equivalent to &ldquo;$\nu$ vanishes on every measurable set&rdquo;, that is, to $\nu=0$.</li>
+<li><strong>Homogeneity</strong>: $|\alpha\nu|=|\alpha|\,|\nu|$. For any disjoint $E_{1},\dots,E_{n}\subseteq E$ the sum of $|\alpha\nu(E_{k})|$ equals $|\alpha|$ times the sum of $|\nu(E_{k})|$, so taking the supremum gives $|\alpha\nu|=|\alpha|\,|\nu|$, hence $\|\alpha\nu\|=|\alpha|\,\|\nu\|$.</li>
+<li><strong>Triangle inequality</strong>: for any disjoint $E_{1},\dots,E_{n}\subseteq E$, the displayed estimate below holds; taking the supremum gives $|\nu+\mu|(E)\le|\nu|(E)+|\mu|(E)$, that is, $|\nu+\mu|\le|\nu|+|\mu|$ set by set, and taking $E=X$ gives $\|\nu+\mu\|\le\|\nu\|+\|\mu\|$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>正定性</strong>：$\|\nu\|=|\nu|(X)\ge 0$；且 $\|\nu\|=0$ 当且仅当 $|\nu|(X)=0$，由 9A-2 的例 (iii) 等价于「$\nu$ 在所有可测集上为 $0$」，即 $\nu=0$。</li>
+<li><strong>齐性</strong>：$|\alpha\nu|=|\alpha|\,|\nu|$。对任意不交 $E_{1},\dots,E_{n}\subseteq E$，$\sum_{k}|\alpha\nu(E_{k})|=|\alpha|\sum_{k}|\nu(E_{k})|$，取 sup 即得；故 $\|\alpha\nu\|=|\alpha|\,\|\nu\|$。</li>
+<li><strong>三角不等式</strong>：对任意不交 $E_{1},\dots,E_{n}\subseteq E$，
+  $$\sum_{k}\big|(\nu+\mu)(E_{k})\big|\le\sum_{k}\big|\nu(E_{k})\big|+\sum_{k}\big|\mu(E_{k})\big|\le|\nu|(E)+|\mu|(E).$$
+  取 sup 得 $|\nu+\mu|(E)\le|\nu|(E)+|\mu|(E)$，即 $|\nu+\mu|\le|\nu|+|\mu|$（逐集合）。取 $E=X$ 得 $\|\nu+\mu\|\le\|\nu\|+\|\mu\|$。</li>
+</ul></div></div>
+<div class="callout theorem"><p class="thm-head">9.18（$(X,\mathcal{S})$ 上实/复测度全体是 Banach 空间 / the set of real or complex measures on $(X,\mathcal{S})$ is a Banach space）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space. Then $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ is a Banach space with the total variation norm.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间。则 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 装备全变差范数后是 Banach 空间。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu_{1},\nu_{2},\dots$ is a Cauchy sequence in $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$. For each $E\in\mathcal{S}$ the displayed estimate below holds, where the first inequality is item (i) of the example in 9A-2. Thus $\nu_{1}(E),\nu_{2}(E),\dots$ is a Cauchy sequence in $\mathbb{F}$ and therefore converges, so we may define a function $\nu:\mathcal{S}\to\mathbb{F}$ by the displayed limit.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu_{1},\nu_{2},\dots$ 是 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 中的 Cauchy 序列。对每个 $E\in\mathcal{S}$，
+$$\big|\nu_{j}(E)-\nu_{k}(E)\big|=\big|(\nu_{j}-\nu_{k})(E)\big|\le|\nu_{j}-\nu_{k}|(E)\le\|\nu_{j}-\nu_{k}\|,$$
+第一个不等号是 9A-2 的例 (i)。故 $\nu_{1}(E),\nu_{2}(E),\dots$ 是 $\mathbb{F}$ 中的 Cauchy 序列，从而收敛。于是可以定义函数 $\nu:\mathcal{S}\to\mathbb{F}$ 为
+$$\nu(E)=\lim_{j\to\infty}\nu_{j}(E).$$</p></div></div>
+<p><strong>Step 1: $\nu$ is countably additive, that is, $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$.</strong> Suppose $E_{1},E_{2},\dots$ is a disjoint sequence of sets in $\mathcal{S}$ and $\varepsilon&gt;0$. Choose $m\in\mathbb{Z}^{+}$ with (9.19) below, and choose $n\in\mathbb{Z}^{+}$ with (9.20); such an $n$ exists by applying 9.3(b) to $\nu_{m}$. If $j\ge m$, the chain (9.21) below holds: its second line uses 9.20, the third uses the countable additivity of the measure $|\nu_{j}-\nu_{m}|$ (see 9.11) together with the disjointness of the $E_{k}$, and the fourth uses 9.19.</p>
+<p>If $\varepsilon$ and $n$ are as in the previous paragraph, then the next display holds. Its second line uses the countable additivity of the measure $\nu_{j}$, and its third uses 9.21. Since $\varepsilon&gt;0$ is arbitrary, that display implies $\nu\big(\bigcup_{k=1}^{\infty}E_{k}\big)=\sum_{k=1}^{\infty}\nu(E_{k})$, which completes the proof that $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$.</p>
+<p><strong>Step 2: $\|\nu-\nu_{k}\|\to0$.</strong> Let $\varepsilon&gt;0$ and choose $m\in\mathbb{Z}^{+}$ with (9.22) below. Suppose $k\ge m$ and suppose $E_{1},\dots,E_{n}\in\mathcal{S}$ are disjoint subsets of $X$. Then the final display holds: its first equality interchanges a finite sum with a limit, legitimate because each $\nu_{j}(E_{\ell})\to\nu(E_{\ell})$ and the modulus is continuous, and its last inequality comes from 9.22 and from the definition of the total variation norm (the sum on the right is one candidate value for $\|\nu_{j}-\nu_{k}\|$).</p>
+<p>The display holds for every candidate family $\{E_{1},\dots,E_{n}\}$, so taking the supremum gives $\|\nu-\nu_{k}\|\le\varepsilon$. Hence $\lim_{k\to\infty}\|\nu-\nu_{k}\|=0$, that is, $\nu_{k}\to\nu$ in $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$. Together with Step 1 this shows that every Cauchy sequence converges, so $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ is complete.</p>
+<p><strong>第一步：$\nu$ 可数加性，即 $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$。</strong> 设 $E_{1},E_{2},\dots$ 是 $\mathcal{S}$ 中不交序列，$\varepsilon&gt;0$。取 $m\in\mathbb{Z}^{+}$ 使
+$$\|\nu_{j}-\nu_{k}\|\le\varepsilon\qquad\text{对一切}\ j,k\ge m. \tag{9.19}$$
+取 $n\in\mathbb{Z}^{+}$ 使
+$$\sum_{k=n}^{\infty}\big|\nu_{m}(E_{k})\big|\le\varepsilon, \tag{9.20}$$
+这样的 $n$ 存在是因为把 9.3(b) 用于 $\nu_{m}$。若 $j\ge m$，则
+$$
+\begin{aligned}
+\sum_{k=n}^{\infty}\big|\nu_{j}(E_{k})\big|
+&amp;\le\sum_{k=n}^{\infty}\big|(\nu_{j}-\nu_{m})(E_{k})\big|+\sum_{k=n}^{\infty}\big|\nu_{m}(E_{k})\big|\\
+&amp;\le\sum_{k=n}^{\infty}|\nu_{j}-\nu_{m}|(E_{k})+\varepsilon\\
+&amp;=|\nu_{j}-\nu_{m}|\Big(\bigcup_{k=n}^{\infty}E_{k}\Big)+\varepsilon\\
+&amp;\le2\varepsilon,
+\end{aligned}
+\tag{9.21}
+$$
+其中第二行用 9.20，第三行用测度 $|\nu_{j}-\nu_{m}|$ 的可数加性（见 9.11）以及 $E_{k}$ 不交，第四行用 9.19。</p>
+<p>若 $\varepsilon$ 与 $n$ 如上一段，则
+$$
+\begin{aligned}
+\Big|\nu\Big(\bigcup_{k=1}^{\infty}E_{k}\Big)-\sum_{k=1}^{n-1}\nu(E_{k})\Big|
+&amp;=\Big|\lim_{j\to\infty}\nu_{j}\Big(\bigcup_{k=1}^{\infty}E_{k}\Big)-\lim_{j\to\infty}\sum_{k=1}^{n-1}\nu_{j}(E_{k})\Big|\\
+&amp;=\lim_{j\to\infty}\Big|\sum_{k=n}^{\infty}\nu_{j}(E_{k})\Big|
+\le 2\varepsilon,
+\end{aligned}
+$$
+其中第二行用测度 $\nu_{j}$ 的可数加性，第三行用 9.21。由于 $\varepsilon&gt;0$ 任意，上式蕴含 $\nu\big(\bigcup_{k=1}^{\infty}E_{k}\big)=\sum_{k=1}^{\infty}\nu(E_{k})$。这完成了 $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 的证明。</p>
+<p><strong>第二步：$\|\nu-\nu_{k}\|\to0$。</strong> 设 $\varepsilon&gt;0$，取 $m\in\mathbb{Z}^{+}$ 使
+$$\|\nu_{j}-\nu_{k}\|\le\varepsilon\qquad\text{对一切}\ j,k\ge m. \tag{9.22}$$
+设 $k\ge m$，并设 $E_{1},\dots,E_{n}\in\mathcal{S}$ 是 $X$ 的不交子集。则
+$$\sum_{\ell=1}^{n}\big|(\nu-\nu_{k})(E_{\ell})\big|=\lim_{j\to\infty}\sum_{\ell=1}^{n}\big|(\nu_{j}-\nu_{k})(E_{\ell})\big|\le\varepsilon,$$
+其中第一个等号是有限和与极限交换（每个 $\nu_{j}(E_{\ell})\to\nu(E_{\ell})$，绝对值连续），最后的不等号来自 9.22 与全变差范数的定义（右端的 $\sum_{\ell}$ 是 $\|\nu_{j}-\nu_{k}\|$ 的一个候选值）。</p>
+<p>上式对一切候选 $\{E_{1},\dots,E_{n}\}$ 成立，取上确界得 $\|\nu-\nu_{k}\|\le\varepsilon$。故 $\lim_{k\to\infty}\|\nu-\nu_{k}\|=0$，即 $\nu_{k}\to\nu$ 于 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$。结合第一步，Cauchy 序列收敛，$\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 完备。$\blacksquare$</p>
+</div>
+<div class="callout warning"><p class="thm-head">9.18 证明中两处「极限与 sup 交换」 / Where the proof of 9.18 exchanges limit and supremum</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The equality in Step 2 that pulls the limit out of the finite sum of moduli is an interchange of a <strong>finite</strong> sum with a limit: it is legal and needs no uniform convergence, because $n$ is fixed. What does need care is that one may not simply write $\|\nu-\nu_{k}\|=\lim_{j}\|\nu_{j}-\nu_{k}\|$ and then quote 9.22 — that would first require proving that the norm is lower semicontinuous with respect to pointwise convergence. The book sidesteps the trap: take the limit <strong>for each fixed candidate</strong> (legal), then take the supremum over candidates (using &ldquo;every candidate value is $\le\varepsilon$, hence the supremum is $\le\varepsilon$&rdquo;). The order cannot be reversed.</p></div><div class="bi-zh" lang="zh-CN"><p>第二步的等式 $\sum_{\ell}|(\nu-\nu_{k})(E_{\ell})|=\lim_{j}\sum_{\ell}|(\nu_{j}-\nu_{k})(E_{\ell})|$ 是<strong>有限和</strong>与极限交换，合法且不需要一致收敛，因为 $n$ 固定。真正需要小心的是：我们不能直接写 $\|\nu-\nu_{k}\|=\lim_{j}\|\nu_{j}-\nu_{k}\|$ 然后说「由 9.22 得 $\le\varepsilon$」——那要先证明范数关于逐点收敛是下半连续的。原书的写法绕开了这个坑：先在<strong>每个固定候选</strong>上取极限（合法），再对候选取 sup（用「所有候选值都 $\le\varepsilon$，故 sup $\le\varepsilon$」）。这个顺序不能颠倒。</p></div></div>
+</div>
+<h2 id="9a-exercises-9a">习题 9A / Exercises 9A</h2>
+<div class="callout question"><p class="thm-head">习题 9A.1 / Exercise 9A.1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Prove or give a counterexample: if $\nu$ is a real measure on a measurable space $(X,\mathcal{S})$ and $A,B\in\mathcal{S}$ are such that $\nu(A)\ge0$ and $\nu(B)\ge0$, then $\nu(A\cup B)\ge0$.</p></div><div class="bi-zh" lang="zh-CN"><p>证明或给出反例：若 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的实测度，$A,B\in\mathcal{S}$ 满足 $\nu(A)\ge0$ 与 $\nu(B)\ge0$，则 $\nu(A\cup B)\ge0$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p><strong>命题为假，给出反例。</strong> 取 $X=\{1,2,3\}$、$\mathcal{S}=2^{X}$，令
+$$\nu(\{1\})=5,\qquad \nu(\{2\})=-4,\qquad \nu(\{3\})=-4,$$
+并对 $E\in\mathcal{S}$ 置 $\nu(E)=\sum_{k\in E}\nu(\{k\})$。有限空间上的有限可加函数自动可数加性（任何不交序列除有限项外为空集），故 $\nu$ 是 $(X,\mathcal{S})$ 上的实测度。</p>
+<p>取 $A=\{1,2\}$、$B=\{1,3\}$。则
+$$\nu(A)=5-4=1\ge0,\qquad \nu(B)=5-4=1\ge0,$$
+但 $A\cup B=X$，于是
+$$\nu(A\cup B)=5-4-4=-3&lt;0.$$
+前提成立而结论失败，命题为假。$\blacksquare$</p>
+<p><strong>易错点</strong>：直觉上「两块非负，并起来非负」，对（非负）测度确实如此（单调性）；但对符号测度，$A$ 与 $B$ 的<strong>公共部分</strong> $A\cap B=\{1\}$ 携带的正质量 $5$ 在 $\nu(A)$ 与 $\nu(B)$ 中被<strong>各算了一次</strong>，而在 $\nu(A\cup B)$ 中只算一次，同时 $\{2\},\{3\}$ 的负质量全部被吸收且没有对应的正质量抵消。重复计数正是反例的机制。</p>
+<p>正确的一般命题只有弱形式：由 9.7(b)，$\nu(A\cup B)=\nu(A)+\nu(B)-\nu(A\cap B)$，因此只要 $\nu(A\cap B)\le\nu(A)+\nu(B)$ 就有 $\nu(A\cup B)\ge0$；本题反例正是 $\nu(A\cap B)=5&gt;2$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.2 / Exercise 9A.2</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a real measure on $(X,\mathcal{S})$. Define $\mu:\mathcal{S}\to[0,\infty)$ by $\mu(E)=|\nu(E)|$. Prove that $\mu$ is a (nonnegative) measure on $(X,\mathcal{S})$ if and only if the range of $\nu$ is contained in $[0,\infty)$ or the range of $\nu$ is contained in $(-\infty,0]$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是 $(X,\mathcal{S})$ 上的实测度。定义 $\mu:\mathcal{S}\to[0,\infty)$ 为 $\mu(E)=|\nu(E)|$。证明：$\mu$ 是 $(X,\mathcal{S})$ 上的（非负）测度，当且仅当 $\nu$ 的值域含于 $[0,\infty)$ 或 $\nu$ 的值域含于 $(-\infty,0]$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p><strong>充分性</strong>：若 $\nu\ge0$（值域含于 $[0,\infty)$），则 $\mu=\nu$ 是测度；若 $\nu\le0$，则 $\mu=-\nu$ 是测度。</p>
+<p><strong>必要性</strong>：设 $\mu=|\nu|$ 可数加性。若 $\nu$ 的值域既不恒非负也不恒非正，则存在 $A,B\in\mathcal{S}$ 使 $\nu(A)&gt;0&gt;\nu(B)$。令 $C=A\cup B$。若 $A\cap B=\varnothing$，则 $\mu(A\cup B)=|\nu(A)+\nu(B)|&lt;|\nu(A)|+|\nu(B)|=\mu(A)+\mu(B)$，与可加性矛盾。若 $A\cap B\neq\varnothing$，把 $A$ 与 $B$ 分别替换为 $A\setminus B$ 与 $B\setminus A$（这两个仍分别保持正、负号，除非其中一个为空；若 $A\setminus B=\varnothing$ 则 $A\subseteq B$，此时 $\nu(B)&lt;0\le\nu(A)$ 迫使 $\nu(B\setminus A)=\nu(B)-\nu(A)&lt;0$，改用 $A$ 与 $B\setminus A$），化归到不交情形。于是存在不交的 $A,B$ 使 $\nu(A)&gt;0&gt;\nu(B)$，破坏可加性。故 $\nu$ 必须同号。$\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.3 / Exercise 9A.3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. Prove that $|\nu|(X)=\nu(X)$ if and only if $\nu$ is a (nonnegative) measure.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。证明：$|\nu|(X)=\nu(X)$ 当且仅当 $\nu$ 是（非负）测度。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p><strong>充分性</strong>：由 9A-2 的例 (ii)，非负测度满足 $|\nu|(X)=\nu(X)$。</p>
+<p><strong>必要性</strong>：设 $|\nu|(X)=\nu(X)$。由 9A-2 的例 (i)，$|\nu(X)|\le|\nu|(X)=\nu(X)$，故 $\nu(X)\in[0,\infty)$ 是实数。取 $X$ 的一个分划为单点（即 $n=1$、$E_{1}=X$）只是候选之一，还需证明对每个 $E\in\mathcal{S}$ 有 $\nu(E)\ge0$。用 $E$ 与 $X\setminus E$ 构成 $n=2$ 的候选：
+$$|\nu(E)|+|\nu(X\setminus E)|\le|\nu|(X)=\nu(X).$$
+另一方面 $\nu(X)=\nu(E)+\nu(X\setminus E)$，取实部得 $\operatorname{Re}\nu(E)+\operatorname{Re}\nu(X\setminus E)=\nu(X)$，取虚部得 $\operatorname{Im}\nu(E)=-\operatorname{Im}\nu(X\setminus E)$。若 $\operatorname{Im}\nu(E)=t\neq0$，则 $|\nu(E)|+|\nu(X\setminus E)|\ge$ 两者虚部绝对值之和 $=2|t|&gt;0$，但同时 $\operatorname{Re}$ 部分之和固定；可验证此时严格大于 $\nu(X)$，矛盾。故 $\operatorname{Im}\nu(E)=0$，$\nu$ 实值。 再证 $\nu(E)\ge0$：若 $\nu(E)=-\delta&lt;0$，则 $\nu(X\setminus E)=\nu(X)+\delta$，于是
+$$|\nu(E)|+|\nu(X\setminus E)|=\delta+\nu(X)+\delta&gt;\nu(X),$$
+矛盾。故 $\nu\ge0$，即可数加性 + 非负 = （非负）测度。$\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.4 / Exercise 9A.4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\nu$ is a complex measure on a measurable space $(X,\mathcal{S})$. Prove that for $E\in\mathcal{S}$ the total variation $|\nu|(E)$ equals the supremum displayed below, taken over all disjoint sequences $E_{1},E_{2},\dots$ in $\mathcal{S}$ whose union is exactly $E$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nu$ 是可测空间 $(X,\mathcal{S})$ 上的复测度。证明：对 $E\in\mathcal{S}$，
+$$|\nu|(E)=\sup\Big\{\sum_{k=1}^{\infty}\big|\nu(E_{k})\big|:\ E_{1},E_{2},\dots\ \text{是}\ \mathcal{S}\ \text{中不交序列且}\ E=\bigcup_{k=1}^{\infty}E_{k}\Big\}.$$</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p>记右端为 $S(E)$。</p>
+<p><strong>$S(E)\le|\nu|(E)$</strong>：给定分划 $\{E_{k}\}$，其前 $n$ 项构成定义 9.8 的一个候选，故 $\sum_{k=1}^{n}|\nu(E_{k})|\le|\nu|(E)$ 对一切 $n$ 成立，取极限得 $\sum_{k=1}^{\infty}|\nu(E_{k})|\le|\nu|(E)$。</p>
+<p><strong>$|\nu|(E)\le S(E)$</strong>：给定 9.8 的候选 $F_{1},\dots,F_{n}$（不交，$\bigcup F_{j}\subseteq E$），把 $\bigcup_{j}F_{j}$ 与 $E\setminus\bigcup_{j}F_{j}$ 一起作为分划的加细：令 $E_{k}=F_{k}$（$k\le n$）、$E_{n+1}=E\setminus\bigcup_{j\le n}F_{j}$、其余 $E_{k}=\varnothing$。则
+$$\sum_{k=1}^{\infty}|\nu(E_{k})|=\sum_{j=1}^{n}|\nu(F_{j})|+|\nu(E\setminus\textstyle\bigcup_{j}F_{j})|\ge\sum_{j=1}^{n}|\nu(F_{j})|,$$
+故 $S(E)$ 不小于任何候选值，取 sup 得 $S(E)\ge|\nu|(E)$。$\blacksquare$</p>
+<p><strong>推论</strong>：$|\nu|$ 的上确界即使允许可数分划也取不到（习题 9A.8 给出具体例子）。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.5 / Exercise 9A.5</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mu$ is a (nonnegative) measure on a measurable space $(X,\mathcal{S})$ and $h$ is a nonnegative function in $L^{1}(\mu)$. Let $\nu$ be the (nonnegative) measure on $(X,\mathcal{S})$ defined by $d\nu=h\,d\mu$. Prove that the displayed identity below holds for every $\mathcal{S}$-measurable function $f:X\to[0,\infty]$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu$ 是可测空间 $(X,\mathcal{S})$ 上的（非负）测度，$h$ 是 $L^{1}(\mu)$ 中的非负函数。设 $\nu$ 是由 $d\nu=h\,d\mu$ 定义的（非负）测度。证明
+$$\int f\,d\nu=\int fh\,d\mu$$
+对一切 $\mathcal{S}$-可测函数 $f:X\to[0,\infty]$ 成立。</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p>标准四步法（这与 <a href="201-非负函数积分.html">201 非负函数积分</a> 中「积分关于测度的替换」同一套路）：
+1. $f=\chi_{E}$：两边都是 $\nu(E)=\int_{E}h\,d\mu$。
+2. $f$ 非负简单函数：线性性。
+3. $f$ 非负可测：取非负简单函数列 $f_{n}\uparrow f$，两边同时用单调收敛定理（<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>，原书 3.11）。
+4. 一般 $f:X\to[0,\infty]$：由上一步直接得到（$f$ 本身即非负可测）。 $\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.6 / Exercise 9A.6</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a (nonnegative) measure space. Prove that the set displayed below, consisting of all measures of the form $h\,d\mu$ with $h\in L^{1}(\mu)$, is a closed subspace of $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是（非负）测度空间。证明 $\{h\,d\mu:h\in L^{1}(\mu)\}$ 是 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 的闭子空间。</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p><strong>子空间</strong>：$h\,d\mu+g\,d\mu=(h+g)\,d\mu$、$\alpha(h\,d\mu)=(\alpha h)\,d\mu$，直接由积分线性性得到。</p>
+<p><strong>闭</strong>：设 $h_{n}\,d\mu\to\nu$ 于 $\|\cdot\|$。则 $\{h_{n}\}$ 在 $L^{1}(\mu)$ 中 Cauchy（因为 $\|h_{n}\,d\mu-h_{m}\,d\mu\|=\|h_{n}-h_{m}\|_{1}$，由 9.10 与 9.16）。由 $L^{1}(\mu)$ 完备（原书 7.6 / <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> 的 $L^{p}$ 完备性），存在 $h\in L^{1}(\mu)$ 使 $\|h_{n}-h\|_{1}\to0$。再由 $\|h_{n}\,d\mu-h\,d\mu\|=\|h_{n}-h\|_{1}\to0$ 得 $\nu=h\,d\mu$。$\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.7 / Exercise 9A.7</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) Suppose $\mathcal{B}$ is the collection of Borel subsets of $\mathbb{R}$. Show that the Banach space $\mathcal{M}_{\mathbb{F}}(\mathcal{B})$ is not separable. (b) Give an example of a measurable space $(X,\mathcal{S})$ such that the Banach space $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ is infinite-dimensional and separable.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 设 $\mathcal{B}$ 是 $\mathbb{R}$ 的 Borel 子集全体。证明 Banach 空间 $\mathcal{M}_{\mathbb{F}}(\mathcal{B})$ 不可分。 (b) 给出一个可测空间 $(X,\mathcal{S})$，使 Banach 空间 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 是无限维且可分的。</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p><strong>(a)</strong> 对每个 $t\in\mathbb{R}$，令 $\delta_{t}$ 为点质量测度（$\delta_{t}(E)=1$ 若 $t\in E$，否则 $0$）。则 $\|\delta_{s}-\delta_{t}\|=2$ 对 $s\neq t$ 成立。若 $\mathcal{M}_{\mathbb{F}}(\mathcal{B})$ 可分，则有可数稠密集 $D$；以每个 $d\in D$ 为心、半径 $1/2$ 的开球至多覆盖一个 $\delta_{t}$，于是可数多个球只能覆盖可数多个 $\delta_{t}$，而 $\{\delta_{t}:t\in\mathbb{R}\}$ 不可数，矛盾。</p>
+<p><strong>(b)</strong> 取 $X=\mathbb{Z}^{+}$、$\mathcal{S}=2^{X}$。则 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 与 $\ell^{1}$ 线性等距同构（每个复测度由数列 $(\nu(\{k\}))_{k}$ 决定，$\|\nu\|=\sum_{k}|\nu(\{k\})|$），而 $\ell^{1}$ 无限维且可分（有理系数有限支撑数列稠密）。$\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.8 / Exercise 9A.8</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $t&gt;0$ and $\lambda$ is Lebesgue measure on the σ-algebra of Borel subsets of $[0,t]$. Suppose $h:[0,t]\to\mathbb{C}$ is the function $h(x)=\cos x+i\sin x$, and let $\nu$ be the complex measure defined by $d\nu=h\,d\lambda$. (a) Show that $\|\nu\|=t$. (b) Show that if $E_{1},E_{2},\dots$ is a sequence of disjoint Borel subsets of $[0,t]$, then the sum of the moduli of $\nu(E_{k})$ is strictly smaller than $t$. (This exercise shows that the supremum in the definition of $|\nu|([0,t])$ is not attained, even if countably many disjoint sets are allowed.)</p></div><div class="bi-zh" lang="zh-CN"><p>设 $t&gt;0$，$\lambda$ 是 $[0,t]$ 的 Borel 子集 σ-代数上的 Lebesgue 测度。设 $h:[0,t]\to\mathbb{C}$ 为 $h(x)=\cos x+i\sin x$。令 $\nu$ 为由 $d\nu=h\,d\lambda$ 定义的复测度。 (a) 证明 $\|\nu\|=t$。 (b) 证明若 $E_{1},E_{2},\dots$ 是 $[0,t]$ 的一列不交 Borel 子集，则 $\sum_{k=1}^{\infty}|\nu(E_{k})|&lt;t$。 （本题说明：$|\nu|([0,t])$ 定义中的上确界<strong>取不到</strong>，即使允许可数多个不交集合也取不到。）</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p>由 9.10，$|\nu|(E)=\int_{E}|h|\,d\lambda=\int_{E}1\,d\lambda=\lambda(E)$，故 $\|\nu\|=\lambda([0,t])=t$，这就证明了 (a)。</p>
+<p>对 (b)：$|\nu(E_{k})|=\big|\int_{E_{k}}e^{ix}\,dx\big|$。若某个 $E_{k}$ 是区间 $[a,b]$，则 $\big|\int_{a}^{b}e^{ix}dx\big|=\big|e^{ib}-e^{ia}\big|=2\big|\sin\frac{b-a}{2}\big|&lt;b-a$ 当 $b-a&lt;t$ 且 $b-a\le 2\pi$ 之类…一般地，<strong>严格不等式</strong>成立的原因是：$|e^{ix}|=1$ 但 $e^{ix}$ 非常值，故三角不等式的等号不能取到，只要 $\lambda(E_{k})&gt;0$ 就有 $|\nu(E_{k})|&lt;\lambda(E_{k})$。（$\lambda(E_{k})=0$ 时两边都是 $0$，项为零。）于是
+$$\sum_{k=1}^{\infty}|\nu(E_{k})|&lt;\sum_{k=1}^{\infty}\lambda(E_{k})=\lambda([0,t])=t,$$
+严格不等号来自至少一项严格（若所有项都对应零测集，则总和为 $0&lt;t$；否则有一项严格，其余项 $\le$，总和严格小于）。$\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.9 / Exercise 9A.9</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Give an example to show that 9.9 can fail if the hypothesis that $\nu$ is a real measure is replaced by the hypothesis that $\nu$ is a complex measure.</p></div><div class="bi-zh" lang="zh-CN"><p>举例说明：若把 9.9 的假设「$\nu$ 是实测度」换成「$\nu$ 是复测度」，结论可以失效。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>取 $X=\{1,2,3\}$、$\mathcal{S}=2^{X}$，令 $\omega=e^{2\pi i/3}$，定义
+$$\nu(\{1\})=\nu(\{2\})=\nu(\{3\})=1,\qquad \nu(E)=\sum_{k\in E}\nu(\{k\}).$$
+（有限空间的加性函数自动可数加性。）</p>
+<p>计算 $|\nu|(X)$：取三个单点作为候选，得 $3$；任取两块（如 $\{1\},\{2\}$）作 $A,B$，得 $|\nu(A)|+|\nu(B)|=2&lt;3$。故 $|\nu|(X)=3$，而 $n=2$ 的上确界只有 $2$。二者不等，9.9 失效。</p>
+<p>注：更本质的例子取 $\nu(\{k\})=(1/3)\omega^{k}$（$k=1,2,3$），三块模长之和为 $1$，任意两块并为补集，模长为 $2/3&lt;1$。故 $|\nu|(X)=1$ 而 $n=2$ 上确界为 $2/3$。$\blacksquare$</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.10 / Exercise 9A.10</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S})$ is a measurable space with $\mathcal{S}\neq\{\varnothing,X\}$. Prove that the total variation norm on $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ does not come from an inner product. In other words, show that there does not exist an inner product $\langle\cdot,\cdot\rangle$ on $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ such that the displayed identity holds for every $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$, where $\|\cdot\|$ is the usual total variation norm.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S})$ 是可测空间且 $\mathcal{S}\neq\{\varnothing,X\}$。证明 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 上的全变差范数<strong>不来自内积</strong>。换言之，不存在 $\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 上的内积 $\langle\cdot,\cdot\rangle$ 使
+$$\|\nu\|=\langle\nu,\nu\rangle^{1/2}$$
+对一切 $\nu\in\mathcal{M}_{\mathbb{F}}(\mathcal{S})$ 成立，其中 $\|\cdot\|$ 是通常的全变差范数。</p></div></div>
+<div class="callout success"><p class="thm-head">答案（要点）</p>
+<p>内积范数必须满足<strong>平行四边形恒等式</strong>：
+$$\|x+y\|^{2}+\|x-y\|^{2}=2\|x\|^{2}+2\|y\|^{2}.$$
+由 $\mathcal{S}\neq\{\varnothing,X\}$，存在 $A\in\mathcal{S}$ 使 $A\neq\varnothing$ 且 $A\neq X$。令 $\nu=\delta_{a}$、$\mu=\delta_{b}$，其中 $a\in A$、$b\in X\setminus A$（若 $A$ 非空且 $X\setminus A$ 非空）。则 $\|\nu\|=\|\mu\|=1$，$\|\nu+\mu\|=2$（两者支集不交），$\|\nu-\mu\|=2$。于是
+$$\|x+y\|^{2}+\|x-y\|^{2}=4+4=8,\qquad 2\|x\|^{2}+2\|y\|^{2}=2+2=4,$$
+平行四边形恒等式失效，故范数不来自内积。$\blacksquare$</p>
+<p>直观：$\ell^{1}$ 型的范数（「绝对值和」）天然不满足平行四边形恒等式，只有 $\ell^{2}$ 型的范数才来自内积。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">习题 9A.11 / Exercise 9A.11</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $(X,\mathcal{S})$ a measurable space and $b\in X$, define a finite (nonnegative) measure $\delta_{b}$ on $(X,\mathcal{S})$ by the displayed formula below, for $E\in\mathcal{S}$. (a) Show that if $b,c\in X$, then $\|\delta_{b}+\delta_{c}\|=2$. (b) Give an example of a measurable space $(X,\mathcal{S})$ and of $b,c\in X$ with $b\neq c$ such that $\|\delta_{b}-\delta_{c}\|\neq2$.</p></div><div class="bi-zh" lang="zh-CN"><p>对可测空间 $(X,\mathcal{S})$ 与 $b\in X$，定义 $(X,\mathcal{S})$ 上的有限（非负）测度 $\delta_{b}$ 为
+$$\delta_{b}(E)=\begin{cases}1, &amp; b\in E,\\ 0, &amp; b\notin E\end{cases}\qquad (E\in\mathcal{S}).$$
+(a) 证明若 $b,c\in X$，则 $\|\delta_{b}+\delta_{c}\|=2$。 (b) 举例说明存在可测空间 $(X,\mathcal{S})$ 与 $b\neq c$ 使 $\|\delta_{b}-\delta_{c}\|\neq2$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p><strong>(a)</strong> $\delta_{b}+\delta_{c}$ 是非负测度，故由 9.16 第一项，$\|\delta_{b}+\delta_{c}\|=(\delta_{b}+\delta_{c})(X)=1+1=2$。</p>
+<p><strong>(b)</strong> 取 $X=\{1,2\}$、$\mathcal{S}=\{\varnothing,X\}$（平凡 σ-代数），$b=1$、$c=2$。则 $\delta_{b}=\delta_{c}$（两者在 $\varnothing$ 上取 $0$、在 $X$ 上取 $1$），故 $\delta_{b}-\delta_{c}=0$，$\|\delta_{b}-\delta_{c}\|=0\neq2$。$\blacksquare$</p>
+<p>反差：若 $\mathcal{S}$ 分离点（例如 $\mathcal{S}=2^{X}$），则 $\delta_{b}-\delta_{c}$ 在 $\{b\}$ 上取 $1$、在 $\{c\}$ 上取 $-1$，全变差为 $2$。故 (b) 的关键是 σ-代数<strong>分不开</strong> $b$ 与 $c$。</p>
+</div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">一句话：符号测度 = 渲染方程里「可以为负的权重」 / In one line: a real measure is a weight that may be negative</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Everything we are used to in rendering is nonnegative: radiance $L\ge0$, the BRDF $f\ge0$, probability densities $p\ge0$. So in graphics the word &ldquo;measure&rdquo; is almost always silently read as &ldquo;nonnegative measure&rdquo;, and the notion of total variation looks superfluous.
+But the moment you do <strong>differential rendering</strong>, back-propagate gradients with respect to scene parameters, or analyse the variance of multiple importance sampling (MIS), weights become signed. What you are holding then is a <strong>real measure</strong>: a countably additive function from measurable sets to the reals that is no longer monotone. The machinery of this chapter is built exactly for that situation.</p></div><div class="bi-zh" lang="zh-CN"><p>渲染里我们习惯的一切都是非负的：辐射亮度 $L\ge0$、BRDF $f\ge0$、概率密度 $p\ge0$。于是「测度」这个词在图形学语境里几乎总被默认成非负测度，全变差概念看起来多余。</p></div></div>
+<p>但只要做<strong>差分渲染</strong>（differential rendering）、<strong>梯度反向传播</strong>（对场景参数求导）、或者<strong>多重重要性采样（MIS）的方差分析</strong>，权重立刻变成可正可负的。这时你手里的对象就是<strong>实测度</strong>：一个把可测集映到实数、可数加性、但不再单调的函数。本章的机器正是为这种情形准备的。</p>
+</div>
+<h3 id="1-total-variation-as-the-total-weight-budget">1. 全变差 = 「总权重预算」 / Total variation as the total weight budget</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>In path tracing an estimator is written as the first display below, with samples drawn from the densities $p_{k}$, and its expectation is the integral of $w_{k}f\,p_{k}$ summed over $k$. Reading each term as a measure $\nu_{k}=w_{k}f\,p_{k}\,d\lambda$, the total expectation is the value of the <strong>real measure</strong> $\nu=\sum_{k}\nu_{k}$ on the whole space.</p></div><div class="bi-zh" lang="zh-CN"><p>在路径追踪里，一个估计量写成
+$$\hat{I}=\sum_{k}w_{k}\,f(x_{k}),\qquad x_{k}\sim p_{k},$$
+其期望是 $\sum_{k}\int w_{k}f\,p_{k}\,d\lambda$。把每一项看成测度 $\nu_{k}=w_{k}f\,p_{k}\,d\lambda$，总期望就是 $\nu=\sum_{k}\nu_{k}$ 这个<strong>实测度</strong>在全集上的值。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In that reading $\|\nu\|=|\nu|(X)$ acquires a very concrete meaning: it is the <strong>absolute total of the weights, the budget in the $L^{1}$ sense</strong>. By the second item of 9.16, if $d\nu=h\,d\mu$ then $\|\nu\|=\|h\|_{1}=\int|h|\,d\mu$. Hence:</p></div><div class="bi-zh" lang="zh-CN"><p>此时 $\|\nu\|=|\nu|(X)$ 有一个非常具体的含义：<strong>权重的绝对总量（在 $L^{1}$ 意义下的预算）</strong>。由 9.16 第二项，若 $d\nu=h\,d\mu$ 则 $\|\nu\|=\|h\|_{1}=\int|h|\,d\mu$。所以</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>if all weights have the same sign, then $\|\nu\|=\nu(X)$ and the total variation norm is the expectation itself;</li>
+<li>if the weights have mixed signs, then $\|\nu\|&gt;\nu(X)$, and the excess is precisely the part that <strong>cancels</strong> — and in a Monte Carlo estimator that part does not disappear, it turns verbatim into <strong>variance</strong>.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>若所有权重同号，$\|\nu\|=\nu(X)$，全变差范数就是期望本身；</li>
+<li>若权重异号，$\|\nu\|&gt;\nu(X)$，多出来的部分正是<strong>相互抵消掉的量</strong>——而这部分在蒙特卡洛里不会消失，它会原封不动地变成<strong>方差</strong>。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This is why in MIS &ldquo;sample from both strategies and blend by weight&rdquo; is more stable than &ldquo;use only one&rdquo;: blending does not increase $\|\nu\|$ (the weights are nonnegative and sum to $1$) yet it lowers the second moment. Conversely, if an estimator acquires negative weights (some control-variate schemes, or a power heuristic with a small exponent), then $\|\nu\|$ grows and the variance rises with it. <strong>The total variation norm is the exact scale of weight jitter.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>这就是为什么 MIS 里「两个策略都采、再按权重混合」比「只用一个」更稳：混合没有增加 $\|\nu\|$（因为权重非负、和为 $1$），却压低了二阶矩。反过来，若某个估计量出现了负权重（例如某些控制变量法、或者 balance heuristic 之外的 power heuristic 在小指数下），$\|\nu\|$ 会增大，方差随之上升。<strong>全变差范数是「权重抖动幅度」的精确刻度</strong>。</p></div></div>
+<h3 id="2-math1665-math1666-math1667-is-the-absolute-mass-of-a-signed-density">2. $|\nu|(E)$ 是「带符号密度在 $E$ 上的绝对质量」 / $|\nu|(E)$ is the absolute mass of a signed density</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>Apply 9.10 to rendering. Let a quantity $g$ — the contribution along a path, or the filter weight of a pixel — satisfy $g\in L^{1}(\lambda)$, and let the measure $d\nu=g\,d\lambda$ describe the signed contribution per unit solid angle or per unit area. Then the display below says that the total variation measure is what you get by replacing $g$ with $|g|$. In code this is a single line: accumulate <code>abs(radiance)</code> instead of <code>radiance</code>.</p></div><div class="bi-zh" lang="zh-CN"><p>把 9.10 用在渲染上：设某个量 $g$（例如某条路径上的贡献，或某个像素的滤波核权重）满足 $g\in L^{1}(\lambda)$，测度 $d\nu=g\,d\lambda$ 描述「每单位立体角/面积上的带符号贡献」。则
+$$|\nu|(E)=\int_{E}|g|\,d\lambda.$$
+也就是说，<strong>全变差测度就是把 $g$ 换成 $|g|$ 之后得到的测度</strong>。这句话在代码里就是一行：把 <code>radiance</code> 换成 <code>abs(radiance)</code> 再累加。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A practical use: in <strong>adaptive sampling</strong> we must estimate how many more samples a pixel needs. If the error indicator is built from signed contributions, positive and negative samples cancel, the indicator reads zero and is utterly wrong. The correct procedure accumulates $|\nu|$, the <code>abs</code> version, which reports the total mass that must actually be sampled. This is the same statement as item (iii) of the example in 9A-2: $|\nu|(E)=0$ if and only if $\nu$ vanishes on every measurable subset of $E$ — that is, &ldquo;this region really contributes nothing&rdquo;, not &ldquo;the contributions happen to cancel&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>实际用途：做<strong>自适应采样</strong>时，我们需要估计「这个像素还需要多少样本」。若用带符号的贡献做误差指示，正负样本会互相抵消，得到 0 却完全不准。正确做法是用 $|\nu|$（即 <code>abs</code> 版本）累加，它给出的是<strong>必须被采到的总质量</strong>。这与 9A-2 的例 (iii) 说的是同一件事：$|\nu|(E)=0$ 当且仅当 $\nu$ 在 $E$ 的所有可测子集上为零——即「这块区域真的没有贡献」，而不是「贡献恰好抵消」。</p></div></div>
+<h3 id="3-total-variation-distance-total-variation-distance-and-sampling-quality">3. 全变差距离（total variation distance）与采样质量 / Total variation distance and sampling quality</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>In probability theory the <strong>total variation distance</strong> of two distributions $P,Q$ is the supremum of $|P(A)-Q(A)|$ over measurable sets, as displayed first below. Note that this supremum runs over <strong>sets</strong>, whereas $|\nu|(X)$ in this chapter runs over <strong>partitions</strong>; the relation between the two is the second display, where the factor $1/2$ reflects &ldquo;the positive and the negative part carry equal mass&rdquo;. Exercise 9B.5 supplies the equivalent criterion: for finite nonnegative measures $\nu,\mu$, one has $\nu\perp\mu$ if and only if $\|\nu-\mu\|=\|\nu\|+\|\mu\|$. In graphics language:</p></div><div class="bi-zh" lang="zh-CN"><p>概率论里两个分布 $P,Q$ 的<strong>全变差距离</strong>定义为
+$$\|P-Q\|_{\mathrm{TV}}=\sup_{A}|P(A)-Q(A)|.$$
+注意这个 $\sup$ 取的正是<strong>集合</strong>而不是分划，而本章的 $|\nu|(X)$ 取的是<strong>分划</strong>上的 sup。两者的关系是
+$$\|P-Q\|_{\mathrm{TV}}=\tfrac12\,|P-Q|(X)=\tfrac12\|P-Q\|,$$
+因子 $1/2$ 来自「正部与负部质量相等」。习题 9B.5 给出等价的判据：对有限非负测度 $\nu,\mu$，$\nu\perp\mu$ 当且仅当 $\|\nu-\mu\|=\|\nu\|+\|\mu\|$。翻译成图形学语言：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>When two sampling strategies cover the scene in completely disjoint regions, the total variation norm of their difference equals the sum of their norms.</strong> Conversely, if the two overlap a lot, then $\|\nu-\mu\|$ is strictly smaller than $\|\nu\|+\|\mu\|$, and the shortfall is exactly the mass of the overlap.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>两个采样策略「完全不相交地覆盖场景」时，它们之差的全变差范数等于各自范数之和。</strong> 反之若两者重叠很多，$\|\nu-\mu\|$ 会严格小于 $\|\nu\|+\|\mu\|$，差额就是重叠部分的质量。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This is useful when comparing &ldquo;light sampling&rdquo; with &ldquo;BRDF sampling&rdquo;. If the effective regions of the two hardly overlap (a small light source plus a glossy material), $\|p_{\text{light}}-p_{\text{brdf}}\|$ is close to $2$ and the gain from MIS is maximal; if the two overlap heavily (a large area light plus a rough material), the norm difference is small and the gain from MIS is limited. <strong>This also explains why MIS pays off most when the candidate strategies disagree strongly.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>这在比较「光源采样 vs. BRDF 采样」时很有用：若两者的有效区域几乎不重叠（小光源 +  glossy 材质），$\|p_{\text{light}}-p_{\text{brdf}}\|$ 接近 $2$，此时 MIS 的收益最大；若两者高度重叠（大面光源 + 粗糙材质），范数差很小，MIS 收益有限。<strong>这也解释了为什么 MIS 在「采样策略分歧大」的场景里效果最明显。</strong></p></div></div>
+<h3 id="4-math1708-917-why-math1709-has-to-be-finite">4. 为什么 $\|\nu\|$ 必须是有限数（9.17 的实际意义） / Why $\|\nu\|$ has to be finite</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>9.17 says that every complex measure has finite total variation norm. The empirical fact in rendering that corresponds to it: <strong>for any estimator you can actually implement, the absolute total of the weights is finite</strong>. If some sampling scheme lets you write $\|\nu\|=\infty$, that is not &ldquo;large variance&rdquo; but &ldquo;this object is not a measure at all&rdquo; — for instance, integrating $1/x$ over $[0,1]$ with no guard produces a &ldquo;density&rdquo; that is not in $L^{1}$, the hypothesis of 9.4 fails, and $\nu$ does not even have countable additivity. Every claim of unbiasedness then collapses, because the quantity being estimated is itself undefined.</p></div><div class="bi-zh" lang="zh-CN"><p>9.17 说每个复测度的全变差范数都有限。这条定理在渲染里对应的经验事实是：<strong>任何可实现的估计量，其绝对权重总量必然有限</strong>。若某个采样方案让你写出 $\|\nu\|=\infty$，那不是「方差大」，而是「这个测度根本不是测度」——例如对 $1/x$ 在 $[0,1]$ 上直接积分而不加保护，得到的「密度」不在 $L^{1}$ 里，9.4 的前提失效，$\nu$ 连可数加性都没有。此时任何「无偏估计」的说法都不成立，因为被估计的对象本身没有定义。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The shape of the proof of 9.17 is also worth transplanting as engineering intuition: it argues by contradiction, constructing a decreasing sequence of sets $E_{n}$ with $|\nu|(E_{n})=\infty$ and $|\nu(E_{n})|\ge n$. In rendering terms: &ldquo;if the total weight budget is infinite, then there is a nested sequence of regions on which the signed total grows without bound&rdquo;. That is the abstract form of <strong>numerical blow-up</strong>: energy keeps concentrating into ever smaller regions while sign cancellation runs out of control.</p></div><div class="bi-zh" lang="zh-CN"><p>9.17 的证明结构也值得移植成工程直觉：它用反证法构造一列递减集合 $E_{n}$，使 $|\nu|(E_{n})=\infty$ 且 $|\nu(E_{n})|\ge n$。翻译过来就是「如果总权重预算无限，就一定存在一列嵌套的区域，使带符号的总量无界增长」。这正是<strong>数值爆炸</strong>的抽象版本：能量不断往越来越小的区域集中，而符号抵消越来越失控。</p></div></div>
+<h3 id="5-interfaces-with-the-following-notes">5. 与后续笔记的接口 / Interfaces with the following notes</h3>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Jordan decomposition</strong> (<a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>) splits $\nu=\nu^{+}-\nu^{-}$ with $|\nu|=\nu^{+}+\nu^{-}$. In rendering that is &ldquo;accumulate signed contributions into a positive and a negative buffer separately&rdquo;, each nonnegative and each amenable to a denoiser, and subtract at the end. This is far more robust than filtering a signed image, because almost every denoiser assumes nonnegativity.</li>
+<li><strong>Radon–Nikodym</strong> (<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>) guarantees that the density exists. Every time you write <code>pdf = ...</code> in a renderer you are relying on it; and specular reflection (a delta distribution) is exactly the case with <strong>no</strong> density with respect to solid angle measure — that is the singular part of the Lebesgue decomposition in 502.</li>
+<li><strong>Importance sampling</strong> (<a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>) rests on the identity $\int f\,dP=\int f\frac{dP}{dQ}\,dQ$, whose ratio $\frac{dP}{dQ}$ is a Radon–Nikodym derivative whose existence is guaranteed by 9.36.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>Jordan 分解</strong>（<a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>）把 $\nu=\nu^{+}-\nu^{-}$ 且 $|\nu|=\nu^{+}+\nu^{-}$。渲染里这就是「把带符号的贡献拆成正贡献图和负贡献图分别累积」，两张图各自非负、各自可做 denoiser，最后相减。这比在一张图上做带符号的滤波稳健得多（denoiser 的假设几乎都建立非负性上）。</li>
+<li><strong>Radon–Nikodym</strong>（<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>）保证「密度」存在。渲染里每次写 <code>pdf = ...</code> 都在默认这件事；而镜面反射（delta 分布）恰恰<strong>没有</strong>关于立体角测度的密度，这正是 502 里 Lebesgue 分解的奇异部分。</li>
+<li><strong>重要性采样</strong>（<a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>）的核心恒等式 $\int f\,dP=\int f\frac{dP}{dQ}\,dQ$ 中的 $\frac{dP}{dQ}$ 就是 Radon–Nikodym 导数，其存在性由 9.36 保证。</li>
+</ul></div></div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：为什么（非负）测度的定义里需要 $\mu(\varnothing)=0$，而复测度的定义里不需要？ / Self-check 1</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Question.</strong> Why does the definition of a (nonnegative) measure need $\mu(\varnothing)=0$ while the definition of a complex measure does not?
+<strong>Answer.</strong> Because a (nonnegative) measure is allowed to take the value $\infty$: without the clause $\mu(\varnothing)=0$, the function sending every set to $\infty$ would still be countably additive ($\infty=\sum_{k}\infty$ holds in $[0,\infty]$), yet it is not a measure in the intended sense. A complex measure, by contrast, takes values in $\mathbb{R}$ or $\mathbb{C}$, and $\nu(\varnothing)=\sum_{k}\nu(\varnothing)$ is a definite finite number only when $\nu(\varnothing)=0$; that is why 9.3(a) turns this into a theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>因为（非负）测度允许取值 $\infty$，如果不写 $\mu(\varnothing)=0$，函数「所有集合都送到 $\infty$」也满足可数加性（$\infty=\sum_{k}\infty$ 在 $[0,\infty]$ 中成立），却不是我们想要的测度。而复测度的取值限于 $\mathbb{R}$ 或 $\mathbb{C}$，$\nu(\varnothing)=\sum_{k}\nu(\varnothing)$ 只有在 $\nu(\varnothing)=0$ 时才是一个确定的有限数，故 9.3(a) 把这件事变成定理。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：证明 $|\nu|(E)=0$ 等价于「$\nu$ 在 $E$ 的一切可测子集上为 $0$」。 / Self-check 2</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Question.</strong> Prove that $|\nu|(E)=0$ is equivalent to &ldquo;$\nu$ vanishes on every measurable subset of $E$&rdquo;.
+<strong>Answer.</strong> If $|\nu|(E)=0$ and $A\subseteq E$, the candidate $n=1$, $E_{1}=A$ gives $|\nu(A)|\le|\nu|(E)=0$. Conversely, if $\nu$ vanishes on all measurable subsets of $E$, then every disjoint family $E_{1},\dots,E_{n}\subseteq E$ yields a sum of zeros, and the supremum is zero.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $|\nu|(E)=0$，对 $A\subseteq E$ 取候选 $n=1,E_{1}=A$ 得 $|\nu(A)|\le|\nu|(E)=0$。反之若 $\nu$ 在 $E$ 的所有可测子集上为零，则任意不交 $E_{1},\dots,E_{n}\subseteq E$ 都给出 $\sum_{k}|\nu(E_{k})|=0$，取 sup 得 $|\nu|(E)=0$。</p></div></div>
+<p><strong>Where it is used.</strong> This equivalence is the foothold for &ldquo;$|h|=1$ almost everywhere&rdquo; in 9.41: there $|\nu|=|h|\,|\nu|$ together with the finiteness of $|\nu|$ forces $|h|=1$ $|\nu|$-a.e.</p>
+<p>用途：这条等价性是 9.41 中「$|h|=1$ 几乎处处」的落脚点——那里由 $|\nu|=|h|\,|\nu|$ 与 $|\nu|$ 有限推出 $|h|=1$ 在 $|\nu|$-a.e. 成立。</p>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：9.9 说实测度只需 $n=2$。为什么复测度不行？给出定量理由。 / Self-check 3</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Question.</strong> 9.9 says that for a real measure $n=2$ suffices. Why does this fail for complex measures? Give a quantitative reason.
+<strong>Answer.</strong> In the real case the numbers $\nu(E_{k})$ have only two signs: merging the positive blocks into $A$ and the negative blocks into $B$ makes $|\nu(A)|+|\nu(B)|$ equal $\sum_{k}|\nu(E_{k})|$ <strong>exactly</strong>, with no loss. In the complex case the sum of the moduli of $n$ complex numbers is in general strictly larger than the sum of the moduli of any merging into two groups: equality in the triangle inequality $\big|\sum_{k\in S}z_{k}\big|\le\sum_{k\in S}|z_{k}|$ requires the $z_{k}$ to point the same way. Three unit complex numbers at mutual angles of $120^{\circ}$ give total modulus sum $3$, while the union of any two has modulus $1$ (the third being the negative of the sum of the first two), a loss of $2$. So 9.9 fails for complex measures (Exercise 9A.9).</p></div><div class="bi-zh" lang="zh-CN"><p>实情形下 $\nu(E_{k})$ 只有正负两号，把正号的块并入 $A$、负号的块并入 $B$，则 $|\nu(A)|+|\nu(B)|=\sum_{k}|\nu(E_{k})|$ <strong>精确成立</strong>（无损失）。</p></div></div>
+<p>复情形下 $n$ 个复数的模长之和一般严格大于任意两块并的模长之和：三角不等式 $\big|\sum_{k\in S}z_{k}\big|\le\sum_{k\in S}|z_{k}|$ 的等号要求这些 $z_{k}$ 同向。三个方向互成 $120^{\circ}$ 的单位复数，三块模长和为 $3$，任意两块的并模长为 $1$（因为第三块是前两块之和的相反数），损失 $2$。故 9.9 对复测度失效（习题 9A.9）。</p>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：$\|\nu\|=\sup_{E}|\nu(E)|$ 成立吗？ / Self-check 4</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Question.</strong> Is $\|\nu\|=\sup_{E}|\nu(E)|$ true?
+<strong>Answer.</strong> In general no. A first candidate counterexample: $X=\{1,2\}$ with $\nu(\{1\})=1$, $\nu(\{2\})=1$, $\nu(\{1,2\})=2$ (a nonnegative measure) gives $\|\nu\|=2$ and $\sup_{E}|\nu(E)|=2$, so this one happens to agree. The genuine counterexample is $\nu(\{1\})=1$, $\nu(\{2\})=-1$: then $\|\nu\|=2$ while $\sup_{E}|\nu(E)|=1$ (taking $E=\{1\}$ or $\{2\}$ gives $1$, taking $E=X$ gives $0$).</p></div><div class="bi-zh" lang="zh-CN"><p>一般不成立。反例：$X=\{1,2\}$、$\nu(\{1\})=1$、$\nu(\{2\})=1$、$\nu(\{1,2\})=2$（非负测度）。则 $\|\nu\|=2$，而 $\sup_{E}|\nu(E)|=2$，此例恰好相等。真正的反例取 $\nu(\{1\})=1$、$\nu(\{2\})=-1$：则 $\|\nu\|=2$ 而 $\sup_{E}|\nu(E)|=1$（取 $E=\{1\}$、$\{2\}$ 得 $1$，取 $E=X$ 得 $0$）。</p></div></div>
+<p>The only comparison that always holds is one-sided: by item (i) of the example in 9A-2, $\sup_{E}|\nu(E)|\le\|\nu\|$, and the inequality can be strict. The missing factor is exactly the amount of sign cancellation, that is, the absolute mass of the difference.</p>
+<p>正确的比较只有单向的：由 9A-2 的例 (i)，$\sup_{E}|\nu(E)|\le\|\nu\|$，且可以严格小于。差的那个因子正是「符号抵消」的量，也就是差分的绝对质量。</p>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：9.18 的证明中，为什么不能直接写 $\|\nu-\nu_{k}\|=\lim_{j}\|\nu_{j}-\nu_{k}\|$？ / Self-check 5</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Question.</strong> In the proof of 9.18, why may one not simply write $\|\nu-\nu_{k}\|=\lim_{j}\|\nu_{j}-\nu_{k}\|$?
+<strong>Answer.</strong> Because the norm only guarantees <strong>lower semicontinuity</strong>: $\|\nu-\nu_{k}\|\le\liminf_{j}\|\nu_{j}-\nu_{k}\|$. An equality would require much stronger uniformity. The book avoids the issue: take the limit for each <strong>fixed</strong> candidate partition (legal, because the modulus is continuous and $n$ is fixed), observe that every candidate value is $\le\varepsilon$, and then take the supremum over candidates to get $\|\nu-\nu_{k}\|\le\varepsilon$. The order is &ldquo;limit first, supremum second&rdquo;, never the reverse.</p></div><div class="bi-zh" lang="zh-CN"><p>因为范数只保证<strong>下半连续</strong>：$\|\nu-\nu_{k}\|\le\liminf_{j}\|\nu_{j}-\nu_{k}\|$。等式要求更强的一致性。原书绕开这点：先对<strong>固定</strong>的候选分划取有限和的极限（合法，因为绝对值连续、$n$ 固定），得到每个候选值 $\le\varepsilon$，再对候选取 sup 得 $\|\nu-\nu_{k}\|\le\varepsilon$。顺序是「先极限后 sup」，而非「先 sup 后极限」。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6：若 $\nu$ 是复测度，$|\nu|$ 与 $|\operatorname{Re}\nu|+|\operatorname{Im}\nu|$ 哪个大？ / Self-check 6</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Question.</strong> If $\nu$ is a complex measure, which is larger: $|\nu|$ or $|\operatorname{Re}\nu|+|\operatorname{Im}\nu|$?
+<strong>Answer.</strong> $|\nu|\le|\operatorname{Re}\nu|+|\operatorname{Im}\nu|$. For any disjoint $E_{1},\dots,E_{n}$ the display below holds, and taking the supremum gives the inequality. Equality need not hold: take $\nu=1+i$ on $X=\{1\}$; then $|\nu|(X)=\sqrt{2}$ while $|\operatorname{Re}\nu|(X)+|\operatorname{Im}\nu|(X)=2$. This inequality is precisely the key step in the complex case of 9.17, where it reduces the complex case to the real one.</p></div><div class="bi-zh" lang="zh-CN"><p>$|\nu|\le|\operatorname{Re}\nu|+|\operatorname{Im}\nu|$。对任意不交 $E_{1},\dots,E_{n}$，
+$$\sum_{k}|\nu(E_{k})|\le\sum_{k}\big(|\operatorname{Re}\nu(E_{k})|+|\operatorname{Im}\nu(E_{k})|\big)\le|\operatorname{Re}\nu|(E)+|\operatorname{Im}\nu|(E),$$
+取 sup 即得。等号一般不成立：取 $\nu$ 在 $X=\{1\}$ 上等于 $1+i$，则 $|\nu|(X)=\sqrt{2}$，而 $|\operatorname{Re}\nu|(X)+|\operatorname{Im}\nu|(X)=2$。这个不等式正是 9.17 复情形证明的关键一步（用来把复情形化归到实情形）。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a> — splits the $|\nu|$ of this note into $\nu^{+}+\nu^{-}$ and uses $\|\nu\|&lt;\infty$ (9.17) to support the proof of the Hahn decomposition. Without 9.11 and 9.17 the first line of 9.23 cannot even be written.</li>
+<li><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> — the proof of 9.41 rests entirely on 9.10 here: from $d\nu=h\,d|\nu|$ and $|\nu|=|h|\,|\nu|$ one deduces $|h|=1$. The proof of the $L^{p}$ duality runs a Hilbert-space argument on $L^{2}(\nu+\mu)$, where $\nu+\mu$ is a (nonnegative) measure whose legitimacy comes from the countable additivity proved in this note.</li>
+<li><a href="103-测度.html">103 测度</a> — every result here is &ldquo;Chapter 2 measure theory moved to values in $\mathbb{R}$ or $\mathbb{C}$&rdquo;; the four items of 9.7 are verbatim transcriptions of 2.57/2.59/2.60/2.61, the only difference being that complex measures need no finiteness hypotheses.</li>
+<li><a href="203-控制收敛定理.html">203 控制收敛定理</a> — the sole justification for interchanging integral and series in the proof of 9.4; the Monotone Convergence Theorem would not do, because $h$ changes sign.</li>
+<li><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> — there the total variation norm becomes the measure of weight jitter, and the finiteness of $\|\hat{I}\|$ corresponds to an implementable estimator.</li>
+<li><a href="803-定理速查.html">803 定理速查</a> — index entries for 9.1, 9.3, 9.4, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.15, 9.16, 9.17 and 9.18.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a> —— 直接把本篇的 $|\nu|$ 拆成 $\nu^{+}+\nu^{-}$，并用 $\|\nu\|&lt;\infty$（9.17）来支撑 Hahn 分解的证明。没有 9.11 与 9.17，9.23 的第一行就写不出来。</li>
+<li><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> —— 9.41 的证明完全建立在本篇的 9.10 上：由 $d\nu=h\,d|\nu|$ 与 $|\nu|=|h|\,|\nu|$ 推出 $|h|=1$。$L^{p}$ 对偶的证明则要在 $L^{2}(\nu+\mu)$ 上做 Hilbert 空间论证，其中 $\nu+\mu$ 是（非负）测度，其有效性来自本篇的可数加性。</li>
+<li><a href="103-测度.html">103 测度</a> —— 本篇全部结论都是「把第 2 章的测度论搬到取值于 $\mathbb{R}/\mathbb{C}$ 的情形」，9.7 的四条就是 2.57/2.59/2.60/2.61 的逐字搬运，唯一差别是复测度不需要有限性假设。</li>
+<li><a href="203-控制收敛定理.html">203 控制收敛定理</a> —— 9.4 证明中交换积分与级数的唯一依据；若换成单调收敛定理则不成立（$h$ 可变号）。</li>
+<li><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> —— 全变差范数在那里变成「权重抖动幅度」的度量；$\|\hat{I}\|$ 的有限性对应估计量可实现。</li>
+<li><a href="803-定理速查.html">803 定理速查</a> —— 9.1、9.3、9.4、9.6、9.7、9.8、9.9、9.10、9.11、9.13、9.14、9.15、9.16、9.17、9.18 的索引条目。</li>
+</ul></div></div><div class="note-foot"><div class="pager"><span><a href="404-R^n-上的-Lebesgue-积分.html">← 404 R^n 上的 Lebesgue 积分</a></span><span><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="502-Hahn-与-Jordan-分解.html">502</a><a class="chip" href="503-Radon–Nikodym-定理.html">503</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

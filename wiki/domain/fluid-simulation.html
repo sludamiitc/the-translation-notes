@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流体仿真 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>流体仿真</span></div>
+<p class="kicker">物理仿真与动画 · Fluid Simulation</p>
+<h1>流体仿真</h1>
+<p class="lede">流体仿真是图形学中历史最久、工程链路最完整的仿真方向：以纳维-斯托克斯方程为出发点，用欧拉网格、拉格朗日粒子或混合表示离散流场，靠压力投影维持不可压缩性，再处理自由表面、粘性、涡量、泡沫与多相耦合。它既决定影视与游戏里水、烟、火、沙的可控性与可信度，也是 GPU 并行与数值稳定性的试金石。本清单按「方程与离散 → 方法族谱 → 前沿求解器与神经/降阶混合」组织。</p>
+<p class="meta-line">79 篇论文 · 29 条推荐 · 40 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>79</b><span>本领域论文（库内）</span></div><div class="fig"><b>29</b><span>推荐阅读条目</span></div><div class="fig"><b>40</b><span>2020 年后论文</span></div><div class="fig"><b>2</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">偏微分方程与数值方法</span><span class="chip">线性代数</span><span class="chip">流体力学基础</span></div>
+<div class="callout quote">先用 Bridson 教材配合实现二维 Stable Fluids，把平流—投影—涡量三步跑通；再沿清单补齐 FLIP、SPH、MPM 三个方法族的代表论文，各复现一个最小 demo。判断掌握的标准是：能说清每种表示在质量守恒、数值耗散与计算成本上的权衡，并能读懂 2020 年后的隐式与降阶论文。</div>
+<div class="callout warn"><b class="t">领域说明</b>库内暂无流体领域的综述型文献；入门阶段以教材 + SIGGRAPH 课程 + 经典论文建立框架。</div>
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2015%20-%20Fluid%20Simulation%20for%20Computer%20Graphics%2C%20Second%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Fluid Simulation for Computer Graphics, Second Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2015</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">领域标准教材：平流、投影、涡量、自由表面与粘性都有公式加实现，建议边读边用 CPU 写一个二维求解器。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2001%20-%20SIGGRAPH%20Physically%20Based%20Modeling%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Physically Based Modeling</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Witkin/Baraff 的经典课程，用粒子系统串起常微分方程、约束与连续介质，补上仿真必需的数值直觉。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1999%20-%20Stable%20Fluids%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Stable Fluids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">奠基论文：半拉格朗日平流加压力投影，无条件稳定又易实现，几乎所有网格法代码都从这里起步。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1996%20-%20Realistic%20Animation%20of%20Liquids%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Realistic Animation of Liquids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">最早把 Navier-Stokes 用于液体动画的欧拉方法之一，能看清自由表面与体积守恒问题的由来。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1983%20-%20Particle%20Systems--A%20Technique%20for%20Modeling%20a%20Class%20of%20Fuzzy%20Objects%20%28ACM%29.pdf" target="_blank" rel="noopener">Particle Systems--A Technique for Modeling a Class of Fuzzy Objects</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1983</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">粒子抽象的开山之作，先建立用随机粒子模拟模糊现象的思维，再对照后续 SPH/PIC 的表示差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2003%20-%20Particle-Based%20Fluid%20Simulation%20for%20Interactive%20Applications%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Particle-Based Fluid Simulation for Interactive Applications</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SPH 进入图形学的标志论文，讲清核函数、密度与压力求解；可与 Bridson 的网格法对比代价。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20Real-Time%20Fluid%20Dynamics%20for%20Games%20%28GDC%29.pdf" target="_blank" rel="noopener">Real-Time Fluid Dynamics for Games</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">Stam 给游戏开发者的浓缩版实现，寥寥几十行伪代码即可跑动，最适合作为第一个能看见效果的 demo。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2001%20-%20Practical%20Animation%20of%20Liquids%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Practical Animation of Liquids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">FLIP 的前身：粒子与网格混合，缓解纯欧拉法的细节流失，至今仍是影视液体管线的主流表示。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2001%20-%20Visual%20Simulation%20of%20Smoke%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Visual Simulation of Smoke</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">涡量约束（vorticity confinement）的经典，学会用小尺度力补偿数值耗散，理解烟雾细节从何而来。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2005%20-%20Animating%20Sand%20as%20a%20Fluid%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Animating Sand as a Fluid</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把沙当流体处理的代表作，引入摩擦屈服与颗粒体积控制，是颗粒与多相仿真的入门桥梁。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2006%20-%20A%20Fast%20Variational%20Framework%20for%20Accurate%20Solid-Fluid%20Coupling%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Fast Variational Framework for Accurate Solid-Fluid Coupling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">变分框架下的固液双向耦合，讲清界面力与动量守恒的对称处理，为后来的单体求解器打基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2007%20-%20Weakly%20Compressible%20SPH%20for%20Free%20Surface%20Flows%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Weakly Compressible SPH for Free Surface Flows</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">弱可压缩 SPH 的标准做法，解释状态方程与时间步限制，是从教学代码走向可用 SPH 的必经一步。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2007%20-%20Real-Time%20Simulation%20and%20Rendering%20of%203D%20Fluids%20%28GPU%20Gems%29.pdf" target="_blank" rel="noopener">Real-Time Simulation and Rendering of 3D Fluids</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2007</span><span>·</span><span>GPU Gems</span></p>
+    <p class="entry-note">GPU Gems 章节，给出三维流体在 GPU 上的完整实现路径，适合把算法翻译成可运行的 shader。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2009%20-%20Guiding%20of%20Smoke%20Animations%20Through%20Variational%20Coupling%20of%20Simulation%20%28SCA%29.pdf" target="_blank" rel="noopener">Guiding of Smoke Animations Through Variational Coupling of Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>SCA</span></p>
+    <p class="entry-note">变分引导与控制代表作，学习用低分辨率目标速度场驱动高分辨率细节，这是特效可控性的核心。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2011%20-%20Pattern-Guided%20Smoke%20Animation%20with%20Lagrangian%20Coherent%20Structure%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Pattern-Guided Smoke Animation with Lagrangian Coherent Structure</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用拉格朗日相干结构把目标图案编码成引导场，理解「按参考形状出烟」这类艺术控制的实现思路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2013%20-%20Position%20Based%20Fluids%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Position Based Fluids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 PBD 约束引入流体，密度约束迭代简单且稳定，是实时游戏水体最常用的方案。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2013%20-%20Highly%20Adaptive%20Liquid%20Simulations%20on%20Tetrahedral%20Meshes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Highly Adaptive Liquid Simulations on Tetrahedral Meshes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">自适应四面体上的液体仿真，理解非均匀离散如何缓解网格分辨率与内存之间的矛盾。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2015%20-%20Continuum%20Foam%20A%20Material%20Point%20Method%20for%20Shear-Dependent%20Flows%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Continuum Foam A Material Point Method for Shear-Dependent Flows</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用 MPM 处理剪切依赖的泡沫材料，展示粒子-网格混合在粘塑性与多相材料上的表达力。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2018%20-%20Fast%20Fluid%20Simulations%20with%20Sparse%20Volumes%20on%20the%20GPU%20%28CGF%29.pdf" target="_blank" rel="noopener">Fast Fluid Simulations with Sparse Volumes on the GPU</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">稀疏体素加 GPU 的高效网格流体，重点看数据布局、压缩与并行投影，是工程化 GPU 流体的范本。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2020%20-%20An%20Implicit%20Compressible%20SPH%20Solver%20for%20Snow%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">An Implicit Compressible SPH Solver for Snow Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">隐式可压缩 SPH 求解雪，展示放弃不可压缩假设后，状态方程与隐式积分如何换来大时间步。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2021%20-%20Incompressible%20Flow%20Simulation%20on%20Vortex%20Segment%20Clouds%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Incompressible Flow Simulation on Vortex Segment Clouds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">涡方法的新进展，用涡段云表示无散度流场，理解涡量法在细节与成本上的独特优势。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2022%20-%20ElastoMonolith%20A%20Monolithic%20Optimization-based%20Liquid%20Solver%20for%20Conta%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">ElastoMonolith A Monolithic Optimization-based Liquid Solver for Conta</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">单体优化框架统一处理弹性体与液体的接触摩擦，是强耦合方向的关键论文，注意其收敛性论证。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2023%20-%20Fluid%20Simulation%20on%20Neural%20Flow%20Maps%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Fluid Simulation on Neural Flow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把神经表示与流映射结合，重参数化平流以抑制数值耗散，代表学习式流体的新范式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2023%20-%20PolyStokes%20A%20Polynomial%20Model%20Reduction%20Method%20for%20Viscous%20Fluid%20Simul%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">PolyStokes A Polynomial Model Reduction Method for Viscous Fluid Simul</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">多项式模型降阶求解粘性流，讲清降阶如何在小自由度下仍保持物理结构，适合研究加速方向。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2024%20-%20Neural%20Implicit%20Reduced%20Fluid%20Simulation%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Neural Implicit Reduced Fluid Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">神经隐式降阶流体，结合子空间与隐式表示，关注其训练成本与可推广性，是低维控制的前沿。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2025%20-%20Implicit%20Position-Based%20Fluids%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Implicit Position-Based Fluids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把位置法写成隐式优化问题，弥合 PBD 的稳定与隐式法的精度，代表实时流体的当前方向。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2025%20-%20Leapfrog%20Flow%20Maps%20for%20Real-Time%20Fluid%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Leapfrog Flow Maps for Real-Time Fluid Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">面向实时的 flow map 平流方案，重点看其无散度保证与 GPU 上的实际开销。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2025%20-%20The%20Granule-In-Cell%20Method%20for%20Simulating%20Sand-Water%20Mixtures%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">The Granule-In-Cell Method for Simulating Sand-Water Mixtures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">沙水混合的颗粒-网格方法，处理多相界面与非粘性接触，兼具研究价值与工程落地价值。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2025%20-%20Quadtree%20Tall%20Cells%20for%20Eulerian%20Liquid%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Quadtree Tall Cells for Eulerian Liquid Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">四叉树高柱网格做欧拉液体，理解自适应网格如何降低大规模水面的内存占用与计算量。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/02-physics-simulation/01-fluids.html">
+  <span class="card-num">Category</span>
+  <h3>流体</h3>
+  <p class="card-en">02-physics-simulation/01-fluids</p>
+  <p class="card-desc">流体仿真：烟、水、SPH、Eulerian、PIC/FLIP、涡方法、GPU 流体。</p>
+  <p class="card-meta"><span><b>78</b> 篇论文</span></p>
+</a><a class="card" href="../library/02-physics-simulation/07-coupling-control.html">
+  <span class="card-num">Category</span>
+  <h3>耦合与控制</h3>
+  <p class="card-en">02-physics-simulation/07-coupling-control</p>
+  <p class="card-desc">多物理耦合、流体-刚体耦合、物理控制。</p>
+  <p class="card-meta"><span><b>1</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=fluid-simulation">在论文库中检索本领域全部 79 篇论文</a></p>
+<div class="entry-nav"><a href="neural-rendering.html"><span class="dir">上一领域</span>← 神经渲染与生成</a><a href="solids-simulation.html" style="text-align:right"><span class="dir">下一领域</span>固体、布料、毛发与碰撞 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

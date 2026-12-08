@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神经渲染与生成 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>神经渲染与生成</span></div>
+<p class="kicker">几何与内容创作 · Neural Rendering &amp; Generation</p>
+<h1>神经渲染与生成</h1>
+<p class="lede">神经渲染用可学习的函数或图元表示场景的几何、材质与辐射，再通过可微渲染从多视角图像中反解这些参数。核心问题有两层：表示的选择（神经 SDF、占据场、哈希编码、3D 高斯等），以及渲染方程的可微化（体渲染积分、表面渲染、splatting 近似）。它把深度学习、隐式表示与经典渲染连接起来，是当前三维重建、数字人与生成内容的主流技术路线。</p>
+<p class="meta-line">51 篇论文 · 28 条推荐 · 31 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>51</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>31</b><span>2020 年后论文</span></div><div class="fig"><b>2</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">深度学习基础</span><span class="chip">可微渲染与自动微分</span><span class="chip">隐式表示与体渲染</span></div>
+<div class="callout quote">先吃透体渲染积分与隐式场，再读 VolSDF/NeuS 理解「表面」如何进入体渲染；随后用一个小场景（合成数据或公开多视角数据子集）复现 MLP 隐式场加 ray marching，再换 3DGS 类方法对比训练时间与画质。判断掌握的标准是：能推导密度/不透明度与 SDF 的关系，说清每条梯度路径的近似来源，并能按任务选择合适的表示与损失。</div>
+<div class="callout warn"><b class="t">领域说明</b>库内暂缺 NeRF（ECCV 2020）与 3DGS（SIGGRAPH 2023）两篇原始论文；本清单以库内隐式表示 / 体渲染经典与 2023 年后的后续工作补位，建议自行补读这两篇原文以建立完整脉络。</div>
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2009%20-%20Implicit%20Curves%20and%20Surfaces-%20Mathematics%2C%20Data%20Structures%20and%20Algorithms%20%28Book%29.pdf" target="_blank" rel="noopener">Implicit Curves and Surfaces- Mathematics, Data Structures and Algorithms</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2009</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">先掌握隐式曲面、符号距离场与水平集等表示以及多边形化算法；进入神经场时才能区分「表示」与「学习」两件事。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1988%20-%20Volume%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Volume Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1988</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">体渲染的经典出发点：传输方程、沿光线积分与采样合成；神经体渲染的公式与直觉都可回溯到这里，值得逐段对照推导。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2015%20-%20A%20Survey%20on%20Implicit%20Surface%20Polygonization%20%28ACM%29.pdf" target="_blank" rel="noopener">A Survey on Implicit Surface Polygonization</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2015</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">系统梳理 Marching Cubes 及其变体、对偶轮廓等隐式场网格化方法，理解神经隐式场最终如何变成可用的三角网格。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Physically%20Based%20Rendering-%20From%20Theory%20to%20Implementation%2C%20Third%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Physically Based Rendering- From Theory to Implementation, Third Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2016</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">作为工具书读辐射度量学与体散射积分章节，建立能量守恒的渲染观，避免把神经渲染当成与物理无关的黑盒回归。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20DeepSDF%20Learning%20Continuous%20Signed%20Distance%20Functions%20for%20Shape%20Repres%20%28CVPR%29.pdf" target="_blank" rel="noopener">DeepSDF Learning Continuous Signed Distance Functions for Shape Repres</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">较早用 MLP 表示 SDF 的代表工作：自解码器、形状潜码与等值面提取；注意其训练采样方式与对薄结构的过平滑问题。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20Occupancy%20Networks%20Learning%203D%20Reconstruction%20in%20Function%20Space%20%28NeurIPS%29.pdf" target="_blank" rel="noopener">Occupancy Networks Learning 3D Reconstruction in Function Space</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>NeurIPS</span></p>
+    <p class="entry-note">用占据概率而非距离表示形状，天然支持任意拓扑；对照 DeepSDF 思考表示选择如何影响重建细节与优化难度。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2020%20-%20Implicit%20Neural%20Representations%20with%20Periodic%20Activation%20Functions%20%28NeurIPS%29.pdf" target="_blank" rel="noopener">Implicit Neural Representations with Periodic Activation Functions</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>NeurIPS</span></p>
+    <p class="entry-note">周期激活的隐式神经表示，揭示 MLP 的谱偏置与表达高频细节的能力；读时注意初始化、激活函数及其导数性质。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">9 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20Differentiable%20Surface%20Splatting%20for%20Point-based%20Geometry%20Processing%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Differentiable Surface Splatting for Point-based Geometry Processing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">点基图元的可微渲染：把 splat 投影到屏幕并反传梯度，是点云与高斯基元可微渲染的早期代表；注意其梯度近似与可见性处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Deep%20Relightable%20Textures%20Volumetric%20Performance%20Capture%20with%20Neural%20R%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Deep Relightable Textures Volumetric Performance Capture with Neural R</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把体积性能捕捉与神经外观/重光照结合：学习式外观模型让动态人体可在新光照下渲染；关注其外观表征与光照条件化方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20Volume%20Rendering%20of%20Neural%20Implicit%20Surfaces%20%28CVPR%29.pdf" target="_blank" rel="noopener">Volume Rendering of Neural Implicit Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">把 SDF 转成密度做体渲染，缓解表面精度与体渲染平滑之间的矛盾；重点看密度—SDF 映射与不透明度的渐近关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20NeuS%20Learning%20Neural%20Implicit%20Surfaces%20by%20Volume%20Rendering%20for%20Multi-v%20%28NeurIPS%29.pdf" target="_blank" rel="noopener">NeuS Learning Neural Implicit Surfaces by Volume Rendering for Multi-v</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>NeurIPS</span></p>
+    <p class="entry-note">用无偏的权重函数统一 SDF 与体渲染，推导 S-density 与不透明度的关系；与 VolSDF 对照读，理解「无偏」到底修正了什么。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20Neural%20Marching%20Cubes%20%28ICCV%29.pdf" target="_blank" rel="noopener">Neural Marching Cubes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>ICCV</span></p>
+    <p class="entry-note">学习型网格化：用网络预测 Marching Cubes 的局部拓扑以克服规则网格锯齿；关注训练标签构造与拓扑正确性验证。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2022%20-%20Neural%20Dual%20Contouring%20%28CVPR%29.pdf" target="_blank" rel="noopener">Neural Dual Contouring</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">对偶框架下的神经网格化，把表面提取成可微组件并支持开放边界与尖锐特征；对照 NMC 看采样位置与拓扑表达差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20Neuralangelo%20High-Fidelity%20Neural%20Surface%20Reconstruction%20%28CVPR%29.pdf" target="_blank" rel="noopener">Neuralangelo High-Fidelity Neural Surface Reconstruction</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">多分辨率哈希编码、数值梯度与曲率正则的组合，把神经表面重建做到接近扫描精度；注意其从粗到细的优化调度。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Anti-Aliased%20Neural%20Implicit%20Surfaces%20with%20Encoding%20Level%20of%20Detail%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Anti-Aliased Neural Implicit Surfaces with Encoding Level of Detail</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">针对神经隐式表面的抗锯齿与细节层次：用不同尺度编码/采样抑制走样；重点理解采样频率与编码频率的匹配关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20Projective%20Sampling%20for%20Differentiable%20Rendering%20of%20Geometry%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Projective Sampling for Differentiable Rendering of Geometry</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">几何可微渲染中的投影采样与边界梯度估计，处理轮廓/遮挡处的梯度不连续；读其采样策略、方差控制与偏差分析。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20Neural-Singular-Hessian%20Implicit%20Neural%20Representation%20of%20Unoriented%20P%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Neural-Singular-Hessian Implicit Neural Representation of Unoriented P</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用奇异 Hessian 表示无定向点云的隐式曲面，不依赖法向与定向信息；关注如何用二阶信息定义零集以及训练稳定性。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2023%20-%20Drag%20Your%20GAN%20Interactive%20Point-based%20Manipulation%20on%20the%20Generative%20I%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Drag Your GAN Interactive Point-based Manipulation on the Generative I</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">基于 3D-aware 生成器的潜空间点拖拽编辑，把生成模型、神经渲染与交互控制串在一起；注意 3D 先验如何约束编辑的几何一致性。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2024%20-%20Path-Space%20Differentiable%20Rendering%20of%20Implicit%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Path-Space Differentiable Rendering of Implicit Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">在路径空间而非物体空间对隐式表面求导，避免体渲染近似的系统性偏差；重点看其梯度估计方法与边界/自交处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2024%20-%203DGSR%20Implicit%20Surface%20Reconstruction%20with%203D%20Gaussian%20Splatting%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">3DGSR Implicit Surface Reconstruction with 3D Gaussian Splatting</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把 3D 高斯的渲染与隐式 SDF 联合优化，兼顾实时渲染质量与表面提取；观察高斯与 SDF 之间如何互相约束与监督。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2024%20-%20Robust%20Dual%20Gaussian%20Splatting%20for%20Immersive%20Human-centric%20Volumetric%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">面向人体体积视频的鲁棒双高斯表示，处理多视角不一致与遮挡；注意其双分支设计、时序稳定与沉浸式视角下的表现。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2025%20-%20Does%203D%20Gaussian%20Splatting%20Need%20Accurate%20Volumetric%20Rendering%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Does 3D Gaussian Splatting Need Accurate Volumetric Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">系统比较 3DGS 快速近似渲染与精确体渲染的差异，反思「近似换速度」的代价；适合用来建立批判性判断与研究问题意识。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2025%20-%20MILo%20Mesh-In-the-Loop%20Gaussian%20Splatting%20for%20Detailed%20and%20Efficient%20Su%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">MILo Mesh-In-the-Loop Gaussian Splatting for Detailed and Efficient Su</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">mesh-in-the-loop 的高斯泼溅：引入网格约束改善几何与效率，缓解纯 splatting 的表面噪声；看网格与高斯的耦合方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2025%20-%20Neural%20Texture%20Splatting%20Expressive%203D%20Gaussian%20Splatting%20for%20View%20Syn%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Neural Texture Splatting Expressive 3D Gaussian Splatting for View Syn</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">在高斯泼溅中引入神经纹理以表达视角相关外观，提升视图合成的表现力；关注纹理与几何的解耦及训练代价。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2025%20-%20RenderFormer%20Transformer-based%20Neural%20Rendering%20of%20Triangle%20Meshes%20wit%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">RenderFormer Transformer-based Neural Rendering of Triangle Meshes wit</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用 Transformer 直接对三角形网格做神经渲染，摆脱逐场景优化；理解其光照/视角条件化方式与跨场景泛化能力。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2025%20-%20VolTeMorph%20Realtime%2C%20Controllable%20and%20Generalisable%20Animation%20of%20Volum%20%28Eurographics%29.pdf" target="_blank" rel="noopener">VolTeMorph Realtime, Controllable and Generalisable Animation of Volum</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">对体积表示做实时、可控、可泛化的形变与动画；理解形变场如何作用到神经/体素表示上，并保持实时性与可驱动性。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2026%20-%20SAND%20Spatially%20Adaptive%20Network%20Depth%20for%20Fast%20Sampling%20of%20Neural%20Impl%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SAND Spatially Adaptive Network Depth for Fast Sampling of Neural Impl</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2026</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">空间自适应网络深度加速神经隐式场采样，兼顾推理速度与精度；看它如何按空间复杂度分配网络容量与计算预算。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2026%20-%20Bridging%20Gaussian%20Splatting%20and%20Texture%20Mapping%20for%20Relightable%20and%20Ed%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Bridging Gaussian Splatting and Texture Mapping for Relightable and Ed</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2026</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把高斯泼溅与纹理映射结合，实现可重光照、可编辑的表示；关注材质/光照分解方式与编辑接口的设计。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/03-geometry/08-neural-representations.html">
+  <span class="card-num">Category</span>
+  <h3>神经表示与高斯泼溅</h3>
+  <p class="card-en">03-geometry/08-neural-representations</p>
+  <p class="card-desc">NeRF、神经隐式表示、3D Gaussian Splatting、学习式几何表示。</p>
+  <p class="card-meta"><span><b>19</b> 篇论文</span></p>
+</a><a class="card" href="../library/04-other/00-other.html">
+  <span class="card-num">Category</span>
+  <h3>跨领域与神经渲染</h3>
+  <p class="card-en">04-other/00-other</p>
+  <p class="card-desc">跨领域、神经渲染/生成/采集等未归入其他领域的论文。</p>
+  <p class="card-meta"><span><b>32</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=neural-rendering">在论文库中检索本领域全部 51 篇论文</a></p>
+<div class="entry-nav"><a href="vector-graphics.html"><span class="dir">上一领域</span>← 曲线、字体与矢量图形</a><a href="fluid-simulation.html" style="text-align:right"><span class="dir">下一领域</span>流体仿真 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

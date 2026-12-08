@@ -1,0 +1,7 @@
+﻿id,title,doi,status,note
+P01,The Aliasing Problem in Computer-Generated Shaded Images,10.1145/280811.280976,ok,"CACM 1977; Sci-Hub unreachable, try ACM/author"
+P02,Sampling the GGX Distribution of Visible Normals,,no_doi,JCGT 2018; use jcgt.org PDF
+P03,Practical Multiple Scattering Compensation for Microfacet Models,,no_doi,author tech report; use author page
+P04,A Multiple-Scattering Microfacet Model for Real-Time Image Based Lighting,,no_doi,JCGT 2019; use jcgt.org PDF
+P05,ReSTIR GI: Path Resampling for Real-Time Path Tracing,10.1111/cgf.14378,ok,SIGGRAPH 2021; arXiv/author page
+P06,A Frequency Analysis of Light Transport,10.1145/1073204.1073320,ok,SIGGRAPH 2005; papers/ has 2015 ACM copy

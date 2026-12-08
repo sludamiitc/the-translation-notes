@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>矩阵微积分</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 矩阵微积分</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1205 · 线性代数</p><h1>矩阵微积分 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#linear-algebra">线性代数 / 泛函分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Petersen &amp; Pedersen, The Matrix Cookbook (2012), §1–§3、§5.2</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-12">线性代数</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0 前置 / Prerequisites</a></li><li><a href="#1-differential-rules">1 微分法则 / Differential rules</a></li><li><a href="#2-derivatives-of-a-determinant">2 行列式的导数 / Derivatives of a determinant</a></li><li><a href="#3-derivatives-of-an-inverse">3 逆的导数 / Derivatives of an inverse</a></li><li><a href="#4-derivatives-of-eigenvalues">4 特征值的导数 / Derivatives of eigenvalues</a></li><li><a href="#5-first-and-second-order-scalar-forms">5 一阶与二阶标量形式 / First- and second-order scalar forms</a></li><li><a href="#6-trace-and-determinant-identities">6 迹与行列式的恒等式 / Trace and determinant identities</a></li><li><a href="#7-derivatives-of-traces">7 迹的导数 / Derivatives of traces</a></li><li><a href="#8-inverse-identities">8 逆的恒等式 / Inverse identities</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This note is a working selection from <em>The Matrix Cookbook</em>: the differential rules (§2), derivatives of determinants and inverses, derivatives of eigenvalues, first- and second-order scalar forms including the gradient and Hessian of a quadratic, the trace and determinant identities of §1, the trace-derivative table of §2.5, and the inverse identities of §3 (Woodbury, Sherman–Morrison, Searle). Each entry keeps the Cookbook&rsquo;s own equation number.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇是《The Matrix Cookbook》的实用选译：微分法则（§2）、行列式与逆的导数、特征值的导数、一阶与二阶标量形式（含二次型的梯度与 Hessian）、§1 的迹与行列式恒等式、§2.5 的迹导数表、以及 §3 的逆恒等式（Woodbury、Sherman–Morrison、Searle）。每条都保留原书公式编号。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Everything here is a <em>formula sheet</em>, not a theory: it is meant to be looked up while differentiating a loss function or linearizing a constraint.</p></div><div class="bi-zh" lang="zh-CN"><p>这里全是<strong>公式表</strong>而非理论：它们的用途是在对损失函数求导、或对约束做线性化时随手查。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>You need matrix multiplication, the trace, the determinant, and the notion of an eigenvalue. For the &ldquo;why&rdquo;, see the previous two notes; this note supplies the &ldquo;what&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>需要矩阵乘法、迹、行列式与特征值的概念。&rdquo;为什么&rdquo;见前两篇；本篇提供&rdquo;是什么&rdquo;。</p></div></div>
+<ul>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 对称/自伴、正定、谱分解；本篇 (65)–(68) 的特征值导数要求 $A$ 实对称且特征值互异。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— 条件数 (152)–(154) 与最小二乘的正则方程；本篇给出它们的矩阵求导版本。</li>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a> —— $\operatorname{Tr}$、$\det$、$\otimes$（Kronecker 积）、$\circ$（Hadamard 积）、$A^{-T}=(A^{-1})^{\mathsf{T}}$ 的写法。</li>
+<li><strong>约定</strong>：$\dfrac{\partial f}{\partial X}$ 表示与 $X$ 同型的矩阵，其 $(i,j)$ 元为 $\dfrac{\partial f}{\partial X_{ij}}$（分母布局）；这是 Cookbook 的约定，与&rdquo;分子布局&rdquo;相差一个转置。</li>
+</ul>
+<h2 id="1-differential-rules">1 微分法则 / Differential rules</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This section covers differentiation of expressions with respect to a matrix $X$. It is always assumed that $X$ has no special structure, i.e. that the elements of $X$ are independent (not symmetric, Toeplitz, positive definite). The basic assumption is
+$$\frac{\partial X_{kl}}{\partial X_{ij}}=\delta_{ik}\delta_{lj}.\tag{32}$$
+For vector forms, $\big[\frac{\partial x}{\partial y}\big]_{i}=\frac{\partial x_{i}}{\partial y}$, $\big[\frac{\partial x}{\partial y}\big]_{i}=\frac{\partial x}{\partial y_{i}}$, $\big[\frac{\partial x}{\partial y}\big]_{ij}=\frac{\partial x_{i}}{\partial y_{j}}$.</p></div><div class="bi-zh" lang="zh-CN"><p>本节讨论对矩阵 $X$ 的求导。始终假定 $X$ 没有特殊结构，即其元素相互独立（不是对称、Toeplitz 或正定矩阵）。基本假设是
+$$\frac{\partial X_{kl}}{\partial X_{ij}}=\delta_{ik}\delta_{lj}.\tag{32}$$
+对向量形式有 $\big[\frac{\partial x}{\partial y}\big]_{i}=\frac{\partial x_{i}}{\partial y}$、$\big[\frac{\partial x}{\partial y}\big]_{i}=\frac{\partial x}{\partial y_{i}}$、$\big[\frac{\partial x}{\partial y}\big]_{ij}=\frac{\partial x_{i}}{\partial y_{j}}$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">微分法则（(33)–(45)）/ Rules for differentials</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The following rules are general and very useful when deriving the differential of an expression:
+$$\begin{aligned}
+\partial A&amp;=0\quad(A\ \text{constant})\tag{33}\\
+\partial(\alpha X)&amp;=\alpha\,\partial X\qquad\text{(34)}\\
+\partial(X+Y)&amp;=\partial X+\partial Y\qquad\text{(35)}\\
+\partial(\operatorname{Tr}(X))&amp;=\operatorname{Tr}(\partial X)\qquad\text{(36)}\\
+\partial(XY)&amp;=(\partial X)Y+X(\partial Y)\qquad\text{(37)}\\
+\partial(X\circ Y)&amp;=(\partial X)\circ Y+X\circ(\partial Y)\qquad\text{(38)}\\
+\partial(X\otimes Y)&amp;=(\partial X)\otimes Y+X\otimes(\partial Y)\qquad\text{(39)}\\
+\partial(X^{-1})&amp;=-X^{-1}(\partial X)X^{-1}\qquad\text{(40)}\\
+\partial(\det(X))&amp;=\operatorname{Tr}(\operatorname{adj}(X)\,\partial X)\qquad\text{(41)}\\
+\partial(\det(X))&amp;=\det(X)\operatorname{Tr}(X^{-1}\partial X)\qquad\text{(42)}\\
+\partial(\ln(\det(X)))&amp;=\operatorname{Tr}(X^{-1}\partial X)\qquad\text{(43)}\\
+\partial X^{\mathsf{T}}&amp;=(\partial X)^{\mathsf{T}}\qquad\text{(44)}\\
+\partial X^{H}&amp;=(\partial X)^{H}\qquad\text{(45)}
+\end{aligned}$$</p></div><div class="bi-zh" lang="zh-CN"><p>下列法则在推导表达式微分时通用且极为有用：
+$$\begin{aligned}
+\partial A&amp;=0\quad(A\ \text{为常量})\tag{33}\\
+\partial(\alpha X)&amp;=\alpha\,\partial X\qquad\text{(34)}\\
+\partial(X+Y)&amp;=\partial X+\partial Y\qquad\text{(35)}\\
+\partial(\operatorname{Tr}(X))&amp;=\operatorname{Tr}(\partial X)\qquad\text{(36)}\\
+\partial(XY)&amp;=(\partial X)Y+X(\partial Y)\qquad\text{(37)}\\
+\partial(X\circ Y)&amp;=(\partial X)\circ Y+X\circ(\partial Y)\qquad\text{(38)}\\
+\partial(X\otimes Y)&amp;=(\partial X)\otimes Y+X\otimes(\partial Y)\qquad\text{(39)}\\
+\partial(X^{-1})&amp;=-X^{-1}(\partial X)X^{-1}\qquad\text{(40)}\\
+\partial(\det(X))&amp;=\operatorname{Tr}(\operatorname{adj}(X)\,\partial X)\qquad\text{(41)}\\
+\partial(\det(X))&amp;=\det(X)\operatorname{Tr}(X^{-1}\partial X)\qquad\text{(42)}\\
+\partial(\ln(\det(X)))&amp;=\operatorname{Tr}(X^{-1}\partial X)\qquad\text{(43)}\\
+\partial X^{\mathsf{T}}&amp;=(\partial X)^{\mathsf{T}}\qquad\text{(44)}\\
+\partial X^{H}&amp;=(\partial X)^{H}\qquad\text{(45)}
+\end{aligned}$$</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">用途（渲染/优化） / Why you care</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(37) is the product rule you use when a matrix product depends on a parameter; (40) is the single most-used identity in fitting rotations and covariance matrices (differentiate $XX^{-1}=I$ and solve); (42)–(43) turn a determinant — which is a high-degree polynomial — into a trace, which is linear in $\partial X$; and $\partial\ln\det$ is the standard &ldquo;log-det&rdquo; barrier in covariance estimation.</p></div><div class="bi-zh" lang="zh-CN"><p>(37) 是矩阵乘积依赖参数时的乘积法则；(40) 是拟合旋转与协方差矩阵时最常用的恒等式（对 $XX^{-1}=I$ 求微分再解出）；(42)–(43) 把高次多项式的行列式化成迹，而迹对 $\partial X$ 是线性的；$\partial\ln\det$ 则是协方差估计里标准的&rdquo;对数行列式&rdquo;屏障项。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">(40) 的两行证明 / Why $\partial(X^{-1})=-X^{-1}(\partial X)X^{-1}$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Differentiate $XX^{-1}=I$: $(\partial X)X^{-1}+X\,\partial(X^{-1})=0$, hence $\partial(X^{-1})=-X^{-1}(\partial X)X^{-1}$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $XX^{-1}=I$ 求微分：$(\partial X)X^{-1}+X\,\partial(X^{-1})=0$，故 $\partial(X^{-1})=-X^{-1}(\partial X)X^{-1}$。 $\blacksquare$</p></div></div>
+</div>
+<h2 id="2-derivatives-of-a-determinant">2 行列式的导数 / Derivatives of a determinant</h2>
+<div class="callout theorem"><p class="thm-head">行列式导数（(46)–(58)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>General form:
+$$\frac{\partial\det(Y)}{\partial x}=\det(Y)\operatorname{Tr}\Big[Y^{-1}\frac{\partial Y}{\partial x}\Big]\tag{46}$$
+Linear forms:
+$$\frac{\partial\det(X)}{\partial X}=\det(X)(X^{-1})^{\mathsf{T}}\tag{49}$$
+$$\frac{\partial\det(AXB)}{\partial X}=\det(AXB)(X^{-1})^{\mathsf{T}}\tag{51}$$
+Square forms (with $X$ square and invertible):
+$$\frac{\partial\det(X^{\mathsf{T}}AX)}{\partial X}=2\det(X^{\mathsf{T}}AX)X^{-\mathsf{T}}\tag{52}$$
+Other nonlinear forms:
+$$\frac{\partial\ln|\det(X)|}{\partial X}=(X^{-1})^{\mathsf{T}}=(X^{\mathsf{T}})^{-1}\tag{57}$$
+$$\frac{\partial\det(X^{k})}{\partial X}=k\det(X^{k})X^{-\mathsf{T}}\tag{58}$$</p></div><div class="bi-zh" lang="zh-CN"><p>一般形式：
+$$\frac{\partial\det(Y)}{\partial x}=\det(Y)\operatorname{Tr}\Big[Y^{-1}\frac{\partial Y}{\partial x}\Big]\tag{46}$$
+线性形式：
+$$\frac{\partial\det(X)}{\partial X}=\det(X)(X^{-1})^{\mathsf{T}}\tag{49}$$
+$$\frac{\partial\det(AXB)}{\partial X}=\det(AXB)(X^{-1})^{\mathsf{T}}\tag{51}$$
+二次形式（$X$ 为可逆方阵）：
+$$\frac{\partial\det(X^{\mathsf{T}}AX)}{\partial X}=2\det(X^{\mathsf{T}}AX)X^{-\mathsf{T}}\tag{52}$$
+其他非线性形式：
+$$\frac{\partial\ln|\det(X)|}{\partial X}=(X^{-1})^{\mathsf{T}}=(X^{\mathsf{T}})^{-1}\tag{57}$$
+$$\frac{\partial\det(X^{k})}{\partial X}=k\det(X^{k})X^{-\mathsf{T}}\tag{58}$$</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">记号 $X^{-\mathsf{T}}$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$X^{-\mathsf{T}}$ means $(X^{-1})^{\mathsf{T}}=(X^{\mathsf{T}})^{-1}$; the two orderings agree because transposition and inversion commute. Getting this order wrong is the most common error when hand-differentiating geometric quantities.</p></div><div class="bi-zh" lang="zh-CN"><p>$X^{-\mathsf{T}}$ 表示 $(X^{-1})^{\mathsf{T}}=(X^{\mathsf{T}})^{-1}$；转置与求逆可交换，故两种写法一致。手推几何量时最常见的错误就是把顺序写反。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">用途 / Where it appears</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(46) is how a change of variables in a volume integral produces a Jacobian factor: $\det J$ differentiates into $\det J\cdot\operatorname{Tr}(J^{-1}\partial J)$, which is exactly the &ldquo;log-det = trace of log&rdquo; pattern used in <a href="1604-微分形式与积分.html">1604 微分形式与积分</a> and in <a href="1702-无约束优化.html">1702 无约束优化</a> for barrier methods. (52) is the workhorse of Gaussian normalization: maximizing $\ln\det\Sigma$ over an SPD matrix gives $\Sigma^{-1}$-type gradients via (57).</p></div><div class="bi-zh" lang="zh-CN"><p>(46) 是体积分换元产生 Jacobi 因子的方式：$\det J$ 的微分等于 $\det J\cdot\operatorname{Tr}(J^{-1}\partial J)$，正是&rdquo;对数行列式 = 迹的对数&rdquo;这一模式，见 <a href="1604-微分形式与积分.html">1604 微分形式与积分</a> 与 <a href="1702-无约束优化.html">1702 无约束优化</a> 的屏障法。(52) 是高斯归一化的主力：在对称正定矩阵上最大化 $\ln\det\Sigma$，由 (57) 得到 $\Sigma^{-1}$ 型的梯度。</p></div></div>
+</div>
+<h2 id="3-derivatives-of-an-inverse">3 逆的导数 / Derivatives of an inverse</h2>
+<div class="callout theorem"><p class="thm-head">逆的导数（(59)–(64)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>From the basic identity
+$$\frac{\partial Y^{-1}}{\partial x}=-Y^{-1}\frac{\partial Y}{\partial x}Y^{-1}\tag{59}$$
+it follows that
+$$\frac{\partial(X^{-1})_{kl}}{\partial X_{ij}}=-(X^{-1})_{ki}(X^{-1})_{jl}\tag{60}$$
+$$\frac{\partial a^{\mathsf{T}}X^{-1}b}{\partial X}=-X^{-\mathsf{T}}ab^{\mathsf{T}}X^{-\mathsf{T}}\tag{61}$$
+$$\frac{\partial\det(X^{-1})}{\partial X}=-\det(X^{-1})(X^{-1})^{\mathsf{T}}\tag{62}$$
+$$\frac{\partial\operatorname{Tr}(AX^{-1}B)}{\partial X}=-(X^{-1}BAX^{-1})^{\mathsf{T}}\tag{63}$$
+$$\frac{\partial\operatorname{Tr}((X+A)^{-1})}{\partial X}=-\big((X+A)^{-1}(X+A)^{-1}\big)^{\mathsf{T}}\tag{64}$$</p></div><div class="bi-zh" lang="zh-CN"><p>由基本恒等式
+$$\frac{\partial Y^{-1}}{\partial x}=-Y^{-1}\frac{\partial Y}{\partial x}Y^{-1}\tag{59}$$
+可得
+$$\frac{\partial(X^{-1})_{kl}}{\partial X_{ij}}=-(X^{-1})_{ki}(X^{-1})_{jl}\tag{60}$$
+$$\frac{\partial a^{\mathsf{T}}X^{-1}b}{\partial X}=-X^{-\mathsf{T}}ab^{\mathsf{T}}X^{-\mathsf{T}}\tag{61}$$
+$$\frac{\partial\det(X^{-1})}{\partial X}=-\det(X^{-1})(X^{-1})^{\mathsf{T}}\tag{62}$$
+$$\frac{\partial\operatorname{Tr}(AX^{-1}B)}{\partial X}=-(X^{-1}BAX^{-1})^{\mathsf{T}}\tag{63}$$
+$$\frac{\partial\operatorname{Tr}((X+A)^{-1})}{\partial X}=-\big((X+A)^{-1}(X+A)^{-1}\big)^{\mathsf{T}}\tag{64}$$</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">用途 / Where it appears</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(61) is the gradient of a quadratic form written in &ldquo;inverse metric&rdquo; form, $a^{\mathsf{T}}X^{-1}b$; it shows up whenever you optimize a covariance-whitened objective, or differentiate the inverse of a per-pixel local frame matrix. (63)–(64) are the &ldquo;inverse-trace&rdquo; pair used in Gaussian process marginal likelihoods and in multi-channel Kalman filters; the sign is negative because increasing $X$ shrinks $X^{-1}$.</p></div><div class="bi-zh" lang="zh-CN"><p>(61) 是&rdquo;逆度量&rdquo;形式二次型 $a^{\mathsf{T}}X^{-1}b$ 的梯度；优化协方差白化目标、或对逐像素局部标架矩阵求逆再求导时都会遇到。(63)–(64) 是&rdquo;逆-迹&rdquo;配对，用于高斯过程边缘似然与多通道 Kalman 滤波；符号为负是因为 $X$ 增大时 $X^{-1}$ 变小。</p></div></div>
+</div>
+<h2 id="4-derivatives-of-eigenvalues">4 特征值的导数 / Derivatives of eigenvalues</h2>
+<div class="callout theorem"><p class="thm-head">特征值导数（(65)–(68)）</p>
+<div class="bi"><div class="bi-en" lang="en">$$\frac{\partial}{\partial X}\sum\operatorname{eig}(X)=\frac{\partial}{\partial X}\operatorname{Tr}(X)=I\tag{65}$$
+$$\frac{\partial}{\partial X}\prod\operatorname{eig}(X)=\frac{\partial}{\partial X}\det(X)=\det(X)X^{-\mathsf{T}}\tag{66}$$
+If $A$ is real and symmetric, $\lambda_{i}$ and $v_{i}$ are distinct eigenvalues and eigenvectors of $A$ with $v_{i}^{\mathsf{T}}v_{i}=1$, then
+$$\partial\lambda_{i}=v_{i}^{\mathsf{T}}\,\partial A\,v_{i}\tag{67}$$
+$$\partial v_{i}=(\lambda_{i}I-A)^{+}\,\partial A\,v_{i}\tag{68}$$</div><div class="bi-zh" lang="zh-CN">$$\frac{\partial}{\partial X}\sum\operatorname{eig}(X)=\frac{\partial}{\partial X}\operatorname{Tr}(X)=I\tag{65}$$
+$$\frac{\partial}{\partial X}\prod\operatorname{eig}(X)=\frac{\partial}{\partial X}\det(X)=\det(X)X^{-\mathsf{T}}\tag{66}$$
+若 $A$ 实对称，$\lambda_{i}$ 与 $v_{i}$ 是 $A$ 的互异特征值与特征向量且 $v_{i}^{\mathsf{T}}v_{i}=1$，则
+$$\partial\lambda_{i}=v_{i}^{\mathsf{T}}\,\partial A\,v_{i}\tag{67}$$
+$$\partial v_{i}=(\lambda_{i}I-A)^{+}\,\partial A\,v_{i}\tag{68}$$</div></div>
+</div>
+<div class="callout warning"><p class="thm-head">(67) 是&quot;特征值的一阶扰动公式&quot;</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Read (67) as: the sensitivity of $\lambda_{i}$ to a perturbation $\partial A$ is the Rayleigh quotient of $\partial A$ in the eigenvector direction. This is why eigenvalues of symmetric matrices are well-conditioned ($|\partial\lambda_{i}|\le\|\partial A\|_{2}$, see <a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> Example 12.6) and why degenerate eigenvalues (repeated $\lambda$) have no well-defined derivative — the eigenvectors, not the eigenvalues, become ill-conditioned.</p></div><div class="bi-zh" lang="zh-CN"><p>把 (67) 读成：$\lambda_{i}$ 对扰动 $\partial A$ 的敏感度，就是 $\partial A$ 在特征向量方向上的 Rayleigh 商。这解释了为什么对称矩阵的特征值良条件（$|\partial\lambda_{i}|\le\|\partial A\|_{2}$，见 <a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> 例 12.6），也解释了为什么重特征值没有良定义的导数——变得病态的是特征向量，而不是特征值。</p></div></div>
+</div>
+<h2 id="5-first-and-second-order-scalar-forms">5 一阶与二阶标量形式 / First- and second-order scalar forms</h2>
+<div class="callout theorem"><p class="thm-head">一阶（(69)–(75)）</p>
+<div class="bi"><div class="bi-en" lang="en">$$\frac{\partial x^{\mathsf{T}}a}{\partial x}=\frac{\partial a^{\mathsf{T}}x}{\partial x}=a\tag{69}$$
+$$\frac{\partial a^{\mathsf{T}}Xb}{\partial X}=ab^{\mathsf{T}}\tag{70}$$
+$$\frac{\partial a^{\mathsf{T}}X^{\mathsf{T}}b}{\partial X}=ba^{\mathsf{T}}\tag{71}$$
+$$\frac{\partial a^{\mathsf{T}}Xa}{\partial X}=\frac{\partial a^{\mathsf{T}}X^{\mathsf{T}}a}{\partial X}=aa^{\mathsf{T}}\tag{72}$$
+$$\frac{\partial X}{\partial X_{ij}}=J_{ij}\tag{73}$$
+$$\frac{\partial(XA)_{ij}}{\partial X_{mn}}=\delta_{im}(A)_{nj}=(J_{mn}A)_{ij}\tag{74}$$
+$$\frac{\partial(X^{\mathsf{T}}A)_{ij}}{\partial X_{mn}}=\delta_{in}(A)_{mj}=(J_{nm}A)_{ij}\tag{75}$$</div><div class="bi-zh" lang="zh-CN">$$\frac{\partial x^{\mathsf{T}}a}{\partial x}=\frac{\partial a^{\mathsf{T}}x}{\partial x}=a\tag{69}$$
+$$\frac{\partial a^{\mathsf{T}}Xb}{\partial X}=ab^{\mathsf{T}}\tag{70}$$
+$$\frac{\partial a^{\mathsf{T}}X^{\mathsf{T}}b}{\partial X}=ba^{\mathsf{T}}\tag{71}$$
+$$\frac{\partial a^{\mathsf{T}}Xa}{\partial X}=\frac{\partial a^{\mathsf{T}}X^{\mathsf{T}}a}{\partial X}=aa^{\mathsf{T}}\tag{72}$$
+$$\frac{\partial X}{\partial X_{ij}}=J_{ij}\tag{73}$$
+$$\frac{\partial(XA)_{ij}}{\partial X_{mn}}=\delta_{im}(A)_{nj}=(J_{mn}A)_{ij}\tag{74}$$
+$$\frac{\partial(X^{\mathsf{T}}A)_{ij}}{\partial X_{mn}}=\delta_{in}(A)_{mj}=(J_{nm}A)_{ij}\tag{75}$$
+（$J_{ij}$ 是单元素矩阵：$(i,j)$ 处为 $1$、其余为 $0$。）</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">二阶（(77)–(88)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$$\frac{\partial b^{\mathsf{T}}X^{\mathsf{T}}Xc}{\partial X}=X(bc^{\mathsf{T}}+cb^{\mathsf{T}})\tag{77}$$
+$$\frac{\partial(Bx+b)^{\mathsf{T}}C(Dx+d)}{\partial x}=B^{\mathsf{T}}C(Dx+d)+D^{\mathsf{T}}C^{\mathsf{T}}(Bx+b)\tag{78}$$
+$$\frac{\partial x^{\mathsf{T}}Bx}{\partial x}=(B+B^{\mathsf{T}})x\tag{81}$$
+$$\frac{\partial b^{\mathsf{T}}X^{\mathsf{T}}DXc}{\partial X}=D^{\mathsf{T}}Xbc^{\mathsf{T}}+DXcb^{\mathsf{T}}\tag{82}$$
+$$\frac{\partial}{\partial X}(Xb+c)^{\mathsf{T}}D(Xb+c)=(D+D^{\mathsf{T}})(Xb+c)b^{\mathsf{T}}\tag{83}$$
+Assume $W$ symmetric, then
+$$\frac{\partial}{\partial s}(x-As)^{\mathsf{T}}W(x-As)=-2A^{\mathsf{T}}W(x-As)\tag{84}$$
+$$\frac{\partial}{\partial x}(x-s)^{\mathsf{T}}W(x-s)=2W(x-s)\tag{85}$$
+$$\frac{\partial}{\partial A}(x-As)^{\mathsf{T}}W(x-As)=-2W(x-As)s^{\mathsf{T}}\tag{88}$$</div><div class="bi-zh" lang="zh-CN">$$\frac{\partial b^{\mathsf{T}}X^{\mathsf{T}}Xc}{\partial X}=X(bc^{\mathsf{T}}+cb^{\mathsf{T}})\tag{77}$$
+$$\frac{\partial(Bx+b)^{\mathsf{T}}C(Dx+d)}{\partial x}=B^{\mathsf{T}}C(Dx+d)+D^{\mathsf{T}}C^{\mathsf{T}}(Bx+b)\tag{78}$$
+$$\frac{\partial x^{\mathsf{T}}Bx}{\partial x}=(B+B^{\mathsf{T}})x\tag{81}$$
+$$\frac{\partial b^{\mathsf{T}}X^{\mathsf{T}}DXc}{\partial X}=D^{\mathsf{T}}Xbc^{\mathsf{T}}+DXcb^{\mathsf{T}}\tag{82}$$
+$$\frac{\partial}{\partial X}(Xb+c)^{\mathsf{T}}D(Xb+c)=(D+D^{\mathsf{T}})(Xb+c)b^{\mathsf{T}}\tag{83}$$
+设 $W$ 对称，则
+$$\frac{\partial}{\partial s}(x-As)^{\mathsf{T}}W(x-As)=-2A^{\mathsf{T}}W(x-As)\tag{84}$$
+$$\frac{\partial}{\partial x}(x-s)^{\mathsf{T}}W(x-s)=2W(x-s)\tag{85}$$
+$$\frac{\partial}{\partial A}(x-As)^{\mathsf{T}}W(x-As)=-2W(x-As)s^{\mathsf{T}}\tag{88}$$</div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">梯度与 Hessian（(96)–(98)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using the above, for
+$$f=x^{\mathsf{T}}Ax+b^{\mathsf{T}}x\tag{96}$$
+we have
+$$\nabla_{x}f=\frac{\partial f}{\partial x}=(A+A^{\mathsf{T}})x+b\tag{97}$$
+$$\frac{\partial^{2}f}{\partial x\,\partial x^{\mathsf{T}}}=A+A^{\mathsf{T}}\tag{98}$$</p></div><div class="bi-zh" lang="zh-CN"><p>由前述公式，对
+$$f=x^{\mathsf{T}}Ax+b^{\mathsf{T}}x\tag{96}$$
+有
+$$\nabla_{x}f=\frac{\partial f}{\partial x}=(A+A^{\mathsf{T}})x+b\tag{97}$$
+$$\frac{\partial^{2}f}{\partial x\,\partial x^{\mathsf{T}}}=A+A^{\mathsf{T}}\tag{98}$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">(81) 与 (97) 的核对 / Sanity check</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $x^{\mathsf{T}}Bx=\sum_{i,j}B_{ij}x_{i}x_{j}$. Differentiating with respect to $x_{k}$ gives $\sum_{j}B_{kj}x_{j}+\sum_{i}B_{ik}x_{i}$, i.e. the $k$th component of $Bx+B^{\mathsf{T}}x$. Setting $B=A$ in (81) and adding $b$ gives (97).</p></div><div class="bi-zh" lang="zh-CN"><p>写 $x^{\mathsf{T}}Bx=\sum_{i,j}B_{ij}x_{i}x_{j}$。对 $x_{k}$ 求导得 $\sum_{j}B_{kj}x_{j}+\sum_{i}B_{ik}x_{i}$，正是 $Bx+B^{\mathsf{T}}x$ 的第 $k$ 个分量。在 (81) 中取 $B=A$ 再加 $b$ 即得 (97)。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">用途 / Where it appears</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(84)–(88) are exactly the normal equations of weighted least squares: setting (84) to zero gives $A^{\mathsf{T}}WA\,s=A^{\mathsf{T}}Wx$, the weighted version of (11.9) in <a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a>. (97)–(98) are the two lines you need for Newton&rsquo;s method on a quadratic, and (98) is why &ldquo;the Hessian of a quadratic is constant&rdquo; — the reason Gauss–Newton converges in one step for linear least squares.</p></div><div class="bi-zh" lang="zh-CN"><p>(84)–(88) 正是加权最小二乘的正则方程：令 (84) 为零得 $A^{\mathsf{T}}WA\,s=A^{\mathsf{T}}Wx$，即 <a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> 中 (11.9) 的加权版。(97)–(98) 是对二次型用 Newton 法所需的两行；(98) 说明&rdquo;二次型的 Hessian 是常数&rdquo;，这正是 Gauss–Newton 对线性最小二乘一步收敛的原因。</p></div></div>
+</div>
+<h2 id="6-trace-and-determinant-identities">6 迹与行列式的恒等式 / Trace and determinant identities</h2>
+<div class="callout theorem"><p class="thm-head">迹（(11)–(17)）</p>
+<div class="bi"><div class="bi-en" lang="en">$$\operatorname{Tr}(A)=\sum_{i}A_{ii}\tag{11}\qquad \operatorname{Tr}(A)=\sum_{i}\lambda_{i},\ \lambda_{i}=\operatorname{eig}(A)\qquad\text{(12)}$$
+$$\operatorname{Tr}(A)=\operatorname{Tr}(A^{\mathsf{T}})\tag{13}\qquad \operatorname{Tr}(AB)=\operatorname{Tr}(BA)\qquad\text{(14)}$$
+$$\operatorname{Tr}(A+B)=\operatorname{Tr}(A)+\operatorname{Tr}(B)\tag{15}\qquad \operatorname{Tr}(ABC)=\operatorname{Tr}(BCA)=\operatorname{Tr}(CAB)\qquad\text{(16)}$$
+$$a^{\mathsf{T}}a=\operatorname{Tr}(aa^{\mathsf{T}})\tag{17}$$</div><div class="bi-zh" lang="zh-CN">$$\operatorname{Tr}(A)=\sum_{i}A_{ii}\tag{11}\qquad \operatorname{Tr}(A)=\sum_{i}\lambda_{i},\ \lambda_{i}=\operatorname{eig}(A)\qquad\text{(12)}$$
+$$\operatorname{Tr}(A)=\operatorname{Tr}(A^{\mathsf{T}})\tag{13}\qquad \operatorname{Tr}(AB)=\operatorname{Tr}(BA)\qquad\text{(14)}$$
+$$\operatorname{Tr}(A+B)=\operatorname{Tr}(A)+\operatorname{Tr}(B)\tag{15}\qquad \operatorname{Tr}(ABC)=\operatorname{Tr}(BCA)=\operatorname{Tr}(CAB)\qquad\text{(16)}$$
+$$a^{\mathsf{T}}a=\operatorname{Tr}(aa^{\mathsf{T}})\tag{17}$$</div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">行列式（(18)–(28)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $A$ be $n\times n$.
+$$\det(A)=\prod_{i}\lambda_{i}\tag{18}\qquad \det(cA)=c^{n}\det(A)\qquad\text{(19)}$$
+$$\det(A^{\mathsf{T}})=\det(A)\tag{20}\qquad \det(AB)=\det(A)\det(B)\qquad\text{(21)}$$
+$$\det(A^{-1})=1/\det(A)\tag{22}\qquad \det(A^{n})=\det(A)^{n}\qquad\text{(23)}$$
+$$\det(I+uv^{\mathsf{T}})=1+u^{\mathsf{T}}v\tag{24}$$
+For $n=2$: $\det(I+A)=1+\det(A)+\operatorname{Tr}(A)$ (25). For $n=3$: $\det(I+A)=1+\det(A)+\operatorname{Tr}(A)+\tfrac12\operatorname{Tr}(A)^{2}-\tfrac12\operatorname{Tr}(A^{2})$ (26). For small $\varepsilon$:
+$$\det(I+\varepsilon A)\simeq1+\det(A)+\varepsilon\operatorname{Tr}(A)+\tfrac12\varepsilon^{2}\operatorname{Tr}(A)^{2}-\tfrac12\varepsilon^{2}\operatorname{Tr}(A^{2})\tag{28}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A$ 为 $n\times n$。
+$$\det(A)=\prod_{i}\lambda_{i}\tag{18}\qquad \det(cA)=c^{n}\det(A)\qquad\text{(19)}$$
+$$\det(A^{\mathsf{T}})=\det(A)\tag{20}\qquad \det(AB)=\det(A)\det(B)\qquad\text{(21)}$$
+$$\det(A^{-1})=1/\det(A)\tag{22}\qquad \det(A^{n})=\det(A)^{n}\qquad\text{(23)}$$
+$$\det(I+uv^{\mathsf{T}})=1+u^{\mathsf{T}}v\tag{24}$$
+$n=2$ 时：$\det(I+A)=1+\det(A)+\operatorname{Tr}(A)$（25）。$n=3$ 时：$\det(I+A)=1+\det(A)+\operatorname{Tr}(A)+\tfrac12\operatorname{Tr}(A)^{2}-\tfrac12\operatorname{Tr}(A^{2})$（26）。 $\varepsilon$ 很小时：
+$$\det(I+\varepsilon A)\simeq1+\det(A)+\varepsilon\operatorname{Tr}(A)+\tfrac12\varepsilon^{2}\operatorname{Tr}(A)^{2}-\tfrac12\varepsilon^{2}\operatorname{Tr}(A^{2})\tag{28}$$</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">关于 (28) 的解读</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(28) mixes orders in $\varepsilon$ as printed in the Cookbook; the useful reading is the exact identity behind it — $\ln\det(I+\varepsilon A)=\operatorname{Tr}\ln(I+\varepsilon A)=\varepsilon\operatorname{Tr}A-\frac{\varepsilon^{2}}{2}\operatorname{Tr}(A^{2})+\cdots$, hence $\det(I+\varepsilon A)=1+\varepsilon\operatorname{Tr}A+\frac{\varepsilon^{2}}{2}\big((\operatorname{Tr}A)^{2}-\operatorname{Tr}(A^{2})\big)+O(\varepsilon^{3})$, which matches (26) at $\varepsilon=1$ with $A$ replaced by $\varepsilon A$ and $\det(\varepsilon A)$ dropped.</p></div><div class="bi-zh" lang="zh-CN"><p>(28) 在 Cookbook 原文里把 $\varepsilon$ 的阶混在一起；有用的读法是它背后的精确恒等式：$\ln\det(I+\varepsilon A)=\operatorname{Tr}\ln(I+\varepsilon A)=\varepsilon\operatorname{Tr}A-\frac{\varepsilon^{2}}{2}\operatorname{Tr}(A^{2})+\cdots$，于是 $\det(I+\varepsilon A)=1+\varepsilon\operatorname{Tr}A+\frac{\varepsilon^{2}}{2}\big((\operatorname{Tr}A)^{2}-\operatorname{Tr}(A^{2})\big)+O(\varepsilon^{3})$，这与 (26) 在 $\varepsilon=1$、$A$ 换成 $\varepsilon A$ 并丢掉 $\det(\varepsilon A)$ 后一致。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">用途 / Where it appears</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(14) — &ldquo;trace is invariant under cyclic permutations&rdquo; — is why $\operatorname{Tr}(ABC)$ can be rearranged to isolate the unknown in $\partial\operatorname{Tr}(\cdot)/\partial X$. (24) is the matrix determinant lemma in its rank-one form; it is the reason a rank-one update of a covariance costs $O(n^{2})$ instead of $O(n^{3})$.</p></div><div class="bi-zh" lang="zh-CN"><p>(14)（&rdquo;迹在循环置换下不变&rdquo;）是把 $\operatorname{Tr}(ABC)$ 重排、从而在 $\partial\operatorname{Tr}(\cdot)/\partial X$ 里把未知量分离出来的依据。(24) 是矩阵行列式引理的秩一形式；它使协方差的秩一更新只需 $O(n^{2})$ 而非 $O(n^{3})$。</p></div></div>
+</div>
+<h2 id="7-derivatives-of-traces">7 迹的导数 / Derivatives of traces</h2>
+<div class="callout theorem"><p class="thm-head">迹的导数（(99)–(128)，选）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Assume $F(X)$ is differentiable in each entry of $X$; then $\partial\operatorname{Tr}(F(X))/\partial X=f(X)^{\mathsf{T}}$, where $f$ is the scalar derivative of $F$.
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X)=I\tag{99}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(XA)=A^{\mathsf{T}}\qquad\text{(100)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(AXB)=A^{\mathsf{T}}B^{\mathsf{T}}\tag{101}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(AX^{\mathsf{T}}B)=BA\qquad\text{(102)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{\mathsf{T}}A)=A\tag{103}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(AX^{\mathsf{T}})=A\qquad\text{(104)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{2})=2X^{\mathsf{T}}\tag{106}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(X^{2}B)=(XB+BX)^{\mathsf{T}}\qquad\text{(107)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{\mathsf{T}}BX)=BX+B^{\mathsf{T}}X\tag{108}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(AXBX)=A^{\mathsf{T}}X^{\mathsf{T}}B^{\mathsf{T}}+B^{\mathsf{T}}X^{\mathsf{T}}A^{\mathsf{T}}\tag{114}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{\mathsf{T}}X)=\frac{\partial}{\partial X}\operatorname{Tr}(XX^{\mathsf{T}})=2X\tag{115}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}\big[(AXB+C)(AXB+C)^{\mathsf{T}}\big]=2A^{\mathsf{T}}(AXB+C)B^{\mathsf{T}}\tag{119}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{k})=k(X^{k-1})^{\mathsf{T}}\tag{121}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(AX^{k})=\sum_{r=0}^{k-1}(X^{r}AX^{k-r-1})^{\mathsf{T}}\qquad\text{(122)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(AX^{-1}B)=-(X^{-1}BAX^{-1})^{\mathsf{T}}\tag{124}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $F(X)$ 对 $X$ 的每个元素可微，则 $\partial\operatorname{Tr}(F(X))/\partial X=f(X)^{\mathsf{T}}$，其中 $f$ 是 $F$ 的标量导数。
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X)=I\tag{99}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(XA)=A^{\mathsf{T}}\qquad\text{(100)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(AXB)=A^{\mathsf{T}}B^{\mathsf{T}}\tag{101}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(AX^{\mathsf{T}}B)=BA\qquad\text{(102)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{\mathsf{T}}A)=A\tag{103}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(AX^{\mathsf{T}})=A\qquad\text{(104)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{2})=2X^{\mathsf{T}}\tag{106}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(X^{2}B)=(XB+BX)^{\mathsf{T}}\qquad\text{(107)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{\mathsf{T}}BX)=BX+B^{\mathsf{T}}X\tag{108}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(AXBX)=A^{\mathsf{T}}X^{\mathsf{T}}B^{\mathsf{T}}+B^{\mathsf{T}}X^{\mathsf{T}}A^{\mathsf{T}}\tag{114}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{\mathsf{T}}X)=\frac{\partial}{\partial X}\operatorname{Tr}(XX^{\mathsf{T}})=2X\tag{115}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}\big[(AXB+C)(AXB+C)^{\mathsf{T}}\big]=2A^{\mathsf{T}}(AXB+C)B^{\mathsf{T}}\tag{119}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(X^{k})=k(X^{k-1})^{\mathsf{T}}\tag{121}\qquad \frac{\partial}{\partial X}\operatorname{Tr}(AX^{k})=\sum_{r=0}^{k-1}(X^{r}AX^{k-r-1})^{\mathsf{T}}\qquad\text{(122)}$$
+$$\frac{\partial}{\partial X}\operatorname{Tr}(AX^{-1}B)=-(X^{-1}BAX^{-1})^{\mathsf{T}}\tag{124}$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">(115) 的一行证明 / Why $\partial\operatorname{Tr}(X^{\mathsf{T}}X)/\partial X=2X$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\operatorname{Tr}(X^{\mathsf{T}}X)=\sum_{i,j}X_{ij}^{2}$, so $\partial/\partial X_{ij}=2X_{ij}$, i.e. the gradient is $2X$.</p></div><div class="bi-zh" lang="zh-CN"><p>$\operatorname{Tr}(X^{\mathsf{T}}X)=\sum_{i,j}X_{ij}^{2}$，故 $\partial/\partial X_{ij}=2X_{ij}$，即梯度为 $2X$。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">用途 / Where it appears</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(119) is the entire derivation of &ldquo;least squares = solve $A^{\mathsf{T}}AX=A^{\mathsf{T}}B$&rdquo; in one line: differentiate $\|AXB+C\|_{F}^{2}$ with respect to $X$, set to zero. (108) is the gradient of the Dirichlet energy $\operatorname{Tr}(X^{\mathsf{T}}LX)$ on a mesh with Laplacian $L$ — the discrete version of the harmonic energy in <a href="1605-离散微分几何.html">1605 离散微分几何</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>(119) 一行就完成了&rdquo;最小二乘 = 解 $A^{\mathsf{T}}AX=A^{\mathsf{T}}B$&rdquo;的推导：对 $\|AXB+C\|_{F}^{2}$ 求 $X$ 的导并令其为零。(108) 是以 $L$ 为 Laplacian 的网格上 Dirichlet 能量 $\operatorname{Tr}(X^{\mathsf{T}}LX)$ 的梯度，即 <a href="1605-离散微分几何.html">1605 离散微分几何</a> 中调和能量的离散版本。</p></div></div>
+</div>
+<h2 id="8-inverse-identities">8 逆的恒等式 / Inverse identities</h2>
+<div class="callout theorem"><p class="thm-head">定义、伴随与条件数（(145)–(154)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The inverse $A^{-1}$ of $A\in\mathbf{C}^{n\times n}$ is defined by $AA^{-1}=A^{-1}A=I$ (145). If $A^{-1}$ exists, $A$ is nonsingular; otherwise singular. The $(i,j)$ cofactor is $\operatorname{cof}(A,i,j)=(-1)^{i+j}\det([A]_{ij})$ (146), where $[A]_{ij}$ deletes row $i$ and column $j$; the adjoint matrix is $\operatorname{adj}(A)=(\operatorname{cof}(A))^{\mathsf{T}}$ (148), and
+$$A^{-1}=\frac{1}{\det(A)}\operatorname{adj}(A).\tag{151}$$
+The condition number is the ratio of largest to smallest singular value,
+$$c(A)=\frac{d_{+}}{d_{-}}\tag{152}$$
+or, in terms of norms, $c(A)=\|A\|\,\|A^{-1}\|$ (153). For symmetric positive definite $A$,
+$$\kappa_{2}(A)=\|A\|_{2}\|A^{-1}\|_{2}=\frac{\max\operatorname{eig}(A)}{\min\operatorname{eig}(A)}.\tag{154}$$</p></div><div class="bi-zh" lang="zh-CN"><p>$A\in\mathbf{C}^{n\times n}$ 的逆 $A^{-1}$ 由 $AA^{-1}=A^{-1}A=I$ 定义（145）。若 $A^{-1}$ 存在则称 $A$ 非奇异，否则称奇异。$(i,j)$ 余子式为 $\operatorname{cof}(A,i,j)=(-1)^{i+j}\det([A]_{ij})$（146），其中 $[A]_{ij}$ 删去第 $i$ 行第 $j$ 列；伴随矩阵为 $\operatorname{adj}(A)=(\operatorname{cof}(A))^{\mathsf{T}}$（148），且
+$$A^{-1}=\frac{1}{\det(A)}\operatorname{adj}(A).\tag{151}$$
+条件数等于最大与最小奇异值之比，
+$$c(A)=\frac{d_{+}}{d_{-}}\tag{152}$$
+或用范数表示 $c(A)=\|A\|\,\|A^{-1}\|$（153）。对对称正定 $A$，
+$$\kappa_{2}(A)=\|A\|_{2}\|A^{-1}\|_{2}=\frac{\max\operatorname{eig}(A)}{\min\operatorname{eig}(A)}.\tag{154}$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Woodbury、Kailath 与 Sherman–Morrison（(155)–(160)）</p>
+<div class="bi"><div class="bi-en" lang="en">$$(AB)^{-1}=B^{-1}A^{-1}\tag{155}$$
+$$(A+CB C^{\mathsf{T}})^{-1}=A^{-1}-A^{-1}C(B^{-1}+C^{\mathsf{T}}A^{-1}C)^{-1}C^{\mathsf{T}}A^{-1}\tag{156}$$
+$$(A+UBV)^{-1}=A^{-1}-A^{-1}U(B^{-1}+VA^{-1}U)^{-1}VA^{-1}\tag{157}$$
+If $P,R$ are positive definite, then $(P^{-1}+B^{\mathsf{T}}R^{-1}B)^{-1}B^{\mathsf{T}}R^{-1}=PB^{\mathsf{T}}(BPB^{\mathsf{T}}+R)^{-1}$ (158). Kailath variant: $(A+BC)^{-1}=A^{-1}-A^{-1}B(I+CA^{-1}B)^{-1}CA^{-1}$ (159).
+Sherman–Morrison:
+$$(A+bc^{\mathsf{T}})^{-1}=A^{-1}-\frac{A^{-1}bc^{\mathsf{T}}A^{-1}}{1+c^{\mathsf{T}}A^{-1}b}\tag{160}$$</div><div class="bi-zh" lang="zh-CN">$$(AB)^{-1}=B^{-1}A^{-1}\tag{155}$$
+$$(A+CBC^{\mathsf{T}})^{-1}=A^{-1}-A^{-1}C(B^{-1}+C^{\mathsf{T}}A^{-1}C)^{-1}C^{\mathsf{T}}A^{-1}\tag{156}$$
+$$(A+UBV)^{-1}=A^{-1}-A^{-1}U(B^{-1}+VA^{-1}U)^{-1}VA^{-1}\tag{157}$$
+若 $P,R$ 正定，则 $(P^{-1}+B^{\mathsf{T}}R^{-1}B)^{-1}B^{\mathsf{T}}R^{-1}=PB^{\mathsf{T}}(BPB^{\mathsf{T}}+R)^{-1}$（158）。 Kailath 变体：$(A+BC)^{-1}=A^{-1}-A^{-1}B(I+CA^{-1}B)^{-1}CA^{-1}$（159）。
+Sherman–Morrison：
+$$(A+bc^{\mathsf{T}})^{-1}=A^{-1}-\frac{A^{-1}bc^{\mathsf{T}}A^{-1}}{1+c^{\mathsf{T}}A^{-1}b}\tag{160}$$</div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Searle 恒等式组（(161)–(167)）</p>
+<div class="bi"><div class="bi-en" lang="en">$$(I+A^{-1})^{-1}=A(A+I)^{-1}\tag{161}$$
+$$(A+BB^{\mathsf{T}})^{-1}B=A^{-1}B(I+B^{\mathsf{T}}A^{-1}B)^{-1}\tag{162}$$
+$$(A^{-1}+B^{-1})^{-1}=A(A+B)^{-1}B=B(A+B)^{-1}A\tag{163}$$
+$$A-A(A+B)^{-1}A=B-B(A+B)^{-1}B\tag{164}$$
+$$A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}\tag{165}$$
+$$(I+AB)^{-1}=I-A(I+BA)^{-1}B\tag{166}\qquad (I+AB)^{-1}A=A(I+BA)^{-1}\qquad\text{(167)}$$</div><div class="bi-zh" lang="zh-CN">$$(I+A^{-1})^{-1}=A(A+I)^{-1}\tag{161}$$
+$$(A+BB^{\mathsf{T}})^{-1}B=A^{-1}B(I+B^{\mathsf{T}}A^{-1}B)^{-1}\tag{162}$$
+$$(A^{-1}+B^{-1})^{-1}=A(A+B)^{-1}B=B(A+B)^{-1}A\tag{163}$$
+$$A-A(A+B)^{-1}A=B-B(A+B)^{-1}B\tag{164}$$
+$$A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}\tag{165}$$
+$$(I+AB)^{-1}=I-A(I+BA)^{-1}B\tag{166}\qquad (I+AB)^{-1}A=A(I+BA)^{-1}\qquad\text{(167)}$$</div></div>
+</div>
+<div class="callout proof"><p class="thm-head">(160) 的一行验证 / Verifying Sherman–Morrison</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Multiply $A+bc^{\mathsf{T}}$ by the claimed inverse and use $A^{-1}A=I$: the terms cancel except $bc^{\mathsf{T}}A^{-1}-\frac{bc^{\mathsf{T}}A^{-1}(1+c^{\mathsf{T}}A^{-1}b)}{1+c^{\mathsf{T}}A^{-1}b}=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>把 $A+bc^{\mathsf{T}}$ 与所给的逆相乘并用 $A^{-1}A=I$：除 $bc^{\mathsf{T}}A^{-1}-\frac{bc^{\mathsf{T}}A^{-1}(1+c^{\mathsf{T}}A^{-1}b)}{1+c^{\mathsf{T}}A^{-1}b}=0$ 外各项相消。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">维度检查（用 (156) 时的必备动作）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In (156) the inner matrix $B^{-1}+C^{\mathsf{T}}A^{-1}C$ has the size of $B$, not of $A$; if $B$ is $k\times k$ with $k\ll n$, you invert a $k\times k$ matrix instead of an $n\times n$ one. That is the entire point of Woodbury: <strong>never invert the big matrix when the update is low-rank.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>(156) 中内层矩阵 $B^{-1}+C^{\mathsf{T}}A^{-1}C$ 的尺寸是 $B$ 的尺寸，不是 $A$ 的；若 $B$ 是 $k\times k$ 且 $k\ll n$，你只需对一个 $k\times k$ 矩阵求逆。这正是 Woodbury 的全部意义：<strong>更新是低秩的时候，绝不要去求大矩阵的逆。</strong></p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">1. 加权最小二乘与形变能量</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(84) and (119) are the two lines behind almost every &ldquo;fit a transform to correspondences&rdquo; routine: build the residual, differentiate, set to zero, solve. The weighted form $A^{\mathsf{T}}WA\,s=A^{\mathsf{T}}Wx$ is what you get when each correspondence carries a confidence weight — as in ICP with per-point robust weights, or in as-rigid-as-possible deformation where the Laplacian $L$ enters through $\operatorname{Tr}(X^{\mathsf{T}}LX)$ (108).</p></div><div class="bi-zh" lang="zh-CN"><p>(84) 与 (119) 是几乎所有&rdquo;把变换拟合到对应点&rdquo;程序的底层两行：构造残差、求导、令其为零、求解。加权形式 $A^{\mathsf{T}}WA\,s=A^{\mathsf{T}}Wx$ 出现于每个对应点带置信权重的情形——例如带逐点鲁棒权重的 ICP，或以 $\operatorname{Tr}(X^{\mathsf{T}}LX)$（108）引入 Laplacian $L$ 的 as-rigid-as-possible 形变。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">2. 对数行列式与高斯/协方差</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(57) and (154) together explain the geometry of anisotropic filtering: $\partial\ln\det\Sigma/\partial\Sigma=\Sigma^{-1}$, so maximizing a Gaussian log-likelihood drives $\Sigma$ toward the sample covariance, while $\kappa_{2}(\Sigma)=\lambda_{\max}/\lambda_{\min}$ tells you how many digits you lose when inverting it. A filter footprint with $\kappa=10^{6}$ cannot be inverted accurately in 32-bit floats.</p></div><div class="bi-zh" lang="zh-CN"><p>(57) 与 (154) 合起来解释了各向异性滤波的几何：$\partial\ln\det\Sigma/\partial\Sigma=\Sigma^{-1}$，故最大化高斯对数似然会把 $\Sigma$ 推向样本协方差；而 $\kappa_{2}(\Sigma)=\lambda_{\max}/\lambda_{\min}$ 告诉你求逆时会丢多少位。$\kappa=10^{6}$ 的滤波足迹在 32 位浮点下无法准确求逆。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3. Sherman–Morrison 与逐样本更新</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(160) is how a running covariance or a per-light shadow matrix is updated when one rank-one term arrives: cost $O(n^{2})$ instead of $O(n^{3})$. In a renderer that accumulates a small linear system per pixel (e.g. for adaptive sampling decisions), this is the difference between fitting in the frame budget and not.</p></div><div class="bi-zh" lang="zh-CN"><p>(160) 是&rdquo;来一个秩一项就更新&rdquo;运行中的协方差或逐光源阴影矩阵的办法：代价 $O(n^{2})$ 而非 $O(n^{3})$。在逐像素累积小型线性系统的渲染器里（例如用于自适应采样决策），这决定了是否能在帧预算内完成拟合。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">4. 特征值扰动与法线/曲率估计</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(67) says the eigenvalue sensitivity is a Rayleigh quotient, so curvature estimates from a local quadric fit are stable exactly when the two principal curvatures are well separated; near-umbilic points the eigenvectors (not the eigenvalues) rotate wildly, which is the numerical reason curvature-line extraction is fragile there.</p></div><div class="bi-zh" lang="zh-CN"><p>(67) 说明特征值敏感度是 Rayleigh 商，因此由局部二次曲面拟合得到的曲率估计，恰好在两个主曲率分离良好时稳定；在脐点附近狂转的是特征向量（不是特征值），这就是曲率线提取在那些位置脆弱的数值原因。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<p>::: {.callout .question head=&rdquo;自测 1：由 (40) 推出 $\partial\operatorname{Tr}(X^{-1})/\partial X$。&rdquo;} $\partial\operatorname{Tr}(X^{-1})=\operatorname{Tr}(\partial X^{-1})=-\operatorname{Tr}(X^{-1}\partial X X^{-1})=-\operatorname{Tr}(X^{-2}\partial X)$，故梯度为 $-(X^{-2})^{\mathsf{T}}=-(X^{-1})^{\mathsf{T}}(X^{-1})^{\mathsf{T}}$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>与 (64)（取 $A=0$）一致：$-\big((X)^{-1}(X)^{-1}\big)^{\mathsf{T}}$。注意对称矩阵时转置可去掉。</p>
+</div>
+<p>:::</p>
+<p>::: {.callout .question head=&rdquo;自测 2：为什么 (14) $\operatorname{Tr}(AB)=\operatorname{Tr}(BA)$ 对求导如此重要？&rdquo;} 因为它允许把未知量 $X$ 在迹内&rdquo;循环搬到最右边&rdquo;，从而把 $\operatorname{Tr}(AXB)$ 写成 $\operatorname{Tr}(BAX)$ 之类便于读出梯度的形式；没有它，就无法从 $\partial\operatorname{Tr}(F)$ 直接读出 $\partial F/\partial X$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>具体做法：用 (37) 展开 $\partial(AXB)=A(\partial X)B$，再用 (14) 循环成 $\operatorname{Tr}\big((BA)\partial X\big)$，与 $\operatorname{Tr}(G^{\mathsf{T}}\partial X)$ 对照得 $G=(BA)^{\mathsf{T}}=A^{\mathsf{T}}B^{\mathsf{T}}$，即 (101)。</p>
+</div>
+<p>:::</p>
+<p>::: {.callout .question head=&rdquo;自测 3：$f(x)=x^{\mathsf{T}}Ax$ 的 Hessian 是什么？何时它等于 $2A$？&rdquo;} 由 (98) 为 $A+A^{\mathsf{T}}$；当 $A$ 对称时等于 $2A$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>这也是为什么二次型优化里总把矩阵对称化：$x^{\mathsf{T}}Ax=x^{\mathsf{T}}\big(\frac{A+A^{\mathsf{T}}}{2}\big)x$，只有对称部分起作用。</p>
+</div>
+<p>:::</p>
+<div class="callout question"><p class="thm-head">自测 4：用 Woodbury (156) 说明&quot;低秩更新不要重算逆&quot;。</p>
+<p>若 $A$ 的逆已知、更新为 $CBC^{\mathsf{T}}$（$B$ 为 $k\times k$），(156) 只需对 $k\times k$ 的 $B^{-1}+C^{\mathsf{T}}A^{-1}C$ 求逆，再做大矩阵乘法，总代价 $O(n^{2}k)$ 而非 $O(n^{3})$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>当 $k=1$ 时退化为 Sherman–Morrison (160)，代价 $O(n^{2})$；这就是&rdquo;每来一个样本就更新&rdquo;的可行性来源。</p>
+</div>
+</div>
+<p>::: {.callout .question head=&rdquo;自测 5：$\det(I+\varepsilon A)$ 展开到二阶是什么？与 $\operatorname{Tr}$ 有什么关系？&rdquo;} $\det(I+\varepsilon A)=1+\varepsilon\operatorname{Tr}A+\frac{\varepsilon^{2}}{2}\big((\operatorname{Tr}A)^{2}-\operatorname{Tr}(A^{2})\big)+O(\varepsilon^{3})$，即 $\ln\det(I+\varepsilon A)=\varepsilon\operatorname{Tr}A-\frac{\varepsilon^{2}}{2}\operatorname{Tr}(A^{2})+\cdots$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>一阶项只依赖迹，二阶项依赖迹与 $\operatorname{Tr}(A^{2})$；这就是为什么&rdquo;行列式的一阶变分 = 迹&rdquo;（(42)(43)），而更高阶需要更多不变量。</p>
+</div>
+<p>:::</p>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 对称/正定、谱分解；本篇 (67) 的特征值扰动与 (154) 的条件数都建立在那里的谱定理上。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— (84)/(119) 推出的正则方程与那里的 (11.9) 是同一个方程；条件数 (152)–(154) 与那里的 $\kappa(A)=\sigma_{1}/\sigma_{n}$ 一致。</li>
+<li><a href="1702-无约束优化.html">1702 无约束优化</a> —— 梯度 (97) 与 Hessian (98) 是 Newton 法、Gauss–Newton 与拟牛顿法的输入；对数行列式屏障来自 (57)。</li>
+<li><a href="1604-微分形式与积分.html">1604 微分形式与积分</a> —— 换元的 Jacobi 因子 $\det J$ 及其微分 (46) 是体积形式拉回的核心。</li>
+<li><a href="1605-离散微分几何.html">1605 离散微分几何</a> —— $\operatorname{Tr}(X^{\mathsf{T}}LX)$ 的梯度 (108) 是网格上的 Dirichlet 能量，Laplacian 的一切性质都从这里读出来。</li>
+<li><a href="1904-符号-公式索引.html">1904 符号-公式索引</a> —— 本篇 (32)–(167) 的编号索引。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1204-QR-最小二乘与条件数.html">← 1204 QR 最小二乘与条件数</a></span><span><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1201-向量空间与线性映射.html">1201</a><a class="chip" href="1202-特征值与对角化.html">1202</a><a class="chip" href="1203-内积空间与谱定理.html">1203</a><a class="chip" href="1204-QR-最小二乘与条件数.html">1204</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

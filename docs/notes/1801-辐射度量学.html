@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辐射度量学</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 辐射度量学</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1801 · 渲染数学</p><h1>辐射度量学 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#rendering-math">渲染数学</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">本库自写（综合 PBRT 第 5 章、Veach 1997 第 2 章、Nicodemus 1977）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-18">渲染数学</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#1-radiant-energy-and-flux">1. 辐射能量与通量 / Radiant energy and flux</a></li><li><a href="#2-irradiance-and-radiant-exitance">2. 辐照度与辐射出射度 / Irradiance and radiant exitance</a></li><li><a href="#3-radiance-the-central-quantity">3. 辐射亮度：核心量 / Radiance: the central quantity</a></li><li><a href="#4-jacobian-three-measures-three-jacobians">4. 三类测度与三个 Jacobian / Three measures, three Jacobians</a></li><li><a href="#5-the-rendering-equation">5. 渲染方程 / The rendering equation</a></li><li><a href="#6-units-and-dimensional-checks">6. 单位与量纲检查 / Units and dimensional checks</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Radiometry assigns numbers to light. Every quantity below is an integral of a density over a measure — a solid angle, an area, or a product of both. Getting the measure right is the whole game: the famous $\cos\theta$ and $1/r^2$ factors are Jacobians between measures, not physical fudge factors.</p></div><div class="bi-zh" lang="zh-CN"><p>辐射度量学给&rdquo;光&rdquo;赋值。下面每个量都是某个密度在某个测度上的积分——立体角测度、面积测度，或二者的乘积。全部要点在于选对测度：著名的 $\cos\theta$ 与 $1/r^2$ 是测度之间的 Jacobian，不是物理修正项。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<ul>
+<li><a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a>：为什么密度存在、怎么换测度</li>
+<li><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a>：$S^2$ 上的测度与积分</li>
+<li><a href="1804-采样与积分估计.html">1804 采样与积分估计</a>：这些积分怎么估</li>
+</ul>
+<h2 id="1-radiant-energy-and-flux">1. 辐射能量与通量 / Radiant energy and flux</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Radiant energy $Q$ is measured in joules. Radiant flux, or power, is the time derivative
+$$\Phi = \frac{dQ}{dt},$$
+measured in watts. Flux is the quantity that is conserved along a lossless optical path; everything else is a density of flux with respect to some geometric measure.</p></div><div class="bi-zh" lang="zh-CN"><p>辐射能量 $Q$ 以焦耳计。辐射通量（功率）是它对时间的导数
+$$\Phi = \frac{dQ}{dt},$$
+单位为瓦特。通量在无损耗光路上守恒；其余所有量都是通量关于某种几何测度的<strong>密度</strong>。</p></div></div>
+<h2 id="2-irradiance-and-radiant-exitance">2. 辐照度与辐射出射度 / Irradiance and radiant exitance</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Irradiance $E$ is flux per unit area incident on a surface:
+$$E(x) = \frac{d\Phi}{dA(x)},$$
+with units $\mathrm{W\,m^{-2}}$. Radiant exitance $M$ is the same quantity for flux leaving the surface. Neither depends on direction: they are integrals over the hemisphere, not angular densities.</p></div><div class="bi-zh" lang="zh-CN"><p>辐照度 $E$ 是入射到表面上的单位面积通量：
+$$E(x) = \frac{d\Phi}{dA(x)},$$
+单位 $\mathrm{W\,m^{-2}}$。辐射出射度 $M$ 是离开表面的同类量。二者都不依赖方向：它们是半球上的积分，而不是角密度。</p></div></div>
+<h2 id="3-radiance-the-central-quantity">3. 辐射亮度：核心量 / Radiance: the central quantity</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Radiance $L$ is flux per unit projected area per unit solid angle:
+$$L(x,\omega) = \frac{d^2\Phi}{dA^{\perp}(x)\,d\sigma(\omega)}
+= \frac{d^2\Phi}{\cos\theta\,dA(x)\,d\sigma(\omega)},$$
+where $\theta$ is the angle between $\omega$ and the surface normal. The projected area $dA^\perp=\cos\theta\,dA$ is what makes radiance the quantity that is <strong>invariant along a ray</strong> in a lossless medium.</p></div><div class="bi-zh" lang="zh-CN"><p>辐射亮度 $L$ 是单位投影面积、单位立体角上的通量：
+$$L(x,\omega) = \frac{d^2\Phi}{dA^{\perp}(x)\,d\sigma(\omega)}
+= \frac{d^2\Phi}{\cos\theta\,dA(x)\,d\sigma(\omega)},$$
+其中 $\theta$ 是 $\omega$ 与表面法线的夹角。投影面积 $dA^\perp=\cos\theta\,dA$ 正是&rdquo;辐射亮度在无损耗介质中沿射线不变&rdquo;的原因。</p></div></div>
+<div class="callout theorem"><p class="thm-head">辐射亮度沿射线不变 / Radiance is invariant along a ray</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In a non-participating medium, for two points $x$ and $y$ on the same ray with no occlusion,
+$$L(x,\omega_{x\to y}) = L(y,\omega_{y\to x}).$$
+<strong>Proof sketch.</strong> Flux through the two cross-sections is the same; projected solid angle and projected area trade off exactly, since $dA^\perp(x)/r^2 = d\sigma(\omega_{y\to x})$ and vice versa.</p></div><div class="bi-zh" lang="zh-CN"><p>在无参与介质中，对同一条射线上无遮挡的两点 $x,y$，
+$$L(x,\omega_{x\to y}) = L(y,\omega_{y\to x}).$$
+<strong>证明要点.</strong> 通过两个截面的通量相同；投影立体角与投影面积恰好互换，因为 $dA^\perp(x)/r^2 = d\sigma(\omega_{y\to x})$，反之亦然。 $\blacksquare$</p></div></div>
+</div>
+<h2 id="4-jacobian-three-measures-three-jacobians">4. 三类测度与三个 Jacobian / Three measures, three Jacobians</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The same flux can be distributed over three different measures:
+1. solid angle at $x$: $d\sigma(\omega)$;
+2. projected solid angle at $x$: $d\sigma^{\perp}(\omega)=\cos\theta_x\,d\sigma(\omega)$;
+3. area at $y$: $dA(y)$, related by
+$$d\sigma(\omega_{x\to y}) = \frac{\cos\theta_y}{\|x-y\|^2}\,dA(y).$$
+Consequently the density transforms as
+$$L(x,\omega)\,d\sigma = L(x,\omega)\frac{\cos\theta_y}{\|x-y\|^2}\,dA(y).$$</p></div><div class="bi-zh" lang="zh-CN"><p>同一份通量可以分布在三种测度上：
+1. $x$ 处的立体角：$d\sigma(\omega)$；
+2. $x$ 处的投影立体角：$d\sigma^{\perp}(\omega)=\cos\theta_x\,d\sigma(\omega)$；
+3. $y$ 处的面积：$dA(y)$，换算关系为
+$$d\sigma(\omega_{x\to y}) = \frac{\cos\theta_y}{\|x-y\|^2}\,dA(y).$$
+因此密度按
+$$L(x,\omega)\,d\sigma = L(x,\omega)\frac{\cos\theta_y}{\|x-y\|^2}\,dA(y)$$
+变换。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\cos\theta_x$ belongs to the <em>projected solid angle</em> measure; $\cos\theta_y/r^2$ is the <em>area-to-solid-angle</em> Jacobian. Mixing them up yields the classic &ldquo;double cosine&rdquo; error in direct lighting.</p></div><div class="bi-zh" lang="zh-CN"><p>$\cos\theta_x$ 属于<strong>投影立体角</strong>测度；$\cos\theta_y/r^2$ 是<strong>面积→立体角</strong>的 Jacobian。把两者搞混，就是直接光照里经典的&rdquo;双余弦&rdquo;错误。</p></div></div>
+</div>
+<h2 id="5-the-rendering-equation">5. 渲染方程 / The rendering equation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>With $L_e$ the emitted radiance and $f_r$ the BRDF,
+$$L_o(x,\omega_o) = L_e(x,\omega_o) + \int_{H^2} f_r(x,\omega_i,\omega_o)\,L_i(x,\omega_i)\,\cos\theta_i\,d\sigma(\omega_i).$$
+Written against the projected measure this is
+$$L_o = L_e + \int_{H^2} f_r\,L_i\,d\sigma^{\perp},$$
+and against area measure, for a scene of surfaces $\mathcal{M}$,
+$$L_o = L_e + \int_{\mathcal{M}} f_r\,L_i\,G(x,y)\,V(x,y)\,dA(y),$$
+with $G(x,y)=\dfrac{\cos\theta_x\cos\theta_y}{\|x-y\|^2}$.</p></div><div class="bi-zh" lang="zh-CN"><p>记 $L_e$ 为自发光辐射亮度、$f_r$ 为 BRDF，
+$$L_o(x,\omega_o) = L_e(x,\omega_o) + \int_{H^2} f_r(x,\omega_i,\omega_o)\,L_i(x,\omega_i)\,\cos\theta_i\,d\sigma(\omega_i).$$
+对投影测度写是
+$$L_o = L_e + \int_{H^2} f_r\,L_i\,d\sigma^{\perp},$$
+对场景表面 $\mathcal{M}$ 的面积测度写是
+$$L_o = L_e + \int_{\mathcal{M}} f_r\,L_i\,G(x,y)\,V(x,y)\,dA(y),$$
+其中 $G(x,y)=\dfrac{\cos\theta_x\cos\theta_y}{\|x-y\|^2}$。</p></div></div>
+<h2 id="6-units-and-dimensional-checks">6. 单位与量纲检查 / Units and dimensional checks</h2>
+<table>
+<thead>
+<tr>
+<th>量 / Quantity</th>
+<th>符号</th>
+<th>单位</th>
+<th>测度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>辐射能量</td>
+<td>$Q$</td>
+<td>J</td>
+<td>—</td>
+</tr>
+<tr>
+<td>通量</td>
+<td>$\Phi$</td>
+<td>W</td>
+<td>—</td>
+</tr>
+<tr>
+<td>辐照度</td>
+<td>$E$</td>
+<td>$\mathrm{W\,m^{-2}}$</td>
+<td>面积</td>
+</tr>
+<tr>
+<td>辐射亮度</td>
+<td>$L$</td>
+<td>$\mathrm{W\,m^{-2}\,sr^{-1}}$</td>
+<td>投影面积 × 立体角</td>
+</tr>
+<tr>
+<td>辐射强度</td>
+<td>$I$</td>
+<td>$\mathrm{W\,sr^{-1}}$</td>
+<td>立体角</td>
+</tr>
+<tr>
+<td>BRDF</td>
+<td>$f_r$</td>
+<td>$\mathrm{sr^{-1}}$</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="callout tip"><p class="thm-head">图形学联系 / Why it matters</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every &ldquo;why is my image too dark/bright&rdquo; bug is a measure bug: a missing $\cos$, a doubled $r^2$, or a pdf defined on the wrong measure. Check units first, then check the measure.</p></div><div class="bi-zh" lang="zh-CN"><p>每一个&rdquo;画面为什么偏暗/偏亮&rdquo;的 bug 都是测度 bug：漏了 $\cos$、多乘了 $r^2$、或者 pdf 定义在错误的测度上。先查量纲，再查测度。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">1. 为什么 $L$ 沿射线不变，而 $E$ 会随距离衰减？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$L$ 的测度含投影立体角，随 $r^2$ 增大而增大，恰好抵消面积随 $r^2$ 的减小；$E$ 只对面积取密度，立体角张开随 $r^2$ 缩小，故按 $1/r^2$ 衰减。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">2. 半球上 $\int\cos\theta\,d\sigma$ 等于多少？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$\pi$。所以&rdquo;投影立体角总测度&rdquo;是 $\pi$，不是 $2\pi$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">3. 面积测度下的渲染方程里 $G$ 的量纲是什么？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$\mathrm{m^{-2}}$（$G\,dA$ 无量纲），与 $f_r$ 的 $\mathrm{sr^{-1}}$ 相乘后由 $L_i$ 的量纲补齐。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a> —— $f_r$ 的能量约束</li>
+<li><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a> —— 半球积分的坐标与基</li>
+<li><a href="1804-采样与积分估计.html">1804 采样与积分估计</a> —— 这些积分的 MC 估计</li>
+<li><a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a> —— 把 $L_o$ 展开成路径和</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1703-数值积分与快速变换.html">← 1703 数值积分与快速变换</a></span><span><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1802-BRDF-与微表面.html">1802</a><a class="chip" href="1803-球面几何与球谐.html">1803</a><a class="chip" href="1804-采样与积分估计.html">1804</a><a class="chip" href="1805-光传输与路径积分.html">1805</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

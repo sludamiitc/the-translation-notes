@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="index.html">首页</a><a class="" href="domains.html">领域地图</a><a class="" href="reading-list.html">专家阅读清单</a><a class="" href="papers.html">论文库</a><a class="" href="books.html">书籍</a><a class="" href="venues.html">会议</a><a class="" href="years.html">年份</a><a class="active" href="sources.html">关于</a></nav>
+  <form class="topsearch" action="papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="index.html">首页</a><span class="sep">/</span><span>关于</span></div>
+<p class="kicker">Colophon · 关于本站</p>
+<h1>数据来源与整理说明</h1>
+<p class="lede">本 Wiki 是本地论文库 papers/ 的 Web 目录，与 manifest.csv、根目录 index.html 检索页保持一致。</p>
+
+</div>
+<div class="prose">
+<h2>数据来源</h2>
+<div class="callout"><b class="t">① 原有论文库</b>
+546 篇经典图形学论文，由 <code>_pipeline/seeds.py</code> 精选书目经网络采集整理（Ke-Sen Huang 项目页 / arXiv / OpenAlex 等），
+按本文分类体系组织。</div>
+<div class="callout"><b class="t">② GAMES SENIOR（RTR4 参考文献合集）</b>
+即 QianMo 的《Real-Time Rendering 4th》参考文献合集（Real-Time-Rendering-4th-Bibliography-Collection）。
+原目录 2470 个文件 / 17.47 GB，其中 1934 个 PDF 已剪切并归类进 <code>papers/</code>；
+其余 536 个非 PDF 文件（HTML 网页、幻灯片、DJVU 书籍、压缩包等）保留在原目录。</div>
+
+<h2>整理规则</h2>
+<ul>
+<li><b>只移动 PDF</b>：GAMES SENIOR 中的非 PDF 文件原位保留；移动后清理空目录。</li>
+<li><b>重复保留</b>：库内同名论文、RTR4 中跨章节重复的同一文献均保留，重名文件加 <code>[2]</code>/<code>[3]</code> 后缀。</li>
+<li><b>文件命名</b>：<code>&lt;年份&gt; - &lt;标题&gt; (&lt;会议/出处&gt;).pdf</code>；非法字符替换、标题超长截断，完整信息见 <code>manifest.csv</code>。</li>
+<li><b>书籍 / 合集 / 课程</b>：整本书 → <code>04-other/01-books</code>；GPU Gems / Graphics Gems / ShaderX / GPU Pro 等合集
+→ <code>04-other/02-collections</code>；课程讲义 → <code>04-other/03-courses-slides</code>；
+GDC 与游戏工业实践 → <code>01-real-time-rendering/17-game-practice</code>；博客网站 → <code>04-other/05-web-articles</code>。</li>
+<li><b>页数</b>：由 PyMuPDF 读取 PDF 实际页数；损坏文件用原始页对象回退计数。</li>
+</ul>
+
+<h2>阅读清单的策展</h2>
+<p>「21 个细分领域 × 入门 / 进阶 / 精通」的阅读清单由 7 位策展人按统一规范完成：
+每个领域 15–30 条、必须使用库内真实存在的文献、同一篇文献不重复、精通阶段包含 2020 年后的前沿工作。
+领域定义见 <code>_pipeline/curate/domains.json</code>，清单数据见 <code>_pipeline/curate/out/*.json</code>。</p>
+
+<h2>目录结构</h2>
+<pre>papers/                    全部论文（4 个领域 / 42 个有内容的子类）
+wiki/                      本 Web Wiki（静态站点，打开 index.html 即可）
+  index.html               首页
+  domains.html             领域地图
+  reading-list.html        专家阅读清单（可打印）
+  papers.html              论文库检索
+  domain/                  21 个领域页
+  library/                 42 个分类目录页
+manifest.csv               全部论文元数据
+_pipeline/curate/          阅读清单策展数据
+_pipeline/web/             Web Wiki 生成器（build_site.py / style.css / app.js / make_hero.py）</pre>
+
+<h2>重新生成</h2>
+<pre>&amp; "C:\Users\GroupTheory\AppData\Local\Programs\Python\Python313\python.exe" _pipeline\web\build_site.py</pre>
+<p style="font-size:13px;color:var(--muted)">本页与全站由 <code>_pipeline/web/build_site.py</code> 自动生成 · 2026-11-06 13:11</p>
+</div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="reading-list.html">阅读清单</a>
+    <a href="papers.html">论文库</a>
+    <a href="sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

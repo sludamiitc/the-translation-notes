@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读路线</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 阅读路线</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 010 · 索引</p><h1>阅读路线 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-0">序与导航</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#4-week-main-line">四周主线 / 4-week main line</a></li><li><a href="#8-week-slow-line">八周慢线 / 8-week slow line</a></li><li><a href="#3-day-lookup">三天急用 / 3-day lookup</a></li><li><a href="#how-to-read-one-note">怎么读一篇 / How to read one note</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">三条路 / Three routes</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A 4-week main line (2–3 h/day) covering all 22 notes, an 8-week slow line with exercises, and a 3-day lookup route for the minimum needed by Monte Carlo and rendering.</p></div><div class="bi-zh" lang="zh-CN"><p>四周主线（每天 2–3 小时，覆盖 22 篇正文）、八周慢线（含习题）、三天急用路线（只取采样与渲染必需的内容）。</p></div></div>
+</div>
+<h2 id="4-week-main-line">四周主线 / 4-week main line</h2>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>读</th>
+<th>重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="101-外测度.html">101 外测度</a></td>
+<td>覆盖下确界、可数次可加、不可加反例</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+<td>三条公理、Borel 集、原像、可测判别</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="103-测度.html">103 测度</a></td>
+<td>公理、单调性、上下连续</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a></td>
+<td>Borel 上可加、Carathéodory、Cantor 集</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="105-收敛模式.html">105 收敛模式</a></td>
+<td>逐点/一致/几乎一致/依测度</td>
+</tr>
+<tr>
+<td>8–9</td>
+<td><a href="201-非负函数积分.html">201 非负函数积分</a>、<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a></td>
+<td>简单函数逼近、MCT、Fatou</td>
+</tr>
+<tr>
+<td>10–11</td>
+<td><a href="203-控制收敛定理.html">203 控制收敛定理</a>、<a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a></td>
+<td>DCT、不连续点零测</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="701-期望就是积分.html">701 期望就是积分</a></td>
+<td>估计量 = 可测函数</td>
+</tr>
+<tr>
+<td>13–14</td>
+<td>复盘卷一、卷二</td>
+<td>白纸复述定理</td>
+</tr>
+<tr>
+<td>15–17</td>
+<td><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a>、<a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>、<a href="303-密度点与不定积分.html">303 密度点与不定积分</a></td>
+<td>极大不等式、平均收敛</td>
+</tr>
+<tr>
+<td>18–21</td>
+<td><a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>、<a href="402-乘积测度.html">402 乘积测度</a>、<a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>、<a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a></td>
+<td>换序、球体积</td>
+</tr>
+<tr>
+<td>22–26</td>
+<td><a href="501-全变差.html">501 全变差</a>、<a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>、<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a></td>
+<td>分解、密度存在</td>
+</tr>
+<tr>
+<td>27–28</td>
+<td><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>、<a href="703-立体角与半球测度.html">703 立体角与半球测度</a>、<a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a></td>
+<td>权重、Jacobian、总映射</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-week-slow-line">八周慢线 / 8-week slow line</h2>
+<ul>
+<li><strong>EN</strong>  Weeks 1–4: notes 101–204, each read twice — once for proofs, once to restate the theorem from memory. Weeks 5–8: notes 301–602 plus the matching chapters in <a href="801-Folland-对照.html">801 Folland 对照</a>.</li>
+<li><strong>ZH</strong>  第 1–4 周只读 101–204，每篇读两遍：第一遍看证明，第二遍合上书复述定理。第 5–8 周读 301–602，并配 <a href="801-Folland-对照.html">801 Folland 对照</a> 的对应章节加深。</li>
+</ul>
+<h2 id="3-day-lookup">三天急用 / 3-day lookup</h2>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>读</th>
+<th>只抓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>、<a href="103-测度.html">103 测度</a>、<a href="201-非负函数积分.html">201 非负函数积分</a></td>
+<td>可测、测度、积分三个定义</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>、<a href="203-控制收敛定理.html">203 控制收敛定理</a>、<a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a></td>
+<td>三个交换极限的定理及条件</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>、<a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>、<a href="703-立体角与半球测度.html">703 立体角与半球测度</a></td>
+<td>密度为何存在、权重怎么来、$\cos\theta$ 从哪来</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-read-one-note">怎么读一篇 / How to read one note</h2>
+<ol>
+<li>先读 <code>**EN**</code> 段，自己口译一遍；再读 <code>**ZH**</code> 段校对。</li>
+<li>抄下定理陈述（条件一行、结论一行、反例一行）。</li>
+<li>做 <code>## 自测</code> 里 2 题。</li>
+<li>在 <code>## 关联</code> 补一条自己的链接。</li>
+</ol>
+<div class="callout tip"><p class="thm-head">判断读懂的标准 / Criterion</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Not &ldquo;it looked clear while reading&rdquo;, but &ldquo;I can say which counterexamples this theorem rules out&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>不是&rdquo;读的时候都懂&rdquo;，而是<strong>能说出这条定理排除了哪些反例</strong>。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="000-首页.html">000 首页</a></li>
+<li><a href="020-符号与约定.html">020 符号与约定</a></li>
+<li><a href="803-定理速查.html">803 定理速查</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="000-首页.html">← 000 首页</a></span><span><a href="020-符号与约定.html">020 符号与约定 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="000-首页.html">000</a><a class="chip" href="020-符号与约定.html">020</a><a class="chip" href="101-外测度.html">101</a><a class="chip" href="102-σ-代数与可测函数.html">102</a><a class="chip" href="103-测度.html">103</a><a class="chip" href="104-Lebesgue-测度.html">104</a><a class="chip" href="105-收敛模式.html">105</a><a class="chip" href="201-非负函数积分.html">201</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

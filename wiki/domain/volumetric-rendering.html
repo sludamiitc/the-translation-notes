@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>体积渲染与参与介质 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>体积渲染与参与介质</span></div>
+<p class="kicker">渲染与光传输 · Volumetric Rendering &amp; Participating Media</p>
+<h1>体积渲染与参与介质</h1>
+<p class="lede">本领域研究光在参与介质（雾、云、烟、大气、皮肤与半透明材质）中的吸收、散射与发射，核心是求解体积渲染方程并在有限预算内近似多次散射。它既支撑影视级的体积特效与医学体数据可视化，也决定游戏与实时引擎中天空、云层、雾与次表面外观的可信度。难点在于散射本质上是全局的、介质密度场又极其复杂，因此必须在物理正确性与实时性能之间做系统性权衡。</p>
+<p class="meta-line">111 篇论文 · 29 条推荐 · 24 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>111</b><span>本领域论文（库内）</span></div><div class="fig"><b>29</b><span>推荐阅读条目</span></div><div class="fig"><b>24</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">辐射度量学基础</span><span class="chip">蒙特卡洛积分</span><span class="chip">大气散射物理</span></div>
+<div class="callout quote">先读完 Wrenninge 的 Production Volume Rendering，把 extinction、albedo、phase function 与单次散射积分的语言建立起来，再自写一个体积 ray marcher 复现 Beer-Lambert 与单次散射。之后按清单顺序把每篇论文的近似假设落到自己的渲染器里做对比。检验标准：能解释给定论文为何敢省掉多次散射、误差会在哪些光照配置下暴露，并能做出一个可调参的云/大气 demo。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Production%20Volume%20Rendering%20-%20Design%20and%20Implementation%20%28Book%29.pdf" target="_blank" rel="noopener">Production Volume Rendering - Design and Implementation</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2012</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Wrenninge 的生产级体积渲染专著，从体积表示、光线步进到传输函数与渲染器架构，是入门最系统的读物；重点抄一遍它的单次散射积分与采样流程。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20SIGGRAPH%20Production%20Volume%20Rendering%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Production Volume Rendering course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程幻灯片，用最少公式讲清生产管线的分工（体积表示、着色、降噪）；与专著对照读，快速建立术语与工具链的全局图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20A%20Survey%20on%20Participating%20Media%20Rendering%20Techniques%20%28TVC%29.pdf" target="_blank" rel="noopener">A Survey on Participating Media Rendering Techniques</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2005</span><span>·</span><span>TVC</span></p>
+    <p class="entry-note">参与介质渲染的经典综述，把解析单散射、随机路径与预计算三类方法放进同一框架；先读它，后面每篇论文都能被定位到某条技术路线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1988%20-%20Volume%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Volume Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1988</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Drebin 等的体积渲染开山之作，给出体素、传输函数与合成的基本模型；读它是为了理解体渲染与表面渲染在数据结构上的根本差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1993%20-%20Display%20of%20the%20Earth%20Taking%20into%20Account%20Atmospheric%20Scattering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Display of the Earth Taking into Account Atmospheric Scattering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1993</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Nishita 的大气散射论文，首次把 Rayleigh/Mie 单散射与光线积分用于行星大气；把它的积分式当作后续所有大气模型的共同祖先来读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1999%20-%20A%20Practical%20Analytic%20Model%20for%20Daylight%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Practical Analytic Model for Daylight</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Preetham 天空模型的工程化版本，用少量参数给出可用的天光辐亮度；读它理解解析近似如何替代昂贵积分，为后续天空模型提供参照。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20Real-Time%20Atmospheric%20Effects%20in%20Games%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-Time Atmospheric Effects in Games</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">游戏工业的大气与雾实现总结，把解析散射塞进早期实时管线的实践讲得很清楚；作为从物理模型走向实时近似的第一座桥。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1995%20-%20Multiple%20Scattering%20as%20a%20Diffusion%20Process%20%28EGSR%29.pdf" target="_blank" rel="noopener">Multiple Scattering as a Diffusion Process</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1995</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">Stam 用扩散方程近似多次散射，是次表面散射与 BSSRDF 的物理基础；重点看它如何把随机游走换成椭圆边值问题，这一步换了整个求解范式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20A%20Practical%20Model%20for%20Subsurface%20Light%20Transport%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Practical Model for Subsurface Light Transport</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Jensen 等的 dipole 模型，把次表面散射变成可解析计算的 BSSRDF；皮肤与大理石外观的经典起点，要能手推它的单次与多次散射两项。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20A%20Practical%20Analytic%20Single%20Scattering%20Model%20for%20Real%20Time%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Practical Analytic Single Scattering Model for Real Time Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Sun 等给出可解析积分的单散射模型，让云与雾的实时渲染第一次有闭式解；读时盯住它的均匀介质、点光源假设以及误差来源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Precomputed%20Atmospheric%20Scattering%20%28CGF%29.pdf" target="_blank" rel="noopener">Precomputed Atmospheric Scattering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">Bruneton &amp; Neyret 的预计算大气，用查找表同时处理单次与多次散射；实时大气渲染的里程碑，重点看查找表的参数化与插值设计。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20An%20Analytical%20Approach%20to%20Single%20Scattering%20for%20Anisotropic%20Media%20and%20Light%20Distributions%20%28CIPS%29.pdf" target="_blank" rel="noopener">An Analytical Approach to Single Scattering for Anisotropic Media and Light Distributions</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>CIPS</span></p>
+    <p class="entry-note">把解析单散射推广到各向异性相函数与任意光源分布，补齐了 2005 那篇的假设；适合沿解析近似这条线做对照阅读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Stochastic%20Transparency%20%28IEEE%29.pdf" target="_blank" rel="noopener">Stochastic Transparency</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">Enderton 等用随机 alpha 采样统一处理透明与半透明，把 OIT 问题转成可滤波的随机估计；读它理解半透明在光栅管线中的正确表达。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20VDB-%20High-Resolution%20Sparse%20Volumes%20with%20Dynamic%20Topology%20%28ACM%29.pdf" target="_blank" rel="noopener">VDB- High-Resolution Sparse Volumes with Dynamic Topology</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">OpenVDB 的稀疏体积数据结构，解决高分辨率动态体积的存储与拓扑变化；做云与烟必须读，重点是稀疏层级与窄带 SDF 的构建。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20High-Performance%20Rendering%20of%20Realistic%20Cumulus%20Clouds%20Using%20Pre-computed%20Lighting%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">High-Performance Rendering of Realistic Cumulus Clouds Using Pre-computed Lighting</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Schneider 的预计算云光照，用多重散射近似与预计算表得到电影级积云；把它的近似层次与 2005 的解析模型对比，能看清什么叫够用的物理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Volumetric%20Fog-%20Unified%20Compute%20Shader-Based%20Solution%20to%20Atmospheric%20Scattering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Volumetric Fog- Unified Compute Shader-Based Solution to Atmospheric Scattering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">统一 compute shader 的体积雾方案，讲清 froxel 网格、光照注入与深度不连续处理；把体积渲染工程化到现代管线的必读实现文。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Separable%20Subsurface%20Scattering%20%28CGF%29.pdf" target="_blank" rel="noopener">Separable Subsurface Scattering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">Jimenez 等的可分离 SSS，用两次一维卷积近似屏幕空间扩散，成为实时皮肤渲染的工业标准；重点是 diffusion profile 的拟合与取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Physically%20Based%20Sky%2C%20Atmosphere%20and%20Cloud%20Rendering%20in%20Frostbite%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Physically Based Sky, Atmosphere and Cloud Rendering in Frostbite</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Frostbite 把天空、大气与云统一在一套物理模型与渲染管线里，是工业界最完整的落地案例；读它的参数化、LUT 布局与性能预算。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Nubis-%20Authoring%20Realtime%20Volumetric%20Cloudscapes%20with%20the%20Decima%20Engine%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Nubis- Authoring Realtime Volumetric Cloudscapes with the Decima Engine</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Decima 引擎的实时体积云创作系统，讲艺术家如何控制云形状与光照；从研究论文转向可编排的生产工具，适合理解工程与美术的接口。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20A%20Survey%20of%20Volumetric%20Illumination%20Techniques%20for%20Interactive%20Volume%20Rendering%20%28CGF%29.pdf" target="_blank" rel="noopener">A Survey of Volumetric Illumination Techniques for Interactive Volume Rendering</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2014</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">交互式体渲染的光照技术综述，系统整理阴影、环境光遮蔽与全局光照在体数据上的做法；把它当精通阶段的地图，按图索骥补专题。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20State-of-the-Art%20in%20GPU-Based%20Large-Scale%20Volume%20Visualization%20%28CGF%29.pdf" target="_blank" rel="noopener">State-of-the-Art in GPU-Based Large-Scale Volume Visualization</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">大规模体数据可视化的 SOTA 综述，覆盖压缩、LOD、多分辨率与 GPU 架构适配；做科学可视化或医学方向必须先读这一篇。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Deep%20Scattering%20Rendering%20Atmospheric%20Clouds%20with%20Radiance-Predicting%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Deep Scattering Rendering Atmospheric Clouds with Radiance-Predicting</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用神经网络预测云内部多次散射辐亮度，第一次把学习引入体积光传输；读它是为了判断学习式多次散射的边界与失效情形。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20A%20Scalable%20and%20Production%20Ready%20Sky%20and%20Atmosphere%20Rendering%20Technique%20%28EGSR%29.pdf" target="_blank" rel="noopener">A Scalable and Production Ready Sky and Atmosphere Rendering Technique</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">现代生产级天空与大气方案，把散射积分与查找表做成可移植模块；如果只实现一套现代大气，实现它，注意它的参数约定与 LUT 布局。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Interactive%20Meso-scale%20Simulation%20of%20Skyscapes%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Interactive Meso-scale Simulation of Skyscapes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把中尺度天空云景的模拟与渲染耦合起来，是模拟驱动体积渲染的代表作；注意它如何用低分辨率模拟驱动高分辨率外观。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20A%20Fitted%20Radiance%20and%20Attenuation%20Model%20for%20Realistic%20Atmospheres%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Fitted Radiance and Attenuation Model for Realistic Atmospheres</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用拟合模型替代预计算天光，兼顾精度与运行时代价；读它理解解析式与数据拟合两条路线的权衡，适合做移动端或 VR 的预算评估。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20Learning%20Multiple-Scattering%20Solutions%20for%20Sphere-Tracing%20of%20Volumetri%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Learning Multiple-Scattering Solutions for Sphere-Tracing of Volumetri</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">学习多次散射解并接进 sphere tracing，是神经体积渲染与体积光传输交叉的近期代表；关注训练数据构造与跨场景泛化性。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20Practical%20product%20sampling%20for%20single%20scattering%20in%20media%20%28EGSR%29.pdf" target="_blank" rel="noopener">Practical product sampling for single scattering in media</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">介质单散射的乘积重要性采样，直接改善体积路径追踪的方差；做离线渲染或路径追踪方向必读的采样进展。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20SkyGAN%20Towards%20realistic%20cloud%20imagery%20for%20image%20based%20lighting%20%28EGSR%29.pdf" target="_blank" rel="noopener">SkyGAN Towards realistic cloud imagery for image based lighting</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">用 GAN 生成物理可信的云图并用于 image-based lighting，是体积外观与生成模型结合的前沿；读它评估生成即环境光的可用边界。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Volcanic%20Skies%20coupling%20ejection%20with%20atmospheric%20simulation%20to%20create%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Volcanic Skies coupling ejection with atmospheric simulation to create</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把火山喷发注入与大气模拟耦合，生成火山灰天空；近期把体积散射与真实物理事件结合的案例，注意它的耦合建模与美术可控性。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/06-volumetric-atmosphere.html">
+  <span class="card-num">Category</span>
+  <h3>体积与大气</h3>
+  <p class="card-en">01-real-time-rendering/06-volumetric-atmosphere</p>
+  <p class="card-desc">体积散射、参与介质、雾/云/天空与大气、次表面散射、半透明与体积渲染。</p>
+  <p class="card-meta"><span><b>111</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=volumetric-rendering">在论文库中检索本领域全部 111 篇论文</a></p>
+<div class="entry-nav"><a href="materials-shading.html"><span class="dir">上一领域</span>← 材质、着色与外观</a><a href="sampling-denoising.html" style="text-align:right"><span class="dir">下一领域</span>采样、蒙特卡洛与去噪 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

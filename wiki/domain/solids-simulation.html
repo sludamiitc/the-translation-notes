@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固体、布料、毛发与碰撞 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>固体、布料、毛发与碰撞</span></div>
+<p class="kicker">物理仿真与动画 · Solids, Cloth, Hair &amp; Collision</p>
+<h1>固体、布料、毛发与碰撞</h1>
+<p class="lede">固体仿真研究刚体与可形变体在接触、摩擦与碰撞约束下的运动：从刚体冲量法、约束求解与 BVH/GJK/连续碰撞检测，到布料与薄壳的隐式积分、毛发的弹簧与杆模型、弹性体的有限元与材料点法。它同时是影视角色与服装、游戏物理引擎、VR 交互的共性底座，难点在于接触的非光滑性、摩擦的物理正确性与实时预算之间的三方取舍。</p>
+<p class="meta-line">157 篇论文 · 29 条推荐 · 31 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>157</b><span>本领域论文（库内）</span></div><div class="fig"><b>29</b><span>推荐阅读条目</span></div><div class="fig"><b>31</b><span>2020 年后论文</span></div><div class="fig"><b>5</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">刚体动力学</span><span class="chip">数值积分与约束求解</span><span class="chip">计算几何基础</span></div>
+<div class="callout quote">先用 Baraff/Witkin 的 Physically Based Modeling 课程建立约束与接触的物理直觉，配合 Ericson 的碰撞检测书实现 BVH 与 GJK；再按清单推进约束法→冲量法→位置法→隐式 barrier 法。掌握标志是能解释接触问题为何难在非光滑，并能读懂 IPC 系列论文关于收敛与无穿透的论证逻辑。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2005%20-%20Physics%20Based%20Animation%20%28Book%29.pdf" target="_blank" rel="noopener">Physics Based Animation</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2005</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">系统教材：刚体、约束、接触、布料与有限元都有清晰推导，适合作为第一本工具书通读一遍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2005%20-%20Real-Time%20Collision%20Detection%20%28Book%29.pdf" target="_blank" rel="noopener">Real-Time Collision Detection</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2005</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">碰撞检测权威参考，BVH、距离查询、连续检测一应俱全；先读前几章即可建立工程直觉。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2001%20-%20SIGGRAPH%20Physically%20Based%20Modeling%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Physically Based Modeling</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Witkin/Baraff 课程从粒子到刚体再到约束，是理解速度层/位置层求解器与接触模型的公共基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2001%20-%203D%20Collision%20Detection-%20A%20Survey%20%28Computers%20%26%20Graphics%29.pdf" target="_blank" rel="noopener">3D Collision Detection- A Survey</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2001</span><span>·</span><span>Computers &amp; Graphics</span></p>
+    <p class="entry-note">综述一次铺清 broad/narrow phase、包围体层次与可形变体检测的术语，先建立全貌再深入。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1988%20-%20Realistic%20Animation%20of%20Rigid%20Bodies%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Realistic Animation of Rigid Bodies</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1988</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">早期刚体动画与接触响应框架，能看清「动画可用」与「物理精确」之间的第一次明确取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1988%20-%20Collision%20Detection%20and%20Response%20for%20Computer%20Animation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Collision Detection and Response for Computer Animation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1988</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">经典碰撞响应流程：检测、求法线、施加冲量，是今天所有物理引擎脉冲法的雏形。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1995%20-%20Deformation%20Constraints%20in%20a%20Mass-Spring%20Model%20to%20Describe%20Rigid%20Cloth%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Deformation Constraints in a Mass-Spring Model to Describe Rigid Cloth</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1995</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">质量-弹簧布料与形变约束的入门经典，代码量小、现象直观，适合作为第一个布料 demo。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1992%20-%20Dynamic%20Simulation%20of%20Non-Penetrating%20Flexible%20Bodies%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Dynamic Simulation of Non-Penetrating Flexible Bodies</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1992</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">约束式可形变体接触的奠基论文，讲清非穿透约束如何进入隐式积分系统并参与求解。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1998%20-%20Large%20Steps%20in%20Cloth%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Large Steps in Cloth Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">隐式布料与大时间步的里程碑，重点看刚度矩阵、共轭梯度与后置碰撞修正如何配合。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/1999%20-%20A%20Fast%20and%20Robust%20GJK%20Implementation%20for%20Collision%20Detection%20of%20Convex%20Objects%20%28JGT%29.pdf" target="_blank" rel="noopener">A Fast and Robust GJK Implementation for Collision Detection of Convex Objects</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">GJK 的工程化细节：单纯形更新、支撑映射与退化处理，自己写碰撞库时的必读参考。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2002%20-%20Robust%20Treatment%20of%20Collisions%2C%20Contact%20and%20Friction%20for%20Cloth%20Animati%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Robust Treatment of Collisions, Contact and Friction for Cloth Animati</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">布料碰撞/接触/摩擦的统一稳健处理，把检测与响应解耦，结构经典且产业影响深远。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2005%20-%20Collision%20Detection%20for%20Deformable%20Objects%20%28CGF%29.pdf" target="_blank" rel="noopener">Collision Detection for Deformable Objects</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">可形变体碰撞检测专论，覆盖 BVH 更新策略、空间哈希与自碰撞剔除，接续 2001 综述。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2007%20-%20Position%20Based%20Dynamics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Position Based Dynamics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">位置约束求解的开山之作，把刚度、碰撞与约束统一成投影迭代，是游戏物理的主流范式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2008%20-%20Staggered%20Projections%20for%20Frictional%20Contact%20in%20Multibody%20Systems%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Staggered Projections for Frictional Contact in Multibody Systems</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">摩擦接触的分裂投影求解，理解非光滑接触如何用交替投影近似，以及收敛与抖动问题。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2008%20-%20A%20Mass%20Spring%20Model%20for%20Hair%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Mass Spring Model for Hair Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">毛发质量-弹簧模型的代表，讲清拉伸/弯曲/扭转刚度量级差异与体积保持的建模技巧。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2012%20-%20Efficient%20Geometrically%20Exact%20Continuous%20Collision%20Detection%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Efficient Geometrically Exact Continuous Collision Detection</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">几何精确的连续碰撞检测，解决退化与漏检，是做 CCD 时绕不开的实现参考。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2014%20-%20Unified%20Particle%20Physics%20for%20Real-Time%20Applications%20%28ACM%29.pdf" target="_blank" rel="noopener">Unified Particle Physics for Real-Time Applications</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">统一粒子框架把流体、布料与刚体放进同一求解器，理解游戏引擎多物理融合的折中。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2016%20-%20XPBD%20Position-Based%20Simulation%20of%20Compliant%20Constrained%20Dynamics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">XPBD Position-Based Simulation of Compliant Constrained Dynamics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">XPBD 引入柔度与时间步一致的约束，解释 PBD 刚度为何依赖迭代次数，是修 bug 的关键。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2019%20-%20Small%20Steps%20in%20Physics%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Small Steps in Physics Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">小步长子步进与时间积分，论证「更小的步」为何能同时提升稳定性与接触质量，影响后续所有求解器。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2020%20-%20Incremental%20Potential%20Contact%20Intersection-%20and%20Inversion-free%2C%20Large-%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Incremental Potential Contact Intersection- and Inversion-free, Large-</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">IPC 用 barrier 势与连续碰撞保证无穿透无翻转，是当前接触求解的黄金标准，必须精读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2021%20-%20Frictional%20Contact%20on%20Smooth%20Elastic%20Solids%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Frictional Contact on Smooth Elastic Solids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 IPC 推广到光滑曲面的摩擦接触，重点理解摩擦锥与势函数构造及其收敛条件。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2021%20-%20A%20Unified%20Second-Order%20Accurate%20in%20Time%20MPM%20Formulation%20for%20Simulating%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Unified Second-Order Accurate in Time MPM Formulation for Simulating</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">二阶时间精度 MPM，针对 MPM 的数值耗散与稳定性问题，是材料点法方向的必读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2022%20-%20DiffCloth%20Differentiable%20Cloth%20Simulation%20with%20Dry%20Frictional%20Contact%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">DiffCloth Differentiable Cloth Simulation with Dry Frictional Contact</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">可微布料加干摩擦，展示接触梯度如何反传，是仿真与控制闭环结合的基础工作。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2023%20-%20High-order%20Incremental%20Potential%20Contact%20for%20Elastodynamic%20Simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">High-order Incremental Potential Contact for Elastodynamic Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 IPC 提升到高阶有限元，讨论高阶单元下的接触势定义与收敛性，是 IPC 线的进阶。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2023%20-%20Kirchhoff-Love%20Shells%20with%20Arbitrary%20Hyperelastic%20Materials%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Kirchhoff-Love Shells with Arbitrary Hyperelastic Materials</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">支持任意超弹性材料的 Kirchhoff-Love 壳，薄壳离散与材料模型结合的前沿，适合做服装仿真。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2023%20-%20Lifted%20Curls%20A%20Model%20for%20Tightly%20Coiled%20Hair%20Simulation%20%28SCA%29.pdf" target="_blank" rel="noopener">Lifted Curls A Model for Tightly Coiled Hair Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SCA</span></p>
+    <p class="entry-note">卷发的专门模型，处理高曲率下的自接触与恢复力，是毛发仿真中最难的一类场景。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2024%20-%20Efficient%20GPU%20Cloth%20Simulation%20with%20Non-distance%20Barriers%20and%20Subspace%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Efficient GPU Cloth Simulation with Non-distance Barriers and Subspace</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">GPU 上的非距离 barrier 与子空间加速，代表当前实时高保真布料的工程前沿。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2024%20-%20Volumetric%20Homogenization%20for%20Knitwear%20Simulation%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Volumetric Homogenization for Knitwear Simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">针织体积均匀化，把纱线级细节升格为体材料参数，在精度与成本之间给出可用的折中。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/02-physics-simulation/2025%20-%20StiffGIPC%20Advancing%20GPU%20IPC%20for%20stiff%20affine-deformable%20simulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">StiffGIPC Advancing GPU IPC for stiff affine-deformable simulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">GPU IPC 处理刚性仿射可形变体，重点看 barrier 求解的并行化与预条件设计，代表最新工程化路线。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/02-physics-simulation/02-contact-friction.html">
+  <span class="card-num">Category</span>
+  <h3>接触与摩擦</h3>
+  <p class="card-en">02-physics-simulation/02-contact-friction</p>
+  <p class="card-desc">接触求解、摩擦模型、刚体约束求解、穿透处理。</p>
+  <p class="card-meta"><span><b>31</b> 篇论文</span></p>
+</a><a class="card" href="../library/02-physics-simulation/03-cloth-shells.html">
+  <span class="card-num">Category</span>
+  <h3>布料与薄壳</h3>
+  <p class="card-en">02-physics-simulation/03-cloth-shells</p>
+  <p class="card-desc">布料、服装、薄壳与薄膜仿真。</p>
+  <p class="card-meta"><span><b>15</b> 篇论文</span></p>
+</a><a class="card" href="../library/02-physics-simulation/04-hair-fibers.html">
+  <span class="card-num">Category</span>
+  <h3>毛发与纤维</h3>
+  <p class="card-en">02-physics-simulation/04-hair-fibers</p>
+  <p class="card-desc">毛发、纤维与毛发散射/模拟。</p>
+  <p class="card-meta"><span><b>27</b> 篇论文</span></p>
+</a><a class="card" href="../library/02-physics-simulation/05-solvers-deformables.html">
+  <span class="card-num">Category</span>
+  <h3>求解器与形变体</h3>
+  <p class="card-en">02-physics-simulation/05-solvers-deformables</p>
+  <p class="card-desc">形变体、有限元、弹性/弹塑性、软体与数值求解器。</p>
+  <p class="card-meta"><span><b>27</b> 篇论文</span></p>
+</a><a class="card" href="../library/02-physics-simulation/08-collision-detection.html">
+  <span class="card-num">Category</span>
+  <h3>碰撞检测</h3>
+  <p class="card-en">02-physics-simulation/08-collision-detection</p>
+  <p class="card-desc">碰撞检测、连续碰撞、proximity query、broad/narrow phase、GJK/SAT、碰撞层级。</p>
+  <p class="card-meta"><span><b>57</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=solids-simulation">在论文库中检索本领域全部 157 篇论文</a></p>
+<div class="entry-nav"><a href="fluid-simulation.html"><span class="dir">上一领域</span>← 流体仿真</a><a href="vr-ar.html" style="text-align:right"><span class="dir">下一领域</span>虚拟现实与增强现实 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

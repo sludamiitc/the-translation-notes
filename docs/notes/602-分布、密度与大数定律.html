@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分布、密度与大数定律</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 分布、密度与大数定律</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 602 · Axler 第 12 章</p><h1>分布、密度与大数定律 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#probability-space">测度论 · 概率</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, Ch. 12, §Variance and Standard Deviation – §Weak Law of Large Numbers, p.407–418</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-6">概率</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#12-7-12181222-variance-and-standard-deviation">12-7 方差与标准差（12.18–12.22）/ Variance and standard deviation</a></li><li><a href="#12-8-12271231-distribution-functions">12-8 分布函数（12.27–12.31）/ Distribution functions</a></li><li><a href="#12-9-12321234-density-functions">12-9 密度函数（12.32–12.34）/ Density functions</a></li><li><a href="#12-10-12351237-independent-identically-distributed-families">12-10 独立同分布（12.35–12.37）/ Independent identically distributed families</a></li><li><a href="#12-11-1238-the-weak-law-of-large-numbers">12-11 弱大数定律（12.38）/ The weak law of large numbers</a></li><li><a href="#12-12-exercises-12-p417418-the-exercises">12-12 习题（Exercises 12，原文 p.417–418）/ The exercises</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This note covers the second half of Chapter 12 of Axler (p.407–418), in three blocks: <strong>variance and Chebyshev&rsquo;s inequality</strong> (12.18–12.22), which quantifies how far a random variable strays from its expectation and yields $P(|X-EX|\ge t\sigma(X))\le 1/t^2$; <strong>distribution functions and density functions</strong> (12.27–12.34), which push the measure on $\Omega$ forward to $\mathbb{R}$ (the image measure) and prove that &ldquo;right-continuous, nondecreasing, with limits $0$ and $1$ at the two ends&rdquo; characterizes distribution functions completely; and the <strong>weak law of large numbers</strong> (12.35–12.38), where an i.i.d. family with finite variance has sample means converging in measure to the expectation, proved through Chebyshev.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇译完 Axler 第 12 章的后半（p.407–418）。三块内容：<strong>方差与 Chebyshev 不等式</strong>（12.18–12.22）——把&rdquo;随机变量离期望多远&rdquo;量化，得到 $P(|X-EX|\ge t\sigma(X))\le 1/t^2$；<strong>分布函数与密度函数</strong>（12.27–12.34）——把 $\Omega$ 上的测度推到 $\mathbb{R}$ 上（像测度），并证明&rdquo;右连续不减、两端极限为 $0,1$&rdquo;完全刻画了分布函数；<strong>弱大数定律</strong>（12.35–12.38）——独立同分布、方差有限时，样本均值依测度收敛到期望，证明走 Chebyshev 路线。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The thread running through the whole note is this: <strong>the limit probability theory actually cares about is convergence in measure, and that is only a corollary of one integral inequality (Chebyshev)</strong>. This is also the rigorous answer to &ldquo;why does a Monte Carlo estimator converge, and how many samples does it need&rdquo; in graphics.</p></div><div class="bi-zh" lang="zh-CN"><p>贯穿全篇的一条线是：<strong>概率论真正关心的极限是&rdquo;依测度收敛&rdquo;，而它只是一条积分不等式（Chebyshev）的推论</strong>。这也是图形学里&rdquo;蒙特卡洛估计量为什么收敛、要多少样本&rdquo;的严格答案。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>The vocabulary of the previous note</strong>: probability space, event, almost surely, independent events, independent random variables, expectation $=\int_\Omega X\,dP$. All of it is in <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>. The word &ldquo;independent&rdquo; in 12.22 and 12.38 below means Definition 12.14 there.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>上一篇的词汇</strong>：概率空间、事件、几乎必然、独立事件、独立随机变量、期望 $=\int_\Omega X\,dP$。全部在 <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>。本篇 12.22 与 12.38 用的&rdquo;独立&rdquo;就是那里的定义 12.14。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="2">
+<li><strong>The Radon–Nikodym theorem</strong> (<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>). A density function <em>is</em> the RN derivative $\dfrac{dP_X}{d\lambda}$. Without that theorem &ldquo;probability density&rdquo; is only a formal expression: why should the $h$ in $P_X(B)=\int_B h\,d\lambda$ exist? Only when $P_X\ll\lambda$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="2">
+<li><strong>Radon–Nikodym 定理</strong>（<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>）。密度函数 $=$ RN 导数 $\dfrac{dP_X}{d\lambda}$。没有这条定理，&rdquo;概率密度&rdquo;只是形式写法：$P_X(B)=\int_B h\,d\lambda$ 里那个 $h$ 凭什么存在？只有 $P_X\ll\lambda$ 时才有。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="3">
+<li><strong>The Lebesgue differentiation theorem</strong> (<a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>, <a href="303-密度点与不定积分.html">303 密度点与不定积分</a>). It gives $\tilde X'(s)=h(s)$ a.e., which is what turns the engineering slogan &ldquo;the density is the derivative of the distribution function&rdquo; into a theorem.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="3">
+<li><strong>Lebesgue 微分定理</strong>（<a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>、<a href="303-密度点与不定积分.html">303 密度点与不定积分</a>）。它给出 $\tilde X'(s)=h(s)$ a.e.，从而&rdquo;密度是分布函数的导数&rdquo;这句工程口头禅有了严格版本。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="4">
+<li><strong>Convergence in measure</strong> (<a href="105-收敛模式.html">105 收敛模式</a>). The conclusion of the weak law, $\lim_n P(|Y_n-\mu|\ge\varepsilon)=0$, is word for word &ldquo;$Y_n$ converges in measure to $\mu$&rdquo;. In probability this mode is renamed &ldquo;convergence in probability&rdquo;, and it is the most used convergence there.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="4">
+<li><strong>依测度收敛</strong>（<a href="105-收敛模式.html">105 收敛模式</a>）。弱大数定律的结论 $\lim_n P(|Y_n-\mu|\ge\varepsilon)=0$ 逐字就是&rdquo;$Y_n$ 依测度收敛到 $\mu$&rdquo;。在概率论里这个模式改名叫&rdquo;依概率收敛&rdquo;（convergence in probability），是概率论中最常用的收敛。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="5">
+<li><strong>Integration and the convergence theorems</strong> (<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>, <a href="203-控制收敛定理.html">203 控制收敛定理</a>). The proof of 12.37 uses dominated convergence; 12.33 uses the change-of-measure formula $dP=h\,d\lambda$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="5">
+<li><strong>积分与收敛定理</strong>（<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>、<a href="203-控制收敛定理.html">203 控制收敛定理</a>）。12.37 的证明用控制收敛定理；12.33 用&rdquo;$dP=h\,d\lambda$ 换测度&rdquo;的积分公式。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Notation follows <a href="020-符号与约定.html">020 符号与约定</a>. Only three new symbols are introduced in this note: $\tilde X$ (the distribution function), $P_X$ (the probability distribution of $X$, i.e. the image measure), and $\sigma(X)$ (the standard deviation — <strong>note that this is homonymous with, but different from, &ldquo;the σ-algebra generated by $X$&rdquo;</strong>).</p></div><div class="bi-zh" lang="zh-CN"><p>记号沿用 <a href="020-符号与约定.html">020 符号与约定</a>。本篇专用的新记号只有三个：$\tilde X$（分布函数）、$P_X$（$X$ 的概率分布，即像测度）、$\sigma(X)$（标准差——<strong>注意与&rdquo;由 $X$ 生成的 σ-代数&rdquo;同名不同义</strong>）。</p></div></div>
+<h2 id="12-7-12181222-variance-and-standard-deviation">12-7 方差与标准差（12.18–12.22）/ Variance and standard deviation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The book says at the outset: the variance and standard deviation defined below measure <strong>how far a random variable strays from its expectation</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>原文开宗明义：下面定义的方差与标准差，度量的是<strong>随机变量偏离其期望的程度</strong>。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 12.18（方差 variance；标准差 standard deviation；$\sigma(X)$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X\in L^{2}(P)$ is a random variable.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X\in L^{2}(P)$ 是随机变量。</p></div></div>
+<ul>
+<li>The <strong>variance</strong> of $X$ is defined to be $E\big((X-EX)^{2}\big)$.</li>
+<li>The <strong>standard deviation</strong> of $X$ is denoted $\sigma(X)$ and is defined by
+  $$\sigma(X)=\sqrt{E\big((X-EX)^{2}\big)}.$$</li>
+</ul>
+<p>In other words, the standard deviation of $X$ is the square root of the variance of $X$. The notation $\sigma^{2}(X)$ means $\big(\sigma(X)\big)^{2}$, so $\sigma^{2}(X)$ is the variance of $X$.</p>
+<ul>
+<li>$X$ 的<strong>方差</strong>定义为 $E\big((X-EX)^{2}\big)$。</li>
+<li>$X$ 的<strong>标准差</strong>记作 $\sigma(X)$，定义为
+  $$\sigma(X)=\sqrt{E\big((X-EX)^{2}\big)}.$$</li>
+</ul>
+<p>换言之，$X$ 的标准差是其方差的平方根。记号 $\sigma^{2}(X)$ 表示 $\big(\sigma(X)\big)^{2}$，故 $\sigma^{2}(X)$ 就是 $X$ 的方差。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Three things must be made explicit:</p></div><div class="bi-zh" lang="zh-CN"><p>三点必须交代：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(i) Why $X\in L^{2}(P)$ is required.</strong> The variance is the integral of $(X-EX)^{2}$; $X\in L^{2}$ guarantees $X-EX\in L^{2}$ (constants are in $L^{2}$ and $L^{2}$ is a vector space), hence the variance is finite. If only $X\in L^{1}$ were assumed, the variance could be $+\infty$, and then 12.20, 12.21 and 12.22 would all fail.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（i）为什么要求 $X\in L^{2}(P)$。</strong> 方差是 $(X-EX)^{2}$ 的积分；$X\in L^{2}$ 保证 $X-EX\in L^{2}$（常数属于 $L^{2}$，$L^{2}$ 是向量空间），从而方差有限。若只假设 $X\in L^{1}$，方差可能是 $+\infty$，此时 12.20、12.21、12.22 全部失效。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(ii) The variance is the &ldquo;second central moment&rdquo;.</strong> Expanding $(X-EX)^{2}=X^{2}-2(EX)X+(EX)^{2}$ gives 12.20. The variance measures <strong>spread</strong>, not &ldquo;error&rdquo;, and it is insensitive to a global shift: $\sigma^{2}(X+c)=\sigma^{2}(X)$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（ii）方差是&rdquo;二阶中心矩&rdquo;。</strong> 展开 $(X-EX)^{2}=X^{2}-2(EX)X+(EX)^{2}$ 就得到 12.20。方差衡量的是<strong>离散程度</strong>而不是&rdquo;误差&rdquo;，它对 $X$ 的整体平移不敏感：$\sigma^{2}(X+c)=\sigma^{2}(X)$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(iii) $\sigma(X)$ collides with $\sigma(X)$.</strong> In the first eleven chapters $\sigma(X)$ denotes &ldquo;the preimage σ-algebra generated by $X$&rdquo;; in this chapter it denotes &ldquo;standard deviation&rdquo;. This library always writes $\sigma(X)$ with a surrounding context that names it: for the standard deviation, the words &ldquo;standard deviation&rdquo; (or 标准差) are in the same sentence; for the generated σ-algebra, the words &ldquo;generated&rdquo; (or 生成) are. When in doubt, look for the words &ldquo;variance / standard deviation&rdquo; in the context.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（iii）$\sigma(X)$ 与 $\sigma(X)$ 撞名。</strong> 前十一章的 $\sigma(X)$ 指&rdquo;由 $X$ 生成的原像 σ-代数&rdquo;，本章指&rdquo;标准差&rdquo;。本库的处理：写标准差时一律带括号写成 $\sigma(X)$ 并保证上下文是随机变量；写生成 σ-代数时写 $\sigma(X)$ 并加注&rdquo;生成&rdquo;二字。读者遇到歧义时看上下文里有没有&rdquo;方差/标准差&rdquo;字样。</p></div></div>
+<div class="callout example"><p class="thm-head">例 12.19（指示函数的方差与标准差）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A\in\mathcal{F}$ is an event. Then
+$$\begin{aligned}\sigma^{2}(\mathbf{1}_A)&amp;=E\big((\mathbf{1}_A-E\mathbf{1}_A)^{2}\big)=E\big((\mathbf{1}_A-P(A))^{2}\big)\\&amp;=E\big(\mathbf{1}_A-2P(A)\cdot\mathbf{1}_A+P(A)^{2}\big)\\&amp;=P(A)-2\big(P(A)\big)^{2}+\big(P(A)\big)^{2}=P(A)\cdot\big(1-P(A)\big).\end{aligned}$$
+Hence $\sigma(\mathbf{1}_A)=\sqrt{P(A)\big(1-P(A)\big)}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$ 是事件。则
+$$\begin{aligned}
+\sigma^{2}(\mathbf{1}_A)
+&amp;=E\big((\mathbf{1}_A-E\mathbf{1}_A)^{2}\big)\\
+&amp;=E\big((\mathbf{1}_A-P(A))^{2}\big)\\
+&amp;=E\big(\mathbf{1}_A-2P(A)\cdot\mathbf{1}_A+P(A)^{2}\big)\\
+&amp;=P(A)-2\big(P(A)\big)^{2}+\big(P(A)\big)^{2}\\
+&amp;=P(A)\cdot\big(1-P(A)\big).
+\end{aligned}$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Hence $\sigma(\mathbf{1}_A)=\sqrt{P(A)\big(1-P(A)\big)}$.</p></div><div class="bi-zh" lang="zh-CN"><p>于是 $\sigma(\mathbf{1}_A)=\sqrt{P(A)\big(1-P(A)\big)}$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Every step of the derivation uses &ldquo;$E\mathbf{1}_A=P(A)$&rdquo;, linearity of $E$, and $\mathbf{1}_A^{2}=\mathbf{1}_A$ (because $0^{2}=0$ and $1^{2}=1$). The resulting function $p(1-p)$ deserves to be remembered separately:</p></div><div class="bi-zh" lang="zh-CN"><p>推导里每一步都用到&rdquo;$E\mathbf{1}_A=P(A)$&rdquo;与&rdquo;$E$ 的线性性&rdquo;以及 $\mathbf{1}_A^{2}=\mathbf{1}_A$（因为 $0^{2}=0$、$1^{2}=1$）。最后这个函数 $p(1-p)$ 值得单独记住：</p></div></div>
+$$p(1-p)\le\tfrac14,\qquad \text{等号当且仅当 } p=\tfrac12.$$
+<div class="bi"><div class="bi-en" lang="en"><p>In other words, <strong>the indicator function of probability $\tfrac12$ has the largest variance</strong>. In rendering this is the rigorous reason why &ldquo;noise peaks at the boundary of a half-occluded hard shadow&rdquo;: the variance of the visibility indicator attains its upper bound $0.25$ at $p=0.5$, and is $0$ where everything is fully lit or fully dark. The same fact explains why antialiasing is hardest at edges: coverage there is close to $0.5$.</p></div><div class="bi-zh" lang="zh-CN"><p>也就是说，<strong>概率为 $\tfrac12$ 的指示函数方差最大</strong>。这在渲染里就是&rdquo;半遮挡的硬阴影边界处噪声最大&rdquo;的严格原因：可见性指示函数的方差在 $p=0.5$ 处取到上界 $0.25$，而全亮或全暗处方差为 $0$。同一个事实也解释了为什么抗锯齿在边缘处最难：边缘像素的覆盖率接近 $0.5$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 12.20（方差公式 variance formula）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X\in L^{2}(P)$ is a random variable. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X\in L^{2}(P)$ 是随机变量。则
+$$\sigma^{2}(X)=E(X^{2})-(EX)^{2}.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have</p></div><div class="bi-zh" lang="zh-CN">$$\begin{aligned}
+\sigma^{2}(X)&amp;=E\big((X-EX)^{2}\big)\\
+&amp;=E\big(X^{2}-2(EX)X+(EX)^{2}\big)\\
+&amp;=E(X^{2})-2(EX)^{2}+(EX)^{2}\\
+&amp;=E(X^{2})-(EX)^{2}, \qquad\blacksquare
+\end{aligned}$$</div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>如所愿。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book remarks that this formula is usually more convenient than the defining formula. That is true — it replaces &ldquo;subtract the mean, square, take the expectation&rdquo; with &ldquo;subtract two moments&rdquo;, saving one centring step. The price is <strong>numerical accuracy</strong>: when $E(X^{2})$ and $(EX)^{2}$ are close (for instance when $X$ is nearly constant, or takes large values with small fluctuations), the subtraction suffers catastrophic cancellation, and an implementation had better use the defining formula instead (Welford&rsquo;s algorithm). Mathematically the two are identical.</p></div><div class="bi-zh" lang="zh-CN"><p>原文评价：这个公式通常比定义方差的公式更好用。确实如此——它把&rdquo;先减期望再平方再取期望&rdquo;换成&rdquo;两个矩相减&rdquo;，在计算上少一次中心化。代价是<strong>数值精度</strong>：当 $E(X^{2})$ 与 $(EX)^{2}$ 接近时（例如 $X$ 几乎为常数，或 $X$ 的取值很大而波动很小），直接相减会 catastrophic cancellation，工程实现里反而要用定义式（Welford 算法）。数学上两者恒等。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 12.21（Chebyshev 不等式）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X\in L^{2}(P)$ is a random variable. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X\in L^{2}(P)$ 是随机变量。则
+$$P\big(|X-EX|\ge t\sigma(X)\big)\le\frac{1}{t^{2}}$$
+对一切 $t&gt;0$ 成立。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book gives a concrete reading: with $t=2$, the probability that $X$ deviates from its mean by more than twice its standard deviation is at most $\tfrac14$. The book also recalls that $P(|X-EX|\ge t\sigma(X))$ is shorthand for $P\big(\{\omega\in\Omega:|X(\omega)-EX|\ge t\sigma(X)\}\big)$.</p></div><div class="bi-zh" lang="zh-CN"><p>原文给了一个具体读数：取 $t=2$，则&rdquo;随机变量 $X$ 偏离其均值超过两倍标准差&rdquo;的概率至多 $\tfrac14$。原文还提醒：$P(|X-EX|\ge t\sigma(X))$ 是 $P\big(\{\omega\in\Omega:|X(\omega)-EX|\ge t\sigma(X)\}\big)$ 的简写。</p></div></div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $t&gt;0$. Then the chain below holds, where the second line comes from applying Markov&rsquo;s inequality (4.1 in the book) with $h=|X-EX|^{2}$ and $c=t^{2}\sigma^{2}(X)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $t&gt;0$。则
+$$\begin{aligned}
+P\big(|X-EX|\ge t\sigma(X)\big)
+&amp;=P\big(|X-EX|^{2}\ge t^{2}\sigma^{2}(X)\big)\\
+&amp;\le\frac{1}{t^{2}\sigma^{2}(X)}\,E\big((X-EX)^{2}\big)\\
+&amp;=\frac{1}{t^{2}},
+\end{aligned}$$
+第二行来自把 Markov 不等式（原书 4.1）用于 $h=|X-EX|^{2}$ 与 $c=t^{2}\sigma^{2}(X)$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Step by step:</p></div><div class="bi-zh" lang="zh-CN"><p>逐步拆开：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 1 (equivalent events)</strong>: $|X-EX|\ge t\sigma(X)\iff|X-EX|^{2}\ge t^{2}\sigma^{2}(X)$, since both sides are nonnegative, $t&gt;0$ and $\sigma(X)\ge0$. This step replaces the absolute value by a square, so that $h$ in Markov&rsquo;s inequality may be taken nonnegative.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一步（事件等价）</strong>：$|X-EX|\ge t\sigma(X)\iff|X-EX|^{2}\ge t^{2}\sigma^{2}(X)$，因为两边都非负、$t&gt;0$、$\sigma(X)\ge0$。这一步把绝对值换成平方，好让 Markov 不等式的 $h$ 取非负函数。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 2 (Markov&rsquo;s inequality)</strong>: the form in the book (4.1) is: if $h\in L^{+}$ and $c&gt;0$, then
+$$P(h\ge c)\le\frac{1}{c}\int h\,dP=\frac{Eh}{c}.$$
+With $h=|X-EX|^{2}$ and $c=t^{2}\sigma^{2}(X)&gt;0$ this gives $P\big(|X-EX|^{2}\ge t^{2}\sigma^{2}(X)\big)\le\frac{E((X-EX)^{2})}{t^{2}\sigma^{2}(X)}=\frac{\sigma^{2}(X)}{t^{2}\sigma^{2}(X)}=\frac{1}{t^{2}}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第二步（Markov 不等式）</strong>：原书 4.1 的形式是：若 $h\in L^{+}$、$c&gt;0$，则</p></div></div>
+$$P(h\ge c)\le\frac{1}{c}\int h\,dP=\frac{Eh}{c}.$$
+取 $h=|X-EX|^{2}$、$c=t^{2}\sigma^{2}(X)&gt;0$，得
+$$P\big(|X-EX|^{2}\ge t^{2}\sigma^{2}(X)\big)\le\frac{E\big((X-EX)^{2}\big)}{t^{2}\sigma^{2}(X)}=\frac{\sigma^{2}(X)}{t^{2}\sigma^{2}(X)}=\frac{1}{t^{2}}.$$
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 3 (cancellation)</strong>: the numerator is exactly the definition of $\sigma^{2}(X)$ and cancels against the denominator. This is the crux of the whole proof — the reason the &ldquo;$1/t^{2}$&rdquo; in Chebyshev&rsquo;s inequality is independent of $X$ is that numerator and denominator are the same $\sigma^{2}(X)$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第三步（约分）</strong>：分子正是 $\sigma^{2}(X)$ 的定义，与分母抵消。这一步是整个证明的关键——Chebyshev 不等式的&rdquo;$1/t^{2}$&rdquo;之所以与 $X$ 无关，就是因为分子分母都是同一个 $\sigma^{2}(X)$。</p></div></div>
+<div class="callout warning"><p class="thm-head">$\sigma(X)=0$ 的退化情形要单独处理</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The proof above used $c=t^{2}\sigma^{2}(X)&gt;0$, which fails when $\sigma^{2}(X)=0$. And indeed, when $\sigma(X)=0$ the variable $X$ equals the constant $EX$ almost surely, so $|X-EX|\ge t\sigma(X)=0$ holds on all of $\Omega$, the left side is $1$, while the right side $1/t^{2}$ is less than $1$ for $t&lt;1$ — <strong>read literally, 12.21 fails when $\sigma(X)=0$</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>上面的证明在 $\sigma^{2}(X)=0$ 时用了 $c=t^{2}\sigma^{2}(X)&gt;0$，这一步失效。事实上当 $\sigma(X)=0$ 时 $X$ 几乎必然等于常数 $EX$，于是 $|X-EX|\ge t\sigma(X)=0$ 在 $\Omega$ 上恒成立，左端概率为 $1$，而右端 $1/t^{2}$ 在 $t&lt;1$ 时小于 $1$——<strong>按字面理解，12.21 在 $\sigma(X)=0$ 时不成立</strong>。</p></div></div>
+<p>The book does not single out this case in 12.21, but in the proof of 12.38 it explicitly splits into &ldquo;$s=0$&rdquo; and &ldquo;$s&gt;0$&rdquo; (&ldquo;in the special case $s=0$, all $X_k$ are almost surely equal to the same constant function and the desired result clearly holds&rdquo;), which shows the author was aware of it. The correct engineering statement is the &ldquo;absolute form&rdquo; of Chebyshev:
+$$P\big(|X-EX|\ge\varepsilon\big)\le\frac{\sigma^{2}(X)}{\varepsilon^{2}},\qquad \varepsilon&gt;0,$$
+which holds unconditionally for every $X\in L^{2}$ ($\varepsilon&gt;0$ guarantees $c&gt;0$ for Markov) and is equivalent to 12.21 with $t=\varepsilon/\sigma(X)$ whenever $\sigma(X)&gt;0$. <strong>This library recommends the absolute form</strong>; the value $t=\sqrt n\varepsilon/s$ used in the proof of 12.38 is exactly $t=\varepsilon/\sigma(\bar X_n)$, i.e. the absolute form.</p>
+<p>原书没有在 12.21 里单列这一情形，但在 12.38 的证明中明确分了&rdquo;$s=0$&rdquo;与&rdquo;$s&gt;0$&rdquo;两支（&rdquo;在 $s=0$ 的特殊情形，所有 $X_k$ 几乎必然等于同一个常数函数，所需结论显然成立&rdquo;），说明作者清楚这一点。工程上正确的写法是 Chebyshev 的&rdquo;绝对形式&rdquo;：
+$$P\big(|X-EX|\ge\varepsilon\big)\le\frac{\sigma^{2}(X)}{\varepsilon^{2}},\qquad \varepsilon&gt;0,$$
+这个形式对一切 $X\in L^{2}$ 无条件成立（$\varepsilon&gt;0$ 保证 Markov 不等式的 $c&gt;0$），且在 $\sigma(X)&gt;0$ 时与 12.21 取 $t=\varepsilon/\sigma(X)$ 完全等价。<strong>本库推荐用绝对形式</strong>；12.38 的证明取的 $t=\sqrt n\varepsilon/s$ 正好就是 $t=\varepsilon/\sigma(\bar X_n)$，即绝对形式。</p>
+</div>
+<div class="callout tip"><p class="thm-head">Chebyshev 的强度与代价</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chebyshev is the universal inequality that &ldquo;only needs a second moment&rdquo;, and the price is an extremely loose constant. For $X\sim N(0,1)$, $P(|X|\ge2)=0.0455$, while Chebyshev gives only $\tfrac14=0.25$ — more than five times too large. Its value is not numerical but in <strong>universality</strong>: no detail of the distribution is needed beyond $\sigma$. Every general &ldquo;almost surely / in probability&rdquo; theorem rests on such a universal inequality rather than on a particular distribution.</p></div><div class="bi-zh" lang="zh-CN"><p>Chebyshev 是&rdquo;只要二阶矩存在就能用&rdquo;的普适不等式，代价是常数极松。对 $X\sim N(0,1)$，$P(|X|\ge2)=0.0455$，而 Chebyshev 只给 $\tfrac14=0.25$——差五倍多。它的价值不在数值，而在<strong>普适性</strong>：无需知道分布的任何细节，只需 $\sigma$。所有&rdquo;几乎必然/依概率&rdquo;的一般性定理都靠这种普适不等式，而不是靠具体分布。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定理 12.22（独立随机变量之和的方差）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X_1,\dots,X_n\in L^{2}(P)$ are <strong>independent</strong> random variables. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X_1,\dots,X_n\in L^{2}(P)$ 是<strong>独立</strong>随机变量。则
+$$\sigma^{2}(X_1+\cdots+X_n)=\sigma^{2}(X_1)+\cdots+\sigma^{2}(X_n).$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using the variance formula of 12.20, we have the chain below, where the last equality uses 12.20, 12.17 and the hypothesis that $X_1,\dots,X_n$ are independent random variables.</p></div><div class="bi-zh" lang="zh-CN"><p>用 12.20 给出的方差公式，有
+$$\begin{aligned}
+\sigma^{2}\Big(\sum_{k=1}^{n}X_k\Big)
+&amp;=E\Big(\Big(\sum_{k=1}^{n}X_k\Big)^{2}\Big)-\Big(E\Big(\sum_{k=1}^{n}X_k\Big)\Big)^{2}\\
+&amp;=E\Big(\sum_{k=1}^{n}X_k^{2}\Big)+2E\Big(\sum_{1\le j&lt;k\le n}X_jX_k\Big)-\Big(\sum_{k=1}^{n}EX_k\Big)^{2}\\
+&amp;=\sum_{k=1}^{n}E(X_k^{2})-\sum_{k=1}^{n}(EX_k)^{2}+2\Big(\sum_{1\le j&lt;k\le n}E(X_jX_k)\Big)-2\Big(\sum_{1\le j&lt;k\le n}EX_j\cdot EX_k\Big)\\
+&amp;=\sum_{k=1}^{n}\sigma^{2}(X_k),
+\end{aligned}$$
+最后一个等号用到 12.20、12.17，以及 $X_1,\dots,X_n$ 独立这一假设。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The skeleton of this proof is worth remembering on its own, because it is the template of <strong>every variance analysis</strong>:</p></div><div class="bi-zh" lang="zh-CN"><p>这个证明的骨架值得单独记住，因为它是<strong>所有方差分析</strong>的模板：</p></div></div>
+$$\sigma^{2}\Big(\sum_k X_k\Big)=\underbrace{\sum_k\sigma^{2}(X_k)}_{\text{各自方差}}+\underbrace{2\sum_{j&lt;k}\mathrm{Cov}(X_j,X_k)}_{\text{协方差项}}.$$
+<div class="bi"><div class="bi-en" lang="en"><p>where $\mathrm{Cov}(X_j,X_k)=E(X_jX_k)-EX_j\cdot EX_k$. Independence kills every covariance term through 12.17, leaving only the diagonal. Note the three details of the proof:</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $\mathrm{Cov}(X_j,X_k)=E(X_jX_k)-EX_j\cdot EX_k$。独立性通过 12.17 让每一项 $\mathrm{Cov}$ 归零，于是只剩对角项。注意证明里两处细节：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>the second line expands $(\sum X_k)^{2}$ into $\sum X_k^{2}+2\sum_{j&lt;k}X_jX_k$, which is pure algebra;</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>第二行把 $(\sum X_k)^{2}$ 展开成 $\sum X_k^{2}+2\sum_{j&lt;k}X_jX_k$，是纯代数；</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>the third line expands $(\sum EX_k)^{2}$ the same way and then handles each term by linearity of $E$ (<strong>independence is not needed here</strong>);</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>第三行把 $(\sum EX_k)^{2}$ 同样展开，然后用 $E$ 的线性性逐项处理（<strong>这里不需要独立</strong>）；</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>the last line uses 12.17 for each $j&lt;k$: $E(X_jX_k)=EX_j\cdot EX_k$ — <strong>this is where independence is needed</strong>.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>最后一行对每个 $j&lt;k$ 用 12.17：$E(X_jX_k)=EX_j\cdot EX_k$，<strong>这里才需要独立</strong>。</li>
+</ul></div></div>
+<div class="callout warning"><p class="thm-head">反过来不成立</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\sigma^{2}(X+Y)=\sigma^{2}(X)+\sigma^{2}(Y)$ only says $\mathrm{Cov}(X,Y)=0$ (one says $X,Y$ are <strong>uncorrelated</strong>), which is far weaker than independence. There are strongly dependent pairs with $\mathrm{Cov}=0$ (e.g. $X$ uniform on $\{-1,0,1\}$ and a variant with $Y=|X|$). Exercise 12.11 in the book asks for such an example. So: <strong>independent $\Rightarrow$ uncorrelated, but not conversely</strong>; additivity of variance is a necessary condition for independence, not a criterion. This is the same fact as the warning after 12.17, seen from the other side.</p></div><div class="bi-zh" lang="zh-CN"><p>$\sigma^{2}(X+Y)=\sigma^{2}(X)+\sigma^{2}(Y)$ 只说明 $\mathrm{Cov}(X,Y)=0$（称 $X,Y$ <strong>不相关</strong>），远弱于独立。存在 $\mathrm{Cov}=0$ 但强烈依赖的例子（如 $X$ 均匀于 $\{-1,0,1\}$、$Y=|X|$ 的变体）。原书习题 12.11 就要这样的例子。所以：<strong>独立 $\Rightarrow$ 不相关，反之不成立</strong>；方差可加是独立性的必要条件，不是判据。这一点与 12.17 后面那条警告是同一件事的两个面。</p></div></div>
+</div>
+<div class="callout info"><p class="thm-head">承接上一篇</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the book, 12.18–12.22 sit after 12.17 (expectation of a product) and before 12.23 (conditional probability). Following the division of labour of this library they open this note; in reading order they continue §12-4 of <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>12.18–12.22 在原书中位于 12.17（独立随机变量之积的期望）之后、12.23（条件概率）之前。本库按任务分篇把它们放在本篇开头；阅读上紧接 <a href="601-概率空间与独立性.html">601 概率空间与独立性</a> 的 12-4 节。</p></div></div>
+</div>
+<h2 id="12-8-12271231-distribution-functions">12-8 分布函数（12.27–12.31）/ Distribution functions</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The book sets the convention here: for the rest of the chapter, $\mathcal{B}$ always denotes the σ-algebra of Borel subsets of $\mathbb{R}$. Every random variable $X$ determines a probability measure $P_X$ on $(\mathbb{R},\mathcal{B})$ and a function $\tilde X:\mathbb{R}\to[0,1]$, as follows.</p></div><div class="bi-zh" lang="zh-CN"><p>原文在此设定：本章余下部分，$\mathcal{B}$ 一律表示 $\mathbb{R}$ 的 Borel 子集构成的 σ-代数。每个随机变量 $X$ 都按下面的定义确定 $(\mathbb{R},\mathcal{B})$ 上的一个概率测度 $P_X$ 与一个函数 $\tilde X:\mathbb{R}\to[0,1]$。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 12.27（概率分布 probability distribution 与分布函数 distribution function；$P_X$；$\tilde X$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X$ is a random variable.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X$ 是随机变量。</p></div></div>
+<ul>
+<li>The <strong>probability distribution</strong> of $X$ is the probability measure $P_X$ defined on $(\mathbb{R},\mathcal{B})$ by $P_X(B)=P(X\in B)=P\big(X^{-1}(B)\big)$.</li>
+<li>
+<p>The <strong>distribution function</strong> of $X$ is the function $\tilde X:\mathbb{R}\to[0,1]$ defined by $\tilde X(s)=P_X\big((-\infty,s]\big)=P(X\le s)$.</p>
+</li>
+<li>
+<p>$X$ 的<strong>概率分布</strong>是定义在 $(\mathbb{R},\mathcal{B})$ 上的概率测度 $P_X$：
+  $$P_X(B)=P(X\in B)=P\big(X^{-1}(B)\big).$$</p>
+</li>
+<li>$X$ 的<strong>分布函数</strong>是函数 $\tilde X:\mathbb{R}\to[0,1]$：
+  $$\tilde X(s)=P_X\big((-\infty,s]\big)=P(X\le s).$$</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The reader should verify that $P_X$ as defined is indeed a probability measure on $(\mathbb{R},\mathcal{B})$. The verification has three items, each a direct translation of &ldquo;preimages preserve set operations&rdquo;:</p></div><div class="bi-zh" lang="zh-CN"><p>读者应验证：如上定义的 $P_X$ 确实是 $(\mathbb{R},\mathcal{B})$ 上的概率测度。验证只需三条，每条都是&rdquo;原像保持集合运算&rdquo;的直接翻译：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>Nonnegative</strong>: $P_X(B)=P(X^{-1}(B))\ge0$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>非负</strong>：$P_X(B)=P(X^{-1}(B))\ge0$。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="2">
+<li><strong>Normalized</strong>: $P_X(\mathbb{R})=P(X^{-1}(\mathbb{R}))=P(\Omega)=1$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="2">
+<li><strong>归一</strong>：$P_X(\mathbb{R})=P(X^{-1}(\mathbb{R}))=P(\Omega)=1$。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="3">
+<li><strong>Countably additive</strong>: if $B_1,B_2,\dots$ are pairwise disjoint then the preimages $X^{-1}(B_n)$ are pairwise disjoint too (preimages are homomorphisms of set operations) and $X^{-1}\big(\bigcup_n B_n\big)=\bigcup_n X^{-1}(B_n)$, hence the displayed identity holds.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="3">
+<li><strong>可数可加</strong>：若 $B_1,B_2,\dots$ 两两不交，则原像 $X^{-1}(B_n)$ 也两两不交（原像是集合运算的同态），且 $X^{-1}\big(\bigcup_n B_n\big)=\bigcup_n X^{-1}(B_n)$，故</li>
+</ol></div></div>
+$$P_X\Big(\bigcup_n B_n\Big)=P\Big(\bigcup_n X^{-1}(B_n)\Big)=\sum_n P\big(X^{-1}(B_n)\big)=\sum_n P_X(B_n).$$
+<div class="bi"><div class="bi-en" lang="en"><p>Together these three say something important: <strong>$P_X$ is the measure that $X$ carries from $\Omega$ to $\mathbb{R}$</strong>, i.e. the image measure (pushforward). The general measure-theoretic notation is $X_{*}P$; probability calls it &ldquo;the distribution&rdquo;. The only prerequisite here is that $X$ is measurable — that is what guarantees $X^{-1}(B)\in\mathcal{F}$, without which the left side of item 3 could not even be written down.</p></div><div class="bi-zh" lang="zh-CN"><p>这三条合起来说明一件重要的事：<strong>$P_X$ 是 $X$ 从 $\Omega$ 搬运到 $\mathbb{R}$ 上的测度</strong>，即像测度（image measure / pushforward）。测度论里的通用记号是 $X_{*}P$，概率论里叫&rdquo;分布&rdquo;。这里唯一的门槛是&rdquo;$X$ 可测&rdquo;——正是它保证 $X^{-1}(B)\in\mathcal{F}$，否则第三条的左端根本写不出来。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book also recalls that the distribution function $\tilde X$ depends on the probability measure $P$ <strong>as well as</strong> on the random variable $X$, even though $P$ does not appear in the notation (because it is usually clear from the context). This causes confusion when comparing random variables on two different probability spaces: $\tilde X=\tilde Y$ means &ldquo;equal as functions on $\mathbb{R}$&rdquo;, and then $X$ and $Y$ may even live on different spaces (Exercise 12.12 in the book: $\tilde X=\tilde Y\Rightarrow P_X=P_Y$).</p></div><div class="bi-zh" lang="zh-CN"><p>原文还提醒：分布函数 $\tilde X$ 依<strong>同时</strong>依赖于概率测度 $P$ 与随机变量 $X$，尽管记号 $\tilde X$ 里没有写出 $P$（因为 $P$ 通常由上下文确定）。这一点在比较两个不同概率空间上的随机变量时会引起混淆：$\tilde X=\tilde Y$ 指的是&rdquo;作为 $\mathbb{R}$ 上的函数相等&rdquo;，此时 $X,Y$ 甚至可以定义在不同空间上（原书习题 12.12：$\tilde X=\tilde Y\Rightarrow P_X=P_Y$）。</p></div></div>
+<div class="callout example"><p class="thm-head">例 12.28（指示函数的概率分布与分布函数）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A\in\mathcal{F}$ is an event. Then the reader should verify that
+$$P_{\mathbf{1}_A}=\big(1-P(A)\big)\delta_0+P(A)\delta_1,$$
+where for $t\in\mathbb{R}$ the measure $\delta_t$ on $(\mathbb{R},\mathcal{B})$ is defined by $\delta_t(B)=1$ if $t\in B$ and $0$ otherwise. The distribution function of $\mathbf{1}_A$ is the function $\widetilde{\mathbf{1}_A}:\mathbb{R}\to[0,1]$ given by $0$ for $s&lt;0$, by $1-P(A)$ for $0\le s&lt;1$, and by $1$ for $s\ge1$, as the reader should verify.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$ 是事件。则读者应验证
+$$P_{\mathbf{1}_A}=\big(1-P(A)\big)\delta_0+P(A)\delta_1,$$
+其中对 $t\in\mathbb{R}$，$(\mathbb{R},\mathcal{B})$ 上的测度 $\delta_t$ 定义为
+$$\delta_t(B)=\begin{cases}1 &amp; \text{若 } t\in B,\\ 0 &amp; \text{若 } t\notin B.\end{cases}$$
+$\mathbf{1}_A$ 的分布函数是函数 $\widetilde{\mathbf{1}_A}:\mathbb{R}\to[0,1]$：
+$$\widetilde{\mathbf{1}_A}(s)=\begin{cases}0 &amp; \text{若 } s&lt;0,\\ 1-P(A) &amp; \text{若 } 0\le s&lt;1,\\ 1 &amp; \text{若 } s\ge1,\end{cases}$$
+读者应验证。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This example deserves a slow reading, because it is the standard specimen of a <strong>distribution without a density</strong>:</p></div><div class="bi-zh" lang="zh-CN"><p>这个例子值得慢慢看，因为它是<strong>没有密度的分布</strong>的标准样本：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>$P_{\mathbf{1}_A}$ is a convex combination of two point masses (Dirac measures) with total mass $(1-p)+p=1$. It is purely atomic and <strong>singular</strong> with respect to Lebesgue measure ($\delta_0(\{0\})=1$ while $\lambda(\{0\})=0$).</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>$P_{\mathbf{1}_A}$ 是两个点质量（Dirac 测度）的凸组合，总质量 $(1-p)+p=1$。它是纯原子测度，关于 Lebesgue 测度<strong>奇异</strong>（$\delta_0(\{0\})=1$ 而 $\lambda(\{0\})=0$）。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>the definition of $\delta_t$ must be read carefully: $\delta_t(B)=1$ if and only if $t\in B$. So $\delta_t$ is concentrated on the single point $\{t\}$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>$\delta_t$ 的定义要看清：$\delta_t(B)=1$ 当且仅当 $t\in B$。所以 $\delta_t$ 集中在单点 $\{t\}$ 上。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>the distribution function is piecewise constant with <strong>jumps</strong> at $s=0$ and $s=1$. The jump heights are $P(\mathbf{1}_A=0)=1-P(A)$ and $P(\mathbf{1}_A=1)=P(A)$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>分布函数是三段常值、在 $s=0$ 与 $s=1$ 处<strong>跳跃</strong>的分段函数。跳跃高度分别是 $P(\mathbf{1}_A=0)=1-P(A)$ 与 $P(\mathbf{1}_A=1)=P(A)$。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>So the slogan &ldquo;the distribution function is discontinuous $\iff$ the distribution has an atom&rdquo; gets its cleanest specimen: the jump points of $\tilde X$ are exactly the values taken with positive probability. The consequence for rendering is direct: <strong>discrete choices (which lobe, which light, visible/not visible) produce atomic distributions and never have a density function</strong>; only continuous sampling (solid angle, area, distance) can speak of a density at all.</p></div><div class="bi-zh" lang="zh-CN"><p>于是&rdquo;分布函数不连续 $\iff$ 分布有原子&rdquo;这件事有了最干净的样本：$\tilde X$ 的跳跃点就是 $X$ 取值概率为正的点。这对渲染的含义很直接：<strong>离散选择（选哪个 lobe、选哪盏灯、可见/不可见）产生原子分布，永远没有密度函数</strong>；只有连续采样（立体角、面积、距离）才可能谈密度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book then previews the two directions of the next theorem and describes the construction used in the proof:</p></div><div class="bi-zh" lang="zh-CN"><p>原文接着预告下一条定理的两个方向，并交代证明的构造：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>One direction of the next theorem states that every probability distribution is a right-continuous increasing function, with limit $0$ at $-\infty$ and limit $1$ at $\infty$. The other direction states that every function with those properties is the distribution function of some random variable on some probability space. The proof shows that we may take the sample space to be $(0,1)$, the σ-algebra to be the Borel subsets of $(0,1)$, and the probability measure to be Lebesgue measure on $(0,1)$.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条定理的一个方向说：每个概率分布都是右连续的增函数，在 $-\infty$ 处极限为 $0$、在 $\infty$ 处极限为 $1$。另一个方向说：每个具有这些性质的函数，都是某个概率空间上某个随机变量的分布函数。证明表明我们可以取样本空间为 $(0,1)$、σ-代数为 $(0,1)$ 的 Borel 子集、概率测度为 $(0,1)$ 上的 Lebesgue 测度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book adds a reading hint: your understanding of the proof of the next result will be deepened by Exercise 13, which asserts that if the function $H:\mathbb{R}\to(0,1)$ appearing in the next result is continuous and injective, then the random variable $X:(0,1)\to\mathbb{R}$ in the proof is the inverse function of $H$.</p></div><div class="bi-zh" lang="zh-CN"><p>原文还加了一句导读：读者对下一条定理证明的理解，会因习题 12.13 而加深——该习题断言：若 12.29 中出现的函数 $H:\mathbb{R}\to(0,1)$ 连续且单射，则证明中的随机变量 $X:(0,1)\to\mathbb{R}$ 就是 $H$ 的反函数。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 12.29（分布函数的刻画 characterization of distribution functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $H:\mathbb{R}\to[0,1]$ is a function. Then there exists a probability space $(\Omega,\mathcal{F},P)$ and a random variable $X$ on $(\Omega,\mathcal{F})$ such that $H=\tilde X$ <strong>if and only if</strong> all of the following conditions hold:
+(a) $s&lt;t\Rightarrow H(s)\le H(t)$ (that is, $H$ is nondecreasing); (b) $\displaystyle\lim_{t\to-\infty}H(t)=0$; (c) $\displaystyle\lim_{t\to\infty}H(t)=1$; (d) $\displaystyle\lim_{t\downarrow s}H(t)=H(s)$ for every $s\in\mathbb{R}$ (that is, $H$ is right continuous).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $H:\mathbb{R}\to[0,1]$ 是函数。则存在概率空间 $(\Omega,\mathcal{F},P)$ 与 $(\Omega,\mathcal{F})$ 上的随机变量 $X$ 使 $H=\tilde X$，<strong>当且仅当</strong>下列条件全部满足： (a) $s&lt;t\Rightarrow H(s)\le H(t)$（即 $H$ 是增函数）； (b) $\displaystyle\lim_{t\to-\infty}H(t)=0$； (c) $\displaystyle\lim_{t\to\infty}H(t)=1$； (d) $\displaystyle\lim_{t\downarrow s}H(t)=H(s)$ 对每个 $s\in\mathbb{R}$ 成立（即 $H$ 右连续）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Necessity.</strong> First suppose $H=\tilde X$ for some probability space $(\Omega,\mathcal{F},P)$ and some random variable $X$ on it. Then (a) holds, because $s&lt;t$ implies $(-\infty,s]\subset(-\infty,t]$ and monotonicity of the measure gives $P_X((-\infty,s])\le P_X((-\infty,t])$. Moreover (b) and (d) follow from 2.60 in the book, and (c) follows from 2.59. This direction is done.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>必要性。</strong> 先设 $H=\tilde X$，其中 $(\Omega,\mathcal{F},P)$ 是概率空间，$X$ 是其上的随机变量。 则 (a) 成立，因为 $s&lt;t$ 蕴含 $(-\infty,s]\subset(-\infty,t]$，由测度的单调性得 $P_X((-\infty,s])\le P_X((-\infty,t])$。
+又 (b) 与 (d) 由原书 2.60 得到。此外 (c) 由原书 2.59 得到。这一方向证完。</p></div></div>
+<p><strong>Sufficiency.</strong> Now suppose $H$ satisfies (a) through (d). Take $\Omega=(0,1)$, let $\mathcal{F}$ be the Borel subsets of $(0,1)$, and let $P$ be Lebesgue measure on $\mathcal{F}$. Define the random variable
+$$X(\omega)=\sup\{t\in\mathbb{R}:H(t)&lt;\omega\},\qquad \omega\in(0,1). \tag{12.30}$$
+Clearly $X$ is nondecreasing and hence measurable (in other words, $X$ really is a random variable).</p>
+<p>Let $s\in\mathbb{R}$. If $\omega\in\big(0,H(s)\big]$, then the two inequalities below hold, the first because $X$ is nondecreasing and the last because $H$ is nondecreasing; hence 12.31. Conversely, if $\omega\in(0,1)$ and $X(\omega)\le s$, then $H(t)\ge\omega$ for all $t&gt;s$ (by 12.30), so $H(s)=\lim_{t\downarrow s}H(t)\ge\omega$, where the equality comes from (d). Rewriting gives $\omega\in\big(0,H(s)\big]$, so $\{X\le s\}\subset\big(0,H(s)\big]$, which together with 12.31 gives $\{X\le s\}=\big(0,H(s)\big]$. Hence $\tilde X(s)=P(X\le s)=P\big((0,H(s)]\big)=H(s)$, as desired.</p>
+<p><strong>充分性。</strong> 现在设 $H$ 满足 (a) 到 (d)。取 $\Omega=(0,1)$，$\mathcal{F}$ 为区间 $(0,1)$ 的 Borel 子集全体，$P$ 为 $\mathcal{F}$ 上的 Lebesgue 测度。定义随机变量
+$$X(\omega)=\sup\{t\in\mathbb{R}:H(t)&lt;\omega\},\qquad \omega\in(0,1). \tag{12.30}$$
+显然 $X$ 是增函数，从而是可测的（也就是说，$X$ 确实是随机变量）。</p>
+<p>设 $s\in\mathbb{R}$。若 $\omega\in\big(0,H(s)\big]$，则
+$$X(\omega)\le X\big(H(s)\big)=\sup\{t\in\mathbb{R}:H(t)&lt;H(s)\}\le s,$$
+第一个不等式成立是因为 $X$ 是增函数，最后一个不等式成立是因为 $H$ 是增函数。故
+$$\big(0,H(s)\big]\subset\{X\le s\}. \tag{12.31}$$</p>
+<p>反之，若 $\omega\in(0,1)$ 且 $X(\omega)\le s$，则由 12.30 得 $H(t)\ge\omega$ 对一切 $t&gt;s$ 成立。于是
+$$H(s)=\lim_{t\downarrow s}H(t)\ge\omega,$$
+其中等号来自 (d)。把上式改写，得 $\omega\in\big(0,H(s)\big]$。故已证 $\{X\le s\}\subset\big(0,H(s)\big]$，与 12.31 合并得
+$$\{X\le s\}=\big(0,H(s)\big].$$
+于是
+$$\tilde X(s)=P(X\le s)=P\Big(\big(0,H(s)\big]\Big)=H(s),$$
+如所愿。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This theorem is the most technically rewarding passage in the chapter, because its construction 12.30 <strong>is</strong> inverse transform sampling. Unpacked paragraph by paragraph:</p></div><div class="bi-zh" lang="zh-CN"><p>这条定理是本章技术上最值得反复读的一段，因为它的构造 12.30 <strong>就是逆变换采样法</strong>（inverse transform sampling）本身。逐段拆解：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Why necessity uses 2.59 and 2.60.</strong> Let $\mu=P_X$ and $E_t=(-\infty,t]$. Then $E_t\uparrow\mathbb{R}$ as $t\to\infty$, $E_t\downarrow\varnothing$ as $t\to-\infty$, and $E_t\downarrow E_s$ as $t\downarrow s$. Hence:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>必要性为什么用 2.59 与 2.60。</strong> 令 $\mu=P_X$，$E_t=(-\infty,t]$。则 $E_t\uparrow\mathbb{R}$（$t\to\infty$），$E_t\downarrow\varnothing$（$t\to-\infty$），$E_{t}\downarrow E_s$（$t\downarrow s$）。于是：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>(c): continuity from below (2.59) gives $\lim_{t\to\infty}\mu(E_t)=\mu(\mathbb{R})=1$;</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>(c)：连续性从下（原书 2.59）给 $\lim_{t\to\infty}\mu(E_t)=\mu(\mathbb{R})=1$；</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>(b): continuity from above (2.60, which needs $\mu(E_0)&lt;\infty$; here $\mu$ is a probability measure and certainly finite) gives $\lim_{t\to-\infty}\mu(E_t)=\mu(\varnothing)=0$;</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>(b)：连续性从上（原书 2.60，需 $\mu(E_0)&lt;\infty$，此处 $\mu$ 是概率测度当然有限）给 $\lim_{t\to-\infty}\mu(E_t)=\mu(\varnothing)=0$；</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>(d): again continuity from above: as $t\downarrow s$ we have $E_t\downarrow E_s$, so $\lim_{t\downarrow s}\mu(E_t)=\mu(E_s)=H(s)$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>(d)：同样用连续性从上，$t\downarrow s$ 时 $E_t\downarrow E_s$，故 $\lim_{t\downarrow s}\mu(E_t)=\mu(E_s)=H(s)$。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>These three limits show that (b)(c)(d) are not &ldquo;technical regularity conditions&rdquo; but <strong>the projection of continuity of measures onto distribution functions</strong>. In particular (d) demands <strong>right</strong> continuity rather than left continuity because the interval was taken to be $(-\infty,s]$ (closed on the right). Using $(-\infty,s)$ instead would give the left-continuous version.</p></div><div class="bi-zh" lang="zh-CN"><p>这三个极限正好说明 (b)(c)(d) 不是&rdquo;技术性正则条件&rdquo;，而是<strong>测度连续性在分布函数上的投影</strong>。特别地，(d) 要求的是<strong>右</strong>连续而非左连续，原因是区间取成了 $(-\infty,s]$（右闭）。若改用 $(-\infty,s)$，得到的是左连续版本。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The construction 12.30 in the sufficiency is the quantile function.</strong> The definition
+$$X(\omega)=\sup\{t:H(t)&lt;\omega\}$$
+reads: &ldquo;given the level $\omega$, find the largest $t$ at which the distribution function has not yet reached $\omega$&rdquo;. This is precisely the <strong>generalized inverse</strong>. If $H$ is continuous and strictly increasing, (12.30) degenerates to $X=H^{-1}$ (Exercise 12.13). So the meaning of the whole theorem is the boxed statement below.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>充分性的构造 12.30 就是分位函数。</strong> 定义</p></div></div>
+$$X(\omega)=\sup\{t:H(t)&lt;\omega\}$$
+读作：&rdquo;给定水平 $\omega$，找出使分布函数还没达到 $\omega$ 的最大 $t$&rdquo;。这正是<strong>广义逆</strong>（quantile function）。若 $H$ 连续且严格增，(12.30) 退化为 $X=H^{-1}$（习题 12.13）。于是整条定理的意义是：</p>
+<p>$$\boxed{\text{任意给定 } \omega\sim\mathrm{Unif}(0,1),\ \text{输出 } X(\omega)\ \text{就得到分布函数为 } H \text{ 的随机变量。}}$$
+<div class="bi"><div class="bi-en" lang="en"><p>This is the theoretical basis of every &ldquo;sample by inverting the CDF&rdquo; routine in rendering: given a pdf, integrate to get the CDF (that is $H$), then take $H^{-1}(u)$. <strong>Right continuity (d) is exactly the key that makes this construction work for discrete distributions too</strong> — a discrete $H$ is a step function and $H^{-1}$ is not unique, while $\sup\{t:H(t)&lt;\omega\}$ picks the correct endpoint of the step, so that $\{X\le s\}=(0,H(s)]$ holds exactly and the mass at a jump is assigned to the right side (because the interval is $\big(0,H(s)\big]$, closed on the right).</p></div><div class="bi-zh" lang="zh-CN"><p>这就是渲染里所有&rdquo;从 CDF 反解采样&rdquo;的理论依据：给定 pdf，先积分得 CDF（即 $H$），再取 $H^{-1}(u)$。<strong>右连续性 (d) 正是让这个构造对离散分布也成立的钥匙</strong>——离散 $H$ 是阶梯函数，$H^{-1}$ 不唯一，而 $\sup\{t:H(t)&lt;\omega\}$ 选出了正确的那个阶梯端点，使得 $\{X\le s\}=(0,H(s)]$ 精确成立，跳跃处的质量被正确归到右侧（因为区间是 $\big(0,H(s)\big]$，右端闭）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Do not reverse the two inclusions.</strong> The book first proves $\big(0,H(s)\big]\subset\{X\le s\}$ (&ldquo;small $\omega$ $\Rightarrow$ small $X(\omega)$&rdquo;) and then the reverse inclusion (&ldquo;$X(\omega)\le s$ $\Rightarrow$ all values of $H$ to the right of $s$ are $\ge\omega$, so right continuity gives $H(s)\ge\omega$&rdquo;). The key step in the second direction is &ldquo;$X(\omega)\le s$ $\Rightarrow$ $H(t)\ge\omega$ for all $t&gt;s$&rdquo;: if some $t&gt;s$ had $H(t)&lt;\omega$, then $t$ would belong to $\{t':H(t')&lt;\omega\}$ and hence $t\le\sup\{t':H(t')&lt;\omega\}=X(\omega)\le s$, contradicting $t&gt;s$. This step is the definition of the supremum (the upper-bound property); the book dispatches it with the three words &ldquo;by 12.30&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>两处包含关系的方向不要搞反。</strong> 原文先证 $\big(0,H(s)\big]\subset\{X\le s\}$（即&rdquo;$\omega$ 小 $\Rightarrow$ $X(\omega)$ 小&rdquo;），再证反包含（&rdquo;$X(\omega)\le s$ $\Rightarrow$ $H$ 在 $s$ 右侧的值都 $\ge\omega$，由右连续得 $H(s)\ge\omega$&rdquo;）。第二个方向的关键一步是&rdquo;$X(\omega)\le s$ $\Rightarrow$ 对一切 $t&gt;s$ 有 $H(t)\ge\omega$&rdquo;：若某个 $t&gt;s$ 使 $H(t)&lt;\omega$，则 $t$ 属于 $\{t':H(t')&lt;\omega\}$，故 $t\le\sup\{t':H(t')&lt;\omega\}=X(\omega)\le s$，与 $t&gt;s$ 矛盾。这一步用的是上确界的定义（上界性质），原文只用&rdquo;由 12.30&rdquo;四字带过。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Boundary cases</strong>: if $H(s)=0$ then $\big(0,H(s)\big]=\varnothing$ and $P(\varnothing)=0=H(s)$; if $H(s)=1$ then $\big(0,1\big]$ is all of $\Omega$ and $P(\Omega)=1=H(s)$. Neither case needs $X(H(s))$ to be defined (the book uses $X(H(s))$ in the first inclusion, which requires $H(s)\in(0,1)$; at the boundary the inequality holds trivially at both ends).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>边界情形</strong>：若 $H(s)=0$，则 $\big(0,H(s)\big]=\varnothing$，$P(\varnothing)=0=H(s)$；若 $H(s)=1$，则 $\big(0,1\big]$ 就是整个 $\Omega$，$P(\Omega)=1=H(s)$。两种情况都不需要 $X(H(s))$ 有定义（原文在第一个包含关系里用了 $X(H(s))$，这要求 $H(s)\in(0,1)$；边界上该不等式两端平凡成立）。</p></div></div>
+<div class="callout tip"><p class="thm-head">分布函数是&quot;完整信息&quot;，密度不是</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\tilde X$ determines $P_X$ uniquely (because $\{(-\infty,s]:s\in\mathbb{Q}\}$ generates $\mathcal{B}$; see the monotone-class argument in <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>), and conversely. So <strong>the distribution function and the probability distribution are two encodings of the same information</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>$\tilde X$ 唯一决定 $P_X$（因为 $\{(-\infty,s]:s\in\mathbb{Q}\}$ 生成 $\mathcal{B}$，见 <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a> 的单调类论证），反之亦然。所以<strong>分布函数与概率分布是同一份信息的两种编码</strong>。</p></div></div>
+<p>A density function cannot do this: not every $P_X$ has a density (the $\delta_0$ of Example 12.28 does not), and when a density exists it is only determined a.e. That is the subject of the next section.</p>
+<p>但密度函数做不到这一点：不是每个 $P_X$ 都有密度（例 12.28 的 $\delta_0$ 就没有），有密度时密度也只是 a.e. 确定的。这正是下一节的主题。</p>
+</div>
+<h2 id="12-9-12321234-density-functions">12-9 密度函数（12.32–12.34）/ Density functions</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The book sets the convention: in the definition below and in the following discussion, $\lambda$ denotes Lebesgue measure on $\mathbb{R}$, as usual.</p></div><div class="bi-zh" lang="zh-CN"><p>原文约定：在下面的定义与随后的讨论中，$\lambda$ 一如既往表示 $\mathbb{R}$ 上的 Lebesgue 测度。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 12.32（密度函数 density function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $X$ is a random variable on some probability space. If there exists $h\in L^{1}(\mathbb{R})$ such that
+$$\tilde X(s)=\int_{-\infty}^{s}h\,d\lambda$$
+for all $s\in\mathbb{R}$, then $h$ is called the <strong>density function</strong> of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是某个概率空间上的随机变量。若存在 $h\in L^{1}(\mathbb{R})$ 使
+$$\tilde X(s)=\int_{-\infty}^{s}h\,d\lambda$$
+对一切 $s\in\mathbb{R}$ 成立，则 $h$ 称为 $X$ 的<strong>密度函数</strong>。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book then records three properties, each of which must be read carefully to see what it claims:</p></div><div class="bi-zh" lang="zh-CN"><p>原文随后交代了三条性质，每条都要看清楚它在说什么：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(i) Uniqueness.</strong> If a random variable $X$ has a density function, it is unique — differences &ldquo;up to a change on a set of Lebesgue measure zero&rdquo; have already been absorbed, because a density function is treated as an element of $L^{1}(\mathbb{R})$ rather than of $\mathcal{L}^{1}(\mathbb{R})$ (see Exercise 6 in Chapter 4).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（i）唯一性。</strong> 若随机变量 $X$ 有密度函数，则它是唯一的——&ldquo;差一个 Lebesgue 零测集上的改动&rdquo;这种差别已经被吸收掉了，因为我们把密度函数看作 $L^{1}(\mathbb{R})$ 的元素，而不是 $\mathcal{L}^{1}(\mathbb{R})$ 的元素（见第 4 章习题 6）。</p></div></div>
+<!-- 原文抽取有损，公式按上下文重建 -->
+
+<div class="bi"><div class="bi-en" lang="en"><p>The parenthetical remark in the book prints $L^{1}(\mathbb{R})$ twice; restored from context to &ldquo;$L^{1}(\mathbb{R})$ (the quotient space, modulo equality a.e.) rather than $\mathcal{L}^{1}(\mathbb{R})$ (the space of functions themselves)&rdquo;. The difference is exactly the equivalence relation &ldquo;equal a.e.&rdquo;: two functions in $\mathcal{L}^{1}$ that agree a.e. represent the same element of $L^{1}$.</p></div><div class="bi-zh" lang="zh-CN"><p>这里原文的括号里两次都印成了 $L^{1}(\mathbb{R})$，按上下文重建为&rdquo;$L^{1}(\mathbb{R})$（商空间，模去 a.e. 相等）而不是 $\mathcal{L}^{1}(\mathbb{R})$（函数本身的空间）&rdquo;。差别正是&rdquo;a.e. 相等&rdquo;这一等价关系：$\mathcal{L}^{1}$ 里的两个函数只要 a.e. 相等，就在 $L^{1}$ 里代表同一个元素。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(ii) The density is the derivative of the distribution function.</strong> If $X$ has density $h$, then $\tilde X$ is differentiable almost everywhere (with respect to Lebesgue measure) and
+$$\tilde X'(s)=h(s)\quad\text{for almost every } s\in\mathbb{R}$$
+(by the second version of the Lebesgue differentiation theorem, 4.19 in the book). This is the rigorous version of the engineering phrase &ldquo;the pdf is the derivative of the cdf&rdquo;: the derivative exists <strong>only a.e.</strong> and equals $h$ only a.e. At a jump point (an atom) the derivative does not exist, exactly as in Example 12.28.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（ii）密度是分布函数的导数。</strong> 若 $X$ 有密度 $h$，则分布函数 $\tilde X$ 几乎处处（关于 Lebesgue 测度）可微，且</p></div></div>
+$$\tilde X'(s)=h(s)\quad\text{对几乎一切 } s\in\mathbb{R}$$
+<div class="bi"><div class="bi-en" lang="en"><p>(by the second version of the Lebesgue differentiation theorem, see 4.19 in the book). This is the rigorous version of the engineering phrase &ldquo;the pdf is the derivative of the cdf&rdquo;: the derivative exists <strong>only a.e.</strong> and equals $h$ only a.e. At a jump point (an atom) the derivative does not exist, which agrees exactly with Example 12.28.</p></div><div class="bi-zh" lang="zh-CN"><p>（由 Lebesgue 微分定理的第二版，见原书 4.19）。这条就是工程口里&rdquo;pdf 是 cdf 的导数&rdquo;的严格版本：导数<strong>只在 a.e. 意义下存在</strong>，且只在 a.e. 意义下等于 $h$。在跳跃点（原子）处导数不存在，这与例 12.28 完全一致。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(iii) A density can be taken nonnegative.</strong> Since $\tilde X$ is nondecreasing, (ii) implies $h(s)\ge0$ for almost every $s\in\mathbb{R}$. In other words, <strong>a density function may be assumed nonnegative</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（iii）密度可以取非负。</strong> 因为 $\tilde X$ 是增函数，故由 (ii) 得 $h(s)\ge0$ 对几乎一切 $s\in\mathbb{R}$ 成立。换言之，<strong>可以假设密度函数非负</strong>。</p></div></div>
+<div class="callout warning"><p class="thm-head">&quot;密度存在&quot;是额外假设，不是自动的</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Definition 12.32 has the form &ldquo;if there exists … then call it …&rdquo;: it is an <strong>existence condition</strong>, not something every random variable satisfies. The criterion is Radon–Nikodym: $X$ has a density $\iff$ $P_X\ll\lambda$ ($P_X$ absolutely continuous with respect to Lebesgue measure). If $P_X$ is singular with respect to $\lambda$ (the Dirac combination of Example 12.28), no density exists; then $\tilde X'$ fails to exist at the atoms and is $0$ elsewhere, and integrating the formal &ldquo;derivative&rdquo; gives $0$ rather than $1$.</p></div><div class="bi-zh" lang="zh-CN"><p>定义 12.32 的形式是&rdquo;若存在……则称……&rdquo;，它是一个<strong>存在性条件</strong>，不是每个随机变量都满足。判据是 Radon–Nikodym：$X$ 有密度 $\iff$ $P_X\ll\lambda$（$P_X$ 关于 Lebesgue 测度绝对连续）。若 $P_X$ 与 $\lambda$ 奇异（例 12.28 的 Dirac 组合），则密度不存在，此时 $\tilde X'$ 在原子处不存在、在其余处为 $0$，形式上&rdquo;导数&rdquo;给出的东西积分回来只有 $0$ 而不是 $1$。</p></div></div>
+<p>The rendering counterpart: as soon as the sampling strategy contains a <strong>discrete choice</strong> (pick a light with some probability, pick a BSDF lobe, the 0/1 of a visibility test), the joint distribution carries atoms and the &ldquo;density&rdquo; of the whole path does not exist in the strict sense — it can only be written as a mixture &ldquo;discrete probability $\times$ continuous density&rdquo;. This is why renderer code always writes <code>if (discrete) return prob; else return prob * pdfSolidAngle;</code>: what it computes is not one density but the Radon–Nikodym derivative with respect to a mixed reference measure.</p>
+<p>渲染里的对应：只要采样策略里含有<strong>离散选择</strong>（按概率挑一盏灯、挑一个 BSDF lobe、可见性测试的 0/1），联合分布就带原子，整条路径的&rdquo;密度&rdquo;在严格意义下不存在，只能写成&rdquo;离散概率 $\times$ 连续密度&rdquo;的混合。这就是为什么渲染代码里 pdf 总要手写 <code>if (discrete) return prob; else return prob * pdfSolidAngle;</code>——它算的不是一个密度，而是 Radon–Nikodym 导数关于一个混合基准测度的版本。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book then points out a reversal of direction; this passage is the methodological core of the section:</p></div><div class="bi-zh" lang="zh-CN"><p>原文接着指出一个方向上的反转，这段是本节的方法论核心：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In the definition of a density function above we started from a probability space and a random variable on it. In probability theory the procedure often runs the other way: concretely, we may start from a nonnegative $h\in L^{1}(\mathbb{R})$ with $\int_{-\infty}^{\infty}h\,d\lambda=1$, use $h$ to define a probability measure on $(\mathbb{R},\mathcal{B})$, and then consider the identity random variable $X$ on $\mathbb{R}$; the $h$ we started from is then the density function of $X$. The result below formalizes this procedure and gives formulas for the mean and the standard deviation in terms of the density $h$.</p></div><div class="bi-zh" lang="zh-CN"><p>在上面关于密度函数的定义中，我们是从一个概率空间及其上的随机变量出发的。概率论里常常反过来走：具体地说，我们可以从一个非负的 $h\in L^{1}(\mathbb{R})$ 出发，满足 $\int_{-\infty}^{\infty}h\,d\lambda=1$；用 $h$ 在 $(\mathbb{R},\mathcal{B})$ 上定义一个概率测度，然后考虑 $\mathbb{R}$ 上的恒等随机变量 $X$；此时出发时的那个 $h$ 就是 $X$ 的密度函数。下面这个结果把这个流程形式化，并给出用密度函数 $h$ 表示均值与标准差的公式。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 12.33（由密度函数生成的随机变量的均值与方差）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $h\in L^{1}(\mathbb{R})$ is such that $\int_{-\infty}^{\infty}h\,d\lambda=1$ and $h(x)\ge0$ for almost every $x\in\mathbb{R}$. Let $P$ be the probability measure on $(\mathbb{R},\mathcal{B})$ defined as displayed below.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $h\in L^{1}(\mathbb{R})$ 满足 $\int_{-\infty}^{\infty}h\,d\lambda=1$ 且 $h(x)\ge0$ 对几乎一切 $x\in\mathbb{R}$ 成立。设 $P$ 是 $(\mathbb{R},\mathcal{B})$ 上由
+$$P(B)=\int_B h\,d\lambda$$
+定义的概率测度。设 $X$ 是 $(\mathbb{R},\mathcal{B})$ 上由 $X(x)=x$（$x\in\mathbb{R}$）定义的随机变量。则 $h$ 是 $X$ 的密度函数。此外，若 $X\in L^{1}(P)$ 则
+$$EX=\int_{-\infty}^{\infty}xh(x)\,d\lambda(x),$$
+而若 $X\in L^{2}(P)$ 则
+$$\sigma^{2}(X)=\int_{-\infty}^{\infty}x^{2}h(x)\,d\lambda(x)-\Big(\int_{-\infty}^{\infty}xh(x)\,d\lambda(x)\Big)^{2}.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The equation $\tilde X(s)=\int_{-\infty}^{s}h\,d\lambda$ follows directly from the definitions of $\tilde X$ and $P$, so $h$ is the density function of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>等式 $\tilde X(s)=\int_{-\infty}^{s}h\,d\lambda$ 由 $\tilde X$ 与 $P$ 的定义直接得到。故 $h$ 是 $X$ 的密度函数。</p></div></div>
+<p>Defining $P$ to equal $h\,d\lambda$ implies $\int f\,dP=\int fh\,d\lambda$ for every $f\in L^{1}(P)$ (see Exercise 5 in Section 9A). Hence the formula for the mean $EX$ follows immediately from the definition of $EX$, and the formula for the variance $\sigma^{2}(X)$ follows from 12.20.</p>
+<p>我们把 $P$ 定义为 $h\,d\lambda$，这蕴含
+$$\int_{-\infty}^{\infty}f\,dP=\int_{-\infty}^{\infty}fh\,d\lambda\qquad\text{对一切 } f\in L^{1}(P)$$
+（见 9A 节习题 5）。于是均值 $EX$ 的公式立刻由 $EX$ 的定义得到，而方差 $\sigma^{2}(X)$ 的公式由 12.20 得到。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The proof is two lines long, but the second line is the hinge of the whole chapter and has to be explained:</p></div><div class="bi-zh" lang="zh-CN"><p>证明只有两行，但第二行是整章的枢纽，得说明白：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>What &ldquo;$\int f\,dP=\int fh\,d\lambda$&rdquo; is.</strong> It is the change-of-measure formula. Since $P=h\,d\lambda$, the definition of $h\,d\lambda$ gives $P(B)=\int_B h\,d\lambda$, so the identity holds for $f=\mathbf{1}_B$; then for linear combinations of indicators (simple functions); then for nonnegative measurable $f$ by monotone convergence; then for general $L^{1}$ functions by splitting into positive and negative parts. This chain is the standard three-step argument of <a href="201-非负函数积分.html">201 非负函数积分</a> and <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>. It also shows that $h$ is the RN derivative $\dfrac{dP}{d\lambda}$ (<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>&rdquo;$\int f\,dP=\int fh\,d\lambda$&rdquo;是什么。</strong> 这就是换测度公式（change of measure）。因为 $P=h\,d\lambda$，按 $h\,d\lambda$ 的定义有 $P(B)=\int_B h\,d\lambda$，于是对指示函数 $f=\mathbf{1}_B$ 成立；对简单函数线性组合成立；对非负可测函数用单调收敛定理；对一般 $L^{1}$ 函数拆正负部。这条链条就是 <a href="201-非负函数积分.html">201 非负函数积分</a> 与 <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a> 的标准三步。它同时说明 $h$ 就是 RN 导数 $\dfrac{dP}{d\lambda}$（<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The &ldquo;identity random variable&rdquo; $X(x)=x$ is a trick.</strong> It turns &ldquo;an integral on $(\mathbb{R},\mathcal{B},P)$&rdquo; directly into &ldquo;an integral in $x$&rdquo;, so that the $xh(x)$ appearing in the formulas is the most elementary calculus notation. It also explains why expectation formulas in probability textbooks look like calculus: those books work on $(\mathbb{R},\mathcal{B},P_X)$ from the start, not on an abstract $\Omega$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>$X(x)=x$ 这个&rdquo;恒等随机变量&rdquo;是个技巧。</strong> 它把&rdquo;$(\mathbb{R},\mathcal{B},P)$ 上的积分&rdquo;直接变成&rdquo;对 $x$ 的积分&rdquo;，于是公式里出现的 $xh(x)$ 就是最朴素的微积分写法。这也解释了为什么概率论教材里的期望公式长得像微积分：他们从一开始就工作在 $(\mathbb{R},\mathcal{B},P_X)$ 上，而不是抽象的 $\Omega$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Where the variance formula comes from.</strong> By 12.20, $\sigma^{2}(X)=E(X^{2})-(EX)^{2}$, where $E(X^{2})=\int_{\mathbb{R}}X^{2}\,dP=\int_{-\infty}^{\infty}x^{2}h(x)\,d\lambda(x)$ (the change-of-measure formula applied to $f=X^{2}$), and $(EX)^{2}$ is the square of the mean formula. Subtract the two.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>方差公式的来历。</strong> 由 12.20，$\sigma^{2}(X)=E(X^{2})-(EX)^{2}$，其中</p></div></div>
+$$E(X^{2})=\int_{\mathbb{R}}X^{2}\,dP=\int_{-\infty}^{\infty}x^{2}h(x)\,d\lambda(x)$$
+（对 $f=X^{2}$ 用换测度公式），$(EX)^{2}$ 由上一行的均值公式平方。两项相减即得。</p>
+<div class="callout example"><p class="thm-head">例 12.34（三个密度函数）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a) Uniform density.</strong> Suppose $h=\mathbf{1}_{[0,1]}$. This density is called the <strong>uniform density</strong> on $[0,1]$. Then $P(B)=\lambda(B\cap[0,1])$ for every Borel set $B\subset\mathbb{R}$. For the corresponding random variable $X(x)=x$ ($x\in\mathbb{R}$), the distribution function is $0$ for $s\le0$, $s$ for $0&lt;s&lt;1$, and $1$ for $s\ge1$. The formulas in 12.33 show that $EX=\tfrac{1}{2}$ and $\sigma(X)=\dfrac{1}{2\sqrt{3}}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>（a）均匀密度。</strong> 设 $h=\mathbf{1}_{[0,1]}$。这个密度 $h$ 称为 $[0,1]$ 上的<strong>均匀密度</strong>（uniform density）。此时对每个 Borel 集 $B\subset\mathbb{R}$ 有 $P(B)=\lambda(B\cap[0,1])$。对相应的随机变量 $X(x)=x$（$x\in\mathbb{R}$），分布函数 $\tilde X$ 由下式给出：
+$$\tilde X(s)=\begin{cases}0 &amp; \text{若 } s\le0,\\ s &amp; \text{若 } 0&lt;s&lt;1,\\ 1 &amp; \text{若 } s\ge1.\end{cases}$$
+12.33 的公式表明 $EX=\tfrac{1}{2}$ 且 $\sigma(X)=\dfrac{1}{2\sqrt{3}}$。</p></div></div>
+<p><strong>(b) Exponential density.</strong> Suppose $\alpha&gt;0$ and $h(x)=0$ for $x&lt;0$, $h(x)=\alpha e^{-\alpha x}$ for $x\ge0$. This density is called the <strong>exponential density</strong> on $[0,\infty)$. For the corresponding random variable $X(x)=x$, the distribution function is $0$ for $s&lt;0$ and $1-e^{-\alpha s}$ for $s\ge0$. The formulas in 12.33 show that $EX=\dfrac{1}{\alpha}$ and $\sigma(X)=\dfrac{1}{\alpha}$.</p>
+<p><strong>(c) Standard normal density.</strong> Suppose $h(x)=\frac{1}{\sqrt{2\pi}}e^{-x^{2}/2}$ for $x\in\mathbb{R}$. This density is called the <strong>standard normal density</strong>. For the corresponding random variable $X(x)=x$ we have $\tilde X(0)=\tfrac{1}{2}$. For general $s\in\mathbb{R}$ there is no formula for $\tilde X(s)$ in terms of elementary functions. However, the formulas in 12.33 show that $EX=0$ and (with some calculus) $\sigma(X)=1$.</p>
+<p><strong>（b）指数密度。</strong> 设 $\alpha&gt;0$ 且
+$$h(x)=\begin{cases}0 &amp; \text{若 } x&lt;0,\\ \alpha e^{-\alpha x} &amp; \text{若 } x\ge0.\end{cases}$$
+这个密度 $h$ 称为 $[0,\infty)$ 上的<strong>指数密度</strong>（exponential density）。对相应的随机变量 $X(x)=x$（$x\in\mathbb{R}$），分布函数 $\tilde X$ 由下式给出：
+$$\tilde X(s)=\begin{cases}0 &amp; \text{若 } s&lt;0,\\ 1-e^{-\alpha s} &amp; \text{若 } s\ge0.\end{cases}$$
+12.33 的公式表明 $EX=\dfrac{1}{\alpha}$ 且 $\sigma(X)=\dfrac{1}{\alpha}$。</p>
+<p><strong>（c）标准正态密度。</strong> 设
+$$h(x)=\frac{1}{\sqrt{2\pi}}e^{-x^{2}/2},\qquad x\in\mathbb{R}.$$
+这个密度称为<strong>标准正态密度</strong>（standard normal density）。对相应的随机变量 $X(x)=x$（$x\in\mathbb{R}$），有 $\tilde X(0)=\tfrac{1}{2}$。对一般的 $s\in\mathbb{R}$，$\tilde X(s)$ 没有用初等函数表示的公式。但 12.33 的公式表明 $EX=0$，且（借助一些微积分）$\sigma(X)=1$。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The reader should carry out the three checks (the fastest way to test whether the machinery has been absorbed):</p></div><div class="bi-zh" lang="zh-CN"><p>三个密度的验算，读者应当自己过一遍（这是检查&rdquo;是否真的会用了&rdquo;的最快方式）：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a) Uniform</strong>:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(a) 均匀</strong>：</p></div></div>
+<p>$$EX=\int_0^1 x\,dx=\frac12,\qquad E(X^{2})=\int_0^1x^{2}dx=\frac13,\qquad \sigma^{2}=\frac13-\frac14=\frac1{12},\qquad \sigma=\frac{1}{2\sqrt3}\approx0.2887.$$
+<div class="bi"><div class="bi-en" lang="en"><p>Note $\sigma/\mu=1/\sqrt3\approx0.577$, i.e. a <strong>coefficient of variation</strong> of about $58\%$. This is the benchmark for &ldquo;the relative error of one uniform sample&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>注意 $\sigma/\mu=1/\sqrt3\approx0.577$，即<strong>变异系数</strong>约 $58\%$。这是&rdquo;一次均匀采样相对误差量级&rdquo;的基准。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(b) Exponential</strong>:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(b) 指数</strong>：</p></div></div>
+$$EX=\int_0^\infty x\alpha e^{-\alpha x}dx=\frac{1}{\alpha},\qquad E(X^{2})=\int_0^\infty x^{2}\alpha e^{-\alpha x}dx=\frac{2}{\alpha^{2}},$$
+$$\sigma^{2}=\frac{2}{\alpha^{2}}-\frac{1}{\alpha^{2}}=\frac{1}{\alpha^{2}},\qquad\sigma=\frac{1}{\alpha}.$$
+<div class="bi"><div class="bi-en" lang="en"><p>(two integrations by parts, or the rescaled version of $\int_0^\infty x^{n}e^{-x}dx=n!$.) The key reading is <strong>$\sigma=EX$</strong>: the exponential has coefficient of variation exactly $1$, the largest relative fluctuation of the three. Its mean $1/\alpha$ is the <strong>mean free path</strong> — exactly the distribution used for free-flight distance sampling in volumetric rendering.</p></div><div class="bi-zh" lang="zh-CN"><p>（两次分部积分，或直接用 $\int_0^\infty x^{n}e^{-x}dx=n!$ 的缩放版本。）关键读数是 <strong>$\sigma=EX$</strong>：指数的变异系数恒为 $1$，是三者中相对起伏最大的。均值 $1/\alpha$ 就是<strong>平均自由程</strong>——这正是体积渲染里&rdquo;自由飞行距离采样&rdquo;用的分布。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(c) Standard normal</strong>: $EX=0$ (odd symmetry) and $E(X^{2})=1$ (definition of the variance), hence $\sigma=1$. $\tilde X(0)=\tfrac12$ by symmetry, and $\tilde X$ has no elementary closed form (which is exactly why the erf function exists).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(c) 标准正态</strong>：$EX=0$（奇函数对称），$E(X^{2})=1$（方差定义），故 $\sigma=1$。$\tilde X(0)=\tfrac12$ 由对称性，而 $\tilde X$ 没有初等闭式（这正是 erf 函数存在的理由）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The comparison is below; the table is used repeatedly in rendering:</p></div><div class="bi-zh" lang="zh-CN"><p>三者的对比如下，这张表在渲染里会反复用到：</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（$EX$ / $\sigma(X)$ / 渲染中的角色）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uniform $\mathbf{1}_{[0,1]}$</td>
+<td>均匀密度</td>
+<td>$EX=\tfrac12$，$\sigma\approx0.289$，$\sigma/EX=0.577$；分层/抖动的基本砖块</td>
+</tr>
+<tr>
+<td>exponential $\alpha e^{-\alpha x}$</td>
+<td>指数密度</td>
+<td>$EX=\tfrac1\alpha$，$\sigma=\tfrac1\alpha$，$\sigma/EX=1$；均匀介质自由程采样</td>
+</tr>
+<tr>
+<td>standard normal</td>
+<td>标准正态密度</td>
+<td>$EX=0$，$\sigma=1$（$\sigma/EX$ 无意义，均值为 $0$）；滤波核、去噪权重</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-10-12351237-independent-identically-distributed-families">12-10 独立同分布（12.35–12.37）/ Independent identically distributed families</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The book introduces a name: a family of random variables whose distribution functions all look alike gets a term of its own.</p></div><div class="bi-zh" lang="zh-CN"><p>原文引入一个名字：一族随机变量，若它们的分布函数看起来完全一样，就有专门的称呼。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 12.35（同分布 identically distributed；i.i.d.）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间。</p></div></div>
+<ul>
+<li>A family of random variables on $(\Omega,\mathcal{F})$ is called <strong>identically distributed</strong> if all the random variables in the family have the same distribution function.</li>
+<li>More specifically, a family $\{X_k\}_{k\in\Gamma}$ of random variables on $(\Omega,\mathcal{F})$ is called <strong>identically distributed</strong> if $P(X_j\le s)=P(X_k\le s)$ for all $j,k\in\Gamma$ and all $s\in\mathbb{R}$.</li>
+<li>
+<p>A family that is both independent and identically distributed is said to be <strong>independent identically distributed</strong>, often abbreviated <strong>i.i.d.</strong></p>
+</li>
+<li>
+<p>$(\Omega,\mathcal{F})$ 上的一族随机变量称为<strong>同分布</strong>（identically distributed），若该族中所有随机变量有相同的分布函数。</p>
+</li>
+<li>更具体地，$(\Omega,\mathcal{F})$ 上的一族随机变量 $\{X_k\}_{k\in\Gamma}$ 称为<strong>同分布</strong>，若
+  $$P(X_j\le s)=P(X_k\le s)$$
+  对一切 $j,k\in\Gamma$ 与一切 $s\in\mathbb{R}$ 成立。</li>
+<li>一族随机变量若既独立又同分布，则称为<strong>独立同分布</strong>（independent identically distributed），常缩写为 <strong>i.i.d.</strong>。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The division of labour between the two notions must be clear: <strong>independence</strong> says &ldquo;the joint equals the product of the marginals&rdquo; (Definition 12.14 in <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>), while <strong>identically distributed</strong> says &ldquo;the marginals coincide&rdquo;. They are completely independent properties — variables can be independent with different distributions (different coins at each toss), or identically distributed without being independent ($X_1=X_2$). i.i.d. means both hold at once, and it is the standard hypothesis of the law of large numbers.</p></div><div class="bi-zh" lang="zh-CN"><p>这两条定义的分工要看清：<strong>独立</strong>说的是&rdquo;联合 $=$ 边缘之积&rdquo;（<a href="601-概率空间与独立性.html">601 概率空间与独立性</a> 定义 12.14），<strong>同分布</strong>说的是&rdquo;各自的边缘相同&rdquo;。两者完全独立的概念——可以独立不同分布（如各次抛不同硬币），也可以同分布不独立（如 $X_1=X_2$）。i.i.d. 是两者同时成立，也是大数定律的标准假设。</p></div></div>
+<div class="callout example"><p class="thm-head">例 12.36（十进制数字的随机变量族是 i.i.d.）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider the probability space $([0,1],\mathcal{B},P)$, where $\mathcal{B}$ is the collection of Borel subsets of $[0,1]$ and $P$ is Lebesgue measure on it. For $k\in\mathbb{Z}^{+}$, define a random variable $X_k:[0,1]\to\mathbb{R}$ to be the $k$-th digit in the decimal expansion of $\omega$ (displayed below), where for those $\omega$ with two different decimal expansions we use the one that does not end in an infinite string of $9$s.</p></div><div class="bi-zh" lang="zh-CN"><p>考虑概率空间 $([0,1],\mathcal{B},P)$，其中 $\mathcal{B}$ 是区间 $[0,1]$ 的 Borel 子集全体，$P$ 是 $([0,1],\mathcal{B})$ 上的 Lebesgue 测度。对 $k\in\mathbb{Z}^{+}$，定义随机变量 $X_k:[0,1]\to\mathbb{R}$ 为
+$$X_k(\omega)= \omega \text{ 的十进制展开的第 } k \text{ 位数字},$$
+其中对那些有两个不同十进制展开的数 $\omega$，我们采用不以无限多个 $9$ 结尾的那个展开。</p></div></div>
+<p>Note that $P(X_k\le\pi)=0.4$ for every $k\in\mathbb{Z}^{+}$. More generally the family $\{X_k\}_{k\in\mathbb{Z}^{+}}$ is identically distributed (the reader should verify this), and it is also independent (again the reader should verify). Thus $\{X_k\}_{k\in\mathbb{Z}^{+}}$ is an i.i.d. family of random variables.</p>
+<p>注意 $P(X_k\le\pi)=0.4$ 对每个 $k\in\mathbb{Z}^{+}$ 成立。更一般地，族 $\{X_k\}_{k\in\mathbb{Z}^{+}}$ 是同分布的（读者应验证）。族 $\{X_k\}_{k\in\mathbb{Z}^{+}}$ 也是独立的（读者应验证）。于是 $\{X_k\}_{k\in\mathbb{Z}^{+}}$ 是 i.i.d. 随机变量族。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Every detail of this example deserves unpacking:</p></div><div class="bi-zh" lang="zh-CN"><p>这个例子的每一处都值得拆：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Why $P(X_k\le\pi)=0.4$</strong>: $\pi\approx3.14$, digits run over $0,1,\dots,9$, and $d\le\pi$ means $d\in\{0,1,2,3\}$, four of the ten, hence $4/10=0.4$. Here $\pi$ only serves as a symbol &ldquo;between $3$ and $4$&rdquo;; any $t\in[3,4)$ gives the same answer.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>为什么 $P(X_k\le\pi)=0.4$</strong>：$\pi\approx3.14$，数字取 $0,1,\dots,9$，满足 $d\le\pi$ 即 $d\in\{0,1,2,3\}$，四位，故 $4/10=0.4$。这里 $\pi$ 只是个&rdquo;夹在 $3$ 与 $4$ 之间&rdquo;的符号，换成任何 $t\in[3,4)$ 都一样。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Why identically distributed</strong>: the $k$-th digit is uniform on $\{0,\dots,9\}$. The reason: the set of $\omega\in[0,1]$ whose $k$-th digit equals $d$ is a union of $10^{k-1}$ intervals each of length $10^{-k}$, so its Lebesgue measure is $10^{k-1}\cdot10^{-k}=10^{-1}$, independent of both $k$ and $d$. Hence $P(X_k=d)=\tfrac{1}{10}$ for every $k$, and the distribution function does not depend on $k$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>为什么同分布</strong>：第 $k$ 位数字在 $\{0,\dots,9\}$ 上均匀分布。理由是：$[0,1]$ 中&rdquo;第 $k$ 位等于 $d$&rdquo;的集合是 $10^{k-1}$ 个长度各为 $10^{-k}$ 的区间之并，故其 Lebesgue 测度为 $10^{k-1}\cdot10^{-k}=10^{-1}$，与 $k$ 和 $d$ 都无关。于是 $P(X_k=d)=\tfrac{1}{10}$ 对每个 $k$ 成立，分布函数自然与 $k$ 无关。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Why independent</strong>: specifying the first $n$ digits is the same as specifying one interval of length $10^{-n}$ (or a union of such intervals), whose measure is exactly the product of the individual probabilities. Hence the product rule holds.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>为什么独立</strong>：指定前 $n$ 位的值等价于指定一个长度 $10^{-n}$ 的区间（或若干这样的区间之并），其测度恰为各单条概率之积。所以乘得开。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>Why the expansions ending in infinitely many $9$s are excluded</strong>: without excluding the double representations such as $0.4999\ldots=0.5$, the function $X_k$ would fail to be well defined on a countable set; that set has Lebesgue measure $0$, so excluding it does not affect $P$ at all — one more application of &ldquo;a null set may be nonempty without affecting the measure&rdquo; (Example 12.5 in <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>).</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>为什么要排除&rdquo;以无限多 $9$ 结尾&rdquo;的展开</strong>：$0.4999\ldots=0.5$ 这类双重表示若不排除，$X_k$ 在可数集上就不是良定义的函数；可数集的 Lebesgue 测度为 $0$，所以排除它对 $P$ 毫无影响——这正是&rdquo;零测集可以非空但不影响测度&rdquo;的又一次应用（<a href="601-概率空间与独立性.html">601 概率空间与独立性</a> 例 12.5）。</li>
+</ul></div></div>
+<div class="callout tip"><p class="thm-head">这个例子是伪随机数发生器的数学模型</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A uniform random number in $[0,1)$ has a decimal (or binary) expansion whose &ldquo;digits&rdquo; form an i.i.d. sequence. Conversely, <strong>given an i.i.d. sequence of uniform bits one can assemble a uniform random number</strong>. This is the mathematical position of Sobol/Halton sequences and of PCG/xorshift generators in rendering: they simulate &ldquo;i.i.d. digits&rdquo;, and whether the digits are genuinely independent decides whether the variance additivity of 12.22 holds. Low-discrepancy (QMC) sequences deliberately break independence — which is exactly why they can beat the $\sigma/\sqrt{n}$ rate, and why, once misapplied (say, correlated along one dimension), they produce structural banding.</p></div><div class="bi-zh" lang="zh-CN"><p>一个 $[0,1)$ 上的均匀随机数，其十进制（或二进制）展开的各&rdquo;数字位&rdquo;构成 i.i.d. 序列。反过来，<strong>给定一个 i.i.d. 的均匀位序列，就能拼出一个均匀随机数</strong>。这就是渲染里 Sobol/Halton 序列、PCG/xorshift 发生器的数学定位：它们在模拟&rdquo;i.i.d. 的数字位&rdquo;，而&rdquo;位之间是否真独立&rdquo;决定了 12.22 的方差可加是否成立。低差异序列（QMC）故意破坏独立性——这正是它能突破 $\sigma/\sqrt{n}$ 速率的原因，也是它一旦用错（比如在某个维度上出现相关）就会产生结构性条纹的原因。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The book then notes: identically distributed random variables have the same expectation and the same standard deviation, as the next result shows.</p></div><div class="bi-zh" lang="zh-CN"><p>原文接着指出：同分布的随机变量有相同的期望与相同的标准差，如下一条结果所示。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 12.37（同分布随机变量有相同的均值与方差）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $\{X_k\}_{k\in\Gamma}$ is an identically distributed family of random variables in $L^{2}(P)$. Then
+$$EX_j=EX_k\qquad\text{and}\qquad\sigma(X_j)=\sigma(X_k)$$
+for all $j,k\in\Gamma$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{X_k\}_{k\in\Gamma}$ 是 $L^{2}(P)$ 中的同分布随机变量族。则
+$$EX_j=EX_k\qquad\text{且}\qquad\sigma(X_j)=\sigma(X_k)$$
+对一切 $j,k\in\Gamma$ 成立。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $j\in\mathbb{Z}^{+}$. Let $f_1,f_2,\dots$ be the sequence of simple functions converging pointwise to $X_j$ as constructed in the proof of 2.89. The Dominated Convergence Theorem (3.31) implies $EX_j=\lim_{n\to\infty}Ef_n$. Because of how each $f_n$ is constructed, each $Ef_n$ depends only on $n$ and on the numbers $P(c\le X_j&lt;d)$ for $c&lt;d$. However, for $c&lt;d$ the identity displayed below holds. Because $\{X_k\}_{k\in\Gamma}$ is identically distributed, the numbers on the right are independent of $j$. Hence $EX_j=EX_k$ for all $j,k\in\mathbb{Z}^{+}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $j\in\mathbb{Z}^{+}$。设 $f_1,f_2,\dots$ 是按原书 2.89 的证明所构造的、逐点收敛到 $X_j$ 的简单函数列。控制收敛定理（原书 3.31）蕴含 $EX_j=\lim_{n\to\infty}Ef_n$。由于每个 $f_n$ 的构造方式，$Ef_n$ 只依赖于 $n$ 与那些数 $P(c\le X_j&lt;d)$（$c&lt;d$）。然而对 $c&lt;d$ 有
+$$P(c\le X_j&lt;d)=\lim_{m\to\infty}\Big(P\Big(X_j\le d-\frac{1}{m}\Big)-P\Big(X_j\le c-\frac{1}{m}\Big)\Big).$$
+因为 $\{X_k\}_{k\in\Gamma}$ 是同分布族，上式右端的那些数都与 $j$ 无关。故 $EX_j=EX_k$ 对一切 $j,k\in\mathbb{Z}^{+}$ 成立。</p></div></div>
+<p>Applying the conclusion of the previous paragraph to the identically distributed family $\{X_k^{2}\}_{k\in\Gamma}$ and using 12.20 gives $\sigma(X_j)=\sigma(X_k)$ for all $j,k\in\Gamma$.</p>
+<p>把上一段的结论用于同分布族 $\{X_k^{2}\}_{k\in\Gamma}$，并用 12.20，即得 $\sigma(X_j)=\sigma(X_k)$ 对一切 $j,k\in\Gamma$ 成立。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The logical chain of the proof should be restated, because it is the standard use of &ldquo;approximate by simple functions&rdquo;:</p></div><div class="bi-zh" lang="zh-CN"><p>证明的逻辑链要复述一遍，因为它是&rdquo;用简单函数逼近&rdquo;这一套技术的标准用法：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>Reduce the expectation to simple functions</strong>: $X_j$ is approximated by the simple functions $f_n$ of 2.89 ($f_n$ is a &ldquo;truncate the range, then discretize&rdquo; version of $X_j$), and the Dominated Convergence Theorem gives $EX_j=\lim_n Ef_n$. A dominating function can be taken to be $|X_j|\in L^{1}$ (since $X_j\in L^{2}\subset L^{1}$).</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>把期望化到简单函数上</strong>：$X_j$ 用 2.89 的简单函数列 $f_n$ 逼近（$f_n$ 是 $X_j$ 的&rdquo;值域截断+离散化&rdquo;），控制收敛定理给出 $EX_j=\lim_n Ef_n$。控制函数可取 $|X_j|\in L^{1}$（因为 $X_j\in L^{2}\subset L^{1}$）。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="2">
+<li><strong>Identify what $Ef_n$ depends on</strong>: by the construction of 2.89, $f_n$ is determined by $n$ and by quantities of the form $P(c\le X_j&lt;d)$ (the range is cut into blocks of a $2^{-n}$ grid, and the probability of each block is one of these numbers).</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="2">
+<li><strong>认出 $Ef_n$ 依赖什么</strong>：由 2.89 的构造，$f_n$ 只由 $n$ 与形如 $P(c\le X_j&lt;d)$ 的量决定（把值域按 $2^{-n}$ 网格切块，每块的概率就是这些数）。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="3">
+<li><strong>Push half-open interval probabilities onto the distribution function</strong>: $P(c\le X_j&lt;d)=\lim_m\big(P(X_j\le d-\tfrac1m)-P(X_j\le c-\tfrac1m)\big)$, because $\{X_j\le d-\tfrac1m\}\uparrow\{X_j&lt;d\}$ while $\{X_j\le c-\tfrac1m\}\downarrow\{X_j\le c\}$. This step uses continuity from below/above and disposes of the right endpoint when &ldquo;$&lt;$&rdquo; is replaced by &ldquo;$\le$&rdquo;.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="3">
+<li><strong>把半开区间的概率化到分布函数上</strong>：$P(c\le X_j&lt;d)=\lim_m\big(P(X_j\le d-\tfrac1m)-P(X_j\le c-\tfrac1m)\big)$，因为 $\{X_j\le d-\tfrac1m\}\uparrow\{X_j&lt;d\}$，再减去 $\{X_j\le c-\tfrac1m\}\downarrow\{X_j\le c\}$ 的部分。这一步用连续性从下/从上，且把&rdquo;$&lt;$&rdquo;换成&rdquo;$\le$&rdquo;的极限处理掉了右端点。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="4">
+<li><strong>Identical distribution $\Rightarrow$ independent of $j$</strong>: $P(X_j\le s)$ depends only on $s$ (Definition 12.35), so the right side in step 3 is independent of $j$, hence $Ef_n$ is independent of $j$, hence $\lim_n Ef_n$ is independent of $j$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="4">
+<li><strong>同分布 ⇒ 与 $j$ 无关</strong>：$P(X_j\le s)$ 只依赖 $s$（定义 12.35），故第 3 步右端与 $j$ 无关，于是 $Ef_n$ 与 $j$ 无关，于是 $\lim_n Ef_n$ 与 $j$ 无关。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="5">
+<li><strong>Variance</strong>: $\{X_k^{2}\}$ is identically distributed too (because $P(X_j^{2}\le s)=P(-\sqrt s\le X_j\le\sqrt s)$ depends only on the distribution function of $X_j$); applying steps 1–4 to it gives $E(X_j^{2})=E(X_k^{2})$, and together with 12.20 and the already proved $EX_j=EX_k$ this gives $\sigma^{2}(X_j)=\sigma^{2}(X_k)$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="5">
+<li><strong>方差</strong>：$\{X_k^{2}\}$ 也同分布（因为 $P(X_j^{2}\le s)=P(-\sqrt s\le X_j\le\sqrt s)$ 只依赖 $X_j$ 的分布函数），对它用第 1–4 步得 $E(X_j^{2})=E(X_k^{2})$，再配合 12.20 与已证的 $EX_j=EX_k$，得 $\sigma^{2}(X_j)=\sigma^{2}(X_k)$。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that this proof uses only &ldquo;identically distributed&rdquo; and <strong>not independence at all</strong> — identical distribution controls the mean and variance, independence controls additivity of variance (12.22), and the two have separate jobs in the law of large numbers. This is the key to the structure of the proof of 12.38: first use 12.37 to factor out $\mu$ and $s$ (only identical distribution needed), then use 12.22 to compute $\sigma^{2}(\text{sum})$ as $ns^{2}$ (only independence needed).</p></div><div class="bi-zh" lang="zh-CN"><p>注意这个证明只用了&rdquo;同分布&rdquo;，<strong>完全没用独立性</strong>——同分布管均值方差相同，独立管方差可加（12.22），两者在大数定律里各司其职。这是 12.38 证明结构的关键：先用 12.37 把 $\mu,s$ 提出来（只需同分布），再用 12.22 把 $\sigma^{2}(\text{和})$ 算成 $ns^{2}$（只需独立）。</p></div></div>
+<h2 id="12-11-1238-the-weak-law-of-large-numbers">12-11 弱大数定律（12.38）/ The weak law of large numbers</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The book first gives the theorem an intuitive reading: if a random process is repeated many times, then the probability that &ldquo;the average of the results differs from the expected average by more than any fixed positive number $\varepsilon$&rdquo; tends to $0$ as the number of repetitions grows.</p></div><div class="bi-zh" lang="zh-CN"><p>原文先给这条定理一句直观解读：若把一个随机过程重复很多次，那么&rdquo;结果的平均值偏离期望平均值超过任意固定的正数 $\varepsilon$&rdquo;的概率，随着重复次数的增加趋于 $0$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 12.38（弱大数定律 Weak Law of Large Numbers）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $\{X_k\}_{k\in\mathbb{Z}^{+}}$ is an i.i.d. family of random variables in $L^{2}(P)$, each with expectation $\mu$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{X_k\}_{k\in\mathbb{Z}^{+}}$ 是 $L^{2}(P)$ 中的 i.i.d. 随机变量族，每个的期望都是 $\mu$。则
+$$\lim_{n\to\infty}P\Big(\Big|\Big(\frac{1}{n}\sum_{k=1}^{n}X_k\Big)-\mu\Big|\ge\varepsilon\Big)=0$$
+对一切 $\varepsilon&gt;0$ 成立。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because the random variables $\{X_k\}_{k\in\mathbb{Z}^{+}}$ all have the same expectation and the same standard deviation, by 12.37 there exist $\mu\in\mathbb{R}$ and $s\in[0,\infty)$ such that $EX_k=\mu$ and $\sigma(X_k)=s$ for all $k\in\mathbb{Z}^{+}$. Hence 12.39 holds, where the last equality follows from 12.22 (this is where the &ldquo;independent&rdquo; half of the hypothesis is used).</p></div><div class="bi-zh" lang="zh-CN"><p>因为随机变量 $\{X_k\}_{k\in\mathbb{Z}^{+}}$ 全都有相同的期望与相同的标准差，由 12.37 存在 $\mu\in\mathbb{R}$ 与 $s\in[0,\infty)$ 使
+$$EX_k=\mu\qquad\text{且}\qquad\sigma(X_k)=s$$
+对一切 $k\in\mathbb{Z}^{+}$ 成立。于是
+$$E\Big(\frac{1}{n}\sum_{k=1}^{n}X_k\Big)=\mu\qquad\text{且}\qquad
+\sigma^{2}\Big(\frac{1}{n}\sum_{k=1}^{n}X_k\Big)=\frac{1}{n^{2}}\sigma^{2}\Big(\sum_{k=1}^{n}X_k\Big)=\frac{s^{2}}{n}, \tag{12.39}$$
+最后一个等号来自 12.22（这里正是用到假设中&rdquo;独立&rdquo;那一半的地方）。</p></div></div>
+<p>Now suppose $\varepsilon&gt;0$. In the special case $s=0$, all the $X_k$ are almost surely equal to the same constant function and the desired conclusion clearly holds. So assume $s&gt;0$. Let $t=\sqrt{n}\varepsilon/s$ and apply Chebyshev&rsquo;s inequality (12.21) with that $t$ to the random variable $\frac{1}{n}\sum_{k=1}^{n}X_k$, using 12.39, to get the displayed bound. Taking the limit as $n\to\infty$ on both sides gives the desired result.</p>
+<p>现在设 $\varepsilon&gt;0$。在 $s=0$ 的特殊情形，所有 $X_k$ 都几乎必然等于同一个常数函数，所需结论显然成立。因此我们假设 $s&gt;0$。令 $t=\sqrt{n}\varepsilon/s$，并对随机变量 $\frac{1}{n}\sum_{k=1}^{n}X_k$ 用这个 $t$ 值套用 Chebyshev 不等式（12.21），配合 12.39 得
+$$P\Big(\Big|\Big(\frac{1}{n}\sum_{k=1}^{n}X_k\Big)-\mu\Big|\ge\varepsilon\Big)\le\frac{s^{2}}{n\varepsilon^{2}}.$$
+对上式两边取 $n\to\infty$ 的极限即得所需结论。 $\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>This is the endpoint of the chapter and its only &ldquo;genuine limit theorem&rdquo;, so every step has to be landed.</p></div><div class="bi-zh" lang="zh-CN"><p>这是本章的终点，也是全章唯一一个&rdquo;真正的极限定理&rdquo;，所以每一步都要落地。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 1: extract $\mu$ and $s$ with 12.37.</strong> The hypothesis already gives &ldquo;every expectation is $\mu$&rdquo;; 12.37 adds &ldquo;every standard deviation is $s$&rdquo;. 12.37 needs only identical distribution, not independence. That $s\in[0,\infty)$ is finite comes from $X_k\in L^{2}(P)$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一步：用 12.37 提取 $\mu$ 与 $s$。</strong> 定理的假设已经给了&rdquo;每个期望都是 $\mu$&rdquo;，这里再用 12.37 补上&rdquo;每个标准差都是 $s$&rdquo;。12.37 只需要同分布，不需要独立。$s\in[0,\infty)$ 有限是因为 $X_k\in L^{2}(P)$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 2: compute the mean and the variance of the average.</strong> The two identities are:</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第二步：算平均值的期望与方差。</strong> 两个等式分别是：</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>$E\big(\frac1n\sum X_k\big)=\frac1n\sum EX_k=\frac1n\cdot n\mu=\mu$. <strong>Only linearity is used, not independence.</strong></li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>$E\big(\frac1n\sum X_k\big)=\frac1n\sum EX_k=\frac1n\cdot n\mu=\mu$。<strong>只用线性性，不用独立。</strong></li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>$\sigma^{2}\big(\frac1n\sum X_k\big)=\frac{1}{n^{2}}\sigma^{2}\big(\sum X_k\big)=\frac{1}{n^{2}}\cdot ns^{2}=\frac{s^{2}}{n}$. The first equality is $\sigma^{2}(cY)=c^{2}\sigma^{2}(Y)$ (pulling out a constant, computed straight from the definition); the second uses <strong>12.22</strong>, which needs independence.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>$\sigma^{2}\big(\frac1n\sum X_k\big)=\frac{1}{n^{2}}\sigma^{2}\big(\sum X_k\big)=\frac{1}{n^{2}}\cdot ns^{2}=\frac{s^{2}}{n}$。第一个等号是 $\sigma^{2}(cY)=c^{2}\sigma^{2}(Y)$（常数提取，由定义直接算），第二个等号用 <strong>12.22</strong>，那里需要独立。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>That is the whole content of 12.39, and the quantitative core of the theorem: <strong>the variance of the average decays like $1/n$</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>这就是 12.39 的全部内容，也是整条定理的定量核心：<strong>平均值的方差按 $1/n$ 衰减</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 3: split into $s=0$ and $s&gt;0$.</strong> If $s=0$ then $\sigma(X_k)=0$, so $X_k=EX_k=\mu$ a.s. (a random variable with zero variance equals its expectation a.s.: $E((X-\mu)^{2})=0$ with a nonnegative integrand forces $(X-\mu)^{2}=0$ a.e.). Hence $\frac1n\sum X_k=\mu$ a.s., the probability on the left is identically $0$, and the conclusion holds. This step must be handled separately for the reason explained in the warning after 12.21: Chebyshev cannot be used in the literal form of 12.21 when $\sigma=0$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第三步：分 $s=0$ 与 $s&gt;0$。</strong> $s=0$ 时 $\sigma(X_k)=0$，故 $X_k=EX_k=\mu$ a.s.（方差为零的随机变量几乎必然等于其期望：$E((X-\mu)^{2})=0$ 且被积函数非负 $\Rightarrow$ $(X-\mu)^{2}=0$ a.e.）。于是 $\frac1n\sum X_k=\mu$ a.s.，左端概率恒为 $0$，结论成立。这一步必须单独处理，原因见 12.21 后的警告：Chebyshev 在 $\sigma=0$ 时不能按 12.21 的字面形式用。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 4: apply Chebyshev when $s&gt;0$.</strong> Let $Y_n=\frac1n\sum_{k=1}^n X_k$; then $EY_n=\mu$ and $\sigma(Y_n)=s/\sqrt{n}$. Take
+$$t=\frac{\sqrt{n}\,\varepsilon}{s}&gt;0,$$
+so that $t\sigma(Y_n)=\frac{\sqrt n\varepsilon}{s}\cdot\frac{s}{\sqrt n}=\varepsilon$, exactly the deviation to be controlled. Then 12.21 gives $P\big(|Y_n-\mu|\ge\varepsilon\big)=P\big(|Y_n-EY_n|\ge t\sigma(Y_n)\big)\le\frac{1}{t^{2}}=\frac{s^{2}}{n\varepsilon^{2}}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>第四步：$s&gt;0$ 时套 Chebyshev。</strong> 令 $Y_n=\frac1n\sum_{k=1}^n X_k$，则 $EY_n=\mu$、$\sigma(Y_n)=s/\sqrt{n}$。取</p></div></div>
+$$t=\frac{\sqrt{n}\,\varepsilon}{s}&gt;0,$$
+则 $t\sigma(Y_n)=\frac{\sqrt n\varepsilon}{s}\cdot\frac{s}{\sqrt n}=\varepsilon$，正好是要控制的偏差。于是 12.21 给出
+$$P\big(|Y_n-\mu|\ge\varepsilon\big)=P\big(|Y_n-EY_n|\ge t\sigma(Y_n)\big)\le\frac{1}{t^{2}}=\frac{s^{2}}{n\varepsilon^{2}}.$$
+<div class="bi"><div class="bi-en" lang="en"><p>The right side tends to $0$ as $n\to\infty$ (with $s,\varepsilon$ fixed), so $\lim_n P(|Y_n-\mu|\ge\varepsilon)=0$. The proof is complete.</p></div><div class="bi-zh" lang="zh-CN"><p>右端当 $n\to\infty$ 时趋于 $0$（$s,\varepsilon$ 固定）。故 $\lim_n P(|Y_n-\mu|\ge\varepsilon)=0$。证完。</p></div></div>
+<div class="callout warning"><p class="thm-head">三条假设一条都不能省</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>$L^{2}$ (finite variance)</strong>: the proof rests entirely on Chebyshev, which needs a second moment. With only $L^{1}$ the weak law <strong>still holds</strong> (Khinchin&rsquo;s theorem), but that proof uses truncation plus Borel–Cantelli rather than Chebyshev, and the book does not cover it. So 12.38 is the &ldquo;$L^{2}$ version&rdquo; of the weak law: one hypothesis more than the strongest version, but a five-line proof.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>$L^{2}$（方差有限）</strong>：证明完全靠 Chebyshev，而 Chebyshev 要二阶矩。只有 $L^{1}$ 时弱大数定律<strong>仍然成立</strong>（Khinchin 定理），但那条证明要用截断法（truncation）+ Borel–Cantelli，不是 Chebyshev 路线，原书没讲。所以 12.38 是&rdquo;$L^{2}$ 版本的弱大数定律&rdquo;，比最强版本多一个假设，但证明只有五行。</li>
+</ul></div></div>
+<ul>
+<li><strong>Identically distributed</strong>: used to make all $\sigma(X_k)=s$ equal, hence $\sigma^{2}(\sum)=ns^{2}$. If the distributions differ but the variances are uniformly bounded ($\sigma(X_k)\le C$), the conclusion still holds; just replace $s^{2}/n$ by $\sum\sigma^{2}(X_k)/n^{2}\le C^{2}/n$.</li>
+<li>
+<p><strong>Independent</strong>: used to kill the covariance terms (12.22). If only pairwise uncorrelatedness ($\mathrm{Cov}=0$) is assumed, the conclusion of 12.22 still holds and the proof is unchanged. So 12.38 really needs only &ldquo;uncorrelated + identically distributed + $L^{2}$&rdquo;.</p>
+</li>
+<li>
+<p><strong>同分布</strong>：用来保证所有 $\sigma(X_k)=s$ 相同，从而 $\sigma^{2}(\sum)=ns^{2}$。若不同分布但方差一致有界（$\sigma(X_k)\le C$），结论照样成立，只需把 $s^{2}/n$ 换成 $\sum\sigma^{2}(X_k)/n^{2}\le C^{2}/n$。</p>
+</li>
+<li><strong>独立</strong>：用来让协方差项消失（12.22）。若只假设两两不相关（$\mathrm{Cov}=0$），12.22 的结论仍成立，证明一字不改。所以 12.38 实际只需要&rdquo;不相关 + 同分布 + $L^{2}$&rdquo;。</li>
+</ul>
+</div>
+<div class="callout tip"><p class="thm-head">弱 vs 强：这条定理&quot;弱&quot;在哪</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The conclusion of 12.38 is <strong>convergence in probability</strong> ($\forall\varepsilon&gt;0$, $P(|Y_n-\mu|\ge\varepsilon)\to0$), which is convergence in measure in <a href="105-收敛模式.html">105 收敛模式</a>. Its negation reads: &ldquo;for each fixed $n$ a bad draw can still exceed the deviation $\varepsilon$, it merely becomes rarer and rarer.&rdquo;</p></div><div class="bi-zh" lang="zh-CN"><p>12.38 的结论是<strong>依概率收敛</strong>（$\forall\varepsilon&gt;0$，$P(|Y_n-\mu|\ge\varepsilon)\to0$），也就是 <a href="105-收敛模式.html">105 收敛模式</a> 里的依测度收敛。它的否定读法是：&rdquo;对每个固定的 $n$，仍可能有一次坏的抽样使偏差超过 $\varepsilon$，只是这种坏抽样越来越罕见。&rdquo;</p></div></div>
+<p>The <strong>strong law of large numbers</strong> concludes <strong>almost sure convergence</strong>: $P\big(\lim_n Y_n=\mu\big)=1$, i.e. outside a null set every sample trajectory eventually converges. Strong implies weak, not conversely. The gap in proof strength is large: the strong law needs Borel–Cantelli (12.6 in <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>) applied to a subsequence to upgrade to &ldquo;almost surely&rdquo;, plus monotonicity; the weak law needs a single Chebyshev inequality.</p>
+<p>For rendering: the weak law guarantees that &ldquo;after $n$ samples the pixel value is close to the truth with high probability&rdquo;, but it does <strong>not</strong> guarantee that &ldquo;as $n$ grows, this particular sample sequence converges&rdquo;. The flicker you occasionally see when scrubbing an animation pixel by pixel is the visible form of the gap between &ldquo;in probability&rdquo; and &ldquo;almost surely&rdquo;.</p>
+<p><strong>强大数定律</strong>的结论是<strong>几乎必然收敛</strong>：$P\big(\lim_n Y_n=\mu\big)=1$，即除一个零测集外，每条样本轨道最终都收敛。强 $\Rightarrow$ 弱，反之不成立。证明强度差距巨大：强大数定律需要 Borel–Cantelli（<a href="601-概率空间与独立性.html">601 概率空间与独立性</a> 的 12.6）对某个子列做&rdquo;几乎必然&rdquo;的提升，再配合单调性；弱大数定律只需要一条 Chebyshev。</p>
+<p>对渲染的含义：弱大数定律保证&rdquo;渲染 $n$ 个样本后，像素值以高概率接近真值&rdquo;，但<strong>不</strong>保证&rdquo;随着 $n$ 增大，这条具体的样本序列会收敛&rdquo;。逐像素看动画时偶尔出现的闪烁，就是&rdquo;依概率&rdquo;与&rdquo;几乎必然&rdquo;之间那道缝的可见形态。</p>
+</div>
+<div class="callout tip"><p class="thm-head">12.39 的三个立刻可用的推论</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $Y_n=\frac1n\sum_{k=1}^{n}X_k$, with $EY_n=\mu$ and $\sigma(Y_n)=s/\sqrt n$.
+1. <strong>Error scale</strong>: $\sigma(Y_n)=s/\sqrt n$, so the typical error is $\asymp s/\sqrt{n}$. To halve the error the sample count must be quadrupled — the origin of &ldquo;$4\times$ samples for $2\times$ less noise&rdquo; in rendering.
+2. <strong>Confidence bound</strong>: by Chebyshev, $P(|Y_n-\mu|\ge\varepsilon)\le\frac{s^{2}}{n\varepsilon^{2}}$. To make this $\le\delta$ it suffices to take $n\ge\frac{s^{2}}{\varepsilon^{2}\delta}$.
+3. <strong>Independent of dimension</strong>: $s^{2}=\sigma^{2}(f)$ depends only on the integrand $f$, not on the dimension of the integral. This is the sole advantage of Monte Carlo over deterministic quadrature (error $\sim h^{d}$), and the reason path tracing dares to integrate over an infinite-dimensional path space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $Y_n=\frac1n\sum_{k=1}^{n}X_k$、$EY_n=\mu$、$\sigma(Y_n)=s/\sqrt n$。
+1. <strong>误差量级</strong>：$\sigma(Y_n)=s/\sqrt n$，故&rdquo;典型误差&rdquo; $\asymp s/\sqrt{n}$。要把误差减半，样本数要乘 $4$——这就是渲染里&rdquo;$4\times$ samples for $2\times$ less noise&rdquo;的出处。
+2. <strong>置信界</strong>：由 Chebyshev，$P(|Y_n-\mu|\ge\varepsilon)\le\frac{s^{2}}{n\varepsilon^{2}}$。要让它 $\le\delta$，只需 $n\ge\frac{s^{2}}{\varepsilon^{2}\delta}$。
+3. <strong>与维数无关</strong>：$s^{2}=\sigma^{2}(f)$ 只依赖被积函数 $f$，与积分维数无关。这是蒙特卡洛相对确定性求积（误差 $\sim h^{d}$）的唯一优势，也是路径追踪敢在无穷维路径空间上做积分的原因。</p></div></div>
+</div>
+<h2 id="12-12-exercises-12-p417418-the-exercises">12-12 习题（Exercises 12，原文 p.417–418）/ The exercises</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The book ends the chapter with 17 exercises. Following the style of this library, the exercises are listed in Chinese only (the numbers are what matters for cross-reference) and no answers are given; the original English wording can be recovered from the corresponding statements in the text.</p></div><div class="bi-zh" lang="zh-CN"><p>原文在本章末尾列出 17 道习题，全部译出（不附答案，供自查）。</p></div></div>
+<p><strong>12.1</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$。证明：$A$ 与 $\Omega\setminus A$ 独立，当且仅当 $P(A)=0$ 或 $P(A)=1$。</p>
+<p><strong>12.2</strong> 设 $P$ 是 $[0,1]$ 上的 Lebesgue 测度。给出 $[0,1]$ 的两个不交 Borel 子集 $A,B$ 的例子，使得 $P(A)=P(B)=\tfrac12$、$\big[0,\tfrac12\big]$ 与 $A$ 独立、且 $\big[0,\tfrac12\big]$ 与 $B$ 独立。</p>
+<p><strong>12.3</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A,B\in\mathcal{F}$。证明下列命题等价：
+- $A$ 与 $B$ 是独立事件；
+- $A$ 与 $\Omega\setminus B$ 是独立事件；
+- $\Omega\setminus A$ 与 $B$ 是独立事件；
+- $\Omega\setminus A$ 与 $\Omega\setminus B$ 是独立事件。</p>
+<p><strong>12.4</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{A_k\}_{k\in\Gamma}$ 是一族事件。证明：族 $\{A_k\}_{k\in\Gamma}$ 独立，当且仅当族 $\{\Omega\setminus A_k\}_{k\in\Gamma}$ 独立。</p>
+<p><strong>12.5</strong> 给出一个概率空间 $(\Omega,\mathcal{F},P)$ 与事件 $A,B_1,B_2$ 的例子，使得 $A$ 与 $B_1$ 独立、$A$ 与 $B_2$ 独立，但 $A$ 与 $B_1\cup B_2$ <strong>不</strong>独立。</p>
+<p><strong>12.6</strong> 给出一个概率空间 $(\Omega,\mathcal{F},P)$ 与事件 $A_1,A_2,A_3$ 的例子，使得 $A_1$ 与 $A_2$ 独立、$A_1$ 与 $A_3$ 独立、$A_2$ 与 $A_3$ 独立，但族 $A_1,A_2,A_3$ <strong>不</strong>独立。</p>
+<p><strong>12.7</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$，$B_1\subset B_2\subset\cdots$ 是递增事件列，且对每个 $n\in\mathbb{Z}^{+}$，$A$ 与 $B_n$ 都是独立事件。证明 $A$ 与 $\bigcup_{n=1}^{\infty}B_n$ 独立。</p>
+<p><strong>12.8</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{A_t\}_{t\in\mathbb{R}}$ 是独立事件族，且对每个 $t\in\mathbb{R}$ 有 $P(A_t)&lt;1$。证明存在 $\mathbb{R}$ 中的序列 $t_1,t_2,\dots$ 使得 $P\big(\bigcap_{n=1}^{\infty}A_{t_n}\big)=0$。</p>
+<p><strong>12.9</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$B_1,\dots,B_n\in\mathcal{F}$ 满足 $P(B_1\cap\cdots\cap B_n)&gt;0$。证明对每个事件 $A\in\mathcal{F}$ 有
+$$P(A\cap B_1\cap\cdots\cap B_n)=P(B_1)\cdot P_{B_1}(B_2)\cdots P_{B_1\cap\cdots\cap B_{n-1}}(B_n)\cdot P_{B_1\cap\cdots\cap B_n}(A).$$</p>
+<p><strong>12.10</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$ 是满足 $0&lt;P(A)&lt;1$ 的事件。证明对每个事件 $B\in\mathcal{F}$ 有
+$$P(B)=P_A(B)\cdot P(A)+P_{\Omega\setminus A}(B)\cdot P(\Omega\setminus A).$$</p>
+<p><strong>12.11</strong> 给出一个概率空间 $(\Omega,\mathcal{F},P)$ 与 $X,Y\in L^{2}(P)$ 的例子，使得 $\sigma^{2}(X+Y)=\sigma^{2}(X)+\sigma^{2}(Y)$，但 $X$ 与 $Y$ <strong>不</strong>是独立随机变量。</p>
+<p><strong>12.12</strong> 证明：若 $X$ 与 $Y$ 是随机变量（可以定义在两个不同的概率空间上）且 $\tilde X=\tilde Y$，则 $P_X=P_Y$。</p>
+<p><strong>12.13</strong> 设 $H:\mathbb{R}\to(0,1)$ 是连续单射，且满足 12.29 的条件 (a) 到 (d)。证明 12.29 的证明中构造的函数 $X:(0,1)\to\mathbb{R}$ 就是 $H$ 的反函数。</p>
+<p><strong>12.14</strong> 设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X$ 是随机变量。证明下列命题等价：
+- $\tilde X$ 是 $\mathbb{R}$ 上的连续函数；
+- $\tilde X$ 是 $\mathbb{R}$ 上的一致连续函数；
+- $P(X=t)=0$ 对每个 $t\in\mathbb{R}$ 成立；
+- $\widetilde{(\tilde X\circ X)}(s)=s$ 对一切 $s\in\mathbb{R}$ 成立。</p>
+<p><strong>12.15</strong> 设 $\alpha&gt;0$ 且
+$$h(x)=\begin{cases}0 &amp; \text{若 } x&lt;0,\\ \alpha^{2}xe^{-\alpha x} &amp; \text{若 } x\ge0.\end{cases}$$
+令 $P=h\,d\lambda$，$X$ 为由 $X(x)=x$（$x\in\mathbb{R}$）定义的随机变量。 (a) 验证 $\int_{-\infty}^{\infty}h\,d\lambda=1$。 (b) 求分布函数 $\tilde X$ 的公式。 (c) 求 $EX$ 的公式（用 $\alpha$ 表示）。 (d) 求 $\sigma(X)$ 的公式（用 $\alpha$ 表示）。</p>
+<p><strong>12.16</strong> 设 $\mathcal{B}$ 是 $[0,1)$ 的 Borel 子集构成的 σ-代数，$P$ 是 $\big([0,1),\mathcal{B}\big)$ 上的 Lebesgue 测度。设 $\{e_k\}_{k\in\mathbb{Z}^{+}}$ 是原书例 8.51 第四个条目所定义的那族函数（注意 $k=0$ 被排除）。证明族 $\{e_k\}_{k\in\mathbb{Z}^{+}}$ 是 i.i.d.。</p>
+<p><strong>12.17</strong> 设 $\mathcal{B}$ 是 $(-\pi,\pi]$ 的 Borel 子集构成的 σ-代数，$P$ 是 $\big((-\pi,\pi],\mathcal{B}\big)$ 上的 Lebesgue 测度除以 $2\pi$。设 $\{e_k\}_{k\in\mathbb{Z}\setminus\{0\}}$ 是原书例 8.51 第三个条目所定义的那族三角函数（注意 $k=0$ 被排除）。 (a) 证明 $\{e_k\}_{k\in\mathbb{Z}\setminus\{0\}}$ <strong>不</strong>是独立随机变量族。
+(b) 证明 $\{e_k\}_{k\in\mathbb{Z}\setminus\{0\}}$ 是同分布族。</p>
+<div class="callout tip"><p class="thm-head">习题里最该先做的三道</p>
+<div class="bi"><div class="bi-en" lang="en"><p>12.11 (uncorrelated $\ne$ independent), 12.13 (the construction of 12.29 is the inverse function), 12.15 ($\alpha^{2}xe^{-\alpha x}$ is the Gamma(2) density, with $EX=2/\alpha$ and $\sigma(X)=\sqrt2/\alpha$). The first two test your understanding of &ldquo;criterion for independence&rdquo; and &ldquo;inverse transform sampling&rdquo;; the third tests whether the formulas of 12.33 can actually be computed.</p></div><div class="bi-zh" lang="zh-CN"><p>12.11（不相关 $\ne$ 独立）、12.13（12.29 的构造就是反函数）、12.15（$\alpha^{2}xe^{-\alpha x}$ 是 Gamma(2) 密度，$EX=2/\alpha$、$\sigma(X)=\sqrt2/\alpha$）。前两道直接检验你对&rdquo;独立性判据&rdquo;与&rdquo;逆变换采样&rdquo;的理解，第三道检验 12.33 的公式能不能真算。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This is the note of the chapter closest to rendering: the variance <em>is</em> the noise, Chebyshev <em>is</em> the convergence rate, 12.38 <em>is</em> &ldquo;why Monte Carlo converges&rdquo;, 12.29 <em>is</em> the inverse-transform-sampling code, and 12.33 <em>is</em> the legality certificate of a pdf.</p></div><div class="bi-zh" lang="zh-CN"><p>这一篇是全章与渲染最贴的一篇：方差就是噪声，Chebyshev 就是收敛速度，12.38 就是&rdquo;蒙特卡洛为什么能收敛&rdquo;，12.29 就是逆变换采样代码，12.33 就是 pdf 的合法性。</p></div></div>
+<div class="callout tip"><p class="thm-head">一、弱大数定律就是&quot;蒙特卡洛估计量收敛&quot;的严格陈述</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The estimator of one pixel in rendering is
+$$\hat I_n=\frac{1}{n}\sum_{k=1}^{n}f(\bar x_k),\qquad \bar x_k\overset{\text{i.i.d.}}{\sim}P,$$
+where $f$ is the path contribution (radiance divided by pdf) and $P$ is the sampler&rsquo;s distribution. 12.38 says, word for word, that
+$$\forall\varepsilon&gt;0:\quad \lim_{n\to\infty}P\big(|\hat I_n-\mu|\ge\varepsilon\big)=0,\qquad \mu=E f=\int_\Omega f\,dP.$$
+Three things must be matched up: the <strong>i.i.d. hypothesis</strong> $=$ the samples within one pixel are independent and identically distributed (drawn by the same sampler); the <strong>$L^{2}$ hypothesis</strong> $=$ the squared contribution of each path is integrable (in real scenes this requires the light not to be a delta distribution and the BRDF not to be singular, otherwise $\sigma^{2}(f)=\infty$ and 12.38 does not apply); the <strong>conclusion</strong> $=$ convergence in probability, i.e. &ldquo;the more samples, the more likely the pixel value is close to the truth&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>渲染里一个像素的估计量是
+$$\hat I_n=\frac{1}{n}\sum_{k=1}^{n}f(\bar x_k),\qquad \bar x_k\overset{\text{i.i.d.}}{\sim}P,$$
+其中 $f$ 是路径的贡献（辐亮度除以 pdf），$P$ 是采样器的分布。12.38 逐字说的就是：
+$$\forall\varepsilon&gt;0:\quad \lim_{n\to\infty}P\big(|\hat I_n-\mu|\ge\varepsilon\big)=0,\qquad \mu=E f=\int_\Omega f\,dP.$$
+三件事必须对上号：<strong>i.i.d. 假设</strong> $=$ 每个像素的样本独立同分布（同一条像素内，样本按同一采样器抽）；<strong>$L^{2}$ 假设</strong> $=$ 每条路径的贡献平方可积（真实场景里这要求光源不是 delta 分布、BRDF 不奇异，否则 $\sigma^{2}(f)=\infty$，12.38 不适用）；<strong>结论</strong> $=$ 依概率收敛，也就是&rdquo;样本越多，像素值越可能接近真值&rdquo;。</p></div></div>
+<p>Note the strength of the conclusion: 12.38 does <strong>not</strong> say &ldquo;this particular sequence $\hat I_n$ converges&rdquo;, only &ldquo;the probability of exceeding $\varepsilon$ tends to $0$&rdquo;. So &ldquo;the rendered frame sequence converges&rdquo; strictly needs the strong law, which this chapter does not prove.</p>
+<p>注意结论的强度：12.38 <strong>不</strong>说&rdquo;$\hat I_n$ 这条具体序列收敛&rdquo;，只说&rdquo;偏离 $\varepsilon$ 的概率趋于 $0$&rdquo;。所以&rdquo;渲染序列逐帧收敛&rdquo;这件事严格来说要靠强大数定律，而本章没证。</p>
+</div>
+<div class="callout example"><p class="thm-head">二、方差与采样数：$\sigma^{2}/n$ 与 $4\times$ 规则</p>
+<div class="bi"><div class="bi-en" lang="en"><p>By 12.39, $\sigma^{2}(\hat I_n)=s^{2}/n$, where $s^{2}=\sigma^{2}(f)$ is the variance of a single sample&rsquo;s contribution. Hence:</p></div><div class="bi-zh" lang="zh-CN"><p>由 12.39，$\sigma^{2}(\hat I_n)=s^{2}/n$，其中 $s^{2}=\sigma^{2}(f)$ 是单样本贡献的方差。于是：</p></div></div>
+<ul>
+<li><strong>Typical error</strong> $\asymp s/\sqrt n$: noise is inversely proportional to $\sqrt n$, i.e. <strong>four times the samples, half the noise</strong>. This is the entire theoretical content of the spp-versus-noise relation in render settings.</li>
+<li><strong>Confidence bound</strong> (Chebyshev): $P(|\hat I_n-\mu|\ge\varepsilon)\le\dfrac{s^{2}}{n\varepsilon^{2}}$. To make this $\le\delta$, take $n\ \ge\ \frac{s^{2}}{\varepsilon^{2}\delta}$.</li>
+<li><strong>Independent of dimension</strong>: $s^{2}$ depends only on the fluctuation of $f$, not on the dimension of path space. This is exactly why Monte Carlo survives 8-, 80- and $\infty$-dimensional path integrals, while deterministic quadrature with error $\sim h^{d}$ degrades exponentially in the dimension.</li>
+</ul>
+<p>A concrete reading: let $f=\mathbf{1}_A$ be a visibility indicator and $p=P(A)$. By 12.19,
+$$s^{2}=p(1-p)\le\tfrac14,$$
+with equality at $p=\tfrac12$ (the boundary of a half-occluded shadow). Taking the worst case $s^{2}=\tfrac14$ and demanding $\varepsilon=0.01$, $\delta=0.01$:
+$$n\ \ge\ \frac{0.25}{10^{-4}\times10^{-2}}=250{,}000.$$
+Two hundred and fifty thousand samples to push &ldquo;the probability that an edge pixel is off by more than $1\%$&rdquo; down to $1\%$. The number is absurdly large, which exposes how loose Chebyshev is (the true value is around twenty-five thousand, obtainable from a Chernoff bound), but it also states something true: <strong>where the variance is largest (the penumbra at $p\approx0.5$) convergence is hardest</strong>, in complete agreement with rendering experience.</p>
+<ul>
+<li><strong>典型误差</strong> $\asymp s/\sqrt n$：噪声与 $\sqrt n$ 成反比，<strong>样本数翻四倍，噪声减半</strong>。这是渲染设置里 spp 与噪声关系的全部理论内容。</li>
+<li><strong>置信界</strong>（Chebyshev）：$P(|\hat I_n-\mu|\ge\varepsilon)\le\dfrac{s^{2}}{n\varepsilon^{2}}$。要让它 $\le\delta$，取
+  $$n\ \ge\ \frac{s^{2}}{\varepsilon^{2}\delta}.$$</li>
+<li><strong>与维数无关</strong>：$s^{2}$ 只依赖 $f$ 的起伏，不依赖路径空间的维数。这正是蒙特卡洛在 8 维、80 维、$\infty$ 维的路径积分上都不崩的原因；确定性求积的误差 $\sim h^{d}$ 会随维数指数恶化。</li>
+</ul>
+<p>具体读数：设可见性指示函数 $f=\mathbf{1}_A$，$p=P(A)$。由 12.19，
+$$s^{2}=p(1-p)\le\tfrac14,$$
+等号在 $p=\tfrac12$（半遮挡的阴影边界）取到。取最坏情形 $s^{2}=\tfrac14$、要求 $\varepsilon=0.01$、$\delta=0.01$：
+$$n\ \ge\ \frac{0.25}{10^{-4}\times10^{-2}}=250{,}000.$$
+二十五万样本才能把&rdquo;边缘像素误差超过 $1\%$ 的概率&rdquo;压到 $1\%$。这个数字大得离谱，恰恰暴露了 Chebyshev 的松（真值约两万五，用 Chernoff 界可得），但它同时说明一件真事：<strong>方差最大的地方（$p\approx0.5$ 的半影）就是最难收敛的地方</strong>，这与渲染经验完全一致。</p>
+</div>
+<div class="callout warning"><p class="thm-head">三、&quot;独立采样&quot;在路径追踪里到底指什么</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In engineering usage this sentence is said very loosely; the rigorous version has three layers, all of them resting on definitions in this note and the previous one:
+1. <strong>Samples are independent of each other</strong>: $\bar x_1,\dots,\bar x_n$ are points of the product space $\Omega^{n}$ drawn with the product measure $P\times\cdots\times P$ (12.9), hence $f(\bar x_1),\dots,f(\bar x_n)$ are independent (third item of 12.15). This is the premise that lets 12.22 compute $\sigma^{2}(\hat I_n)=s^{2}/n$.
+2. <strong>Different dimensions of a path are independent of each other</strong>: a path is assembled from &ldquo;the direction after bounce 0, the direction after bounce 1, …, the light-sample point, the RR decision&rdquo;, implemented in practice with uncorrelated random numbers (different samplers per dimension, different Sobol dimensions). If two dimensions share a random number (a common bug: one <code>rand()</code> deciding both the BSDF and the light sample), some dimensions become dependent, 12.22 fails.
+3. <strong>Importance sampling does not break independence, it only changes the measure</strong>: replacing $P$ by $Q\ll P$ and multiplying the contribution by $\frac{dP}{dQ}$ is still &ldquo;sampling independently from $Q$&rdquo;, so 12.22 still applies, only $s^{2}$ changes. That is the subject of <a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>, legitimized by <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>这句话在工程语境里被说得很随意，严格版本有三层，全部落在本篇与上一篇的定义上：
+1. <strong>样本之间独立</strong>：$\bar x_1,\dots,\bar x_n$ 是乘积空间 $\Omega^{n}$ 上按乘积测度 $P\times\cdots\times P$ 抽的点（12.9），故 $f(\bar x_1),\dots,f(\bar x_n)$ 独立（12.15 第三条）。这是 12.22 能用来算 $\sigma^{2}(\hat I_n)=s^{2}/n$ 的前提。
+2. <strong>路径各维度之间独立</strong>：一条路径由&rdquo;第 0 次弹射方向、第 1 次弹射方向、……、光源采样点、RR 判决&rdquo;等分量拼接，实现上通常用互不相关的随机数（不同维度的采样器、不同的 Sobol 维度）。若两个维度共用随机数（常见 bug：同一个 <code>rand()</code> 同时决定 BSDF 与光源采样），某些维度上的估计量就不独立，12.22 失效。
+3. <strong>重要性采样不破坏独立性，只换测度</strong>：把 $P$ 换成 $Q\ll P$、贡献乘上 $\frac{dP}{dQ}$，仍然是&rdquo;独立地从 $Q$ 抽样&rdquo;，12.22 照用，只是 $s^{2}$ 变了。这正是 <a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> 的内容，其合法性由 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> 提供。</p></div></div>
+<p>Conversely, <strong>deliberately introducing correlation</strong> is the right way to reduce noise: stratified sampling, low-discrepancy sequences (Sobol/Halton) and correlated sampling all make samples negatively correlated, so that $\mathrm{Cov}&lt;0$ and
+$$\sigma^{2}\Big(\sum_k f(\bar x_k)\Big)=\sum_k\sigma^{2}(f)+2\sum_{j&lt;k}\mathrm{Cov}\big(f(\bar x_j),f(\bar x_k)\big)&lt;ns^{2}.$$
+The role of 12.22 here is as a cautionary tale: it tells you that &ldquo;when independent the covariance terms vanish&rdquo;, and therefore that &ldquo;to go faster you must make the covariance terms negative&rdquo;.</p>
+<p>反过来，<strong>故意引入相关</strong>是降噪的正道：分层采样（stratified）、低差异序列（Sobol/Halton）、相关采样（correlated sampling）都让样本负相关，使 $\mathrm{Cov}&lt;0$，于是
+$$\sigma^{2}\Big(\sum_k f(\bar x_k)\Big)=\sum_k\sigma^{2}(f)+2\sum_{j&lt;k}\mathrm{Cov}\big(f(\bar x_j),f(\bar x_k)\big)&lt;ns^{2}.$$
+12.22 在这里的作用是反面教材：它告诉你&rdquo;独立时协方差项为零&rdquo;，从而告诉你&rdquo;想更快就必须让协方差项为负&rdquo;。</p>
+</div>
+<div class="callout example"><p class="thm-head">四、俄罗斯轮盘赌的期望：为什么它是无偏的</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose each bounce continues with probability $q\in(0,1)$ (dividing the throughput by $q$) and terminates with probability $1-q$. Let $L$ be the number of continuations, with independent decisions; then
+$$P(L\ge k)=q^{k},\qquad P(L=k)=q^{k}(1-q),\qquad E L=\sum_{k\ge0}k\,q^{k}(1-q)=\frac{q}{1-q}.$$
+In other words, the <strong>expected number of continuations is $\dfrac{q}{1-q}$, so the average number of path segments is $1+\dfrac{q}{1-q}=\dfrac{1}{1-q}$</strong>: $q=0.9$ gives $10$ segments on average ($9$ continuations plus one termination), $q=0.5$ gives $2$. This is the quantitative version of &ldquo;Russian roulette pins the average path length at $1/(1-q)$&rdquo;, and the only formula worth memorizing when tuning.</p></div><div class="bi-zh" lang="zh-CN"><p>设路径每弹射一次，以概率 $q\in(0,1)$ <strong>继续</strong>（并把吞吐量除以 $q$），以概率 $1-q$ <strong>终止</strong>。设 $L$ 为继续的次数，各次判决独立，则
+$$P(L\ge k)=q^{k},\qquad P(L=k)=q^{k}(1-q),\qquad E L=\sum_{k\ge0}k\,q^{k}(1-q)=\frac{q}{1-q}.$$
+换句话说，<strong>期望&rdquo;继续&rdquo;次数是 $\dfrac{q}{1-q}$，故平均路径段数为 $1+\dfrac{q}{1-q}=\dfrac{1}{1-q}$</strong>：$q=0.9$ 给出平均 $10$ 段（$9$ 次继续加 $1$ 次终止），$q=0.5$ 给出 $2$ 段。这就是&rdquo;轮盘赌把平均路径长度钉死在 $1/(1-q)$&rdquo;的定量版本，也是调参时唯一需要记的公式。</p></div></div>
+<p><strong>Unbiasedness</strong> (the key point): let $f_k$ be the contribution of segment $k$ ignoring termination. The probability of still being alive at segment $k$ is $q^{k}$ while the weight is $1/q^{k}$, hence
+$$E\Big[\sum_{k\ge0}\mathbf{1}_{\{L\ge k\}}\frac{f_k}{q^{k}}\Big]=\sum_{k\ge0}\frac{f_k}{q^{k}}\,P(L\ge k)=\sum_{k\ge0}\frac{f_k}{q^{k}}\,q^{k}=\sum_{k\ge0}f_k.$$
+The expectation equals the un-terminated infinite series exactly — <strong>Russian roulette changes the variance, not the expectation</strong>. The two steps use &ldquo;independence $\Rightarrow$ multiply probabilities&rdquo; (the product structure, 12.9) and &ldquo;linearity of expectation&rdquo; (which needs no independence).</p>
+<p>The variance, however, gets worse. Roughly, the weight $1/q^{k}$ grows exponentially in $k$ while the survival probability $q^{k}$ decays exponentially; the two cancel in the expectation, but the second moment becomes $\sum_k f_k^{2}q^{-k}$, which blows up unless $f_k$ decays fast enough. So $q$ must not be too small: <strong>a small $q$ saves time but raises variance, a large $q$ lowers variance but costs time</strong>, and the optimal $q$ depends on the decay rate of $f_k$ — this is where every piece of RR tuning folklore comes from.</p>
+<p>One more termination layer goes back to the previous note: if the constant $q$ is replaced by a depth-dependent $q_n$, then by Borel–Cantelli (12.6/12.10 in <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>) the path is almost surely finite if and only if $\sum_n q_n&lt;\infty$. A constant $q$ gives $\sum q=\infty$, so by 12.10 the path is almost surely <strong>infinite</strong> — hence constant-$q$ Russian roulette must mathematically be paired with a hard maximum depth, otherwise, although the expected number of bounces is $1/(1-q)$, the samples will almost surely include paths of arbitrary length.</p>
+<p><strong>无偏性</strong>（这才是关键）：设不考虑终止时的第 $k$ 段贡献为 $f_k$，则在第 $k$ 段仍存活的概率是 $q^{k}$，而权重是 $1/q^{k}$，故
+$$E\Big[\sum_{k\ge0}\mathbf{1}_{\{L\ge k\}}\frac{f_k}{q^{k}}\Big]=\sum_{k\ge0}\frac{f_k}{q^{k}}\,P(L\ge k)=\sum_{k\ge0}\frac{f_k}{q^{k}}\,q^{k}=\sum_{k\ge0}f_k.$$
+期望与&rdquo;不终止&rdquo;的无穷级数完全相同——<strong>轮盘赌只改方差，不改期望</strong>。这两步分别用到&rdquo;独立 $\Rightarrow$ 概率相乘&rdquo;（乘积结构，12.9）与&rdquo;期望的线性性&rdquo;（不需要独立）。</p>
+<p>方差则变差了。粗略地，权重 $1/q^{k}$ 随 $k$ 指数增长，而存活概率 $q^{k}$ 指数衰减，两者相乘后期望不变、二阶矩变成 $\sum_k f_k^{2}q^{-k}$，只要 $f_k$ 衰减得不够快，方差就会爆。所以 $q$ 不能太小：<strong>$q$ 小省时间但涨方差，$q$ 大降方差但费时间</strong>，最优 $q$ 依赖 $f_k$ 的衰减率——这就是所有 RR 调参经验的来源。</p>
+<p>还有一层终止性要回到上一篇：若把常数 $q$ 换成随深度衰减的 $q_n$，则由 Borel–Cantelli（<a href="601-概率空间与独立性.html">601 概率空间与独立性</a> 的 12.6/12.10），路径几乎必然有限长当且仅当 $\sum_n q_n&lt;\infty$。常数 $q$ 对应 $\sum q=\infty$，由 12.10 路径几乎必然<strong>无限</strong>长——所以常数 $q$ 的轮盘赌在数学上必须配一个硬性最大深度，否则期望弹射次数虽然是 $1/(1-q)$，样本却几乎必然出现任意长的路径。</p>
+</div>
+<div class="callout tip"><p class="thm-head">五、12.29 与 12.33：采样代码的两行数学</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Inverse transform sampling</strong>: the construction of 12.29, $X(\omega)=\sup\{t:H(t)&lt;\omega\}$, is &ldquo;given the CDF, solve for the quantile&rdquo;. The code is</p>
+<pre><code>u = rand();            // u ~ Unif(0,1)
+x = invCDF(u);         // = sup{ t : CDF(t) &lt; u }
+</code></pre>
+<p>Theorem 12.29 guarantees that the $x$ so obtained has distribution function exactly $H$. Right continuity (d) guarantees that discrete distributions also work (the $\sup$ over a step CDF automatically picks the correct endpoint). Sampling the area of a light, the solid angle, or a free-flight distance in rendering are all instances of this one line; <a href="703-立体角与半球测度.html">703 立体角与半球测度</a> supplies &ldquo;how to compute $H$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>逆变换采样</strong>：12.29 的构造 $X(\omega)=\sup\{t:H(t)&lt;\omega\}$ 就是&rdquo;给定 CDF，反解分位数&rdquo;。代码是</p>
+<pre><code>u = rand();            // u ~ Unif(0,1)
+x = invCDF(u);         // = sup{ t : CDF(t) &lt; u }
+</code></pre>
+<p>定理 12.29 保证：这样得到的 $x$ 的分布函数恰是 $H$。右连续性 (d) 保证离散分布也能用（阶梯 CDF 的 $\sup$ 自动选对端点）。渲染里对光源面积、对立体角、对自由程采样，全部是这一行代码的实例；<a href="703-立体角与半球测度.html">703 立体角与半球测度</a> 给的是&rdquo;$H$ 怎么算出来&rdquo;。</p></div></div>
+<p><strong>Legality of a pdf</strong>: 12.33 says that if $P=h\,d\lambda$ with $\int h=1$ and $h\ge0$, then $h$ is the density and
+$$E f=\int f\,dP=\int f h\,d\lambda.$$
+Replacing $f$ by $f/h$ gives the standard form of the estimator
+$$\mu=\int_\Omega f\,dP=\int_\Omega \frac{f}{h}\,(h\,d\lambda),$$
+i.e. &ldquo;<strong>divide the contribution by the pdf, then average over the sampling distribution</strong>&rdquo;. So <code>contrib / pdf</code> in the code is not a heuristic but the integrand of the change-of-measure formula; that the pdfs sum to $1$ ($\int h=1$) is exactly what makes it a probability density, which is why &ldquo;discrete choice + continuous density&rdquo; must be normalized separately (the atomic case of Example 12.28).</p>
+<p><strong>pdf 的合法性</strong>：12.33 说若 $P=h\,d\lambda$ 且 $\int h=1$、$h\ge0$，则 $h$ 就是密度，且
+$$E f=\int f\,dP=\int f h\,d\lambda.$$
+把 $f$ 换成 $f/h$ 就得到估计量的标准形式
+$$\mu=\int_\Omega f\,dP=\int_\Omega \frac{f}{h}\,(h\,d\lambda),$$
+即&rdquo;<strong>贡献除以 pdf，再对采样分布取平均</strong>&ldquo;。所以代码里的 <code>contrib / pdf</code> 不是启发式，而是换测度公式的被积函数；pdf 之和为 $1$（$\int h=1$）是它成为概率密度的充要条件，这正是&rdquo;离散选择 + 连续密度&rdquo;必须分别归一化的原因（例 12.28 的原子情形）。</p>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1（12.18 / 12.20）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Roll a fair six-sided die and let $X$ be the number shown. Compute $EX$, $\sigma^{2}(X)$ and $\sigma(X)$.</p></div><div class="bi-zh" lang="zh-CN"><p>掷一枚公平六面骰，$X$ 为点数。求 $EX$、$\sigma^{2}(X)$、$\sigma(X)$。</p>
+<blockquote>
+<p>[!success]- 答案
+$EX=\frac16(1+2+\cdots+6)=\frac{21}{6}=\frac72$。
+$E(X^{2})=\frac16(1+4+9+16+25+36)=\frac{91}{6}$。
+由 12.20：$\sigma^{2}=\frac{91}{6}-\frac{49}{4}=\frac{182-147}{12}=\frac{35}{12}\approx2.917$，故 $\sigma=\sqrt{35/12}\approx1.708$。
+注意 $\sigma$ 与 $X$ 同量纲（&rdquo;点&rdquo;），方差是&rdquo;点的平方&rdquo;——这就是为什么报告误差时用标准差而不用方差。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2（12.19 / 12.21）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $A$ be an event of probability $\tfrac12$. Use Chebyshev to estimate how many independent observations are needed so that the frequency $\hat p_n$ satisfies $P(|\hat p_n-\tfrac12|\ge0.02)\le0.05$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A$ 是概率为 $\tfrac12$ 的事件。用 Chebyshev 估计：要多少次独立观测才能保证频率 $\hat p_n$ 满足 $P(|\hat p_n-\tfrac12|\ge0.02)\le0.05$？</p>
+<blockquote>
+<p>[!success]- 答案
+$\hat p_n=\frac1n\sum\mathbf{1}_{A}$，单样本方差由 12.19 为 $p(1-p)=\tfrac14$，故 $\sigma^{2}(\hat p_n)=\frac{1}{4n}$。
+Chebyshev（绝对形式，$\varepsilon=0.02$）：$P(|\hat p_n-p|\ge\varepsilon)\le\frac{1}{4n\varepsilon^{2}}=\frac{1}{4n\cdot4\times10^{-4}}=\frac{625}{n}$。
+要求 $\le0.05$，即 $n\ge\frac{625}{0.05}=12500$。
+真值远小于此：Hoeffding 界 $2e^{-2n\varepsilon^{2}}\le0.05$ 给出 $n\ge4600$ 左右，Chebyshev 松了约 $2.7$ 倍；但它只用了二阶矩，这是普适性的代价。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3（12.22）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $X_1,\dots,X_n$ be i.i.d. with $EX_k=\mu$ and $\sigma(X_k)=s$. Compute $\sigma^{2}\big(\sum_{k=1}^{n}X_k\big)$ and $\sigma^{2}\big(\frac1n\sum_{k=1}^{n}X_k\big)$, and say which step used independence.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X_1,\dots,X_n$ i.i.d.，$EX_k=\mu$、$\sigma(X_k)=s$。求 $\sigma^{2}\big(\sum_{k=1}^{n}X_k\big)$ 与 $\sigma^{2}\big(\frac1n\sum_{k=1}^{n}X_k\big)$，并说明哪一步用了独立。</p>
+<blockquote>
+<p>[!success]- 答案
+由 12.22：$\sigma^{2}\big(\sum X_k\big)=\sum\sigma^{2}(X_k)=ns^{2}$（<strong>这一步用独立</strong>）。
+再由 $\sigma^{2}(cY)=c^{2}\sigma^{2}(Y)$ 取 $c=\frac1n$：$\sigma^{2}\big(\frac1n\sum X_k\big)=\frac{1}{n^{2}}\cdot ns^{2}=\frac{s^{2}}{n}$（这一步只用常数提取，与独立无关）。
+这正是 12.39。若样本不独立，第一步要加上 $2\sum_{j&lt;k}\mathrm{Cov}(X_j,X_k)$，$1/n$ 速率可能失效。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4（12.27 / 12.29）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $X$ take the values $0,1,2$ with probabilities $\tfrac14,\tfrac12,\tfrac14$. Write down $\tilde X$, verify right continuity, locate where the left limit differs from the value, and use the construction of 12.29 to explain how to sample $X$ from $u\sim\mathrm{Unif}(0,1)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 取值 $0,1,2$，概率分别为 $\tfrac14,\tfrac12,\tfrac14$。写出 $\tilde X$，验证它右连续、左极限不等于自身的地方在哪，并用 12.29 的构造说明怎样从 $u\sim\mathrm{Unif}(0,1)$ 采样 $X$。</p>
+<blockquote>
+<p>[!success]- 答案
+$\tilde X(s)=0$（$s&lt;0$）、$=\tfrac14$（$0\le s&lt;1$）、$=\tfrac34$（$1\le s&lt;2$）、$=1$（$s\ge2$）。
+右连续在每个跳跃点成立（取右端值）；左极限在 $s=0,1,2$ 处分别比自身小 $\tfrac14,\tfrac12,\tfrac14$——跳跃高度就是各点质量。
+12.30 的构造：$X(u)=\sup\{t:\tilde X(t)&lt;u\}$。于是 $u\in(0,\tfrac14]\Rightarrow X=0$；$u\in(\tfrac14,\tfrac34]\Rightarrow X=1$；$u\in(\tfrac34,1)\Rightarrow X=2$。概率分别为 $\tfrac14,\tfrac12,\tfrac14$，正确。
+注意 $\sup$ 把&rdquo;$&lt;$&rdquo;与跳跃处理得刚好：$u=\tfrac14$ 时 $\{t:\tilde X(t)&lt;\tfrac14\}=\{t&lt;0\}$，$\sup=0$，故归到 $X=0$。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5（12.32 / 12.33）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $h(x)=Cx$ on $x\in[0,2]$ and $0$ elsewhere. Find $C$ so that $h$ is a density, and compute $EX$ and $\sigma(X)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $h(x)=Cx$ 对 $x\in[0,2]$，其余为 $0$。求 $C$ 使 $h$ 成为密度，并求 $EX$、$\sigma(X)$。</p>
+<blockquote>
+<p>[!success]- 答案
+$\int_0^2 Cx\,dx=2C=1\Rightarrow C=\tfrac12$。
+$EX=\int_0^2 x\cdot\tfrac{x}{2}dx=\tfrac12\cdot\tfrac{8}{3}=\tfrac43$。
+$E(X^{2})=\int_0^2 x^{2}\cdot\tfrac{x}{2}dx=\tfrac12\cdot4=2$。
+由 12.20：$\sigma^{2}=2-\tfrac{16}{9}=\tfrac29$，$\sigma=\tfrac{\sqrt2}{3}\approx0.471$。
+检查：$h\ge0$、$\int h=1$，故满足 12.33 的全部假设；$X(x)=x$ 的分布函数是 $\tilde X(s)=\int_{-\infty}^{s}h\,d\lambda$，即 $0$（$s&lt;0$）、$s^{2}/4$（$0\le s\le2$）、$1$（$s&gt;2$）——右连续、两端极限 $0$ 与 $1$，与 12.29 相容。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6（12.37 / 12.38）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $X_1,X_2,\dots$ be i.i.d. with $EX_k=3$ and $\sigma(X_k)=2$. Use the proof of 12.38 to give an upper bound for $P\big(|\bar X_n-3|\ge0.1\big)$, and find $n$ making that bound $\le0.01$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X_1,X_2,\dots$ i.i.d.，$EX_k=3$、$\sigma(X_k)=2$。用 12.38 的证明给出 $P\big(|\bar X_n-3|\ge0.1\big)$ 的一个上界，并求使该上界 $\le0.01$ 的 $n$。</p>
+<blockquote>
+<p>[!success]- 答案
+由 12.39，$\sigma^{2}(\bar X_n)=s^{2}/n=4/n$。取 $t=\sqrt n\varepsilon/s=\sqrt n\cdot0.1/2$，Chebyshev 给
+$$P(|\bar X_n-3|\ge0.1)\le\frac{s^{2}}{n\varepsilon^{2}}=\frac{4}{n\cdot0.01}=\frac{400}{n}.$$
+要求 $\le0.01$：$n\ge40000$。
+要点：上界只依赖 $s$ 与 $\varepsilon$，与 $\mu$ 无关；且衰减速率是 $1/n$（概率），对应误差速率 $1/\sqrt n$。这也解释了为什么&rdquo;误差减半要四倍样本&rdquo;。</p>
+</blockquote></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="601-概率空间与独立性.html">601 概率空间与独立性</a> — the source of every hypothesis used here: independence (12.14), expectation $=$ integral (12.13), $E(XY)=EX\cdot EY$ (12.17, used in 12.22); Borel–Cantelli (12.6/12.10) settles the termination of roulette-style path lengths.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="601-概率空间与独立性.html">601 概率空间与独立性</a> —— 本篇全部假设的来源：独立（12.14）、期望 $=$ 积分（12.13）、$E(XY)=EX\cdot EY$（12.17，用于 12.22）；Borel–Cantelli（12.6/12.10）决定轮盘赌式的终止性。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> — the existence of a density function is the RN derivative when $P_X\ll\lambda$; the change-of-measure formula of 12.33, $\int f\,dP=\int fh\,d\lambda$, is its integral form.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> —— 密度函数的存在性就是 $P_X\ll\lambda$ 时的 RN 导数；12.33 的换测度公式 $\int f\,dP=\int fh\,d\lambda$ 是它的积分形式。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a> — the basis of &ldquo;$\tilde X'=h$ a.e.&rdquo; after 12.32; without it &ldquo;the pdf is the derivative of the cdf&rdquo; is only a slogan.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a> —— 12.32 后&rdquo;$\tilde X'=h$ a.e.&rdquo;的依据；没有它，&rdquo;pdf 是 cdf 的导数&rdquo;只是形式说法。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="105-收敛模式.html">105 收敛模式</a> — the conclusion of 12.38 is word for word &ldquo;convergence in measure&rdquo; (called convergence in probability in probability theory); the comparisons with almost sure convergence and $L^{1}$ convergence are organized there.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="105-收敛模式.html">105 收敛模式</a> —— 12.38 的结论逐字是&rdquo;依测度收敛&rdquo;（概率论里叫依概率收敛），与几乎必然收敛、$L^{1}$ 收敛的强弱关系在那里系统整理。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="701-期望就是积分.html">701 期望就是积分</a> — generalizes $EX=\int xh\,d\lambda$ from this note into the unified view &ldquo;every probability statement is some integral&rdquo;.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="701-期望就是积分.html">701 期望就是积分</a> —— 把本篇的 $EX=\int xh\,d\lambda$ 推广成&rdquo;任何概率陈述都是某个积分&rdquo;的统一视角。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a> — lands $\hat I_n\to\mu$ from 12.38 on concrete path integrals, pdfs and RR weights; it is the direct engineering of this chapter.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a> —— 把 12.38 的 $\hat I_n\to\mu$ 落到具体的路径积分、pdf 与 RR 权重上，是本章的直接工程化。</li>
+</ul></div></div><div class="note-foot"><div class="pager"><span><a href="601-概率空间与独立性.html">← 601 概率空间与独立性</a></span><span><a href="701-期望就是积分.html">701 期望就是积分 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="601-概率空间与独立性.html">601</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

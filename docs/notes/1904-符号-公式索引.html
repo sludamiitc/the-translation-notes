@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>符号-公式索引</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 符号-公式索引</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1904 · 参考</p><h1>符号-公式索引 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#reference">测度论 · 参考</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-19">参考</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#analysis">分析 / Analysis</a></li><li><a href="#linear-algebra">线性代数 / Linear algebra</a></li><li><a href="#probability-and-monte-carlo">概率与蒙特卡洛 / Probability and Monte Carlo</a></li><li><a href="#measure-theory">测度论 / Measure theory</a></li><li><a href="#signals">信号 / Signals</a></li><li><a href="#geometry">几何 / Geometry</a></li><li><a href="#optimization">优化 / Optimization</a></li><li><a href="#rendering">渲染 / Rendering</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">一页纸的核心公式</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The formulas that get used most often, with the note that derives them. Copy-paste ready LaTeX.</p></div><div class="bi-zh" lang="zh-CN"><p>最常被用到的公式，附推导出处。可直接复制 LaTeX。</p></div></div>
+</div>
+<h2 id="analysis">分析 / Analysis</h2>
+$$
+\sup A \le M \ \ \forall M \text{ upper bound},\qquad
+\lim_{n\to\infty}a_n=L \iff \forall\varepsilon&gt;0\ \exists N:\ n&gt;N\Rightarrow|a_n-L|&lt;\varepsilon
+$$
+$$
+\sum_{n=1}^{\infty}|a_n|&lt;\infty \Rightarrow \sum_{n=1}^{\infty}a_n \text{ converges}
+$$
+<p>出处：<a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a></p>
+$$
+f_n\rightrightarrows f,\ f_n\text{ continuous} \Rightarrow f\text{ continuous}
+$$
+<p>出处：<a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a></p>
+$$
+F(x)=0 \text{ solvable by } x_{k+1}=x_k-\big(DF(x_k)\big)^{-1}F(x_k)
+$$
+<p>出处：<a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a>（Newton 法，收敛性依赖压缩映射）</p>
+<h2 id="linear-algebra">线性代数 / Linear algebra</h2>
+$$
+A=U\Sigma V^{*},\qquad \sigma_i\ge0,\qquad \kappa_2(A)=\frac{\sigma_{\max}}{\sigma_{\min}}
+$$
+$$
+\min_x\|Ax-b\|_2 \iff A^{*}Ax=A^{*}b
+$$
+<p>出处：<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>、<a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></p>
+$$
+\frac{\partial}{\partial X}\operatorname{tr}(AX)=A^{\mathsf T},\qquad
+\frac{\partial}{\partial X}\log\det X=X^{-\mathsf T}
+$$
+<p>出处：<a href="1205-矩阵微积分.html">1205 矩阵微积分</a></p>
+<h2 id="probability-and-monte-carlo">概率与蒙特卡洛 / Probability and Monte Carlo</h2>
+$$
+\mathbb{E}[X]=\int_\Omega X\,dP,\qquad
+\operatorname{Var}[X]=\mathbb{E}[X^2]-\mathbb{E}[X]^2
+$$
+$$
+\widehat I_N=\frac1N\sum_{i=1}^N\frac{f(X_i)}{p(X_i)},\qquad
+\operatorname{Var}[\widehat I_N]=\frac1N\left(\int\frac{f^2}{p}\,d\mu-I^2\right)
+$$
+$$
+n_{\mathrm{eff}}=\frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}
+$$
+<p>出处：<a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a>、<a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a>、<a href="1304-重要性采样.html">1304 重要性采样</a></p>
+<h2 id="measure-theory">测度论 / Measure theory</h2>
+$$
+\mu\Big(\bigcup_{n}E_n\Big)\le\sum_n\mu(E_n),\qquad
+\int \liminf f_n\,d\mu\le\liminf\int f_n\,d\mu
+$$
+$$
+\int_X f\,d\mu=\int_X f\,\frac{d\mu}{d\nu}\,d\nu \quad (\mu\ll\nu)
+$$
+<p>出处：<a href="1401-测度与可测函数.html">1401 测度与可测函数</a>、<a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a>、<a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></p>
+<h2 id="signals">信号 / Signals</h2>
+$$
+\hat f(\xi)=\int_{\mathbb{R}}f(x)e^{-2\pi i x\xi}\,dx,\qquad
+\widehat{f*g}=\hat f\cdot\hat g
+$$
+$$
+f_s&gt;2B \Rightarrow f \text{ reconstructible},\qquad
+f(t)=\sum_n f(nT)\,\operatorname{sinc}\!\Big(\frac{t-nT}{T}\Big)
+$$
+$$
+X[k]=\sum_{n=0}^{N-1}x[n]e^{-2\pi i kn/N}
+$$
+<p>出处：<a href="1502-傅里叶变换.html">1502 傅里叶变换</a>、<a href="1503-采样定理与重建.html">1503 采样定理与重建</a>、<a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></p>
+<h2 id="geometry">几何 / Geometry</h2>
+$$
+E=\langle \mathbf r_u,\mathbf r_u\rangle,\quad
+F=\langle \mathbf r_u,\mathbf r_v\rangle,\quad
+G=\langle \mathbf r_v,\mathbf r_v\rangle
+$$
+$$
+K=\frac{eg-f^2}{EG-F^2},\qquad
+H=\frac{eG-2fF+gE}{2(EG-F^2)}
+$$
+$$
+\int_{\partial M}\omega=\int_M d\omega
+$$
+<p>出处：<a href="1601-曲线与曲面.html">1601 曲线与曲面</a>、<a href="1602-曲率.html">1602 曲率</a>、<a href="1604-微分形式与积分.html">1604 微分形式与积分</a></p>
+<h2 id="optimization">优化 / Optimization</h2>
+$$
+\min f(x)\ \text{s.t. } g_i(x)\le0,\ h_j(x)=0
+\quad\Longrightarrow\quad
+\mathcal{L}(x,\lambda,\nu)=f+\sum_i\lambda_i g_i+\sum_j\nu_j h_j
+$$
+$$
+x_{k+1}=x_k+\alpha_k p_k,\qquad
+p_k=-B_k^{-1}\nabla f(x_k)
+$$
+<p>出处：<a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a>、<a href="1702-无约束优化.html">1702 无约束优化</a></p>
+<h2 id="rendering">渲染 / Rendering</h2>
+$$
+L_o(x,\omega_o)=L_e+\int_{H^2}f_r\,L_i\,\cos\theta_i\,d\sigma(\omega_i)
+$$
+$$
+\frac{d\sigma(\omega_{x\to y})}{dA(y)}=\frac{\cos\theta_y}{\|x-y\|^2},\qquad
+\int_{H^2}\cos\theta\,d\sigma=\pi
+$$
+$$
+f_r=\frac{F\,D\,G}{4\cos\theta_i\cos\theta_o},\qquad
+D_{\mathrm{GGX}}=\frac{\alpha^2}{\pi\big((n\cdot h)^2(\alpha^2-1)+1\big)^2}
+$$
+$$
+(f*h)_l^m=\sqrt{\frac{4\pi}{2l+1}}\,h_l\,f_l^m
+$$
+<p>出处：<a href="1801-辐射度量学.html">1801 辐射度量学</a>、<a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a>、<a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a>、<a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a></p>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a></li>
+<li><a href="1902-定理速查.html">1902 定理速查</a></li>
+<li><a href="1000-首页.html">1000 首页</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1903-书单与章节映射.html">← 1903 书单与章节映射</a></span><span><a href="1905-唯一性定理的五种证明.html">1905 一个函数锁定一个分布：唯一性定理的五种证明 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="801-Folland-对照.html">801</a><a class="chip" href="802-Capinski-与-Bartle-对照.html">802</a><a class="chip" href="803-定理速查.html">803</a><a class="chip" href="804-术语表.html">804</a><a class="chip" href="1901-术语表.html">1901</a><a class="chip" href="1902-定理速查.html">1902</a><a class="chip" href="1903-书单与章节映射.html">1903</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

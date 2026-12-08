@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>符号与约定</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 符号与约定</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1020 · 索引</p><h1>符号与约定 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#overview">总论 / 符号与约定</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-10">索引</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1">1. 集合与数系</a></li><li><a href="#2">2. 线性代数</a></li><li><a href="#3">3. 分析</a></li><li><a href="#4">4. 概率与测度</a></li><li><a href="#5">5. 信号与频域</a></li><li><a href="#6">6. 几何</a></li><li><a href="#7">7. 渲染</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">全库统一记号</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Notation follows each source book unless listed below. Where books disagree, this note wins and the divergence is flagged in the individual note.</p></div><div class="bi-zh" lang="zh-CN"><p>记号原则上随原书；凡本表列出的，以本表为准。原书冲突处在对应笔记里标注。</p></div></div>
+</div>
+<h2 id="1">1. 集合与数系</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{N},\mathbb{Z},\mathbb{Q},\mathbb{R},\mathbb{C}$</td>
+<td>自然数、整数、有理数、实数、复数</td>
+</tr>
+<tr>
+<td>$\mathbb{R}^n$</td>
+<td>$n$ 维欧氏空间，标准内积 $\langle x,y\rangle=\sum_i x_iy_i$</td>
+</tr>
+<tr>
+<td>$\mathbb{F}$</td>
+<td>标量域，通常 $\mathbb{R}$ 或 $\mathbb{C}$</td>
+</tr>
+<tr>
+<td>$\overline{\mathbb{R}}$</td>
+<td>扩展实数 $\mathbb{R}\cup\{\pm\infty\}$</td>
+</tr>
+<tr>
+<td>$B_r(x)$</td>
+<td>以 $x$ 为心、$r$ 为半径的开球</td>
+</tr>
+<tr>
+<td>$\overline{A}$ / $A^\circ$</td>
+<td>闭包 / 内部</td>
+</tr>
+<tr>
+<td>$\mathbf{1}_A$</td>
+<td>指示函数</td>
+</tr>
+<tr>
+<td>$A\subseteq B$</td>
+<td>包含；真包含 $A\subsetneq B$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">2. 线性代数</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V,W$</td>
+<td>向量空间</td>
+</tr>
+<tr>
+<td>$\mathcal{L}(V,W)$</td>
+<td>从 $V$ 到 $W$ 的线性映射全体</td>
+</tr>
+<tr>
+<td>$\mathcal{M}(T)$</td>
+<td>线性映射 $T$ 的矩阵</td>
+</tr>
+<tr>
+<td>$T^{*}$</td>
+<td>伴随（adjoint）</td>
+</tr>
+<tr>
+<td>$\langle u,v\rangle$</td>
+<td>内积</td>
+</tr>
+<tr>
+<td>$\|v\|$</td>
+<td>范数 $\sqrt{\langle v,v\rangle}$</td>
+</tr>
+<tr>
+<td>$A^{\mathsf{T}},A^{*}$</td>
+<td>转置、共轭转置</td>
+</tr>
+<tr>
+<td>$\sigma(A)$</td>
+<td>谱（特征值集合）</td>
+</tr>
+<tr>
+<td>$\kappa(A)$</td>
+<td>条件数 $\|A\|\,\|A^{-1}\|$</td>
+</tr>
+<tr>
+<td>$\operatorname{span}$</td>
+<td>张成</td>
+</tr>
+<tr>
+<td>$\operatorname{null}T,\operatorname{range}T$</td>
+<td>零空间、值域</td>
+</tr>
+<tr>
+<td>$\dim V$</td>
+<td>维数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 分析</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\lim_{n\to\infty}a_n$</td>
+<td>数列极限</td>
+</tr>
+<tr>
+<td>$\sum_{n=1}^{\infty}a_n$</td>
+<td>级数</td>
+</tr>
+<tr>
+<td>$f_n\rightrightarrows f$</td>
+<td>一致收敛</td>
+</tr>
+<tr>
+<td>$f_n\to f$ a.e.</td>
+<td>几乎处处收敛</td>
+</tr>
+<tr>
+<td>$C^k(\Omega)$</td>
+<td>$k$ 次连续可微函数类</td>
+</tr>
+<tr>
+<td>$C_c(\Omega)$</td>
+<td>紧支集连续函数</td>
+</tr>
+<tr>
+<td>$D f(x)$</td>
+<td>导数（Fréchet 导数，线性映射）</td>
+</tr>
+<tr>
+<td>$\partial_i f$</td>
+<td>偏导数</td>
+</tr>
+<tr>
+<td>$J_f$</td>
+<td>Jacobian 矩阵</td>
+</tr>
+<tr>
+<td>$\nabla f,\nabla\cdot F,\nabla\times F$</td>
+<td>梯度、散度、旋度</td>
+</tr>
+<tr>
+<td>$\Delta$</td>
+<td>Laplace 算子</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 概率与测度</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$(\Omega,\mathcal{F},P)$</td>
+<td>概率空间</td>
+</tr>
+<tr>
+<td>$(\Omega,\mathcal{F},\mu)$</td>
+<td>测度空间</td>
+</tr>
+<tr>
+<td>$\mu^{*}$</td>
+<td>外测度</td>
+</tr>
+<tr>
+<td>$\mathcal{B}$</td>
+<td>Borel σ-代数</td>
+</tr>
+<tr>
+<td>$\mu\ll\nu$</td>
+<td>绝对连续</td>
+</tr>
+<tr>
+<td>$\mu\perp\nu$</td>
+<td>奇异</td>
+</tr>
+<tr>
+<td>$\frac{d\mu}{d\nu}$</td>
+<td>Radon–Nikodym 导数</td>
+</tr>
+<tr>
+<td>$\mathbb{E}[X]$</td>
+<td>期望</td>
+</tr>
+<tr>
+<td>$\operatorname{Var}[X]$</td>
+<td>方差</td>
+</tr>
+<tr>
+<td>$\widehat{\theta}$</td>
+<td>估计量</td>
+</tr>
+<tr>
+<td>$\xrightarrow{p},\xrightarrow{d},\xrightarrow{a.s.}$</td>
+<td>依概率、依分布、几乎必然收敛</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 信号与频域</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\hat{f}(\xi)$</td>
+<td>傅里叶变换</td>
+</tr>
+<tr>
+<td>$f*g$</td>
+<td>卷积</td>
+</tr>
+<tr>
+<td>$\delta$</td>
+<td>Dirac delta（分布意义）</td>
+</tr>
+<tr>
+<td>$\operatorname{sinc}(x)$</td>
+<td>$\sin(\pi x)/(\pi x)$</td>
+</tr>
+<tr>
+<td>$X(e^{j\omega})$</td>
+<td>DTFT</td>
+</tr>
+<tr>
+<td>$X[k]$</td>
+<td>DFT</td>
+</tr>
+<tr>
+<td>$\omega_s$</td>
+<td>采样角频率</td>
+</tr>
+<tr>
+<td>$T_s$</td>
+<td>采样间隔</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 几何</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\alpha,\mathbf{r}(u,v)$</td>
+<td>曲线、曲面参数化</td>
+</tr>
+<tr>
+<td>$E,F,G$</td>
+<td>第一基本形式系数</td>
+</tr>
+<tr>
+<td>$e,f,g$ / $L,M,N$</td>
+<td>第二基本形式系数</td>
+</tr>
+<tr>
+<td>$K,H$</td>
+<td>Gauss 曲率、平均曲率</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>单位法向</td>
+</tr>
+<tr>
+<td>$T_pM$</td>
+<td>切空间</td>
+</tr>
+<tr>
+<td>$TM$</td>
+<td>切丛</td>
+</tr>
+<tr>
+<td>$\omega,\eta$</td>
+<td>微分形式</td>
+</tr>
+<tr>
+<td>$d\omega$</td>
+<td>外微分</td>
+</tr>
+<tr>
+<td>$\partial,\delta$</td>
+<td>边界算子、上边界算子</td>
+</tr>
+<tr>
+<td>$\beta_k$</td>
+<td>第 $k$ 个 Betti 数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. 渲染</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$L(x,\omega)$</td>
+<td>辐射亮度</td>
+</tr>
+<tr>
+<td>$L_e$</td>
+<td>自发光</td>
+</tr>
+<tr>
+<td>$f_r(x,\omega_i,\omega_o)$</td>
+<td>BRDF</td>
+</tr>
+<tr>
+<td>$\sigma$</td>
+<td>球面（立体角）测度</td>
+</tr>
+<tr>
+<td>$\sigma^{\perp}$</td>
+<td>投影立体角测度，$d\sigma^\perp=\cos\theta\,d\sigma$</td>
+</tr>
+<tr>
+<td>$G(x,x')$</td>
+<td>几何项</td>
+</tr>
+<tr>
+<td>$V(x,x')$</td>
+<td>可见性</td>
+</tr>
+<tr>
+<td>$T(x,x')$</td>
+<td>透射率</td>
+</tr>
+<tr>
+<td>$p(\omega)$</td>
+<td>采样 pdf</td>
+</tr>
+<tr>
+<td>$w_i$</td>
+<td>MIS 权重</td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1901-术语表.html">1901 术语表</a></li>
+<li><a href="1903-书单与章节映射.html">1903 书单与章节映射</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1010-学习路线.html">← 1010 学习路线</a></span><span><a href="1030-数学地图.html">1030 数学地图 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="999-demo.html">999</a><a class="chip" href="1000-首页.html">1000</a><a class="chip" href="1001-使用说明.html">1001</a><a class="chip" href="1010-学习路线.html">1010</a><a class="chip" href="1030-数学地图.html">1030</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

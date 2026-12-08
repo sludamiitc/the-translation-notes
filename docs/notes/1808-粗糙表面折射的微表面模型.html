@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粗糙表面折射的微表面模型（EGSR 2007）</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 粗糙表面折射的微表面模型（EGSR 2007）</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1808 · 渲染数学</p><h1>粗糙表面折射的微表面模型（EGSR 2007） <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#rendering">渲染 / 实时图形</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">B. Walter, S. R. Marschner, H. Li, K. E. Torrance. Microfacet Models for Refraction through Rough Surfaces. Proc. Eurographics Symposium on Rendering (EGSR), 2007（PDF 12 页）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-18">渲染数学</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1-introduction">1. Introduction / 引言</a></li><li><a href="#2-previous-work">2. Previous Work / 前人的工作</a></li><li><a href="#3-microfacet-theory">3. Microfacet Theory / 微表面理论</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#31-microfacet-distribution-function-d-d">3.1. Microfacet Distribution Function, D / 微面元分布函数 D</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#32-shadowing-masking-function-g-g">3.2. Shadowing-Masking Function, G / 遮蔽-掩蔽函数 G</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#33-macrosurface-bsdf-integral-bsdf">3.3. Macrosurface BSDF Integral / 宏表面 BSDF 积分</a></li><li><a href="#4-microsurface-specular-bsdfs-bsdf">4. Microsurface Specular BSDFs / 微表面的镜面 BSDF</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#41-ideal-reflection-f_rm">4.1. Ideal Reflection, f_r^m / 理想反射</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#42-ideal-refraction-f_tm">4.2. Ideal Refraction, f_t^m / 理想折射</a></li><li><a href="#5-bsdf-for-rough-surfaces-bsdf">5. BSDF for Rough Surfaces / 粗糙表面的 BSDF</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#51-choosing-f-d-and-g-fdg">5.1. Choosing F, D, and G / F、D、G 的选取</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#52-specific-distributions-and-related-functions">5.2. Specific Distributions and Related Functions / 具体分布与相关函数</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#53-sampling-and-weights">5.3. Sampling and Weights / 采样与权重</a></li><li><a href="#6-measurements">6. Measurements / 测量</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#61-sample-results">6.1 Sample Results / 样本结果</a></li><li><a href="#7-conclusions">7. Conclusions / 结论</a></li><li><a href="#acknowledgements">Acknowledgements / 致谢</a></li><li><a href="#references">References / 参考文献</a></li><li><a href="#appendix-a-a">Appendix A / 附录 A</a></li></ol></div><div class="callout abstract"><p class="thm-head">这篇论文做了什么 / What this paper does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Until 2007 microfacet theory was almost entirely a theory of reflection: the standard models described how a rough surface reflects light, and the rough-transmission case was handled by borrowing the reflection machinery and hoping it transferred. This paper derives the missing half properly. It writes down the microfacet BSDF for transmission through a rough interface, shows that the shadowing-masking term for refraction is <em>not</em> the reflection one, introduces the GGX (Trowbridge–Reitz) distribution as an alternative to Beckmann with heavier tails, supplies importance-sampling routines for both, and validates the fit against measurements on ground, anti-glare and etched glass.</p>
+<p><strong>Why it is the standard reference.</strong> GGX plus Smith is what every real-time renderer uses today, and this is the paper that put it there — not as a curve fit to a highlight but as a derivation with sampling weights and measured validation. It is also the clearest statement of what the D·G·F decomposition really assumes, which is why it is still cited whenever someone tries to extend or break that framework.</p></div><div class="bi-zh" lang="zh-CN"><p>在 2007 年之前，微表面理论几乎只是&rdquo;反射的理论&rdquo;：标准模型描述粗糙表面如何反射光，而粗糙透射则借用反射那套工具，指望它能直接搬过去。这篇论文把缺的另一半正经推了出来：写出光穿过粗糙界面的微表面 BSDF，指出折射的遮蔽-掩蔽项<strong>不是</strong>反射那一项，提出以更重尾部的 GGX（Trowbridge–Reitz）分布替代 Beckmann，给出两者的重要性采样，并用毛玻璃、防眩光玻璃与蚀刻玻璃的实测数据验证拟合。</p>
+<p><strong>为什么它成了标准参考.</strong> 今天每个实时渲染器用的 GGX 加 Smith 都出自这里——不是拟合一条高光曲线，而是带着采样权重与实测验证的完整推导。它也是&rdquo;<code>D·G·F</code> 分解究竟假设了什么&rdquo;讲得最清楚的一篇，所以每当有人想扩展或推翻这个框架，仍然要引它。</p></div></div>
+</div>
+<p><strong>页码对照 / Page map</strong></p>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>内容</th>
+<th>PDF 页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1</td>
+<td>引言</td>
+<td>1</td>
+</tr>
+<tr>
+<td>§2</td>
+<td>相关工作</td>
+<td>2</td>
+</tr>
+<tr>
+<td>§3</td>
+<td>微表面理论</td>
+<td>3</td>
+</tr>
+<tr>
+<td>§4</td>
+<td>微表面的镜面 BSDF（反射与透射）</td>
+<td>4</td>
+</tr>
+<tr>
+<td>§5</td>
+<td>粗糙表面的 BSDF、分布选择与重要性采样</td>
+<td>5–7</td>
+</tr>
+<tr>
+<td>§6</td>
+<td>测量装置与拟合结果</td>
+<td>8–10</td>
+</tr>
+<tr>
+<td>§7</td>
+<td>结论</td>
+<td>10</td>
+</tr>
+<tr>
+<td>—</td>
+<td>致谢、参考文献</td>
+<td>10–12</td>
+</tr>
+<tr>
+<td>Appendix A</td>
+<td>Smith 遮蔽-掩蔽近似的一般形式</td>
+<td>11–12</td>
+</tr>
+</tbody>
+</table>
+<p>Bruce Walter、Stephen R. Marschner、Hongsong Li、Kenneth E. Torrance；1 Program of Computer Graphics, Cornell University；2 Beijing Institute of Technology</p>
+<p>Eurographics Symposium on Rendering (2007)，Jan Kautz and Sumanta Pattanaik (Editors)</p>
+<div class="callout note"><p class="thm-head">摘要 Abstract</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Microfacet models have proven very successful for modeling light reflection from rough surfaces. In this paper we review microfacet theory and demonstrate how it can be extended to simulate transmission through rough surfaces such as etched glass. We compare the resulting transmission model to measured data from several real surfaces and discuss appropriate choices for the microfacet distribution and shadowing-masking functions. Since rendering transmission through media requires tracking light that crosses at least two interfaces, good importance sampling is a practical necessity. Therefore, we also describe efficient schemes for sampling the microfacet models and the corresponding probability density functions.</p>
+<p>Categories and Subject Descriptors (according to ACM CCS): I.3.7 [Three-Dimensional Graphics and Realism]:
+Keywords: Refraction, Microfacet BTDF, Cook-Torrance Model, Global Illumination, Monte Carlo Sampling</p></div><div class="bi-zh" lang="zh-CN"><p>微面元模型在建模粗糙表面的光反射方面已被证明极为成功。本文回顾微表面理论，并演示如何将其推广以模拟穿过毛面玻璃这类粗糙表面的透射。我们把由此得到的透射模型与若干真实表面的实测数据相比较，并讨论微面元分布函数与遮蔽-掩蔽函数的合适选择。由于渲染穿过介质的透射需要追踪至少跨越两个界面的光线，良好的重要性采样在实践上是必需的。因此，我们还给出对微面元模型进行采样以及计算相应概率密度函数的高效方案。</p>
+<p>分类与主题描述符（依据 ACM CCS）：I.3.7 [三维图形与真实感]：
+关键词：折射、微面元 BTDF、Cook-Torrance 模型、全局光照、蒙特卡洛采样</p></div></div>
+</div>
+<h2 id="1-introduction">1. Introduction / 引言</h2>
+<div class="callout note"><p class="thm-head">§1 引言</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Transmission into or through refractive media is an important component in the appearance of many materials, including both largely transparent media, such as glass or water, and translucent media, such as skin or marble. When the boundary of a medium is smooth, then transmission is easily modeled using Snell&rsquo;s law of refraction. However, when the boundary is rough, there is a lack of physically based and verified models for use in computer graphics.</p></div><div class="bi-zh" lang="zh-CN"><p>进入或穿过折射介质的透射是许多材质外观的重要组成部分，其中既包括玻璃、水这类大体透明的介质，也包括皮肤、大理石这类半透明介质。当介质边界光滑时，用斯涅尔（Snell）折射定律即可轻易地对透射建模。然而当边界粗糙时，计算机图形学中尚缺乏基于物理且经过验证的模型。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§1 引言</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In this paper we first review microfacet theory and show how, using a generalization of the half vector, it can be used to model both reflection and refraction at rough boundaries between media. This provides a complete analytic BSDF model that can be used to simulate rough transmissive materials such as the etched glass globe shown in Figure 1. One of our goals is to serve as a complete, self-contained reference for implementors, so we provide all the necessary equations and discuss practical issues such as choices of distributions, shadowing-masking, and importance sampling. Since transmitted light must cross at least two interfaces, good importance sampling is crucial for efficient rendering.</p></div><div class="bi-zh" lang="zh-CN"><p>本文首先回顾微表面理论，并说明如何借助半程向量的一种推广，用它同时建模介质之间粗糙边界上的反射与折射。由此得到一个完整的解析 BSDF 模型，可用于模拟类似图 1 所示毛面玻璃球那样的粗糙透射材质。我们的目标之一是成为一份完整、自足的实现参考，因此给出全部必要的公式，并讨论分布选取、遮蔽-掩蔽、重要性采样等实践问题。由于透射光必须至少跨越两个界面，良好的重要性采样对高效渲染至关重要。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§1 引言</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We also validate the microfacet model by comparing it to measured transmission data from four real surfaces. Rough transmission shows several interesting behaviors (e.g., see Figure 2) such as the strong shift in the peak away from the smooth refraction direction towards grazing angles (similar to off-specular peaks in rough reflection), and the microfacet models are able to successfully predict such effects. We also introduce a new microfacet distribution, which we call GGX, that provides a closer match for some of our surfaces than the standard Beckmann distribution function.</p></div><div class="bi-zh" lang="zh-CN"><p>我们还用四个真实表面的实测透射数据来检验微面元模型。粗糙透射呈现出若干有趣的行为（例如见图 2），比如峰值从光滑折射方向明显向掠射角方向偏移（类似于粗糙反射中的离镜面峰），而微面元模型能够成功地预测这些效应。我们还引入了一种新的微面元分布，称之为 GGX 分布，它对我们的某些表面能比标准 Beckmann 分布函数拟合得更贴近。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§1 引言</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 1: Glass sphere with etched map of the world, simulated using our microfacet refraction model (Beckmann distribution with roughness modulated by a texture map).</p></div><div class="bi-zh" lang="zh-CN"><p>（图 1：刻有世界地图的玻璃球，用我们的微面元折射模型模拟（Beckmann 分布，粗糙度由纹理图调制）；原图见 PDF 第 1 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§1 引言</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Next we will discuss related work, and then review general microfacet theory in Section 3. Appropriate expressions for the microsurface (smooth) reflection and refraction are developed in Section 4. We then give the rough surface reflection and refraction models in Section 5 and discuss choices for the microfacet distribution and related functions. Section 6 describes our measurement apparatus and compares our measurements to the fitted microfacet models. Appendix A reviews the Smith shadowing-masking approximation for arbitrary microfacet distributions.</p></div><div class="bi-zh" lang="zh-CN"><p>接下来讨论相关工作，然后在第 3 节回顾一般的微表面理论。第 4 节推导微表面（光滑时）反射与折射的合适表达式。随后在第 5 节给出粗糙表面的反射与折射模型，并讨论微面元分布及相关函数的选取。第 6 节描述我们的测量装置，并将测量结果与拟合的微面元模型相比较。附录 A 回顾适用于任意微面元分布的 Smith 遮蔽-掩蔽近似。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§1 引言</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 2: Measured transmission ($f_t(\mathbf{i},\mathbf{o},\mathbf{n})|\mathbf{o}\cdot\mathbf{n}|$) for a rough surface (ground glass) at 0, 30, 60, and 80 degrees incidence angle. Dashed lines are the refracted directions predicted by Snell&rsquo;s law for a smooth surface. Note that the transmitted lobe grows broader as the incidence angle increases and is shifted significantly towards grazing compared to refraction through a smooth surface.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 2：粗糙表面（磨砂玻璃）在入射角为 0、30、60、80 度时测得的透射 $f_t(\mathbf{i},\mathbf{o},\mathbf{n})|\mathbf{o}\cdot\mathbf{n}|$。虚线是按斯涅尔定律为光滑表面预测的折射方向。注意随着入射角增大，透射瓣变得更宽，且与穿过光滑表面的折射相比明显向掠射方向偏移；原图见 PDF 第 2 页。）</p></div></div>
+</div>
+<h2 id="2-previous-work">2. Previous Work / 前人的工作</h2>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Microfacet models were introduced to graphics by Cook and Torrance [CT82], based on earlier work from optics [TS67], to model light reflection from rough surfaces. Many variations have been proposed (e.g., [vSK98, KSK01, PK02]). Microfacet models are widely used in graphics and have proven effective in modeling many real surfaces [NDM05].</p></div><div class="bi-zh" lang="zh-CN"><p>微面元模型由 Cook 与 Torrance 引入图形学 [CT82]，其依据是光学领域的早期工作 [TS67]，用于建模粗糙表面的光反射。此后人们提出了许多变体（例如 [vSK98, KSK01, PK02]）。微面元模型在图形学中应用广泛，并被证明能有效地建模许多真实表面 [NDM05]。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Ward [Lar92] introduced a simplified version of the Cook-Torrance model and extended it to reflections from anisotropic materials. He also introduced a method for sampling his model, and Beckmann distributions in general, but see [Wal05] for the correct sampling weights. An alternative sampling method using fitted separable approximations was proposed by Lawrence et al. [LRR04].</p></div><div class="bi-zh" lang="zh-CN"><p>Ward [Lar92] 引入了 Cook-Torrance 模型的一个简化版本，并将其推广到各向异性材质的反射。他还提出了一种对其模型（以及一般的 Beckmann 分布）进行采样的方法，不过正确的采样权重请参见 [Wal05]。Lawrence 等人 [LRR04] 提出了另一种使用拟合的可分离近似进行采样的方法。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Schlick [Sch94] used rational approximation to create a cheaper approximation to the Cook-Torrance model including a widely adopted approximation to the Fresnel formula. Ashikhmin and Shirley [AS00] introduced an anisotropic reflection model using a Phong microfacet distribution including correct importance sampling. [APS00] created energy-conserving reflection models from arbitrary microfacet distributions, though this formulation involves numerically estimating integrals without closed form solutions.</p></div><div class="bi-zh" lang="zh-CN"><p>Schlick [Sch94] 用有理近似构造了 Cook-Torrance 模型的一种更廉价的近似，其中包括一个被广泛采用的菲涅耳公式近似。Ashikhmin 与 Shirley [AS00] 提出了使用 Phong 微面元分布的各向异性反射模型，并给出了正确的重要性采样。[APS00] 从任意微面元分布出发构造了能量守恒的反射模型，不过该形式需要对没有闭式解的积分做数值估计。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 3: Table of symbols.</p>
+<ul>
+<li>$\mathbf{i}$ — Direction from which light is incident</li>
+<li>$\mathbf{o}$ — Direction in which light is scattered</li>
+<li>$\mathbf{n}$ — Macrosurface normal</li>
+<li>$\mathbf{m}$ — Microsurface normal</li>
+<li>$D$ — Microfacet distribution function</li>
+<li>$G$ — Bidirectional shadowing-masking function</li>
+<li>$G_1$ — Monodirectional shadowing function</li>
+<li>$F$ — Fresnel term</li>
+<li>$f_r$, $f_r^m$ — Reflectance (BRDF) for macro and microsurface</li>
+<li>$f_s$, $f_s^m$ — Scattering (BSDF) for macro and microsurface</li>
+<li>$f_t$, $f_t^m$ — Transmittance (BTDF) for macro and microsurface</li>
+<li>$\mathbf{h}_r$ — Half-direction for reflection</li>
+<li>$\mathbf{h}_t$ — Half-direction for transmission</li>
+<li>$\vec{\mathbf{h}}_r$, $\vec{\mathbf{h}}_t$ — Unnormalized half vectors</li>
+<li>$\rho$ — Fraction of incident energy scattered in a mode</li>
+<li>$\delta$ — Dirac delta function</li>
+<li>$\left|\frac{\partial a}{\partial b}\right|$ — Jacobian of the transform between $a$ and $b$</li>
+<li>$\eta_i$ — Index of refraction of the media on the incident side</li>
+<li>$\eta_o$, $\eta_t$ — Index of refraction of media on the transmitted side</li>
+<li>$p_m(\mathbf{m})$ — Probability of choosing microsurface normal $\mathbf{m}$</li>
+<li>$p_o(\mathbf{o})$ — Probability of choosing scattered direction $\mathbf{o}$</li>
+<li>$\chi^+(a)$ — Equal to one if $a &gt; 0$ and zero if $a \le 0$</li>
+<li>$\operatorname{sign}(a)$ — Sign function (1 if $a \ge 0$ and -1 if $a &lt; 0$)</li>
+<li>$\xi_1$, $\xi_2$ — Uniform random numbers in $[0,1)$</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p>（图 3：符号表；原图见 PDF 第 2 页。）</p>
+<ul>
+<li>$\mathbf{i}$ —— 光线入射的方向</li>
+<li>$\mathbf{o}$ —— 光线被散射的方向</li>
+<li>$\mathbf{n}$ —— 宏表面法线</li>
+<li>$\mathbf{m}$ —— 微表面法线</li>
+<li>$D$ —— 微面元分布函数</li>
+<li>$G$ —— 双向遮蔽-掩蔽函数</li>
+<li>$G_1$ —— 单向遮蔽函数</li>
+<li>$F$ —— 菲涅耳项</li>
+<li>$f_r$、$f_r^m$ —— 宏表面与微表面的反射率（BRDF）</li>
+<li>$f_s$、$f_s^m$ —— 宏表面与微表面的散射（BSDF）</li>
+<li>$f_t$、$f_t^m$ —— 宏表面与微表面的透射率（BTDF）</li>
+<li>$\mathbf{h}_r$ —— 反射的半程方向</li>
+<li>$\mathbf{h}_t$ —— 透射的半程方向</li>
+<li>$\vec{\mathbf{h}}_r$、$\vec{\mathbf{h}}_t$ —— 未归一化的半程向量</li>
+<li>$\rho$ —— 以某一模式被散射的入射能量份额</li>
+<li>$\delta$ —— 狄拉克 delta 函数</li>
+<li>$\left|\frac{\partial a}{\partial b}\right|$ —— $a$ 与 $b$ 之间变换的雅可比</li>
+<li>$\eta_i$ —— 入射侧介质的折射率</li>
+<li>$\eta_o$、$\eta_t$ —— 透射侧介质的折射率</li>
+<li>$p_m(\mathbf{m})$ —— 选中微表面法线 $\mathbf{m}$ 的概率</li>
+<li>$p_o(\mathbf{o})$ —— 选中散射方向 $\mathbf{o}$ 的概率</li>
+<li>$\chi^+(a)$ —— 当 $a &gt; 0$ 时为一，当 $a \le 0$ 时为零</li>
+<li>$\operatorname{sign}(a)$ —— 符号函数（$a \ge 0$ 时为 1，$a &lt; 0$ 时为 -1）</li>
+<li>$\xi_1$、$\xi_2$ —— 区间 $[0,1)$ 内均匀分布的随机数</li>
+</ul></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The closest work to ours is Stam [Sta01], who derived a microfacet model for refraction as part of his layered model for the reflectance of skin, and also derived the Jacobian for refraction. Unlike the present work, however, Stam did not provide importance sampling or verify his model against experimental data. He also omitted the shadowing-masking term and used a non-standard Beckmann distribution variant.</p></div><div class="bi-zh" lang="zh-CN"><p>与本文最接近的工作是 Stam [Sta01]，他在其皮肤反射率的分层模型中推导了用于折射的微面元模型，也推导了折射的雅可比。但与本文不同，Stam 没有给出重要性采样，也没有用实验数据检验他的模型。他还略去了遮蔽-掩蔽项，并使用了一种非标准的 Beckmann 分布变体。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Many approximations for the shadowing-masking term have been proposed (e.g., [TS67, San69, APS00]). We use an approximation due to Smith [Smi67], which was originally derived for gaussian surfaces and later generalized [Bro80, BBS02] for arbitrary microfacet distributions.</p></div><div class="bi-zh" lang="zh-CN"><p>人们已提出了许多针对遮蔽-掩蔽项的近似（例如 [TS67, San69, APS00]）。我们使用 Smith [Smi67] 给出的近似，它最初是针对高斯表面推导的，后来被推广 [Bro80, BBS02] 到任意微面元分布。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Wave optics based reflection models have been proposed (e.g., [HTSG91]) that can simulate a wider range of surface effects than microfacet models, but they are much more expensive to evaluate and lack good importance sampling.</p></div><div class="bi-zh" lang="zh-CN"><p>也有人提出了基于波动光学的反射模型（例如 [HTSG91]），它们能模拟比微面元模型更广泛的表面效应，但求值代价高得多，并且缺乏良好的重要性采样。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Numerical simulations of transmission for various rough surface models have also been performed and compared to measured results [RE75, Ger03, SN91, NSSD90].</p></div><div class="bi-zh" lang="zh-CN"><p>此外，也有人对各种粗糙表面模型的透射做了数值模拟，并与测量结果进行了比较 [RE75, Ger03, SN91, NSSD90]。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§2 前人的工作</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Notation.</strong> In this work we will use boldface lowercase letters (e.g., $\mathbf{i}$ or $\mathbf{v}$) to denote unit vectors or directions. Unnormalized vectors will be written with an arrow (e.g., $\vec{\mathbf{h}}$) to clearly distinguish them. Sometimes we will describe directions using spherical polar coordinates (e.g., $\mathbf{v} = \langle\theta_v, \phi_v\rangle$). The polar angle $\theta$ will always the angle between the direction and the macrosurface normal $\mathbf{n}$, while the azimuthal angle $\phi$ is from some canonical direction perpendicular to $\mathbf{n}$ (which can be chosen arbitrarily for the isotropic cases we discuss). Although we describe the BSDF in terms of radiance (i.e. light flow), the equations are identical when handling its dual, importance (i.e. tracing from cameras [Vea96]).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>符号约定。</strong> 本文用粗体小写字母（例如 $\mathbf{i}$ 或 $\mathbf{v}$）表示单位向量或方向。未归一化的向量则带上箭头书写（例如 $\vec{\mathbf{h}}$），以便清楚区分。有时我们用球面极坐标描述方向（例如 $\mathbf{v} = \langle\theta_v, \phi_v\rangle$）。极角 $\theta$ 始终是方向与宏表面法线 $\mathbf{n}$ 之间的夹角，而方位角 $\phi$ 则从某个垂直于 $\mathbf{n}$ 的规范方向量起（在我们讨论的各向同性情形中该方向可任取）。虽然我们用辐亮度（即光流）来表述 BSDF，但在处理它的对偶量——重要性（即从相机出发追踪 [Vea96]）——时这些公式完全相同。</p></div></div>
+</div>
+<h2 id="3-microfacet-theory">3. Microfacet Theory / 微表面理论</h2>
+<div class="callout note"><p class="thm-head">§3 微表面理论</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 4: Micro vs. macro surface.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 4：微表面与宏表面；原图见 PDF 第 3 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3 微表面理论</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A BSDF (Bidirectional Scattering Distribution Function) describes how light scatters from a surface. It is defined as the ratio of scattered radiance in a direction $\mathbf{o}$ caused per unit irradiance incident from direction $\mathbf{i}$, and we will denote it as $f_s(\mathbf{i},\mathbf{o},\mathbf{n})$ to emphasize its dependence on the local surface normal $\mathbf{n}$. If restricted to only reflection or transmission, it is often called the BRDF or BTDF, respectively, and our BSDF will be the sum of a BRDF, $f_r$, and a BTDF, $f_t$, term. Since we want to include both reflection and transmission, we will take care that our derivations and equations can correctly handle directions on either side of the surface.</p></div><div class="bi-zh" lang="zh-CN"><p>BSDF（双向散射分布函数）描述光如何从表面散射。它定义为：由方向 $\mathbf{i}$ 入射的单位辐照度在方向 $\mathbf{o}$ 上引起的散射辐亮度之比；我们将其记为 $f_s(\mathbf{i},\mathbf{o},\mathbf{n})$，以强调它依赖于局部表面法线 $\mathbf{n}$。若只限于反射或透射，则常分别称为 BRDF 或 BTDF，而我们的 BSDF 将是一个 BRDF 项 $f_r$ 与一个 BTDF 项 $f_t$ 之和。由于我们想同时包含反射与透射，所以要确保推导与公式都能正确处理位于表面两侧的方向。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3 微表面理论</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In microfacet models, a detailed microsurface is replaced by a simplified macrosurface (see Figure 4) with a modified scattering function (BSDF) that matches the aggregate directional scattering of the microsurface (i.e. both should appear the same from a distance). This assumes that microsurface detail is too small to be seen directly, so only the far-field directional scattering pattern matters. Typically geometric optics is assumed and only single scattering is modeled, to simplify the problem. Wave effects and light that strikes the surface twice (or more) are ignored or must be handled separately.</p></div><div class="bi-zh" lang="zh-CN"><p>在微面元模型中，细节丰富的微表面被一个简化的宏表面所替代（见图 4），并配以修改后的散射函数（BSDF），使其与微表面的总体方向性散射相匹配（即二者在远处看起来应完全一样）。这假设微表面的细节小到无法被直接看到，因此只有远场的方向性散射图样才是重要的。为简化问题，通常假定几何光学成立且只对单次散射建模。波动效应以及两次（或更多次）击中表面的光被忽略，或者必须另行处理。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3 微表面理论</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Rather than working with a particular micro-surface configuration, it is assumed that the microsurface can be adequately described by two statistical measures, a microfacet distribution function $D$ and a shadowing-masking function $G$, together with a microsurface BSDF $f_s^m$.</p></div><div class="bi-zh" lang="zh-CN"><p>我们并不针对某一个具体的微表面构型，而是假定微表面可以由两个统计量——微面元分布函数 $D$ 与遮蔽-掩蔽函数 $G$——再加上一个微表面 BSDF $f_s^m$ 来充分描述。</p></div></div>
+</div>
+<h3 id="31-microfacet-distribution-function-d-d">3.1. Microfacet Distribution Function, D / 微面元分布函数 D</h3>
+<div class="callout note"><p class="thm-head">§3.1 微面元分布函数 D</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The microfacet normal distribution, $D(\mathbf{m})$, describes the statistical distribution of surface normals $\mathbf{m}$ over the microsurface. Given an infinitesimal solid angle $d\omega_m$ centered on $\mathbf{m}$, and an infinitesimal macrosurface area $dA$, $D(\mathbf{m})d\omega_m\,dA$ is the total area of the portion of the corresponding microsurface whose normals lie within that specified solid angle. Hence $D$ is a density function with units of 1/steradians. A plausible microfacet distribution should obey at least the following properties:</p></div><div class="bi-zh" lang="zh-CN"><p>微面元法线分布 $D(\mathbf{m})$ 描述微表面上表面法线 $\mathbf{m}$ 的统计分布。给定以 $\mathbf{m}$ 为中心的无穷小立体角 $d\omega_m$ 与无穷小宏表面积 $dA$，$D(\mathbf{m})d\omega_m\,dA$ 就是相应微表面中法线落在该立体角范围内的那部分的总面积。因此 $D$ 是一个单位为 1/球面度的密度函数。一个合理的微面元分布至少应满足以下性质：</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.1 微面元分布函数 D</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Microfacet density is positive valued:</p>
+$$0 \le D(\mathbf{m}) \le \infty \qquad(1)$$</div><div class="bi-zh" lang="zh-CN"><p>微面元密度取正值：</p>
+$$0 \le D(\mathbf{m}) \le \infty \qquad(1)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.1 微面元分布函数 D</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Total microsurface area is at least as large as the corresponding macrosurface&rsquo;s area:</p>
+$$1 \le \int D(\mathbf{m})\,d\omega_m \qquad(2)$$</div><div class="bi-zh" lang="zh-CN"><p>微表面的总面积不小于相应宏表面的面积：</p>
+$$1 \le \int D(\mathbf{m})\,d\omega_m \qquad(2)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.1 微面元分布函数 D</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The (signed) projected area of the microsurface is the same as the projected area of the macrosurface for any direction $\mathbf{v}$:</p>
+$$(\mathbf{v}\cdot\mathbf{n}) = \int D(\mathbf{m})(\mathbf{v}\cdot\mathbf{m})\,d\omega_m \qquad(3)$$</div><div class="bi-zh" lang="zh-CN"><p>对任意方向 $\mathbf{v}$，微表面的（带符号）投影面积都与宏表面的投影面积相同：</p>
+$$(\mathbf{v}\cdot\mathbf{n}) = \int D(\mathbf{m})(\mathbf{v}\cdot\mathbf{m})\,d\omega_m \qquad(3)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.1 微面元分布函数 D</p>
+<div class="bi"><div class="bi-en" lang="en"><p>and in the special case, $\mathbf{v} = \mathbf{n}$:</p>
+$$1 = \int D(\mathbf{m})(\mathbf{n}\cdot\mathbf{m})\,d\omega_m \qquad(4)$$</div><div class="bi-zh" lang="zh-CN"><p>而在 $\mathbf{v} = \mathbf{n}$ 的特殊情形下：</p>
+$$1 = \int D(\mathbf{m})(\mathbf{n}\cdot\mathbf{m})\,d\omega_m \qquad(4)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.1 微面元分布函数 D</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Equations for particular microfacet distributions are discussed in Section 5.2.</p></div><div class="bi-zh" lang="zh-CN"><p>具体微面元分布的公式将在第 5.2 节讨论。</p></div></div>
+</div>
+<h3 id="32-shadowing-masking-function-g-g">3.2. Shadowing-Masking Function, G / 遮蔽-掩蔽函数 G</h3>
+<div class="callout note"><p class="thm-head">§3.2 遮蔽-掩蔽函数 G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The bidirectional shadowing-masking function $G(\mathbf{i},\mathbf{o},\mathbf{m})$ describes what fraction of the microsurface with normal $\mathbf{m}$ is visible in both directions $\mathbf{i}$ and $\mathbf{o}$ (see Figure 5). Typically the shadowing-masking function has relatively little effect on the shape of the BSDF, except near grazing angles or for very rough surfaces, but is needed to maintain energy conservation. Some important properties that a plausible shadowing-masking function should obey are:</p></div><div class="bi-zh" lang="zh-CN"><p>双向遮蔽-掩蔽函数 $G(\mathbf{i},\mathbf{o},\mathbf{m})$ 描述法线为 $\mathbf{m}$ 的那部分微表面在 $\mathbf{i}$ 与 $\mathbf{o}$ 两个方向上都可见的比例（见图 5）。通常遮蔽-掩蔽函数对 BSDF 的形状影响相对较小，只有在掠射角附近或表面极粗糙时才有明显作用，但它是维持能量守恒所必需的。一个合理的遮蔽-掩蔽函数应满足以下一些重要性质：</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.2 遮蔽-掩蔽函数 G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 5: Shadowing-masking geometry: Three points with the same microsurface normal $\mathbf{m}$. Two are visible in both the $\mathbf{i}$ and $\mathbf{o}$ directions, while one is blocked (in $\mathbf{i}$ in this case). By convention, we always use directions which point away from the surface.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 5：遮蔽-掩蔽的几何示意：三个具有相同微表面法线 $\mathbf{m}$ 的点。其中两个在 $\mathbf{i}$ 与 $\mathbf{o}$ 两个方向上均可见，另一个被遮挡（在此例中是在 $\mathbf{i}$ 方向上被遮挡）。按约定，我们使用的方向始终指向离开表面的一侧；原图见 PDF 第 3 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.2 遮蔽-掩蔽函数 G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Shadowing-masking is a fraction between zero and one:</p>
+$$0 \le G(\mathbf{i},\mathbf{o},\mathbf{m}) \le 1 \qquad(5)$$</div><div class="bi-zh" lang="zh-CN"><p>遮蔽-掩蔽是一个介于零与一之间的比例：</p>
+$$0 \le G(\mathbf{i},\mathbf{o},\mathbf{m}) \le 1 \qquad(5)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.2 遮蔽-掩蔽函数 G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>It is symmetric in the two visibility directions:</p>
+$$G(\mathbf{i},\mathbf{o},\mathbf{m}) = G(\mathbf{o},\mathbf{i},\mathbf{m}) \qquad(6)$$</div><div class="bi-zh" lang="zh-CN"><p>它在两个可见方向上是对称的：</p>
+$$G(\mathbf{i},\mathbf{o},\mathbf{m}) = G(\mathbf{o},\mathbf{i},\mathbf{m}) \qquad(6)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.2 遮蔽-掩蔽函数 G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The back surface of the microsurface is never visible from directions on the front side of the macrosurface and vice-versa (sidedness agreement):</p>
+$$G(\mathbf{i},\mathbf{o},\mathbf{m}) = 0 \quad\text{if}\quad (\mathbf{i}\cdot\mathbf{m})(\mathbf{i}\cdot\mathbf{n}) \le 0 \ \ \text{or}\ \ (\mathbf{o}\cdot\mathbf{m})(\mathbf{o}\cdot\mathbf{n}) \le 0 \qquad(7)$$</div><div class="bi-zh" lang="zh-CN"><p>微表面的背面绝不会从宏表面正面的方向被看到，反之亦然（朝向一致性）：</p>
+$$G(\mathbf{i},\mathbf{o},\mathbf{m}) = 0 \quad\text{if}\quad (\mathbf{i}\cdot\mathbf{m})(\mathbf{i}\cdot\mathbf{n}) \le 0 \ \ \text{or}\ \ (\mathbf{o}\cdot\mathbf{m})(\mathbf{o}\cdot\mathbf{n}) \le 0 \qquad(7)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.2 遮蔽-掩蔽函数 G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The shadowing-masking function depends on the details of the microsurface, and exact expressions are rarely available. More typically, approximations are derived using various statistical models and simplifying assumptions. See Sections 5 and Appendix A for more discussion.</p></div><div class="bi-zh" lang="zh-CN"><p>遮蔽-掩蔽函数依赖于微表面的细节，精确表达式几乎不可得。更常见的做法是借助各种统计模型与简化假设推导近似式。更多讨论见第 5 节与附录 A。</p></div></div>
+</div>
+<h3 id="33-macrosurface-bsdf-integral-bsdf">3.3. Macrosurface BSDF Integral / 宏表面 BSDF 积分</h3>
+<div class="callout note"><p class="thm-head">§3.3 宏表面 BSDF 积分</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The macrosurface BSDF is designed to match the aggregate directional (single) scattering behavior of the microsurface. We can compute it by integrating (i.e. summing) the contributions over all visible corresponding parts of the microsurface, each of which scatters light according to the microsurface&rsquo;s BSDF, $f_s^m$. The product of the $D$ and $G$ gives the corresponding visible area of the microsurface for each micronormal $\mathbf{m}$. We also need to apply correction factors to first transform incident irradiance onto the microsurface and then transform the scattered radiance back to the macrosurface, because both irradiance and radiance are measured relative to a surface&rsquo;s projected area. The resulting integral for the macrosurface BSDF is:</p></div><div class="bi-zh" lang="zh-CN"><p>宏表面 BSDF 的设计目标是匹配微表面的总体方向性（单次）散射行为。我们可以通过对微表面所有可见的相应部分之贡献做积分（即求和）来计算它，其中每一部分都按微表面的 BSDF $f_s^m$ 散射光。$D$ 与 $G$ 的乘积给出每个微面元法线 $\mathbf{m}$ 所对应的微表面可见面积。我们还需要施加修正因子，先把入射辐照度变换到微表面上，再把散射辐亮度变换回宏表面，因为辐照度与辐亮度都是相对于某个表面的投影面积来度量的。由此得到的宏表面 BSDF 积分为：</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.3 宏表面 BSDF 积分</p>
+<div class="bi"><div class="bi-en" lang="en">$$f_s(\mathbf{i},\mathbf{o},\mathbf{n}) = \int \left|\frac{\mathbf{i}\cdot\mathbf{m}}{\mathbf{i}\cdot\mathbf{n}}\right| f_s^m(\mathbf{i},\mathbf{o},\mathbf{m}) \left|\frac{\mathbf{o}\cdot\mathbf{m}}{\mathbf{o}\cdot\mathbf{n}}\right| G(\mathbf{i},\mathbf{o},\mathbf{m})\,D(\mathbf{m})\,d\omega_m \qquad(8)$$</div><div class="bi-zh" lang="zh-CN">$$f_s(\mathbf{i},\mathbf{o},\mathbf{n}) = \int \left|\frac{\mathbf{i}\cdot\mathbf{m}}{\mathbf{i}\cdot\mathbf{n}}\right| f_s^m(\mathbf{i},\mathbf{o},\mathbf{m}) \left|\frac{\mathbf{o}\cdot\mathbf{m}}{\mathbf{o}\cdot\mathbf{n}}\right| G(\mathbf{i},\mathbf{o},\mathbf{m})\,D(\mathbf{m})\,d\omega_m \qquad(8)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§3.3 宏表面 BSDF 积分</p>
+<div class="bi"><div class="bi-en" lang="en"><p>To apply this integral, we need equations for $D$, $G$, and $f_s^m$. We will assume that the microsurface is locally smooth so that $f_s^m$ is a sum of terms for ideal (mirror) reflection and ideal (Snell&rsquo;s law) refraction, with relative strengths described by a Fresnel term $F$. The appropriate expressions for $f_s^m$ will be derived in the next section.</p></div><div class="bi-zh" lang="zh-CN"><p>要使用这个积分，我们需要 $D$、$G$ 与 $f_s^m$ 的表达式。我们将假定微表面局部光滑，于是 $f_s^m$ 是理想（镜面）反射项与理想（斯涅尔定律）折射项之和，二者的相对强度由菲涅耳项 $F$ 描述。$f_s^m$ 的合适表达式将在下一节推导。</p></div></div>
+</div>
+<h2 id="4-microsurface-specular-bsdfs-bsdf">4. Microsurface Specular BSDFs / 微表面的镜面 BSDF</h2>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>While any BSDF could be used for the microsurface BSDF, most microfacet models assume ideal specular reflection where the microsurface acts like a collection of tiny flat mirrors (i.e. the microfacets). In this work we include both ideal reflection and ideal refraction terms.</p></div><div class="bi-zh" lang="zh-CN"><p>虽然微表面 BSDF 可以取任意 BSDF，但多数微面元模型假定理想镜面反射，即微表面如同一堆微小的平面镜（也就是微面元）。本文同时包含理想反射项与理想折射项。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A generic specular BSDF scatters a fraction $\rho$ of the incident energy from direction $\mathbf{i}$ into a single specular direction $\mathbf{s}$, (where $\rho$ and $\mathbf{s}$ are functions of $\mathbf{i}$ and the local surface normal). We can write such a specular BSDF as:</p>
+$$f_s^m(\mathbf{i},\mathbf{o},\mathbf{m}) = \rho\,\frac{\delta_{\omega_o}(\mathbf{s},\mathbf{o})}{|\mathbf{o}\cdot\mathbf{m}|} \qquad(9)$$</div><div class="bi-zh" lang="zh-CN"><p>一个通用的镜面 BSDF 把入射能量的份额 $\rho$ 从方向 $\mathbf{i}$ 散射到单一的镜面方向 $\mathbf{s}$（其中 $\rho$ 与 $\mathbf{s}$ 都是 $\mathbf{i}$ 与局部表面法线的函数）。这样的镜面 BSDF 可写成：</p>
+$$f_s^m(\mathbf{i},\mathbf{o},\mathbf{m}) = \rho\,\frac{\delta_{\omega_o}(\mathbf{s},\mathbf{o})}{|\mathbf{o}\cdot\mathbf{m}|} \qquad(9)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>where $\delta_{\omega_o}(\mathbf{s},\mathbf{o})$ is a Dirac delta function whose value is infinite when $\mathbf{s} = \mathbf{o}$ and zero otherwise. Mathematically delta functions are not functions, but rather generalized functions. They always have an associated measure (e.g., $d\omega_o$, the solid angle measure for $\mathbf{o}$) and are defined by their integral with respect to this measure:</p>
+$$\int_\Omega g(\mathbf{o})\,\delta_{\omega_o}(\mathbf{s},\mathbf{o})\,d\omega_o = \begin{cases} g(\mathbf{s}) &amp; \text{if } \mathbf{s} \in \Omega \\ 0 &amp; \text{otherwise} \end{cases} \qquad(10)$$</div><div class="bi-zh" lang="zh-CN"><p>其中 $\delta_{\omega_o}(\mathbf{s},\mathbf{o})$ 是狄拉克 delta 函数：当 $\mathbf{s} = \mathbf{o}$ 时其值为无穷大，否则为零。在数学上 delta 函数并非函数，而是广义函数。它们总是带有一个与之相关的测度（例如 $d\omega_o$，即 $\mathbf{o}$ 的立体角测度），并通过其关于该测度的积分来定义：</p>
+$$\int_\Omega g(\mathbf{o})\,\delta_{\omega_o}(\mathbf{s},\mathbf{o})\,d\omega_o = \begin{cases} g(\mathbf{s}) &amp; \text{if } \mathbf{s} \in \Omega \\ 0 &amp; \text{otherwise} \end{cases} \qquad(10)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>for any function $g()$.</p></div><div class="bi-zh" lang="zh-CN"><p>对任意函数 $g()$ 成立。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>To use such a BSDF in Equation 8, we need to express it in terms of microsurface normals and their associated solid angle measure. Let us assume that for any given incident and outgoing directions, there is at most one microsurface normal that scatters energy from $\mathbf{i}$ to $\mathbf{o}$, and that we can compute that normal as $\mathbf{h}(\mathbf{i},\mathbf{o})$, which we call the half-direction.</p></div><div class="bi-zh" lang="zh-CN"><p>要在式 8 中使用这样的 BSDF，我们需要把它用微表面法线及其相应的立体角测度来表达。假设对任意给定的入射方向与出射方向，最多只有一个微表面法线能把能量从 $\mathbf{i}$ 散射到 $\mathbf{o}$，并假设这个法线可计算为 $\mathbf{h}(\mathbf{i},\mathbf{o})$，我们称之为半程方向。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We can then rewrite the BSDF in terms of a delta function between $\mathbf{h}$ and $\mathbf{m}$. However, because a delta function is defined with respect to an integral, changing its associated measure requires an appropriate correction factor to preserve the value of the integral. Using the change of variables theorem, the equivalent of Equation 9 is:</p>
+$$f_s^m(\mathbf{i},\mathbf{o},\mathbf{m}) = \rho(\mathbf{i},\mathbf{m})\,\frac{\delta_{\omega_m}(\mathbf{h}(\mathbf{i},\mathbf{o}),\mathbf{m})}{|\mathbf{o}\cdot\mathbf{m}|}\left|\frac{\partial \omega_h}{\partial \omega_o}\right| \qquad(11)$$</div><div class="bi-zh" lang="zh-CN"><p>于是我们可以把 BSDF 改写成关于 $\mathbf{h}$ 与 $\mathbf{m}$ 之间的 delta 函数的形式。然而，由于 delta 函数是相对积分来定义的，改变其相关测度就需要一个合适的修正因子，以保持积分的值不变。利用换元定理，与式 9 等价的是：</p>
+$$f_s^m(\mathbf{i},\mathbf{o},\mathbf{m}) = \rho(\mathbf{i},\mathbf{m})\,\frac{\delta_{\omega_m}(\mathbf{h}(\mathbf{i},\mathbf{o}),\mathbf{m})}{|\mathbf{o}\cdot\mathbf{m}|}\left|\frac{\partial \omega_h}{\partial \omega_o}\right| \qquad(11)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>where $\left|\frac{\partial \omega_h}{\partial \omega_o}\right|$ is the absolute value of the determinant of the Jacobian matrix for the transform between $\mathbf{h}$ and $\mathbf{o}$ (using solid angle measures). For brevity, the latter is often simply called the Jacobian.</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $\left|\frac{\partial \omega_h}{\partial \omega_o}\right|$ 是 $\mathbf{h}$ 与 $\mathbf{o}$ 之间变换（使用立体角测度）的雅可比矩阵行列式的绝对值。为简洁起见，后者通常就简称为雅可比。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The Jacobian describes the magnitude relationship between small perturbations in the two spaces. We can compute it by creating a small perturbation in the solid angle of $\mathbf{o}$, which we will denote as $d\omega_o$, and finding the induced solid angle perturbation in $\mathbf{h}$, which we will denote as $d\omega_h$. The Jacobian is defined as:</p>
+$$\left|\frac{\partial \omega_h}{\partial \omega_o}\right| = \lim_{d\omega_o \to 0}\frac{d\omega_h}{d\omega_o} \qquad(12)$$</div><div class="bi-zh" lang="zh-CN"><p>雅可比描述两个空间中小扰动之间的幅度关系。我们可以这样计算它：在 $\mathbf{o}$ 的立体角上制造一个小扰动，记作 $d\omega_o$，再求出在 $\mathbf{h}$ 中诱导出的立体角扰动，记作 $d\omega_h$。雅可比定义为：</p>
+$$\left|\frac{\partial \omega_h}{\partial \omega_o}\right| = \lim_{d\omega_o \to 0}\frac{d\omega_h}{d\omega_o} \qquad(12)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4 微表面的镜面 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>in the limit of infinitesimal perturbations. Solid angle corresponds directly to area on a unit sphere and such infinitesimal areas can be treated as approximately planar. This allows us to compute the reflection and refraction Jacobians geometrically in Figures 6 and 7. We create an infinitesimal solid angle perturbation $d\omega_o$ around $\mathbf{o}$ which is equivalent to an infinitesimal area on the unit sphere about the base of $\mathbf{o}$. We then project this area onto the the unit sphere about the base of $\mathbf{h}$ which is then equivalent to the induced solid angle perturbation $d\omega_h$ about $\mathbf{h}$, and the ratio between these infinitesimal solid angles is equal to the Jacobian. The Jacobians can also be computed algebraically from the equations relating $\mathbf{h}$ and $\mathbf{o}$ as in [Sta01].</p></div><div class="bi-zh" lang="zh-CN"><p>这里取的是无穷小扰动的极限。立体角直接对应单位球面上的面积，而这种无穷小面积可以近似视为平面。这使得我们可以在图 6 与图 7 中几何地计算反射与折射的雅可比。我们在 $\mathbf{o}$ 周围构造一个无穷小立体角扰动 $d\omega_o$，它等价于以 $\mathbf{o}$ 的基点为心的单位球面上的一个无穷小面积。然后把这个面积投影到以 $\mathbf{h}$ 的基点为心的单位球面上，它就等价于 $\mathbf{h}$ 周围被诱导出的立体角扰动 $d\omega_h$，而这两个无穷小立体角之比就等于雅可比。雅可比也可以像 [Sta01] 那样，由联系 $\mathbf{h}$ 与 $\mathbf{o}$ 的方程通过代数方法求得。</p></div></div>
+</div>
+<h3 id="41-ideal-reflection-f_rm">4.1. Ideal Reflection, f_r^m / 理想反射</h3>
+<div class="callout note"><p class="thm-head">§4.1 理想反射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 6: Geometry for ideal reflection with half-vector $\vec{\mathbf{h}}_r = \mathbf{i} + \mathbf{o}$ and normalized half-direction $\mathbf{h}_r = \vec{\mathbf{h}}_r/\|\vec{\mathbf{h}}_r\|$. To compute the Jacobian we compute the solid angle perturbation in the normalized half vector, $d\omega_h$, induced by an infinitesimal solid angle perturbation, $d\omega_o$, in $\mathbf{o}$. Solid angle is directly proportional to area on the corresponding unit spheres. Only the 2D incidence plane slice through the full 3D space is shown.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 6：理想反射的几何关系，半程向量为 $\vec{\mathbf{h}}_r = \mathbf{i} + \mathbf{o}$，归一化的半程方向为 $\mathbf{h}_r = \vec{\mathbf{h}}_r/\|\vec{\mathbf{h}}_r\|$。为计算雅可比，我们求由 $\mathbf{o}$ 中的无穷小立体角扰动 $d\omega_o$ 在归一化半程向量中诱导出的立体角扰动 $d\omega_h$。立体角正比于相应单位球面上的面积。图中只画出了穿过整个三维空间的二维入射面截面；原图见 PDF 第 5 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.1 理想反射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For ideal reflection, we denote the half-direction as $\mathbf{h}_r$ and its unnormalized version, the half-vector, as $\vec{\mathbf{h}}_r$ (we will use $\mathbf{h}_t$ for the transmission case). We use the standard formula for $\vec{\mathbf{h}}_r$, except that we modulate it by the sign of $(\mathbf{i}\cdot\mathbf{n})$ so that our equations will work for directions on either side of the surface (i.e. front or back). The reflection half-direction lies midway between $\mathbf{i}$ and $\mathbf{o}$, and it and its Jacobian are:</p>
+$$\mathbf{h}_r = \mathbf{h}_r(\mathbf{i},\mathbf{o}) = \frac{\vec{\mathbf{h}}_r}{\|\vec{\mathbf{h}}_r\|}\quad\text{where}\quad \vec{\mathbf{h}}_r = \operatorname{sign}(\mathbf{i}\cdot\mathbf{n})\,(\mathbf{i} + \mathbf{o}) \qquad(13)$$
+$$\left|\frac{\partial \omega_{h_r}}{\partial \omega_o}\right| = \frac{|\mathbf{o}\cdot\mathbf{h}_r|}{\|\vec{\mathbf{h}}_r\|^2} = \frac{1}{4\,|\mathbf{o}\cdot\mathbf{h}_r|} \qquad(14)$$</div><div class="bi-zh" lang="zh-CN"><p>对于理想反射，我们把半程方向记为 $\mathbf{h}_r$，把其未归一化的版本（即半程向量）记为 $\vec{\mathbf{h}}_r$（透射情形下我们将使用 $\mathbf{h}_t$）。我们对 $\vec{\mathbf{h}}_r$ 使用标准公式，只是额外乘以 $(\mathbf{i}\cdot\mathbf{n})$ 的符号，以便我们的公式对表面两侧（正面或背面）的方向都成立。反射的半程方向位于 $\mathbf{i}$ 与 $\mathbf{o}$ 的正中，它与它的雅可比分别为：</p>
+$$\mathbf{h}_r = \mathbf{h}_r(\mathbf{i},\mathbf{o}) = \frac{\vec{\mathbf{h}}_r}{\|\vec{\mathbf{h}}_r\|}\quad\text{where}\quad \vec{\mathbf{h}}_r = \operatorname{sign}(\mathbf{i}\cdot\mathbf{n})\,(\mathbf{i} + \mathbf{o}) \qquad(13)$$
+$$\left|\frac{\partial \omega_{h_r}}{\partial \omega_o}\right| = \frac{|\mathbf{o}\cdot\mathbf{h}_r|}{\|\vec{\mathbf{h}}_r\|^2} = \frac{1}{4\,|\mathbf{o}\cdot\mathbf{h}_r|} \qquad(14)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.1 理想反射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The name comes from reflection where $\mathbf{h}$ is the direction halfway in between $\mathbf{i}$ and $\mathbf{o}$, but its definition is different for refraction.</p></div><div class="bi-zh" lang="zh-CN"><p>这一名称来自反射：此时 $\mathbf{h}$ 是 $\mathbf{i}$ 与 $\mathbf{o}$ 之间的中途方向；但在折射情形下，它的定义有所不同。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.1 理想反射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A geometric derivation of the Jacobian is illustrated in Figure 6. We have also used the facts that $\|\vec{\mathbf{h}}_r\| = (\vec{\mathbf{h}}_r \cdot \mathbf{h}_r)$ and $(\mathbf{o}\cdot\mathbf{h}_r) = (\mathbf{i}\cdot\mathbf{h}_r)$. The half-direction is undefined when $\mathbf{i} = -\mathbf{o}$, which is never a valid reflection configuration. For reflection we set $\rho$ equal to the Fresnel factor $F$ (see Section 5.1). Using Equation 11, the reflection microsurface BRDF is:</p>
+$$f_r^m(\mathbf{i},\mathbf{o},\mathbf{m}) = F(\mathbf{i},\mathbf{m})\,\frac{\delta_{\omega_m}(\mathbf{h}_r,\mathbf{m})}{4\,(\mathbf{i}\cdot\mathbf{h}_r)^2} \qquad(15)$$</div><div class="bi-zh" lang="zh-CN"><p>雅可比的几何推导如图 6 所示。我们还用到了 $\|\vec{\mathbf{h}}_r\| = (\vec{\mathbf{h}}_r \cdot \mathbf{h}_r)$ 与 $(\mathbf{o}\cdot\mathbf{h}_r) = (\mathbf{i}\cdot\mathbf{h}_r)$ 这两个事实。当 $\mathbf{i} = -\mathbf{o}$ 时半程方向无定义，而这不是任何有效的反射构型。对于反射，我们令 $\rho$ 等于菲涅耳因子 $F$（见第 5.1 节）。利用式 11，反射的微表面 BRDF 为：</p>
+$$f_r^m(\mathbf{i},\mathbf{o},\mathbf{m}) = F(\mathbf{i},\mathbf{m})\,\frac{\delta_{\omega_m}(\mathbf{h}_r,\mathbf{m})}{4\,(\mathbf{i}\cdot\mathbf{h}_r)^2} \qquad(15)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.1 理想反射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>for reflection from either side of the surface. Due to the Jacobian term, $f_r^m$ increases as $|\mathbf{i}\cdot\mathbf{h}_r|$ decreases, and this is a principal cause of the off-specular reflection peaks predicted by microfacet models and observed in real surfaces.</p></div><div class="bi-zh" lang="zh-CN"><p>该式对表面两侧的反射都成立。由于雅可比项的存在，$f_r^m$ 随 $|\mathbf{i}\cdot\mathbf{h}_r|$ 减小而增大，这正是微面元模型所预测、并在真实表面中观测到的离镜面反射峰的主要成因。</p></div></div>
+</div>
+<h3 id="42-ideal-refraction-f_tm">4.2. Ideal Refraction, f_t^m / 理想折射</h3>
+<div class="callout note"><p class="thm-head">§4.2 理想折射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 7: Geometry for ideal refraction with half-vector $\vec{\mathbf{h}}_t = -\eta_i\mathbf{i} - \eta_o\mathbf{o}$ and normalized half-direction $\mathbf{h}_t = \vec{\mathbf{h}}_t/\|\vec{\mathbf{h}}_t\|$. We compute the Jacobian by taking an infinitesimal solid angle perturbation $d\omega_o$ in $\mathbf{o}$, projecting into a perturbation in $\vec{\mathbf{h}}_t$ and then onto the unit sphere for $\mathbf{h}_t$. Only the 2D incidence plane slice through the full 3D space is shown.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 7：理想折射的几何关系，半程向量为 $\vec{\mathbf{h}}_t = -\eta_i\mathbf{i} - \eta_o\mathbf{o}$，归一化的半程方向为 $\mathbf{h}_t = \vec{\mathbf{h}}_t/\|\vec{\mathbf{h}}_t\|$。为计算雅可比，我们在 $\mathbf{o}$ 中取一个无穷小立体角扰动 $d\omega_o$，把它投影为 $\vec{\mathbf{h}}_t$ 中的一个扰动，再投影到 $\mathbf{h}_t$ 所在的单位球面上。图中只画出了穿过整个三维空间的二维入射面截面；原图见 PDF 第 5 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.2 理想折射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the case of transmission we need the indices of refraction on either side of the surface. Let us denote the indices as $\eta_i$ and $\eta_o$ for the incident and transmitted sides of the surface, respectively. Ideal refraction then follows Snell&rsquo;s law for finding the refracted direction $\mathbf{o}$ corresponding to any incident direction $\mathbf{i}$. Snell&rsquo;s law can also be expressed using a half-direction $\mathbf{h}_t$ defined as:</p>
+$$\mathbf{h}_t = \mathbf{h}_t(\mathbf{i},\mathbf{o}) = \frac{\vec{\mathbf{h}}_t}{\|\vec{\mathbf{h}}_t\|}\quad\text{where}\quad \vec{\mathbf{h}}_t = -(\eta_i\mathbf{i} + \eta_o\mathbf{o}) \qquad(16)$$</div><div class="bi-zh" lang="zh-CN"><p>在透射情形下，我们需要表面两侧的折射率。记入射侧与透射侧的折射率分别为 $\eta_i$ 与 $\eta_o$。于是理想折射遵循斯涅尔定律：对任意入射方向 $\mathbf{i}$ 求出折射方向 $\mathbf{o}$。斯涅尔定律也可以用如下定义的半程方向 $\mathbf{h}_t$ 来表达：</p>
+$$\mathbf{h}_t = \mathbf{h}_t(\mathbf{i},\mathbf{o}) = \frac{\vec{\mathbf{h}}_t}{\|\vec{\mathbf{h}}_t\|}\quad\text{where}\quad \vec{\mathbf{h}}_t = -(\eta_i\mathbf{i} + \eta_o\mathbf{o}) \qquad(16)$$</div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注：折射半程向量的权重从何而来</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Snell&rsquo;s law is equivalent to saying that the tangential components of the incident and transmitted directions, each weighted by the index of refraction on its own side, cancel: $\eta_i(\mathbf{i} - (\mathbf{i}\cdot\mathbf{m})\mathbf{m}) = \eta_o(\mathbf{o} - (\mathbf{o}\cdot\mathbf{m})\mathbf{m})$ once $\mathbf{m}$ is the correct microfacet normal. Adding the two normal components then leaves a vector parallel to $\mathbf{m}$, and the combination $\eta_i\mathbf{i} + \eta_o\mathbf{o}$ is precisely that vector: its tangential part vanishes by the relation above, so only the normal part survives. This is why the transmission half-vector is not the reflection form $\mathbf{i} + \mathbf{o}$ but $-(\eta_i\mathbf{i} + \eta_o\mathbf{o})$: each direction must be weighted by the index of refraction of the medium it travels in, otherwise the vector would not be colinear with $\mathbf{m}$ except in the trivial case $\eta_i = \eta_o$. The minus sign only fixes the orientation, so that $\mathbf{m}$ points into the medium with the lower index of refraction, matching the convention used for surface normals. Because of that convention the paper assumes the two sides have different indices of refraction; when they are equal, transmission degenerates to the identity mapping and the half-direction no longer distinguishes the two sides.</p>
+<p>Two practical consequences follow. First, $\|\vec{\mathbf{h}}_t\|^2$ is not a free normalization constant: it equals $(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t))^2$, which is why the squared denominator appears in both the Jacobian of Equation 17 and the BTDF of Equation 18. Second, because $\eta_o$ multiplies $\mathbf{o}$ and $\eta_i$ multiplies $\mathbf{i}$, the two sides of the interface enter the equations asymmetrically — the source of the non-reciprocity discussed right after Equation 18.</p></div><div class="bi-zh" lang="zh-CN"><p>斯涅尔定律等价于说：入射方向与透射方向的切向分量各自乘以所在侧的折射率后相互抵消，即当 $\mathbf{m}$ 为正确的微面元法线时，$\eta_i(\mathbf{i} - (\mathbf{i}\cdot\mathbf{m})\mathbf{m}) = \eta_o(\mathbf{o} - (\mathbf{o}\cdot\mathbf{m})\mathbf{m})$。再把两边的法向分量相加，得到的向量便平行于 $\mathbf{m}$，而组合 $\eta_i\mathbf{i} + \eta_o\mathbf{o}$ 正是这个向量：由上式其切向部分为零，只剩法向部分。这就是透射的半程向量不取反射形式 $\mathbf{i} + \mathbf{o}$、而取 $-(\eta_i\mathbf{i} + \eta_o\mathbf{o})$ 的原因：每个方向都必须乘以它所穿行介质的折射率，否则除 $\eta_i = \eta_o$ 的平凡情形外，该向量不会与 $\mathbf{m}$ 共线。负号仅用于确定朝向，使 $\mathbf{m}$ 指向折射率较小的那一侧介质，与表面法线的约定一致。正因这一约定，本文假定两侧折射率不同；当两侧相等时，透射退化为恒等映射，半程方向也就不再能区分两侧。</p>
+<p>由此有两个实用推论。其一，$\|\vec{\mathbf{h}}_t\|^2$ 并非可自由选取的归一化常数，它等于 $(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t))^2$，这正是式 17 的雅可比与式 18 的 BTDF 中都出现该平方分母的原因。其二，由于 $\eta_o$ 乘在 $\mathbf{o}$ 上、$\eta_i$ 乘在 $\mathbf{i}$ 上，界面的两侧以不对称的方式进入公式——这正是式 18 之后所讨论的非互易性的来源。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.2 理想折射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The magnitudes of the components of $\mathbf{i}$ and $\mathbf{o}$ perpendicular to $\mathbf{m}$ are equal to the sin of the angles between them and $\mathbf{m}$. For refraction directions, by Snell&rsquo;s law, these components will exactly cancel in $\mathbf{h}_t$, and the resulting direction will be colinear with $\mathbf{m}$. If we exclude the cases where $\mathbf{i}$ and $\mathbf{o}$ lie on the same side of the surface, then we will have $\mathbf{h}_t = \mathbf{m}$ if and only if $\mathbf{i}$ and $\mathbf{o}$ obey Snell&rsquo;s law for refraction when using $\mathbf{m}$ as the surface normal. The negative sign in $\vec{\mathbf{h}}_t$ is because we use the convention that surface normals point into the medium with the lower index of refraction (e.g., air). We assume that the two sides of the surface have different indices of refraction; otherwise $\mathbf{h}_t$ becomes ill-defined. The corresponding Jacobian (see Figure 7) is:</p>
+$$\left|\frac{\partial \omega_{h_t}}{\partial \omega_o}\right| = \frac{\eta_o^2\,|\mathbf{o}\cdot\mathbf{h}_t|}{\|\vec{\mathbf{h}}_t\|^2} = \frac{\eta_o^2\,|\mathbf{o}\cdot\mathbf{h}_t|}{\left(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t)\right)^2} \qquad(17)$$</div><div class="bi-zh" lang="zh-CN"><p>$\mathbf{i}$ 与 $\mathbf{o}$ 垂直于 $\mathbf{m}$ 的分量大小，等于它们与 $\mathbf{m}$ 之间夹角的正弦。对折射方向而言，由斯涅尔定律，这些分量在 $\mathbf{h}_t$ 中会恰好抵消，所得方向将与 $\mathbf{m}$ 共线。若排除 $\mathbf{i}$ 与 $\mathbf{o}$ 位于表面同一侧的情形，那么 $\mathbf{h}_t = \mathbf{m}$ 当且仅当以 $\mathbf{m}$ 作为表面法线时，$\mathbf{i}$ 与 $\mathbf{o}$ 满足折射的斯涅尔定律。$\vec{\mathbf{h}}_t$ 中的负号来自我们采用的约定：表面法线指向折射率较小（例如空气）的那一侧介质。我们假定表面两侧的折射率不同；否则 $\mathbf{h}_t$ 会变得没有良好定义。相应的雅可比（见图 7）为：</p>
+$$\left|\frac{\partial \omega_{h_t}}{\partial \omega_o}\right| = \frac{\eta_o^2\,|\mathbf{o}\cdot\mathbf{h}_t|}{\|\vec{\mathbf{h}}_t\|^2} = \frac{\eta_o^2\,|\mathbf{o}\cdot\mathbf{h}_t|}{\left(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t)\right)^2} \qquad(17)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.2 理想折射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We assume no light is absorbed at the interface so the $\rho$ for refraction is one minus the fresnel factor $F$. Using Equation 11, we can write the microsurface refraction BSDF as:</p>
+$$f_t^m(\mathbf{i},\mathbf{o},\mathbf{m}) = \left(1 - F(\mathbf{i},\mathbf{m})\right)\frac{\delta_{\omega_m}(\mathbf{h}_t,\mathbf{m})\,\eta_o^2}{\left(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t)\right)^2} \qquad(18)$$</div><div class="bi-zh" lang="zh-CN"><p>我们假定界面处没有光被吸收，因此折射的 $\rho$ 为一减去菲涅耳因子 $F$。利用式 11，可把微表面折射 BSDF 写成：</p>
+$$f_t^m(\mathbf{i},\mathbf{o},\mathbf{m}) = \left(1 - F(\mathbf{i},\mathbf{m})\right)\frac{\delta_{\omega_m}(\mathbf{h}_t,\mathbf{m})\,\eta_o^2}{\left(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t)\right)^2} \qquad(18)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.2 理想折射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that this BTDF does not obey reciprocity, instead we have $f_t^m(\mathbf{i},\mathbf{o},\mathbf{m})/\eta_o^2 = f_t^m(\mathbf{o},\mathbf{i},\mathbf{m})/\eta_i^2$. This is a well-known property of refractive interfaces [Vea96] and if desired we can restore reciprocity by tracking radiance/$\eta^2$ instead of radiance (sometimes called basic radiance). As in reflectance, the BTDF increases towards grazing angles due to the Jacobian term which similarly causes off-specular peaks in the refracted lobe.</p></div><div class="bi-zh" lang="zh-CN"><p>注意这个 BTDF 不满足互易性，而是满足 $f_t^m(\mathbf{i},\mathbf{o},\mathbf{m})/\eta_o^2 = f_t^m(\mathbf{o},\mathbf{i},\mathbf{m})/\eta_i^2$。这是折射界面众所周知的性质 [Vea96]；如果愿意，可以通过追踪辐亮度/$\eta^2$ 而非辐亮度来恢复互易性（后者有时称为基本辐亮度）。与反射率一样，由于雅可比项的存在，BTDF 随角度趋于掠射而增大，这同样会在折射瓣中造成离镜面峰。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§4.2 理想折射</p>
+<div class="bi"><div class="bi-en" lang="en"><p>While Veach correctly points out that refractive BTDFs are not reciprocal, he incorrectly claims they are not self-adjoint. In fact the equations are same whether transporting radiance (from lights) or importance (from cameras).</p></div><div class="bi-zh" lang="zh-CN"><p>Veach 正确地指出折射 BTDF 不满足互易性，但他错误地声称它们不是自伴的。事实上，无论输运的是辐亮度（从光源出发）还是重要性（从相机出发），这些公式都相同。</p></div></div>
+</div>
+<h2 id="5-bsdf-for-rough-surfaces-bsdf">5. BSDF for Rough Surfaces / 粗糙表面的 BSDF</h2>
+<div class="callout note"><p class="thm-head">§5 粗糙表面的 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using the microsurface BSDFs for reflection and refraction together with Equation 8, we can now write the equation for the macrosurface reflection and refraction BSDF $f_s$, which is sum of BRDF and BTDF terms:</p>
+$$f_s(\mathbf{i},\mathbf{o},\mathbf{m}) = f_r(\mathbf{i},\mathbf{o},\mathbf{m}) + f_t(\mathbf{i},\mathbf{o},\mathbf{m}) \qquad(19)$$</div><div class="bi-zh" lang="zh-CN"><p>把反射与折射的微表面 BSDF 连同式 8 一起使用，现在就可以写出宏表面反射与折射 BSDF $f_s$ 的公式，它是 BRDF 项与 BTDF 项之和：</p>
+$$f_s(\mathbf{i},\mathbf{o},\mathbf{m}) = f_r(\mathbf{i},\mathbf{o},\mathbf{m}) + f_t(\mathbf{i},\mathbf{o},\mathbf{m}) \qquad(19)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5 粗糙表面的 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The reflection term is:</p>
+$$f_r(\mathbf{i},\mathbf{o},\mathbf{n}) = \frac{F(\mathbf{i},\mathbf{h}_r)\,G(\mathbf{i},\mathbf{o},\mathbf{h}_r)\,D(\mathbf{h}_r)}{4\,|\mathbf{i}\cdot\mathbf{n}|\,|\mathbf{o}\cdot\mathbf{n}|} \qquad(20)$$</div><div class="bi-zh" lang="zh-CN"><p>反射项为：</p>
+$$f_r(\mathbf{i},\mathbf{o},\mathbf{n}) = \frac{F(\mathbf{i},\mathbf{h}_r)\,G(\mathbf{i},\mathbf{o},\mathbf{h}_r)\,D(\mathbf{h}_r)}{4\,|\mathbf{i}\cdot\mathbf{n}|\,|\mathbf{o}\cdot\mathbf{n}|} \qquad(20)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5 粗糙表面的 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This is exactly the same as the Cook-Torrance BSDF except that we have a factor of 4 in the denominator instead of $\pi$. However, the original paper used a different normalization for $D$. Other more recent papers agree with our constant of four (e.g., [Sta01]).</p></div><div class="bi-zh" lang="zh-CN"><p>这与 Cook-Torrance BSDF 完全相同，只是分母中是 4 而不是 $\pi$。不过原始论文对 $D$ 采用了不同的归一化。其他较新的论文与我们的常数四一致（例如 [Sta01]）。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5 粗糙表面的 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The corresponding refraction term is:</p>
+$$f_t(\mathbf{i},\mathbf{o},\mathbf{n}) = \frac{|\mathbf{i}\cdot\mathbf{h}_t|\,|\mathbf{o}\cdot\mathbf{h}_t|}{|\mathbf{i}\cdot\mathbf{n}|\,|\mathbf{o}\cdot\mathbf{n}|}\,\frac{\eta_o^2\left(1 - F(\mathbf{i},\mathbf{h}_t)\right)G(\mathbf{i},\mathbf{o},\mathbf{h}_t)\,D(\mathbf{h}_t)}{\left(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t)\right)^2} \qquad(21)$$</div><div class="bi-zh" lang="zh-CN"><p>相应的折射项为：</p>
+$$f_t(\mathbf{i},\mathbf{o},\mathbf{n}) = \frac{|\mathbf{i}\cdot\mathbf{h}_t|\,|\mathbf{o}\cdot\mathbf{h}_t|}{|\mathbf{i}\cdot\mathbf{n}|\,|\mathbf{o}\cdot\mathbf{n}|}\,\frac{\eta_o^2\left(1 - F(\mathbf{i},\mathbf{h}_t)\right)G(\mathbf{i},\mathbf{o},\mathbf{h}_t)\,D(\mathbf{h}_t)}{\left(\eta_i(\mathbf{i}\cdot\mathbf{h}_t) + \eta_o(\mathbf{o}\cdot\mathbf{h}_t)\right)^2} \qquad(21)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5 粗糙表面的 BSDF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We don&rsquo;t get as much nice cancellation of terms in the refraction component, but it is still easily implemented and evaluated. This completes our derivation of the basic BSDF equations for the microfacet model of reflection and transmission through rough dielectric surfaces.</p></div><div class="bi-zh" lang="zh-CN"><p>在折射分量中，我们得不到那么多漂亮的项抵消，但它仍然很容易实现与求值。至此完成了对粗糙介质表面反射与透射的微面元模型基本 BSDF 公式的推导。</p></div></div>
+</div>
+<h3 id="51-choosing-f-d-and-g-fdg">5.1. Choosing F, D, and G / F、D、G 的选取</h3>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using Equations 20 and 21, requires appropriate choices for the $F$, $D$, and $G$ terms. The Fresnel term is the best understood, and exact equations are available in the literature. The Fresnel term is typically small at normal incidence (e.g., 0.04 for glass with $\eta_t = 1.5$) and increases to unity at grazing angles or for total internal reflection. A convenient exact formulation for dielectrics with unpolarized light is [CT82]:</p>
+$$F(\mathbf{i},\mathbf{m}) = \frac{1}{2}\,\frac{(g-c)^2}{(g+c)^2}\left(1 + \frac{\left(c(g+c)-1\right)^2}{\left(c(g-c)+1\right)^2}\right) \qquad(22)$$</div><div class="bi-zh" lang="zh-CN"><p>使用式 20 与式 21，需要对 $F$、$D$、$G$ 各项做合适的选择。菲涅耳项是其中被理解得最透彻的，文献中有精确公式可用。菲涅耳项在正入射时通常很小（例如折射率 $\eta_t = 1.5$ 的玻璃约为 0.04），而在掠射角或发生全内反射时增大到一。对非偏振光下的电介质，一个方便的精确形式为 [CT82]：</p>
+$$F(\mathbf{i},\mathbf{m}) = \frac{1}{2}\,\frac{(g-c)^2}{(g+c)^2}\left(1 + \frac{\left(c(g+c)-1\right)^2}{\left(c(g-c)+1\right)^2}\right) \qquad(22)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>where $g = \sqrt{\eta_t^2/\eta_i^2 - 1 + c^2}$ and $c = |\mathbf{i}\cdot\mathbf{m}|$.</p>
+<p>Note that if $g$ is imaginary, this indicates total internal reflection and $F = 1$ in this case. Cheaper approximations for $F$ are also sometimes used [CT82, Sch94].</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $g = \sqrt{\eta_t^2/\eta_i^2 - 1 + c^2}$，$c = |\mathbf{i}\cdot\mathbf{m}|$。</p>
+<p>注意若 $g$ 为虚数，则表示发生全内反射，此时 $F = 1$。有时也使用更廉价的 $F$ 近似 [CT82, Sch94]。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A wide variety of microfacet distribution functions $D$ have been proposed. In this paper, we discuss three different types: Beckmann, Phong, and GGX. The Beckmann distribution arises from Gaussian roughness assumptions for the microsurface and is widely used in the optics literature. The Phong distribution is a purely empirical one developed in the graphics literature; however, with suitable choices of width parameters it is very similar to the Beckmann distribution. The GGX distribution is new, and we developed it to better match our measured data for transmission. Equations for the three distribution types and related functions are given at the end of this section.</p></div><div class="bi-zh" lang="zh-CN"><p>人们提出了种类繁多的微面元分布函数 $D$。本文讨论三种：Beckmann、Phong 与 GGX。Beckmann 分布源自对微表面的高斯粗糙度假定，在光学文献中被广泛使用。Phong 分布是图形学文献中发展出来的纯经验分布；不过在适当选取宽度参数后，它与 Beckmann 分布非常相似。GGX 分布是新的，我们发展它是为了更好拟合实测的透射数据。这三种分布及相关函数的公式在本节末尾给出。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The shadowing-masking term $G$ depends on the distribution function $D$ and the details of the microsurface, so exact solutions are rarely possible. Cook &amp; Torrance used a $G$ based on a 1D model of parallel grooves that guarantees energy conservation for any distribution $D$, but we do not recommend using it because it contains first derivative discontinuities and other features not seen in real surfaces. Instead we will use the Smith shadowing-masking approximation [Smi67]. The Smith $G$ was originally derived for Gaussian rough surfaces, but has since been extended to handle surfaces with arbitrary distribution functions [Bro80, BBS02], though in some cases (e.g., Phong), the resulting integrals have no simple closed form solution.</p></div><div class="bi-zh" lang="zh-CN"><p>遮蔽-掩蔽项 $G$ 依赖于分布函数 $D$ 与微表面的细节，因此精确解几乎不可能得到。Cook 与 Torrance 使用了一个基于平行沟槽一维模型的 $G$，它对任意分布 $D$ 都保证能量守恒，但我们不推荐使用它，因为它含有一阶导数不连续等真实表面中并不存在的特征。我们改用 Smith 遮蔽-掩蔽近似 [Smi67]。Smith 的 $G$ 最初是针对高斯粗糙表面推导的，后来被推广以处理具有任意分布函数的表面 [Bro80, BBS02]，不过在某些情形下（例如 Phong），所得积分没有简单的闭式解。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The Smith $G$ approximates the bidirectional shadowing-masking as the separable product of two monodirectional shadowing terms $G_1$:</p>
+$$G(\mathbf{i},\mathbf{o},\mathbf{m}) \approx G_1(\mathbf{i},\mathbf{m})\,G_1(\mathbf{o},\mathbf{m}) \qquad(23)$$</div><div class="bi-zh" lang="zh-CN"><p>Smith 的 $G$ 把双向遮蔽-掩蔽近似为两个单向遮蔽项 $G_1$ 的可分离乘积：</p>
+$$G(\mathbf{i},\mathbf{o},\mathbf{m}) \approx G_1(\mathbf{i},\mathbf{m})\,G_1(\mathbf{o},\mathbf{m}) \qquad(23)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>where $G_1$ is derived from the microfacet distribution $D$ as described in [Smi67, Bro80, BBS02] and Appendix A. Smith actually derived two different shadowing functions: one when the microsurface normal $\mathbf{m}$ is known, and another averaged over all microsurface normals. Although the latter is more frequently used in the literature (e.g., [HTSG91]), in microfacet models, where we know the microsurface normal of interest, the former is more appropriate and we use it in this paper.</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $G_1$ 按 [Smi67, Bro80, BBS02] 与附录 A 所述由微面元分布 $D$ 推导而来。Smith 实际上推导了两个不同的遮蔽函数：一个在已知微表面法线 $\mathbf{m}$ 时使用，另一个则对所有微表面法线求平均。虽然文献中更常用的是后者（例如 [HTSG91]），但在我们知道所关心的微表面法线的微面元模型中，前者更为合适，本文采用前者。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注：透射为什么不能照搬反射的 Smith G</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Smith&rsquo;s monodirectional term is derived for a heightfield whose normals point into one half-space, and its separable product assumes the two directions are shadowed by statistically independent portions of the microsurface. For reflection, $\mathbf{i}$ and $\mathbf{o}$ lie on the same side, so both terms are evaluated against the same heightfield with the same sign of $\mathbf{v}\cdot\mathbf{n}$. For transmission the two directions lie on opposite sides of the macrosurface: the occlusion along $\mathbf{i}$ is produced by facets tilted away from $\mathbf{i}$&rsquo;s side, while the occlusion along $\mathbf{o}$ must be produced by the same facets seen from the other side. The paper therefore keeps the same $G_1$ formulas and relies on the sidedness factor $\chi^+(\mathbf{v}\cdot\mathbf{m}/\mathbf{v}\cdot\mathbf{n})$ to flip the sign automatically, and it evaluates $G$ at the transmission half-direction $\mathbf{h}_t$ rather than at $\mathbf{i}$ or $\mathbf{o}$.</p>
+<p>What must not be carried over from the reflection case is the normalization, not the shadowing function itself: the $1/(4|\mathbf{i}\cdot\mathbf{n}||\mathbf{o}\cdot\mathbf{n}|)$ factor of Equation 20 is the reflection Jacobian, whereas for the BTDF the corresponding factor comes from the refraction Jacobian, i.e. the $\eta_o^2/(\eta_i(\mathbf{i}\cdot\mathbf{h}_t)+\eta_o(\mathbf{o}\cdot\mathbf{h}_t))^2$ part of Equation 18. That term is not symmetric in $\eta_i$ and $\eta_o$, which is why the transmitted lobe changes shape with the ratio of the two indices of refraction even when $D$ and $G$ are held fixed.</p></div><div class="bi-zh" lang="zh-CN"><p>Smith 的单向项是针对法线都指向同一半空间的高度场推导的，其可分离乘积则假定两个方向分别被微表面中统计独立的部分所遮挡。对于反射，$\mathbf{i}$ 与 $\mathbf{o}$ 位于同一侧，故两项都在同一个高度场上求值，$\mathbf{v}\cdot\mathbf{n}$ 的符号也一致。对于透射，两个方向位于宏表面的两侧：沿 $\mathbf{i}$ 的遮挡由朝 $\mathbf{i}$ 所在侧倾斜的面元造成，而沿 $\mathbf{o}$ 的遮挡则必须由同一批面元从另一侧看去造成。因此本文保留同样的 $G_1$ 公式，借助朝向因子 $\chi^+(\mathbf{v}\cdot\mathbf{m}/\mathbf{v}\cdot\mathbf{n})$ 自动翻转符号，并在透射的半程方向 $\mathbf{h}_t$ 处（而非 $\mathbf{i}$ 或 $\mathbf{o}$ 处）对 $G$ 求值。</p>
+<p>不能从反射情形照搬的是归一化因子，而非遮蔽函数本身：式 20 中的 $1/(4|\mathbf{i}\cdot\mathbf{n}||\mathbf{o}\cdot\mathbf{n}|)$ 是反射的雅可比，而 BTDF 中相应的因子来自折射的雅可比，即式 18 中 $\eta_o^2/(\eta_i(\mathbf{i}\cdot\mathbf{h}_t)+\eta_o(\mathbf{o}\cdot\mathbf{h}_t))^2$ 这一部分。该项对 $\eta_i$ 与 $\eta_o$ 并不对称，这正是即便 $D$ 与 $G$ 固定不变、透射瓣的形状仍会随两侧折射率之比而改变的原因。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 F、D、G 的选取</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 8: Left: Beckmann (red), Phong (blue), and GGX (green) distribution functions $D(\mathbf{m})$ with $\alpha_b = 0.2$, $\alpha_p = 48$, and $\alpha_g = 0.2$ respectively. Beckmann and Phong are nearly identical while GGX has a narrower peak with stronger tails. Right: Smith shadowing-masking term $G_1(\mathbf{v},\mathbf{n})$ for same Beckmann (red) and GGX (green) distributions. $G_1$ is near one except at grazing angles and GGX has more shadowing due to its stronger tails.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 8：左：Beckmann（红）、Phong（蓝）与 GGX（绿）三种分布函数 $D(\mathbf{m})$，参数分别为 $\alpha_b = 0.2$、$\alpha_p = 48$、$\alpha_g = 0.2$。Beckmann 与 Phong 几乎完全一致，而 GGX 的峰更窄、尾部更强。右：同一组 Beckmann（红）与 GGX（绿）分布下的 Smith 遮蔽-掩蔽项 $G_1(\mathbf{v},\mathbf{n})$。除掠射角外 $G_1$ 都接近于一，而 GGX 由于其更强的尾部而有更多遮蔽；原图见 PDF 第 6 页。）</p></div></div>
+</div>
+<h3 id="52-specific-distributions-and-related-functions">5.2. Specific Distributions and Related Functions / 具体分布与相关函数</h3>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Below we give the equations for the Beckmann, Phong, and GGX distributions $D$ (see Figure 8), along with their associated Smith shadowing functions $G_1$, and sampling equations to generate microsurface normals from two uniform random variables $\xi_1$ and $\xi_2$ in the interval $[0,1)$. The probability of generating any $\mathbf{m}$ using the given sampling equations is:</p>
+$$p_m(\mathbf{m}) = D(\mathbf{m})\,|\mathbf{m}\cdot\mathbf{n}| \qquad(24)$$</div><div class="bi-zh" lang="zh-CN"><p>下面给出 Beckmann、Phong 与 GGX 三种分布 $D$ 的公式（见图 8），以及它们相应的 Smith 遮蔽函数 $G_1$，还有由区间 $[0,1)$ 内两个均匀随机变量 $\xi_1$ 与 $\xi_2$ 生成微表面法线的采样公式。用给定采样公式生成任一 $\mathbf{m}$ 的概率为：</p>
+$$p_m(\mathbf{m}) = D(\mathbf{m})\,|\mathbf{m}\cdot\mathbf{n}| \qquad(24)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that $\theta_m$ is the angle between $\mathbf{m}$ and $\mathbf{n}$, $\theta_v$ between $\mathbf{v}$ and $\mathbf{n}$, and $\chi^+(a)$ is the positive characteristic function (which equals one if $a &gt; 0$ and zero if $a \le 0$). These are all heightfield distributions (i.e. $D(\mathbf{m}) = 0$ if $\mathbf{m}\cdot\mathbf{n} \le 0$), and anisotropic variants exist but will not be discussed here.</p></div><div class="bi-zh" lang="zh-CN"><p>注意 $\theta_m$ 是 $\mathbf{m}$ 与 $\mathbf{n}$ 之间的夹角，$\theta_v$ 是 $\mathbf{v}$ 与 $\mathbf{n}$ 之间的夹角，而 $\chi^+(a)$ 是正特征函数（当 $a &gt; 0$ 时等于一，当 $a \le 0$ 时等于零）。它们都是高度场分布（即若 $\mathbf{m}\cdot\mathbf{n} \le 0$ 则 $D(\mathbf{m}) = 0$）；也存在各向异性的变体，但此处不讨论。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Beckmann Distribution</strong> with width parameter $\alpha_b$:</p>
+$$D(\mathbf{m}) = \frac{\chi^+(\mathbf{m}\cdot\mathbf{n})}{\pi\alpha_b^2\cos^4\theta_m}\,e^{-\frac{\tan^2\theta_m}{\alpha_b^2}} \qquad(25)$$
+$$G_1(\mathbf{v},\mathbf{m}) = \chi^+\!\left(\frac{\mathbf{v}\cdot\mathbf{m}}{\mathbf{v}\cdot\mathbf{n}}\right)\frac{2}{1 + \operatorname{erf}(a) + \frac{1}{a\sqrt{\pi}}e^{-a^2}} \qquad(26)$$</div><div class="bi-zh" lang="zh-CN"><p><strong>Beckmann 分布</strong>，宽度参数 $\alpha_b$：</p>
+$$D(\mathbf{m}) = \frac{\chi^+(\mathbf{m}\cdot\mathbf{n})}{\pi\alpha_b^2\cos^4\theta_m}\,e^{-\frac{\tan^2\theta_m}{\alpha_b^2}} \qquad(25)$$
+$$G_1(\mathbf{v},\mathbf{m}) = \chi^+\!\left(\frac{\mathbf{v}\cdot\mathbf{m}}{\mathbf{v}\cdot\mathbf{n}}\right)\frac{2}{1 + \operatorname{erf}(a) + \frac{1}{a\sqrt{\pi}}e^{-a^2}} \qquad(26)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>with $a = (\alpha_b\tan\theta_v)^{-1}$.</p>
+<p>In the $G_1$ equation, the first factor enforces sidedness agreement (i.e. $\mathbf{v}$ must be on same side of the macro and microsurfaces). Because it involves the error function, $\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-x^2}dx$, this equation can be expensive to evaluate. Schlick [Sch94] proposed using a cheaper rational approximation, but based it on a different shadowing-masking equation. Instead, we provide the following rational approximation to the Smith $G_1$ equation above with relative error of less than 0.35%.</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $a = (\alpha_b\tan\theta_v)^{-1}$。</p>
+<p>在 $G_1$ 公式中，第一个因子强制满足朝向一致性（即 $\mathbf{v}$ 必须位于宏表面与微表面的同一侧）。由于涉及误差函数 $\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-x^2}dx$，该式的求值可能很昂贵。Schlick [Sch94] 建议使用一种更廉价的有理近似，但他是基于另一个不同的遮蔽-掩蔽公式来做的。作为替代，我们给出下面对上述 Smith $G_1$ 公式的有理近似，其相对误差小于 0.35%。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en">$$G_1(\mathbf{v},\mathbf{m}) \approx \chi^+\!\left(\frac{\mathbf{v}\cdot\mathbf{m}}{\mathbf{v}\cdot\mathbf{n}}\right)\begin{cases} \dfrac{3.535a + 2.181a^2}{1 + 2.276a + 2.577a^2} &amp; \text{if } a &lt; 1.6 \\ 1 &amp; \text{otherwise} \end{cases} \qquad(27)$$</div><div class="bi-zh" lang="zh-CN">$$G_1(\mathbf{v},\mathbf{m}) \approx \chi^+\!\left(\frac{\mathbf{v}\cdot\mathbf{m}}{\mathbf{v}\cdot\mathbf{n}}\right)\begin{cases} \dfrac{3.535a + 2.181a^2}{1 + 2.276a + 2.577a^2} &amp; \text{if } a &lt; 1.6 \\ 1 &amp; \text{otherwise} \end{cases} \qquad(27)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The equations for sampling $D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ are:</p>
+$$\theta_m = \arctan\sqrt{-\alpha_b^2\log(1-\xi_1)} \qquad(28)$$
+$$\phi_m = 2\pi\xi_2 \qquad(29)$$</div><div class="bi-zh" lang="zh-CN"><p>用于采样 $D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ 的公式为：</p>
+$$\theta_m = \arctan\sqrt{-\alpha_b^2\log(1-\xi_1)} \qquad(28)$$
+$$\phi_m = 2\pi\xi_2 \qquad(29)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Phong Distribution</strong> with exponent parameter $\alpha_p$:</p>
+$$D(\mathbf{m}) = \chi^+(\mathbf{m}\cdot\mathbf{n})\,\frac{\alpha_p + 2}{2\pi}\,(\cos\theta_m)^{\alpha_p} \qquad(30)$$</div><div class="bi-zh" lang="zh-CN"><p><strong>Phong 分布</strong>，指数参数 $\alpha_p$：</p>
+$$D(\mathbf{m}) = \chi^+(\mathbf{m}\cdot\mathbf{n})\,\frac{\alpha_p + 2}{2\pi}\,(\cos\theta_m)^{\alpha_p} \qquad(30)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that if we set $\alpha_p = 2\alpha_b^{-2} - 2$, then the Phong and Beckmann distributions are very similar, especially for narrow widths (see Figure 8), and this may help explain the longevity of the purely empirical Phong distribution. In graphics applications, it is reasonable to choose between them based on computational convenience. Unfortunately the integrals to compute the Smith $G_1$ have no closed form solution for the Phong distribution. Based on its similarity to Beckmann and some numerical testing, we recommend instead using Equation 27 with $a = \sqrt{0.5\alpha_p + 1}/(\tan\theta_v)$ for the $G_1$ term for Phong.</p></div><div class="bi-zh" lang="zh-CN"><p>注意若取 $\alpha_p = 2\alpha_b^{-2} - 2$，则 Phong 与 Beckmann 两种分布非常相似，宽度较窄时尤其如此（见图 8），这或许有助于解释纯经验的 Phong 分布何以长盛不衰。在图形学应用中，根据计算上的便利在两者之间取舍是合理的。遗憾的是，对 Phong 分布而言，计算 Smith $G_1$ 的积分没有闭式解。基于它与 Beckmann 分布的相似性以及一些数值测试，我们建议对 Phong 的 $G_1$ 项改用式 27，并取 $a = \sqrt{0.5\alpha_p + 1}/(\tan\theta_v)$。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The equations for sampling $D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ are:</p>
+$$\theta_m = \arccos\left(\xi_1^{\frac{1}{\alpha_p+2}}\right) \qquad(31)$$
+$$\phi_m = 2\pi\xi_2 \qquad(32)$$</div><div class="bi-zh" lang="zh-CN"><p>用于采样 $D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ 的公式为：</p>
+$$\theta_m = \arccos\left(\xi_1^{\frac{1}{\alpha_p+2}}\right) \qquad(31)$$
+$$\phi_m = 2\pi\xi_2 \qquad(32)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>GGX Distribution</strong> with width parameter $\alpha_g$:</p>
+$$D(\mathbf{m}) = \frac{\alpha_g^2\,\chi^+(\mathbf{m}\cdot\mathbf{n})}{\pi\cos^4\theta_m\left(\alpha_g^2 + \tan^2\theta_m\right)^2} \qquad(33)$$
+$$G_1(\mathbf{v},\mathbf{m}) = \chi^+\!\left(\frac{\mathbf{v}\cdot\mathbf{m}}{\mathbf{v}\cdot\mathbf{n}}\right)\frac{2}{1 + \sqrt{1 + \alpha_g^2\tan^2\theta_v}} \qquad(34)$$</div><div class="bi-zh" lang="zh-CN"><p><strong>GGX 分布</strong>，宽度参数 $\alpha_g$：</p>
+$$D(\mathbf{m}) = \frac{\alpha_g^2\,\chi^+(\mathbf{m}\cdot\mathbf{n})}{\pi\cos^4\theta_m\left(\alpha_g^2 + \tan^2\theta_m\right)^2} \qquad(33)$$
+$$G_1(\mathbf{v},\mathbf{m}) = \chi^+\!\left(\frac{\mathbf{v}\cdot\mathbf{m}}{\mathbf{v}\cdot\mathbf{n}}\right)\frac{2}{1 + \sqrt{1 + \alpha_g^2\tan^2\theta_v}} \qquad(34)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.2 具体分布与相关函数</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The GGX distribution has stronger tails than the Beckmann and Phong distributions and thus tends to have more shadowing. The equations for sampling $D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ are:</p>
+$$\theta_m = \arctan\left(\alpha_g\sqrt{\frac{\xi_1}{1-\xi_1}}\right) \qquad(35)$$
+$$\phi_m = 2\pi\xi_2 \qquad(36)$$</div><div class="bi-zh" lang="zh-CN"><p>GGX 分布的尾部比 Beckmann 与 Phong 分布更强，因此往往有更多遮蔽。用于采样 $D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ 的公式为：</p>
+$$\theta_m = \arctan\left(\alpha_g\sqrt{\frac{\xi_1}{1-\xi_1}}\right) \qquad(35)$$
+$$\phi_m = 2\pi\xi_2 \qquad(36)$$</div></div>
+</div>
+<h3 id="53-sampling-and-weights">5.3. Sampling and Weights / 采样与权重</h3>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>To sample the BSDF, we assume that we are given a direction $\mathbf{i}$ and we want to generate scattered directions $\mathbf{o}$ in a pattern that closely matches $f_s(\mathbf{i},\mathbf{o},\mathbf{n})|\mathbf{o}\cdot\mathbf{n}|$. In general, a microfacet BSDF cannot be sampled exactly. Our approach will be to first sample a microsurface normal $\mathbf{m}$, and then use it to generate scattered directions $\mathbf{o}$. To compute the weights for the corresponding samples, we also need to compute the probability density $p_o$ of the sample directions. The resulting weights will be:</p>
+$$\text{weight}(\mathbf{o}) = \frac{f_s(\mathbf{i},\mathbf{o},\mathbf{n})\,|\mathbf{o}\cdot\mathbf{n}|}{p_o(\mathbf{o})} \qquad(37)$$</div><div class="bi-zh" lang="zh-CN"><p>要对 BSDF 采样，我们假定给定方向 $\mathbf{i}$，并希望生成散射方向 $\mathbf{o}$，使其分布尽量贴近 $f_s(\mathbf{i},\mathbf{o},\mathbf{n})|\mathbf{o}\cdot\mathbf{n}|$。一般而言，微面元 BSDF 无法被精确采样。我们的做法是先采样一个微表面法线 $\mathbf{m}$，再用它生成散射方向 $\mathbf{o}$。为了计算相应样本的权重，我们还需要计算样本方向的概率密度 $p_o$。由此得到的权重为：</p>
+$$\text{weight}(\mathbf{o}) = \frac{f_s(\mathbf{i},\mathbf{o},\mathbf{n})\,|\mathbf{o}\cdot\mathbf{n}|}{p_o(\mathbf{o})} \qquad(37)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>where we want to choose the sampling to minimize the variance in the resulting weights.</p></div><div class="bi-zh" lang="zh-CN"><p>其中我们希望选择使所得权重方差最小的采样方式。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If we choose the microfacet normal $\mathbf{m}$ with some probability $p_m$ and invert the half-direction formulas (i.e. Equation 13 or 16) to generate the corresponding scattered direction $\mathbf{o}$, then the resulting probability will include the Jacobian of the half-direction transform (e.g., see [Wal05]):</p>
+$$p_o(\mathbf{o}) = p_m(\mathbf{m})\left|\frac{\partial \omega_h}{\partial \omega_o}\right| \qquad(38)$$</div><div class="bi-zh" lang="zh-CN"><p>如果我们以某个概率 $p_m$ 选取微面元法线 $\mathbf{m}$，并对半程方向公式（即式 13 或式 16）求逆以生成相应的散射方向 $\mathbf{o}$，那么所得概率中将包含半程方向变换的雅可比（例如见 [Wal05]）：</p>
+$$p_o(\mathbf{o}) = p_m(\mathbf{m})\left|\frac{\partial \omega_h}{\partial \omega_o}\right| \qquad(38)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using the sampling equations from Section 5.2, we can generate sampled microfacet normals $\mathbf{m}$ according to the probability $p_m(\mathbf{m}) = D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$. We can then evaluate the Fresnel term $F(\mathbf{i},\mathbf{m})$ and use it to select between reflection and refraction, thus also folding the Fresnel term into the probability. For reflection, the scattered direction $\mathbf{o}_r$ is:</p>
+$$\mathbf{o}_r = 2\,|\mathbf{i}\cdot\mathbf{m}|\,\mathbf{m} - \mathbf{i} \qquad(39)$$</div><div class="bi-zh" lang="zh-CN"><p>利用第 5.2 节的采样公式，我们可以按概率 $p_m(\mathbf{m}) = D(\mathbf{m})|\mathbf{m}\cdot\mathbf{n}|$ 生成采样得到的微面元法线 $\mathbf{m}$。随后求菲涅耳项 $F(\mathbf{i},\mathbf{m})$，并用它在反射与折射之间做选择，从而也把菲涅耳项并入概率之中。对于反射，散射方向 $\mathbf{o}_r$ 为：</p>
+$$\mathbf{o}_r = 2\,|\mathbf{i}\cdot\mathbf{m}|\,\mathbf{m} - \mathbf{i} \qquad(39)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>and for transmission the scattered direction $\mathbf{o}_t$ is:</p>
+$$\mathbf{o}_t = \left(\eta c - \operatorname{sign}(\mathbf{i}\cdot\mathbf{n})\sqrt{1 + \eta(c^2 - 1)}\right)\mathbf{m} - \eta\,\mathbf{i}\quad\text{with}\quad c = (\mathbf{i}\cdot\mathbf{m})\ \text{and}\ \eta = \eta_i/\eta_t \qquad(40)$$</div><div class="bi-zh" lang="zh-CN"><p>而对于透射，散射方向 $\mathbf{o}_t$ 为：</p>
+$$\mathbf{o}_t = \left(\eta c - \operatorname{sign}(\mathbf{i}\cdot\mathbf{n})\sqrt{1 + \eta(c^2 - 1)}\right)\mathbf{m} - \eta\,\mathbf{i}\quad\text{with}\quad c = (\mathbf{i}\cdot\mathbf{m})\ \text{and}\ \eta = \eta_i/\eta_t \qquad(40)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>And in either case the resulting weight for the scattered direction is:</p>
+$$\text{weight}(\mathbf{o}) = \frac{f_s(\mathbf{i},\mathbf{o},\mathbf{n})\,|\mathbf{o}\cdot\mathbf{n}|}{p_o(\mathbf{o})} = \frac{|\mathbf{i}\cdot\mathbf{m}|\,G(\mathbf{i},\mathbf{o},\mathbf{m})}{|\mathbf{i}\cdot\mathbf{n}|\,|\mathbf{m}\cdot\mathbf{n}|} \qquad(41)$$</div><div class="bi-zh" lang="zh-CN"><p>而无论哪种情形，散射方向所得的权重都是：</p>
+$$\text{weight}(\mathbf{o}) = \frac{f_s(\mathbf{i},\mathbf{o},\mathbf{n})\,|\mathbf{o}\cdot\mathbf{n}|}{p_o(\mathbf{o})} = \frac{|\mathbf{i}\cdot\mathbf{m}|\,G(\mathbf{i},\mathbf{o},\mathbf{m})}{|\mathbf{i}\cdot\mathbf{n}|\,|\mathbf{m}\cdot\mathbf{n}|} \qquad(41)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.3 采样与权重</p>
+<div class="bi"><div class="bi-en" lang="en"><p>At normal incidence (i.e. $|\mathbf{i}\cdot\mathbf{n}| \approx 1$) this is a nearly perfect sampling. At grazing angles, it is still a good sampling but it is possible to produce sample weights as high as hundreds to millions depending on the choices and parameters for $D$ and $G$. While such high weights are unlikely (worst for retroreflection at grazing where $f_s$ is very small), they can cause &hellip;</p></div><div class="bi-zh" lang="zh-CN"><p>在正入射时（即 $|\mathbf{i}\cdot\mathbf{n}| \approx 1$）这几乎是完美的采样。在掠射角下它仍然是良好的采样，但视 $D$ 与 $G$ 的选择及参数不同，有可能产生高达数百乃至数百万的样本权重。虽然如此高的权重不太可能出现（最坏情形是掠射角下的逆反射，此时 $f_s$ 非常小），它们仍可能造成……</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5 末尾（续）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>… problems for methods that assume such high weights never occur (e.g., most particle tracing methods). We can greatly reduce the maximum weight by modifying the sampling distribution slightly. For example, with the Beckmann distribution, we can instead sample a slightly widened distribution given by $\alpha_b^{\dagger} = (1.2 - 0.2\,|i\cdot n|)\,\alpha_b$. This reduces the maximum sample weight to roughly four, a significant reduction.</p></div><div class="bi-zh" lang="zh-CN"><p>……对于那些假定这种高权重不会出现的方法（例如大多数粒子追踪方法）而言，这会造成麻烦。我们可以略微修改采样分布，从而大幅压低最大权重。例如对 Beckmann 分布，可以改为采样一个略微放宽的分布 $\alpha_b^{\dagger} = (1.2 - 0.2\,|i\cdot n|)\,\alpha_b$，这把最大样本权重降到大约 4，是相当可观的降幅。</p></div></div>
+</div>
+<h2 id="6-measurements">6. Measurements / 测量</h2>
+<div class="callout note"><p class="thm-head">§6 为何要实测、装置怎么搭</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In order to validate our scattering model, we made measurements of transmission through several different types of rough glass surfaces. This measurement cannot be made simply by illuminating a plate of rough-surfaced glass and measuring the scattered light, because the light cannot be directly observed inside the glass, and internal reflection will prevent light that scatters into relatively grazing directions from escaping to where it can be measured. At the same time, the large amount of internally reflected light will re-illuminate the rough surface from the inside, producing an unacceptable amount of stray light.</p></div><div class="bi-zh" lang="zh-CN"><p>为了验证我们的散射模型，我们对光透过若干种不同粗糙玻璃表面的透射做了测量。这项测量不能简单地用「照亮一块粗糙表面的玻璃、再去测散射光」的方式完成：玻璃内部的光无法直接观测，而内反射会把散射到较掠射方向上的光挡住，使其出不来、无法被测到。与此同时，大量内反射的光又会从内部再次照亮粗糙表面，产生多到无法接受的杂散光。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In order to directly observe the transmitted light, we eliminate the second interface by cementing a plano-convex lens that is nearly a hemisphere to the back of the sample (Figure 9). This configuration was inspired by the work of [NN04]. The sample is illuminated from the rough surface and viewed from a range of angles through the spherical surface, with the center of rotation of the apparatus aligned with the center of the spherical surface so that the view direction is always perpendicular to the surface. This way, the scattered light exits the surface with minimal loss due to Fresnel reflection. Also, relatively little light is reflected back onto the area near the center of the sample, since the reflection paths off the hemisphere are nearly perpendicular to the surface. This greatly reduces the stray-light problem compared with a flat sample.</p></div><div class="bi-zh" lang="zh-CN"><p>为了直接观测透射光，我们把一个几乎是半球的正凸透镜粘在样本背面，从而消掉第二个界面（图 9）。这一构型受 [NN04] 工作的启发。样本从粗糙表面一侧被照亮，而从球面一侧在一系列角度上被观察；装置的回转中心与球面中心对齐，因此视线方向始终垂直于该表面。这样，散射光离开表面时因菲涅耳反射造成的损失极小。此外，从半球面反射回的光路几乎垂直于表面，因此被反射回样本中心附近区域的光相对很少。与平板样本相比，这大大减轻了杂散光问题。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 9.</strong> Measurement setup: We bonded a glass hemisphere to the back of our samples, to allow us to observe transmission even at grazing angles.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 9：测量装置——把玻璃半球粘到样本背面，使我们即使在掠射角下也能观测透射；图中自上而下标注为「光滑球面」「光学接触」「平面样本表面」；原图见 PDF 第 8 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6 装置几何与信号量</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In our setup, a 100mm square sample is cemented using index-matched adhesive<sup>§</sup> to a 75mm diameter, 75mm focal length plano-convex lens, which is nearly a hemisphere. For samples of about 6mm thickness, the center of the lens&rsquo;s spherical surface is on the rough surface. However, our samples are of varying thickness, so the method must tolerate a distance of a few mm between the surface and the center.</p></div><div class="bi-zh" lang="zh-CN"><p>在我们的装置中，一块 100 mm 见方的样本用折射率匹配的胶粘剂<sup>§</sup>粘到一块直径 75 mm、焦距 75 mm 的正凸透镜上，该透镜几乎是半球。对于厚度约 6 mm 的样本，透镜球面的中心落在粗糙表面上。然而我们的样本厚度不一，因此该方法必须容许表面与球心之间存在几毫米的距离。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The sample is illuminated from the rough side by the end of a 6mm circular fiber optic light guide at a distance of 610 mm (illumination solid angle: .000076 sr). The light source was a DC regulated fiber illuminator, providing stable and flicker-free illumination over the entire sample surface. The transmitted light was sensed by a cooled CCD camera viewing the sample from the hemispherical side from a distance of 885 mm through a 35mm imaging lens at f/5.6 (receiving solid angle: .000039 sr). The measurement was made by averaging the pixel values in a fixed rectangle in the camera image corresponding to an area on the spherical surface up to approximately 3mm x 10mm.<sup>¶</sup></p></div><div class="bi-zh" lang="zh-CN"><p>样本从粗糙面一侧被照明，光源是直径 6 mm 的圆形光纤光导的端面，距离 610 mm（照明立体角：0.000076 sr）。光源为直流稳压光纤照明器，在整个样本表面上提供稳定、无闪烁的照明。透射光由一台制冷 CCD 相机接收，相机从半球面一侧、在 885 mm 距离上透过 35 mm 成像镜头以 f/5.6 观察样本（接收立体角：0.000039 sr）。测量方法是对相机图像中一个固定矩形内的像素值取平均，该矩形对应球面上约 3 mm × 10 mm 的区域。<sup>¶</sup></p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Because the measured area is defined by a fixed area in the image, the measurements are proportional to the radiance observed by the camera. Since radiance is preserved (up to a constant factor) under refraction, this arrangement produces a signal proportional to the BTDF times the cosine of the incident angle. It is important to illuminate from the front and view from the back to have this property; if the sample was flood-illuminated from the hemispherical side, the lens would focus the light into a nonuniform distribution of irradiance that would make the system sensitive to exact alignment between the sphere center and the surface.</p></div><div class="bi-zh" lang="zh-CN"><p>由于被测面积由图像中一块固定区域来界定，测量值与相机观测到的辐亮度成正比。辐亮度在折射下（相差一个常数因子）保持不变，因此这一布置给出的信号正比于 BTDF 乘以入射角的余弦。要具备这一性质，必须从正面照明、从背面观察；若从半球面一侧泛光照明样本，透镜会把光聚焦成不均匀的辐照度分布，从而使系统对球心与表面之间的精确对准变得敏感。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6 四个样本</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We measured four samples of glass with rough surfaces generated by different processes. One was commercially produced ground glass created by sandblasting soda-lime glass with 120 abrasive (ground, 1/16 inch thickness). One sample was prepared in our lab by acid-etching one side of a plate of soda-lime glass (etched, 3/16 inch thickness). The last two are less well characterized: commercially available frosted glass (frosted, 1/8 inch thickness) and commercially available antiglare glass for picture framing (antiglare, 1/16 inch thickness). All samples had flat polished surfaces on the reverse side except the antiglare glass, which was rough on both sides; we assume that the adhesive fills in the surface so that the extra rough interface is not relevant (and in fact, there is no visible evidence of an air layer).</p></div><div class="bi-zh" lang="zh-CN"><p>我们测量了四块表面粗糙度由不同工艺产生的玻璃样本。一块是商用毛玻璃（ground），用 120 号磨料对钠钙玻璃喷砂制成（厚度 1/16 英寸）。一块由我们在实验室中以酸蚀刻钠钙玻璃板的一面制得（etched，厚度 3/16 英寸）。最后两块的特征刻画得没那么好：市售霜面玻璃（frosted，厚度 1/8 英寸）和市售用于相框装裱的防眩光玻璃（antiglare，厚度 1/16 英寸）。除防眩光玻璃两面都粗糙外，所有样本背面都是平整抛光的表面；我们假设胶粘剂把表面填满，因而那个多出来的粗糙界面并不起作用（事实上也没有观察到存在空气层的迹象）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The measurements consistently show a clear shift in the peak of the scattered lobe away from the expected refraction direction. When the roughness is low, as in the antiglare glass, the peak is near the ideal refraction angle, but for the rougher samples it is substantially shifted toward grazing.</p></div><div class="bi-zh" lang="zh-CN"><p>测量结果一致显示出散射瓣的峰值明显偏离预期的折射方向。当粗糙度较低时（如防眩光玻璃），峰值靠近理想折射角；而对更粗糙的样本，峰值显著向掠射方向偏移。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6 脚注</p>
+<div class="bi"><div class="bi-en" lang="en"><p><sup>§</sup> All the samples are soda-lime glass (the commercial samples are assumed to be), with refractive index around 1.51. The spherical lenses are BK7 optical glass, with refractive index 1.52, and the cured adhesive has specified refractive index 1.50. The slight difference in index creates only negligible reflection over the range of angles we measured.</p></div><div class="bi-zh" lang="zh-CN"><p><sup>§</sup> 所有样本都是钠钙玻璃（商用样本按此假定），折射率约为 1.51。球面透镜为 BK7 光学玻璃，折射率 1.52；固化后的胶粘剂标称折射率为 1.50。折射率的细微差异在我们测量的角度范围内只造成可忽略的反射。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><sup>¶</sup> Smaller areas were used for less-diffusing samples, in order to ensure the signal was relatively constant over the measured area.</p></div><div class="bi-zh" lang="zh-CN"><p><sup>¶</sup> 对散射较弱的样本使用了更小的区域，以确保信号在被测区域内相对恒定。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6 散射瓣的峰值偏移</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For this reason many of the features of these rough-surface BTDFs are difficult to observe directly in a flat plate. As we show next, our microfacet models predict this behavior well.</p></div><div class="bi-zh" lang="zh-CN"><p>正因如此，这些粗糙表面 BTDF 的许多特征在平板样本上很难直接观察到。如下文所示，我们的微面元模型很好地预测了这一行为。</p></div></div>
+</div>
+<h3 id="61-sample-results">6.1 Sample Results / 样本结果</h3>
+<div class="callout note"><p class="thm-head">§6.1 拟合设定</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For each of our four samples we fitted our microfacet BTDF to our measured transmission data for normal incidence using both the Beckmann and GGX distributions (see Figure 12). For all samples we assumed an index of refraction of 1.51. This gives us two free parameters to fit: the distribution width parameter ($\alpha_b$ or $\alpha_g$) and an overall scaling factor to map our measurements to an absolute scale.</p></div><div class="bi-zh" lang="zh-CN"><p>对四块样本中的每一块，我们都用 Beckmann 与 GGX 两种分布，把微面元 BTDF 拟合到垂直入射下测得的透射数据（见图 12）。对所有样本我们都假定折射率为 1.51。这样就有两个自由参数需要拟合：分布宽度参数（$\alpha_b$ 或 $\alpha_g$），以及一个把测量值映射到绝对尺度的整体缩放因子。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6.1 两张图分别看什么</p>
+<div class="bi"><div class="bi-en" lang="en"><p>To test our BTDF model, we show two plots for each sample. The first shows $f_t(i,o,n)\,|o\cdot n|$ as a function of the transmitted angle $\theta_o$. We show both the normal incidence case ($\theta_i = 0$), where we performed the fitting, and three additional incidence angles ($\theta_i = 30, 60, 80°$) to test the models ability to extrapolate to these angles.</p></div><div class="bi-zh" lang="zh-CN"><p>为检验我们的 BTDF 模型，我们为每块样本给出两张图。第一张画的是 $f_t(i,o,n)\,|o\cdot n|$ 随透射角 $\theta_o$ 的变化。我们既给出做拟合所用的垂直入射情形（$\theta_i = 0$），也给出另外三个入射角（$\theta_i = 30, 60, 80°$），以检验模型向这些角度外推的能力。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The second plot directly estimates points in the microfacet distribution function $D$ from the data. Since the $G$ term is close to one except at grazing angles, if we only use data points far from grazing (i.e. where $|i\cdot n| &gt; 0.5$ and $|o\cdot n| &gt; 0.5$), and assume $G(i,o,m) = 1$ for these points, we can solve Equation 21 for the corresponding values of $D(h_t)$. We also excluded points with very low measured values as these are easily affected by stray light. If the data fits a microfacet model, then these points should all lie close to a curve which is the surface&rsquo;s microfacet distribution function. Note that in both plots the models have been scaled by the fitted scaling factors to enable comparison with the relative measured data.</p></div><div class="bi-zh" lang="zh-CN"><p>第二张图直接从数据中估计微面元分布函数 $D$ 上的各个点。由于除掠射角外 $G$ 项都接近 1，若只取远离掠射的数据点（即 $|i\cdot n| &gt; 0.5$ 且 $|o\cdot n| &gt; 0.5$ 处），并对这些点假定 $G(i,o,m) = 1$，就可以对式 21 求解，得到相应的 $D(h_t)$ 值。我们还剔除了测量值极低的点，因为这些点容易受杂散光影响。如果数据确实符合某个微面元模型，那么这些点应当都落在一条曲线附近，这条曲线就是该表面的微面元分布函数。注意两张图中的模型都按拟合出的缩放因子缩放过，以便与相对测量数据比较。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6.1 毛玻璃样本（图 10）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The data and model fits for the ground glass sample are shown in Figure 10. We can see that the GGX distribution provides an excellent fit to the data and is much closer than the Beckmann fit. The only significant differences occur at near-grazing angles where the microfacet assumptions of geometric optics and single scattering may be less valid.</p></div><div class="bi-zh" lang="zh-CN"><p>毛玻璃（ground）样本的数据与模型拟合见图 10。可以看到 GGX 分布对数据的拟合极好，比 Beckmann 拟合接近得多。唯一显著的偏差出现在接近掠射的角度上，此时几何光学与单次散射这两条微面元假设可能不再那么成立。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 10.</strong> Ground glass sample. Top is BTDF fit and bottom is the fit to the empirical microfacet distribution $D$. Red line is Beckmann fit and green is GGX fit.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 10：毛玻璃（ground）样本，上图为 BTDF 拟合，下图为对经验微面元分布 $D$ 的拟合；红线为 Beckmann 拟合，绿线为 GGX 拟合；原图见 PDF 第 9 页。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We developed the GGX distribution specifically to fit this sample after we discovered that the Beckmann distribution did not match the inferred microfacet distribution as shown in the bottom plot.</p></div><div class="bi-zh" lang="zh-CN"><p>GGX 分布正是我们为拟合这块样本而专门提出的——起因是我们发现 Beckmann 分布与下图中所推断出的微面元分布并不吻合。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6.1 霜面与蚀刻玻璃样本（图 11、图 13）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 11.</strong> Frosted sample. Top is BTDF fit and bottom is the fit to the empirical microfacet distribution $D$. Red line is Beckmann fit and green is GGX fit.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 11：霜面玻璃（frosted）样本，上图为 BTDF 拟合，下图为对经验微面元分布 $D$ 的拟合；红线为 Beckmann 拟合，绿线为 GGX 拟合；原图见 PDF 第 9 页。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 13.</strong> Etched sample. Top is BTDF fit and bottom is the fit to the empirical microfacet distribution $D$. Red line is Beckmann fit and green is GGX fit.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 13：蚀刻（etched）样本，上图为 BTDF 拟合，下图为对经验微面元分布 $D$ 的拟合；红线为 Beckmann 拟合，绿线为 GGX 拟合；原图见 PDF 第 10 页。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The plots for the frosted glass and etched glass samples are shown in Figures 11 and 13. For both samples, both the Beckmann and GGX fits do a reasonable job of matching the measured transmission pattern, but neither is able to exactly match the empirical microfacet distribution functions as shown in the lower plots. Most likely we could get even better matches by finding distribution functions with behavior somewhere between that of Beckmann and GGX.</p></div><div class="bi-zh" lang="zh-CN"><p>霜面玻璃与蚀刻玻璃样本的图分别见图 11 和图 13。对这两块样本，Beckmann 与 GGX 拟合在匹配实测透射图样上都做得不错，但正如两图的下半部分所示，两者都无法完全吻合经验微面元分布函数。很可能只要找到行为介于 Beckmann 与 GGX 之间的分布函数，还能得到更好的匹配。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6.1 拟合系数（图 12）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 12.</strong> Fitted coefficients for our four samples. We fitted the measured data for normal incidence to our BTDF using both the Beckmann and GGX microfacet distributions. In each case we fit both the distribution width parameter and an overall scaling factor (because we have relative rather than absolute measurements).</p></div><div class="bi-zh" lang="zh-CN"><p>（图 12：四块样本的拟合系数。我们用 Beckmann 与 GGX 两种微面元分布，把垂直入射下的实测数据拟合到 BTDF 上；每种情形都同时拟合分布宽度参数与一个整体缩放因子，因为我们拿到的是相对测量值而非绝对值；原图见 PDF 第 9 页。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>ground：Beckmann scale 0.542、$\alpha_b = 0.344$；GGX scale 0.755、$\alpha_g = 0.394$</p></div><div class="bi-zh" lang="zh-CN"><p>毛玻璃（ground）：Beckmann 缩放 0.542、$\alpha_b = 0.344$；GGX 缩放 0.755、$\alpha_g = 0.394$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>frosted：Beckmann scale 0.629、$\alpha_b = 0.400$；GGX scale 0.861、$\alpha_g = 0.454$</p></div><div class="bi-zh" lang="zh-CN"><p>霜面玻璃（frosted）：Beckmann 缩放 0.629、$\alpha_b = 0.400$；GGX 缩放 0.861、$\alpha_g = 0.454$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>etched：Beckmann scale 0.711、$\alpha_b = 0.493$；GGX scale 0.955、$\alpha_g = 0.553$</p></div><div class="bi-zh" lang="zh-CN"><p>蚀刻（etched）：Beckmann 缩放 0.711、$\alpha_b = 0.493$；GGX 缩放 0.955、$\alpha_g = 0.553$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>antiglare：Beckmann scale 0.607、$\alpha_b = 0.023$；GGX scale 0.847、$\alpha_g = 0.027$</p></div><div class="bi-zh" lang="zh-CN"><p>防眩光（antiglare）：Beckmann 缩放 0.607、$\alpha_b = 0.023$；GGX 缩放 0.847、$\alpha_g = 0.027$</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6.1 防眩光样本与渲染仿真（图 14、图 15）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The antiglare glass has a much lower surface roughness than the other samples and consequently a much narrower lobe as shown in Figure 14. Because its so narrow, we get relatively few samples within the lobe and had more trouble in estimating its width. In this case both the Beckmann and GGX fits perform equally well.</p></div><div class="bi-zh" lang="zh-CN"><p>防眩光玻璃的表面粗糙度远低于其他样本，因此其瓣要窄得多，如图 14 所示。正因为瓣这么窄，瓣内的采样点相对很少，我们在估计其宽度时就遇到了更多麻烦。在这种情形下，Beckmann 与 GGX 两种拟合表现同样好。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 14.</strong> Antiglare sample. Top is BTDF fit and bottom is the fit to the empirical microfacet distribution $D$. Red line is Beckmann fit and green is GGX fit.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 14：防眩光（antiglare）样本，上图为 BTDF 拟合，下图为对经验微面元分布 $D$ 的拟合；红线为 Beckmann 拟合，绿线为 GGX 拟合；原图见 PDF 第 10 页。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Using our BTDF model and sampling techniques, we have rendered simulations of the antiglare, ground, and etched samples in Figure 15. These images do a good job of duplicating their different appearances, and their ability to obscure patterns and diffuse light. A simulation of an pattern-etched glass globe is shown in Figure 1.</p></div><div class="bi-zh" lang="zh-CN"><p>借助我们的 BTDF 模型与采样技术，我们渲染了防眩光、毛玻璃与蚀刻三种样本的仿真结果，见图 15。这些图像很好地再现了它们各自不同的外观，以及它们模糊图案、漫射光线的能力。一个带图案蚀刻的玻璃球体的仿真见图 1。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 15.</strong> Simulations of a glass slide with a rectangle of roughened surface using the fitted distributions from out anti-glare, ground, and etched glass samples.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 15：用防眩光、毛玻璃与蚀刻玻璃样本拟合出的分布，对一个带有一块矩形粗糙区域的玻璃载片所做的仿真；原图见 PDF 第 11 页。）</p></div></div>
+</div>
+<h2 id="7-conclusions">7. Conclusions / 结论</h2>
+<div class="callout note"><p class="thm-head">§7 结论</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In this paper, we have provided a comprehensive review of microfacet theory and shown how it can be extended to handle transmissive materials with rough surfaces. We have validated the resulting BTDF models against measured data and shown that they can predict the refraction behavior of real surfaces. We developed a new microfacet distribution function (the GGX distribution) and shown that at least for some surfaces it provides a closer match to the measured data than the standard Beckmann distribution. We have also described how to efficiently importance sample the microfacet model which is essential when rendering transmitted light. We believe these techniques can prove useful in enabling simulation of a wider range of materials including improved models of translucent materials such as skin, marble, and paint.</p></div><div class="bi-zh" lang="zh-CN"><p>本文对微面元理论作了全面梳理，并说明如何把它扩展以处理表面粗糙的透射型材质。我们用实测数据验证了由此得到的 BTDF 模型，并表明它们能够预测真实表面的折射行为。我们提出了一个新的微面元分布函数（GGX 分布），并表明至少对某些表面而言，它比标准的 Beckmann 分布更贴合实测数据。我们还描述了如何对微面元模型做高效的重要性采样，这在渲染透射光时是必不可少的。我们相信这些技术有助于模拟更广泛的材质，包括对皮肤、大理石和油漆这类半透材质的改进模型。</p></div></div>
+</div>
+<h2 id="acknowledgements">Acknowledgements / 致谢</h2>
+<div class="callout note"><p class="thm-head">致谢</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This work was supported by NSF grants ACI-0205438, CNS-0615240, and CAREER CCF-0347303, an Alfred P. Sloan Research Fellowship, and Intel.</p></div><div class="bi-zh" lang="zh-CN"><p>本工作得到 NSF 资助 ACI-0205438、CNS-0615240 与 CAREER CCF-0347303，Alfred P. Sloan 研究基金以及 Intel 的支持。</p></div></div>
+</div>
+<h2 id="references">References / 参考文献</h2>
+<p>[APS00] ASHIKHMIN M., PREMOZE S., SHIRLEY P. S.: A microfacet-based BRDF generator. In Proceedings of ACM SIGGRAPH 2000 (July 2000), pp. 65–74.</p>
+<p>[AS00] ASHIKHMIN M., SHIRLEY P. S.: An anisotropic phong BRDF model. Journal of Graphics Tools 5, 2 (2000), 25–32.</p>
+<p>[BBS02] BOURLIER C., BERGINC G., SAILLARD J.: One- and two-dimensional shadowing functions for any height and slope stationary uncorrelated surface in the monostatic and bistatic configurations. IEEE Trans. on Antennas and Propagation 50 (Mar. 2002), 312–324.</p>
+<p>[Bro80] BROWN G. S.: Shadowing by non-Gaussian random surfaces. IEEE Trans. on Antennas and Propagation 28 (Nov. 1980), 788–790.</p>
+<p>[CT82] COOK R. L., TORRANCE K. E.: A reflectance model for computer graphics. ACM Transactions on Graphics 1, 1 (Jan. 1982), 7–24.</p>
+<p>[Ger03] GERMER T. A.: Polarized light diffusely scattered under smooth and rough interfaces. In Polarization Science and Remote Sensing. (Dec. 2003), vol. 5158 of Proceedings of the SPIE, pp. 193–204.</p>
+<p>[HTSG91] HE X. D., TORRANCE K. E., SILLION F. X., GREENBERG D. P.: A comprehensive physical model for light reflection. In Computer Graphics (Proceedings of SIGGRAPH 91) (July 1991), pp. 175–186.</p>
+<p>[KSK01] KELEMEN C., SZIRMAY-KALOS L.: A microfacet based coupled specular-matte BRDF model with importance sampling. Eurographics Short Presentations (2001).</p>
+<p>[Lar92] LARSON G. J. W.: Measuring and modeling anisotropic reflection. In Computer Graphics (Proceedings of SIGGRAPH 92) (July 1992), pp. 265–272.</p>
+<p>[LRR04] LAWRENCE J., RUSINKIEWICZ S., RAMAMOORTHI R.: Efficient BRDF importance sampling using a factored representation. ACM Transactions on Graphics 23, 3 (Aug. 2004), 496–505.</p>
+<p>[NDM05] NGAN A., DURAND F., MATUSIK W.: Experimental analysis of BRDF models. In Rendering Techniques 2005: Eurographics Symposium on Rendering (June 2005), pp. 117–126.</p>
+<p>[NN04] NEE S.-M. F., NEE T.-W.: Polarization of transmission scattering simulated by using a multiple-facets model. Journal of the Optical Society of America A 21 (Sept. 2004), 1635–1644.</p>
+<p>[NSSD90] NIETO-VESPERINAS M., SANCHEZ-GIL J. A., SANT A. J., DAINTY J. C.: Light transmission from a randomly rough dielectric diffuser: theoretical and experimental results. Optics Letters 15 (Nov. 1990), 1261–1263.</p>
+<p>[PK02] PONT S. C., KOENDERINK J. J.: Bidirectional reflectance distribution function of specular surfaces with hemispherical pits. Journal of the Optical Society of America A 19 (Dec. 2002), 2456–2466.</p>
+<p>[RE75] ROGERS J. E., EDWARDS D. K.: Bidirectional reflectance and transmittance of a scattering-absorbing medium with a rough surface. In Thermophysics Conference (May 1975).</p>
+<p>[San69] SANCER M. I.: Shadow Corrected Electromagnetic Scattering from Randomly Rough Surfaces. IEEE Trans. on Antennas and Propagation 17 (1969), 577–585.</p>
+<p>[Sch94] SCHLICK C.: An inexpensive BRDF model for physically-based rendering. Computer Graphics Forum 13, 3 (1994), 233–246.</p>
+<p>[Smi67] SMITH B. G.: Geometrical shadowing of a random rough surface. IEEE Trans. on Antennas and Propagation (1967), 668–671.</p>
+<p>[SN91] SÁNCHEZ-GIL J. A., NIETO-VESPERINAS M.: Light scattering from random rough dielectric surfaces. Journal of the Optical Society of America A 8 (Aug. 1991), 1270–1286.</p>
+<p>[Sta01] STAM J.: An illumination model for a skin layer bounded by rough surfaces. In Rendering Techniques 2001: 12th Eurographics Workshop on Rendering (June 2001), pp. 39–52.</p>
+<p>[TS67] TORRANCE K. E., SPARROW E. M.: Theory for off-specular reflection from roughened surfaces. Journal of Optical Society of America 57, 9 (1967), 1105–1114.</p>
+<p>[Vea96] VEACH E.: Non-symmetric scattering in light transport algorithms. In Eurographics Rendering Workshop 1996 (June 1996), pp. 81–90.</p>
+<p>[vSK98] VAN GINNEKEN B., STAVRIDI M., KOENDERINK J. J.: Diffuse and Specular Reflectance from Rough Surfaces. Applied Optics 37 (Jan. 1998), 130–139.</p>
+<p>[Wal05] WALTER B.: Notes on the Ward BRDF. Technical Report PCG-05-06, Cornell Program of Computer Graphics, Apr. 2005.</p>
+<h2 id="appendix-a-a">Appendix A / 附录 A</h2>
+<div class="callout note"><p class="thm-head">附录 A 从 D 推 Smith 遮蔽函数 G1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This appendix briefly reviews deriving the Smith shadowing function $G_1$ from the microfacet distribution $D$; see the references for more details. Originally created for Gaussian random surfaces [Smi67], the Smith $G_1$ has been generalized to other microfacet distributions [Bro80, BBS02].</p></div><div class="bi-zh" lang="zh-CN"><p>本附录简要回顾如何从微面元分布 $D$ 导出 Smith 遮蔽函数 $G_1$；更多细节见所引文献。Smith $G_1$ 最初是针对高斯随机表面提出的 [Smi67]，此后被推广到其他微面元分布 [Bro80, BBS02]。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Let us assume we can represent the microsurface as a random heightfield relative to the macrosurface characterized by two probability distributions: $P_1(\xi)$ for height $\xi$, and $P_{22}(p,q)$ for the microsurface 2D slopes $p$ and $q$, measured perpendicular and parallel to the incidence plane respectively. $P_1$ can be any probability function without changing the result. The 2D slope probability $P_{22}$ can be computed from $D$ using the relation:</p>
+$$P_{22}(p,q) = D(m)\cos^4\theta_m \qquad(42)$$
+<p>where the cosine factors are due to the change of measure (solid angle vs. slopes) and projection onto the macrosurface. For the Beckmann distribution, it is easily shown that (using the relation $\tan^2\theta_m = p^2 + q^2$) $P_{22}$ is just a standard 2D Gaussian. The 1D distribution of slopes $q$ in the incidence plane, $P_2$, is:</p>
+$$P_2(q) = \int_{-\infty}^{\infty} P_{22}(p,q)\,dp \qquad(43)$$</div><div class="bi-zh" lang="zh-CN"><p>我们先假定可以把微表面表示为相对于宏表面的一个随机高度场，它由两个概率分布刻画：高度 $\xi$ 的分布 $P_1(\xi)$，以及微表面二维斜率 $p$、$q$ 的分布 $P_{22}(p,q)$，其中 $p$、$q$ 分别沿垂直于、平行于入射面的方向测量。$P_1$ 可以是任意概率函数，并不改变结果。二维斜率概率 $P_{22}$ 可由 $D$ 通过下述关系算出：</p>
+$$P_{22}(p,q) = D(m)\cos^4\theta_m \qquad(42)$$
+<p>其中余弦因子来自测度变换（立体角与斜率之别）以及对宏表面的投影。对 Beckmann 分布，容易证明（利用关系 $\tan^2\theta_m = p^2 + q^2$）$P_{22}$ 就是一个标准二维高斯。入射面内斜率 $q$ 的一维分布 $P_2$ 为：</p>
+$$P_2(q) = \int_{-\infty}^{\infty} P_{22}(p,q)\,dp \qquad(43)$$</div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $S(\xi_0,\mu)$ be the probability that a random point on the microsurface with height $\xi_0$ is visible from direction $v$, where $\mu$ is the slope of the visibility ray (see Figure 16):</p>
+$$\mu = |\cot\theta_v| \qquad(44)$$
+<p>Parameterizing the ray by its projected distance $\tau$ on the macrosurface, the ray&rsquo;s height at $\tau$ is $\xi_0 + \mu\tau$. Let $g(\tau)\Delta\tau$ be the fraction of previously unoccluded rays that first intersect the microsurface in the interval $[\tau,\tau+\Delta\tau]$, so that:</p>
+$$S(\xi_0,\mu) = e^{-\int_0^{\infty} g(\tau)\,d\tau} \qquad(45)$$
+<p>where $g$ acts similarly to the attenuation coefficient in volume rendering.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $S(\xi_0,\mu)$ 为微表面上高度为 $\xi_0$ 的一个随机点从方向 $v$ 看过去的可见概率，其中 $\mu$ 是可视射线的斜率（见图 16）：</p>
+$$\mu = |\cot\theta_v| \qquad(44)$$
+<p>把射线以其在宏表面上的投影距离 $\tau$ 参数化，则射线在 $\tau$ 处的高度为 $\xi_0 + \mu\tau$。设 $g(\tau)\Delta\tau$ 为此前未被遮挡的射线中、首次与微表面相交落在区间 $[\tau,\tau+\Delta\tau]$ 内的比例，于是：</p>
+$$S(\xi_0,\mu) = e^{-\int_0^{\infty} g(\tau)\,d\tau} \qquad(45)$$
+<p>其中 $g$ 的作用类似于体渲染中的衰减系数。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Figure 16.</strong> Geometry for Smith shadowing-masking $G_1$ for direction $v$, corresponding to a visibility ray with starting height $\xi_0$ and slope $\mu$. At distance $\tau$ (measured along macrosurface), the microsurface has height $\xi$ and slope $q$.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 16：方向 $v$ 下 Smith 遮蔽-掩蔽 $G_1$ 的几何，对应一条起点高度为 $\xi_0$、斜率为 $\mu$ 的可视射线；在距离 $\tau$ 处（沿宏表面测量），微表面高度为 $\xi$、斜率为 $q$；原图见 PDF 第 12 页。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>To compute $g$, we assume that the surface height and slope distributions are independent and that $g$ can be approximated as: what fraction of the rays that start the interval above the surface are below the surface at the end of it (and hence intersected the surface somewhere in $[\tau,\tau+\Delta\tau]$). If $\xi$ and $q$ are the height and slope of the surface at $\tau$, then the ray is above the surface at $\tau$ if $\xi_0+\mu\tau &gt; \xi$ and below the surface at $\tau+\Delta\tau$ if $(q-\mu)\Delta\tau &gt; (\xi_0+\mu\tau)-\xi$. Thus we get:</p>
+$$g(\tau) = \frac{\int_{\mu}^{\infty} (q-\mu)\,P_1(\xi_0+\mu\tau)\,P_2(q)\,dq}{\int_{-\infty}^{\xi_0+\mu\tau} P_1(\xi)\,d\xi} = \Lambda(\mu)\,\mu\,\frac{P_1(\xi_0+\mu\tau)}{f(\xi_0+\mu\tau)} \qquad(46)$$
+<p>where $f(z)$ is the probability $z$ is above the surface, and $\Lambda$ is:</p>
+$$f(z) = \int_{-\infty}^{z} P_1(\xi)\,d\xi \qquad(47)$$
+$$\Lambda(\mu) = \frac{1}{\mu}\int_{\mu}^{\infty} (q-\mu)\,P_2(q)\,dq \qquad(48)$$</div><div class="bi-zh" lang="zh-CN"><p>为计算 $g$，我们假定表面高度分布与斜率分布相互独立，且 $g$ 可近似为：在区间起点时位于表面之上的射线中，到区间终点时落到表面之下（因而在 $[\tau,\tau+\Delta\tau]$ 内某处与表面相交）的比例。若 $\xi$ 与 $q$ 分别是表面在 $\tau$ 处的高度与斜率，则射线在 $\tau$ 处位于表面之上当且仅当 $\xi_0+\mu\tau &gt; \xi$，而在 $\tau+\Delta\tau$ 处落到表面之下当且仅当 $(q-\mu)\Delta\tau &gt; (\xi_0+\mu\tau)-\xi$。于是得到：</p>
+$$g(\tau) = \frac{\int_{\mu}^{\infty} (q-\mu)\,P_1(\xi_0+\mu\tau)\,P_2(q)\,dq}{\int_{-\infty}^{\xi_0+\mu\tau} P_1(\xi)\,d\xi} = \Lambda(\mu)\,\mu\,\frac{P_1(\xi_0+\mu\tau)}{f(\xi_0+\mu\tau)} \qquad(46)$$
+<p>其中 $f(z)$ 是 $z$ 位于表面之上的概率，$\Lambda$ 为：</p>
+$$f(z) = \int_{-\infty}^{z} P_1(\xi)\,d\xi \qquad(47)$$
+$$\Lambda(\mu) = \frac{1}{\mu}\int_{\mu}^{\infty} (q-\mu)\,P_2(q)\,dq \qquad(48)$$</div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We can solve Equation 45 by noting that the numerator in Equation 46 is the derivative of its denominator, so that:</p>
+$$S(\xi_0,\mu) = e^{\Lambda(\mu)\log f(\xi_0)} = f(\xi_0)^{\Lambda(\mu)} \qquad(49)$$
+<p>and then we integrate over all starting heights $\xi_0$ to find $S(\mu)$, the average visibility over all starting microsurface heights:</p>
+$$S(\mu) = \int_{-\infty}^{\infty} S(\xi_0,\mu)\,P_1(\xi_0)\,d\xi_0 = \frac{1}{1+\Lambda(\mu)} \qquad(50)$$
+<p>where we used the fact that the derivative of $f(\xi_0)$ is $P_1(\xi_0)$.</p></div><div class="bi-zh" lang="zh-CN"><p>注意式 46 的分子正是其分母的导数，由此可以解出式 45：</p>
+$$S(\xi_0,\mu) = e^{\Lambda(\mu)\log f(\xi_0)} = f(\xi_0)^{\Lambda(\mu)} \qquad(49)$$
+<p>然后对所有起始高度 $\xi_0$ 积分，得到 $S(\mu)$，即对所有起始微表面高度取平均的可见性：</p>
+$$S(\mu) = \int_{-\infty}^{\infty} S(\xi_0,\mu)\,P_1(\xi_0)\,d\xi_0 = \frac{1}{1+\Lambda(\mu)} \qquad(50)$$
+<p>这里用到了 $f(\xi_0)$ 的导数为 $P_1(\xi_0)$ 这一事实。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Finally we add a term to check that $v$ started on the correct side of the microsurface (i.e. sidedness agreement) to get the Smith monodirectional shadowing term:</p>
+$$G_1(v,m) = \chi^{+}\!\!\left(\frac{v\cdot m}{v\cdot n}\right) S(\mu) = \chi^{+}\!\!\left(\frac{v\cdot m}{v\cdot n}\right)\frac{1}{1+\Lambda(\mu)} \qquad(51)$$</div><div class="bi-zh" lang="zh-CN"><p>最后我们加一个检查 $v$ 是否起始于微表面正确一侧（即朝向一致性）的因子，得到 Smith 单向遮蔽项：</p>
+$$G_1(v,m) = \chi^{+}\!\!\left(\frac{v\cdot m}{v\cdot n}\right) S(\mu) = \chi^{+}\!\!\left(\frac{v\cdot m}{v\cdot n}\right)\frac{1}{1+\Lambda(\mu)} \qquad(51)$$</div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Using these equations we can derive $G_1$ for any microfacet distribution $D$ (though the integral in Equation 48 has no closed form solution for some $D$) and together with Equation 23 find the corresponding bidirectional shadowing-masking term.</p></div><div class="bi-zh" lang="zh-CN"><p>利用这些式子，我们可以对任意微面元分布 $D$ 导出 $G_1$（尽管对某些 $D$，式 48 中的积分没有闭式解），再结合式 23，求出相应的双向遮蔽-掩蔽项。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Often another integration over all $m$ is performed to get an average shadowing over the whole microsurface, but this is neither needed nor desirable for use with microfacet models.</p></div><div class="bi-zh" lang="zh-CN"><p>文献中常常还会对所有 $m$ 再积一次分，以得到整个微表面上的平均遮蔽；但在配合微面元模型使用时，这既不必要也不可取。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">译注</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The two footnote markers are kept as in the original. Note that the &ldquo;general height distribution&rdquo; assumption of Appendix A is exactly $P_1$ being arbitrary: the Smith $G_1$ in Equation 51 depends on the slope statistics only through $\Lambda(\mu)$, and hence only through $P_2$ — the height distribution $P_1$ cancels out in Equations 49–50. This is why the same $G_1$ can be reused for Beckmann and GGX alike.</p></div><div class="bi-zh" lang="zh-CN"><p>两个脚注标记按原文保留。需要点出的是：附录 A 里那条「高度分布可任取」的假设，含义正是 $P_1$ 可以是任意概率函数——式 51 的 Smith $G_1$ 只通过 $\Lambda(\mu)$、也就只通过 $P_2$ 依赖斜率统计量，高度分布 $P_1$ 在式 49–50 中被消掉了。这正是同一个 $G_1$ 能同时用于 Beckmann 与 GGX 的原因。</p></div></div>
+</div><div class="note-foot"><div class="pager"><span><a href="1807-方差阴影贴图.html">← 1807 方差阴影贴图（I3D 2006）</a></span><span><a href="1901-术语表.html">1901 术语表 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1806-实时软阴影算法综述.html">1806</a><a class="chip" href="1807-方差阴影贴图.html">1807</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

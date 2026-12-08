@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全局光照与光传输 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>全局光照与光传输</span></div>
+<p class="kicker">渲染与光传输 · Global Illumination &amp; Light Transport</p>
+<h1>全局光照与光传输</h1>
+<p class="lede">全局光照研究场景中光在表面之间多次反弹形成的间接照明与颜色溢出。核心问题是在有限的时间与内存预算内近似求解渲染方程：从辐射度与辐照度缓存，到球谐与预计算辐射传输（PRT），再到光照传播体积、体素锥追踪、探针与近年神经 GI 方法。它决定实时渲染与影视制作中软阴影、颜色溢出、环境反射等关键观感，也是连接采样理论、材质与图像渲染的枢纽。</p>
+<p class="meta-line">129 篇论文 · 28 条推荐 · 15 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>129</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>15</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">辐射度量学基础</span><span class="chip">球谐函数</span><span class="chip">采样与蒙特卡洛基础</span></div>
+<div class="callout quote">先通读一至两本教材建立辐射度量学与渲染方程的统一语言，再用 1984 与 1998 的经典论文理解为什么要预计算与缓存；进阶严格按球谐基→PRT→VPL/RSM→LPV/VXGI→辐照度缓存与探针的演进顺序读，并动手实现一个 SH 辐照度或 RSM 原型；精通阶段选一个方向（神经 GI、可微光传输或探针重投影）精读近三年论文并复现其一。检验标准是能说清每类方法在频率、动态性、内存与偏差之间的取舍。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1993%20-%20Radiosity%20and%20Realistic%20Image%20Synthesis%20%28Book%29.pdf" target="_blank" rel="noopener">Radiosity and Realistic Image Synthesis</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1993</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">以辐射度为核心系统讲漫反射全局光照：先弄清辐射度量与形状因子，再理解迭代求解与网格化流程；是建立间接光等于多次漫反射这一直觉最友好的入口。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1984%20-%20Modelling%20the%20Interaction%20of%20Light%20Between%20Diffuse%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Modelling the Interaction of Light Between Diffuse Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1984</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">辐射度方法的奠基论文，用形状因子加线性方程组求解漫反射互反射；读它理解经典 GI 的物理假设与离散化误差来源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%20Advanced%20Global%20Illumination%2C%20Second%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Advanced Global Illumination, Second Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2006</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Dutré 等人的系统教材，覆盖渲染方程、蒙特卡洛积分、辐射度、辐照度缓存与光子映射；读完能把零散概念串成一个完整求解框架。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2002%20-%20Production-Ready%20Global%20Illumination%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Production-Ready Global Illumination</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">工业界视角的 GI 教程，讲生产管线里点云、光子与辐照度缓存如何落地；帮助建立算法、成本与质量之间的工程判断。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20The%20Irradiance%20Volume%20%28IEEE%29.pdf" target="_blank" rel="noopener">The Irradiance Volume</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">把空间离散为体素并缓存辐照度的早期工作，是辐照度缓存、LPV 与光探针的直接思想源头；重点看它如何用空间插值换速度。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20Rendering%20Synthetic%20Objects%20into%20Real%20Scenes-%20Bridging%20Traditional%20and%20Image-Based%20Graphics%20with%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Rendering Synthetic Objects into Real Scenes- Bridging Traditional and Image-Based Graphics with Global Illumination and High Dynamic Range Photography</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用 HDRI 光照探针把合成物体无缝嵌入实拍场景，是图像照明与基于图像 GI 的里程碑；读它理解环境光作为光源的表示与匹配。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2005%20-%20SIGGRAPH%20Precomputed%20Radiance%20Transfer-%20Theory%20and%20Practice%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Precomputed Radiance Transfer- Theory and Practice course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">PRT 从理论到实践的 SIGGRAPH 课程，把球谐投影、传输矩阵与运行时重光照串起来；作为进阶前的路线图读最合适。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1995%20-%20Spherical%20Wavelets-%20Efficiently%20Representing%20Functions%20on%20the%20Sphere%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Spherical Wavelets- Efficiently Representing Functions on the Sphere</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1995</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">在球面上用小波基表示光照函数，解决球谐低频、全频段难压缩的问题；读它是为了打好 PRT 中基函数选择的直觉。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1997%20-%20Instant%20Radiosity%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Instant Radiosity</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1997</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用虚拟点光源近似间接光，是 RSM 与 ISM 等实时 GI 方法的共同祖先；重点理解 VPL 的能量归一化与闪烁来源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20An%20Efficient%20Representation%20for%20Irradiance%20Environment%20Maps%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">An Efficient Representation for Irradiance Environment Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">证明漫反射辐照度可用九个球谐系数精确表达，是 SH 光照的必读入门；读完应能自己推导前三阶系数的几何含义。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20Precomputed%20Radiance%20Transfer%20for%20Real-Time%20Rendering%20in%20Dynamic%2C%20Low-Frequency%20Lighting%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Precomputed Radiance Transfer for Real-Time Rendering in Dynamic, Low-Frequency Lighting Environments</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">预计算辐射传输的开山之作：把可见性与 BRDF 烘进传输矩阵，运行时只乘光照向量；要抓住低频、静态、预计算这三个前提。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20All-Frequency%20Precomputed%20Radiance%20Transfer%20for%20Glossy%20Objects%20%28Eurographics%29.pdf" target="_blank" rel="noopener">All-Frequency Precomputed Radiance Transfer for Glossy Objects</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">用 wavelet 与三乘积积分把 PRT 扩展到高频光泽反射；读它理解全频带来的存储与旋转代价。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20Reflective%20Shadow%20Maps%20%28ACM%29.pdf" target="_blank" rel="noopener">Reflective Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">从 shadow map 像素生成 VPL 做单次反弹间接光，是实时 GI 最经典的单跳方案；重点看它在屏幕空间的采样与近似取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Imperfect%20Shadow%20Maps%20for%20Efficient%20Computation%20of%20Indirect%20Illumination%20%28ACM%29.pdf" target="_blank" rel="noopener">Imperfect Shadow Maps for Efficient Computation of Indirect Illumination</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用低精度点云 shadow map 处理大量 VPL 的可见性，把 many-light GI 做到交互式；读它理解可见性近似如何决定 GI 质量上限。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Light%20Propagation%20Volumes%20in%20CryEngine%203%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Light Propagation Volumes in CryEngine 3</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">LPV：把间接光注入球谐系数网格并逐格传播；重点理解传播步进、光泄漏与多次反弹之间的工程折中。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Interactive%20Indirect%20Illumination%20Using%20Voxel%20Cone%20Tracing%20%28CGF%29.pdf" target="_blank" rel="noopener">Interactive Indirect Illumination Using Voxel Cone Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">体素化场景后沿锥体采样做近似辐照度查询，是 VXGI 的核心；读它比较它与 LPV、RSM 在内存、动态性与质量上的差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Practical%20Hessian-Based%20Error%20Control%20for%20Irradiance%20Caching%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Practical Hessian-Based Error Control for Irradiance Caching</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用二阶导数控制辐照度缓存的自适应细分与误差；读它理解缓存方法如何平衡质量与采样成本。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Real-Time%20Global%20Illumination%20by%20Precomputed%20Local%20Reconstruction%20from%20Sparse%20Radiance%20Probes%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Real-Time Global Illumination by Precomputed Local Reconstruction from Sparse Radiance Probes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用稀疏 radiance probe 加预计算局部重建实现 GI，是 DDGI 探针路线的关键一步；重点看探针布局与重建核的选择。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Second-order%20occlusion-aware%20volumetric%20radiance%20caching%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Second-order occlusion-aware volumetric radiance caching</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">带二阶遮蔽感知的体积辐射度缓存，把缓存扩展到体积介质与动态光照；读它是为了看缓存方法在体积光传输下的最新形态。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2019%20-%20Photon%20surfaces%20for%20robust%2C%20unbiased%20volumetric%20density%20estimation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Photon surfaces for robust, unbiased volumetric density estimation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用光子表面做稳健无偏的体积密度估计，缓解光子映射的边界偏置；重点理解表面表示如何改善密度估计的方差。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Glossy%20Probe%20Reprojection%20for%20Interactive%20Global%20Illumination%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Glossy Probe Reprojection for Interactive Global Illumination</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">对光泽反射的探针重投影做遮挡补偿，把探针 GI 从漫反射推向光泽材质；读它理解 probe 加重投影路线的误差分解。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Analytic%20Spherical%20Harmonic%20Gradients%20for%20Real-Time%20Rendering%20With%20Man%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Analytic Spherical Harmonic Gradients for Real-Time Rendering With Man</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">给出球谐梯度的解析形式，支持随光源移动的快速重光照；读它掌握 SH 求导与运行时旋转更新的实现细节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20Real-time%20Neural%20Radiance%20Caching%20for%20Path%20Tracing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-time Neural Radiance Caching for Path Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用神经网络替代辐照度缓存的学习式辐射缓存，是神经 GI 的代表作；重点看训练目标、偏差控制与实时集成方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20Dynamic%20Diffuse%20Global%20Illumination%20Resampling%20%28EGSR%29.pdf" target="_blank" rel="noopener">Dynamic Diffuse Global Illumination Resampling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">把 ReSTIR 式重采样引入动态漫反射 GI，说明探针方法如何与采样理论结合；读它理解探针更新与空间重采样的协同。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Differentiable%20Photon%20Mapping%20using%20Generalized%20Path%20Gradients%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Differentiable Photon Mapping using Generalized Path Gradients</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用广义路径梯度做可微光子映射，打通光子方法与可微渲染；读它是进入可微光传输研究的直接入口。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Spin-Weighted%20Spherical%20Harmonics%20for%20Polarized%20Light%20Transport%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Spin-Weighted Spherical Harmonics for Polarized Light Transport</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把自旋球谐用于偏振光传输，是球谐基在偏振渲染上的前沿扩展；读它了解偏振态表示与基函数推广的思路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20Vertex%20Features%20for%20Neural%20Global%20Illumination%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Vertex Features for Neural Global Illumination</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">在网格顶点上学习特征做神经 GI，兼顾几何自适应与实时性；读它比较逐顶点特征与屏幕空间、探针方案的取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2026%20-%20Real-time%20Rendering%20with%20a%20Neural%20Irradiance%20Volume%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Real-time Rendering with a Neural Irradiance Volume</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2026</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">用神经场表达辐照度体积，是辐照度缓存与神经表示的合流；读它理解神经体积表示如何压缩存储并支持动态光照。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/03-global-illumination.html">
+  <span class="card-num">Category</span>
+  <h3>全局光照</h3>
+  <p class="card-en">01-real-time-rendering/03-global-illumination</p>
+  <p class="card-desc">全局光照、间接光、辐射度、PRT、光照传播、辐照度/辐射度缓存、voxel cone tracing。</p>
+  <p class="card-meta"><span><b>129</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=global-illumination">在论文库中检索本领域全部 129 篇论文</a></p>
+<div class="entry-nav"><a href="real-time-shadows.html"><span class="dir">上一领域</span>← 实时阴影</a><a href="materials-shading.html" style="text-align:right"><span class="dir">下一领域</span>材质、着色与外观 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

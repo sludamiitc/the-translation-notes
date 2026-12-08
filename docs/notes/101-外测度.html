@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外测度</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 外测度</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 101 · Axler 2A</p><h1>外测度 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#measure">测度论 · 测度的构造</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §2A, p.33–43</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-1">测度与可测性</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#2a-1-riemann-motivation-and-definition-of-outer-measure">2A-1 动机：Riemann 积分为什么不够 / Motivation and Definition of Outer Measure</a></li><li><a href="#2a-2-infinite-sums-finite-and-countable-sets">2A-2 无穷和、有限集与可数集 / Infinite Sums, Finite and Countable Sets</a></li><li><a href="#2a-3-order-preservation-and-translation-invariance">2A-3 保序性与平移不变性 / Order Preservation and Translation Invariance</a></li><li><a href="#2a-4-countable-subadditivity">2A-4 可数次可加性 / Countable Subadditivity</a></li><li><a href="#2a-5-outer-measure-of-a-closed-bounded-interval">2A-5 闭区间的外测度 / Outer Measure of a Closed Bounded Interval</a></li><li><a href="#2a-6-nontrivial-intervals-are-uncountable">2A-6 推论：非平凡区间不可数 / Nontrivial Intervals Are Uncountable</a></li><li><a href="#2a-7-outer-measure-is-not-additive">2A-7 外测度不可加 / Outer Measure Is Not Additive</a></li><li><a href="#2a-8-2a-exercises-2a-p4243">2A-8 习题 2A / Exercises 2A（原书 p.42–43）</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Section 2A asks how large a subset of $\mathbb{R}$ is. For an interval the answer is its length; for a general set we take the infimum of $\sum_k\ell(I_k)$ over all countable covers by open intervals, and call the result the outer measure $|A|$. Outer measure is monotone, translation invariant and countably subadditive, and $|[a,b]|=b-a$ — the last of these needs the completeness of $\mathbb{R}$, entering through the Heine–Borel Theorem.
+A Vitali construction then shows that additivity fails, and exactly that failure forces the next section to restrict the domain on which a size function is defined.</p></div><div class="bi-zh" lang="zh-CN"><p>§2A 回答一个看似天真的问题：$\mathbb{R}$ 的一个子集有多&rdquo;大&rdquo;？对区间答案是长度；对一般子集，我们改用&rdquo;从外面用开区间盖住它&rdquo;的总长度取下确界，这就是<strong>外测度</strong> $|A|$。 我们证明外测度的四条好性质：单调性、平移不变性、可数次可加性、闭区间外测度等于长度（后者要用 Heine–Borel 定理与 $\mathbb{R}$ 的完备性）。 然后用 Vitali 构造证明它<strong>不可加</strong>：存在不交的 $A,B$ 使 $|A\cup B|\neq|A|+|B|$。这个失败不是技术缺陷，而是逼着下一篇（<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>）把&rdquo;哪些集合允许被测量&rdquo;写进定义本身。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<p>需要的东西不多，但每一条都要真的会用：</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Suprema and infima exist</strong> (completeness of $\mathbb{R}$). The proof of the Heine–Borel Theorem in 2A-5 is the only place in this section that uses completeness in earnest, and it is also the true source of $|[a,b]|\ge b-a$. Without completeness the sentence &ldquo;the outer measure of a closed interval equals its length&rdquo; could not be proved at all.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>上确界与下确界的存在性</strong>（$\mathbb{R}$ 的完备性）。2A-5 中 Heine–Borel 定理的证明是本节唯一一处硬用完备性的地方，也正是 $|[a,b]|\ge b-a$ 的真正来源。若不用完备性，&rdquo;闭区间外测度等于长度&rdquo;这句话根本无法证明。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Countable sets</strong>: $\mathbb{Q}$ is countable, and a countable union of countable sets is still countable. Both 2A-2 and 2A-7 use this; the diagonal rearrangement in 2A-4 is the same fact in another costume.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>可数集</strong>：$\mathbb{Q}$ 可数，可数个可数集的并仍可数。2A-2 与 2A-7 都要用；2A-4 的对角线重排也是同一件事的另一种面貌。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>How to use an infimum</strong>: $|A|$ is an infimum, so every concrete cover gives an upper bound $|A|\le\sum\ell(I_k)$; and &ldquo;for every $\varepsilon&gt;0$ the sum can be pushed below $\varepsilon$&rdquo; gives the corresponding equality. Almost every proof in this section is a rearrangement of these two sentences.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>下确界的用法</strong>：$|A|$ 是下确界，所以任何一个具体覆盖都给出上界 $|A|\le\sum\ell(I_k)$；而&rdquo;对任意 $\varepsilon&gt;0$ 都能压到 $\varepsilon$ 之内&rdquo;就给出等式。本节几乎所有证明都是这两句话的排列组合。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Notation</strong>: throughout this note $|A|$ denotes outer measure on $\mathbb{R}$ and has nothing to do with absolute value; $I_k$ always denotes an open interval; $\ell(I)$ is the length of an interval. Library-wide conventions are collected in <a href="020-符号与约定.html">020 符号与约定</a>.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>记号</strong>：本篇中 $|A|$ 专指 $\mathbb{R}$ 上的外测度，与绝对值无关；$I_k$ 一律指开区间；$\ell(I)$ 是区间长度。全库记号见 <a href="020-符号与约定.html">020 符号与约定</a>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>One warning in advance</strong>: the $|A|$ of this note agrees with the $\lambda(A)$ of <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> on measurable sets, but on nonmeasurable sets the former is still defined while the latter simply does not exist. That is the watershed between the two notes.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>一个预警</strong>：本节的 $|A|$ 与 <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> 中的 $\lambda(A)$ 对可测集相等，但在不可测集上前者仍有定义、后者干脆不存在。这正是两篇的分水岭。</p></div></div>
+<h2 id="2a-1-riemann-motivation-and-definition-of-outer-measure">2A-1 动机：Riemann 积分为什么不够 / Motivation and Definition of Outer Measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The Riemann integral arises from approximating the area under the graph of a function by sums of the areas of approximating rectangles. These rectangles have heights that approximate the values of the function on subintervals of the function&rsquo;s domain. The width of each approximating rectangle is the length of the corresponding subinterval. This length is the term $x_j-x_{j-1}$ in the definitions of the lower and upper Riemann sums (see 1.3).</p></div><div class="bi-zh" lang="zh-CN"><p>Riemann 积分把曲线下的面积近似成一堆矩形面积之和。每个矩形的高近似函数在某个<strong>子区间</strong>上的取值，宽就是这个子区间的长度——在上下 Riemann 和的定义（原书 1.3）里，这个宽度就是 $x_j-x_{j-1}$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>To extend integration to a larger class of functions than the Riemann integrable functions, we will write the domain of a function as the union of subsets more complicated than the subintervals used in Riemann integration. We will need to assign a size to each of those subsets, where the size is an extension of the length of intervals.</p></div><div class="bi-zh" lang="zh-CN"><p>这套做法的全部局限都藏在&rdquo;子区间&rdquo;三个字里。要把积分推广到比 Riemann 可积函数更大的函数类，就必须把函数的定义域写成<strong>比子区间更复杂的集合</strong>的并。于是先得回答：这样的集合&rdquo;有多大&rdquo;？而且这个&rdquo;大小&rdquo;必须是区间长度概念的<strong>延拓</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For example, we expect the size of the set $(1,3)\cup(7,10)$ to be $5$ (because the first interval has length $2$, the second interval has length $3$, and $2+3=5$).</p></div><div class="bi-zh" lang="zh-CN"><p>一个必须满足的直觉例子：集合 $(1,3)\cup(7,10)$ 的大小应当是 $5$，因为第一段长 $2$、第二段长 $3$，而 $2+3=5$。也就是说，&rdquo;大小&rdquo;至少在有限个不交开区间上要等于长度之和——这是最低要求。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Assigning a size to subsets of $\mathbb{R}$ that are more complicated than unions of open intervals becomes a nontrivial task. This chapter focuses on that task and its extension to other contexts. In the next chapter, we will see how to use the ideas developed in this chapter to create a rich theory of integration.</p></div><div class="bi-zh" lang="zh-CN"><p>麻烦在于：一旦集合比&rdquo;开区间的有限并&rdquo;更复杂，给它指派大小就成了非平凡的任务。整个第二章处理这件事，并把它推广到别的场景；到第三章才用它造出真正丰富的积分理论。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We begin by giving the expected definition of the length of an open interval, along with a notation for that length.</p></div><div class="bi-zh" lang="zh-CN"><p>第一步是把开区间长度的期望定义写清楚，并给它一个记号。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.1（开区间的长度；$\ell(I)$ / length of open interval）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The length $\ell(I)$ of an open interval $I$ is defined by
+$$
+\ell(I)=
+\begin{cases}
+b-a, &amp; \text{if } I=(a,b) \text{ for some } a,b\in\mathbb{R} \text{ with } a&lt;b,\\[2pt]
+0, &amp; \text{if } I=\varnothing,\\[2pt]
+\infty, &amp; \text{if } I=(-\infty,a) \text{ or } I=(a,\infty) \text{ for some } a\in\mathbb{R},\\[2pt]
+\infty, &amp; \text{if } I=(-\infty,\infty).
+\end{cases}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>开区间 $I$ 的长度 $\ell(I)$ 按上式分四种情形定义：$I=(a,b)$（$a,b\in\mathbb{R}$，$a&lt;b$）时取 $b-a$；$I=\varnothing$ 时取 $0$；$I=(-\infty,a)$ 或 $I=(a,\infty)$（$a\in\mathbb{R}$）时取 $\infty$；$I=(-\infty,\infty)$ 时取 $\infty$。 注意 $\varnothing$ 在这个定义里被当作长度为 $0$ 的开区间处理；单点集与闭区间不在定义范围内。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A\subset\mathbb{R}$. The size of $A$ should be at most the sum of the lengths of a sequence of open intervals whose union contains $A$. Taking the infimum of all such sums gives a reasonable definition of the size of $A$, denoted $|A|$ and called the outer measure of $A$.</p></div><div class="bi-zh" lang="zh-CN"><p>动机的最后一步是一个&rdquo;从外面盖&rdquo;的想法。设 $A\subset\mathbb{R}$。$A$ 的大小<strong>至多</strong>等于&rdquo;并包含 $A$ 的一列开区间&rdquo;的长度之和；对所有这种覆盖取长度的下确界，就得到一个合理的大小定义，记作 $|A|$，称为 $A$ 的<strong>外测度</strong>（outer measure）。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.2（外测度；$|A|$ / outer measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The outer measure $|A|$ of a set $A\subset\mathbb{R}$ is defined by
+$$
+|A|=\inf\Big\{\sum_{k=1}^{\infty}\ell(I_k):\ I_1,I_2,\dots \text{ are open intervals such that } A\subset\bigcup_{k=1}^{\infty}I_k\Big\}.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>集合 $A\subset\mathbb{R}$ 的外测度 $|A|$ 定义为上式：对一切&rdquo;并包含 $A$ 的开区间序列 $I_1,I_2,\dots$&rdquo;，取其长度之和 $\sum_{k=1}^{\infty}\ell(I_k)$，再对所有这些和取下确界。 下确界取遍所有可数开区间覆盖；被取的下确界的集合非空（直接用 $I_1=\mathbb{R}$ 即可覆盖任意 $A$），且由 $[0,\infty]$ 的完备性，下确界总存在。</p></div></div>
+</div>
+<h2 id="2a-2-infinite-sums-finite-and-countable-sets">2A-2 无穷和、有限集与可数集 / Infinite Sums, Finite and Countable Sets</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The definition of outer measure involves an infinite sum. The infinite sum $\sum_{k=1}^{\infty}t_k$ of a sequence $t_1,t_2,\dots$ of elements of $[0,\infty]$ is defined to be $\infty$ if some $t_k=\infty$. Otherwise $\sum_{k=1}^{\infty}t_k$ is defined to be the limit (possibly $\infty$) of the increasing sequence $t_1,\ t_1+t_2,\ t_1+t_2+t_3,\dots$ of partial sums; thus
+$$
+\sum_{k=1}^{\infty}t_k=\lim_{n\to\infty}\sum_{k=1}^{n}t_k .
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>定义 2.2 中出现了一个无穷和，先要把它说清楚。序列 $t_1,t_2,\dots\subset[0,\infty]$ 的无穷和 $\sum_{k=1}^{\infty}t_k$ 的规定是：若某个 $t_k=\infty$，则和取 $\infty$；否则取部分和递增序列 $t_1,\ t_1+t_2,\ t_1+t_2+t_3,\dots$ 的极限（可能为 $\infty$），即上式。</p></div></div>
+<p>因为每一项都非负，部分和单调不减，所以这个极限在 $[0,\infty]$ 中总存在。这条&rdquo;单调不减所以有极限&rdquo;的事实后面被反复使用：它让 $[0,\infty]$ 里的无穷和在交换次序、重排指标时都不出问题（非负项级数可以任意重排，见 2.8 的证明）。</p>
+<div class="callout warning"><p class="thm-head">易错点：为什么是**可数**覆盖</p>
+<p>定义 2.2 只允许可数多个开区间。这不是为了省事，而是必需的：若只允许<strong>有限</strong>个开区间，那么任何可数稠密集（比如 $\mathbb{Q}\cap[0,1]$）的覆盖长度之和都不能压到 $0$，2.4 的结论立刻崩掉。反过来若允许任意（不可数）覆盖，下确界会失去意义——因为每个单点集都需要一个区间，总和必然发散。可数性是这套机器唯一能工作的档位。</p>
+</div>
+<p>从定义直接读出三条事实，后面会反复用到：</p>
+<p><strong>(i) 任何覆盖都给出上界。</strong> 若 $I_1,I_2,\dots$ 是开区间且 $A\subset\bigcup_k I_k$，则
+$$
+|A|\le\sum_{k=1}^{\infty}\ell(I_k).
+$$
+这是下确界的定义（下界小于等于集合中任何元素）。</p>
+<p><strong>(ii) $\varepsilon$-近似覆盖。</strong> 若 $|A|&lt;\infty$，则对任意 $\varepsilon&gt;0$，存在开区间序列 $I_1,I_2,\dots$ 使 $A\subset\bigcup_k I_k$ 且
+$$
+\sum_{k=1}^{\infty}\ell(I_k)\le |A|+\varepsilon .
+$$
+这是下确界的另一半（下界可以被集合中的元素任意逼近）。本节几乎每个证明都要先取这样一个 $\varepsilon$-近似覆盖，再让 $\varepsilon\to0$。</p>
+<p><strong>(iii) 边界情形。</strong> $\varnothing\subset\varnothing$ 而 $\ell(\varnothing)=0$，故 $|\varnothing|=0$。又 $A\subset(-\infty,\infty)$ 而 $\ell\big((-\infty,\infty)\big)=\infty$，故 $|A|\le\infty$ 对一切 $A$ 成立，且 $|\mathbb{R}|=\infty$（下界不可能更小，因为 $[0,\infty]$ 里没有比 $\infty$ 更大的值）。</p>
+<p>::: {.callout .warning head=&rdquo;易错点：$|A|$ 不是&quot;内测度&quot;&ldquo;} 定义 2.2 是<strong>从外面盖</strong>（覆盖取下确界），不是&rdquo;从里面填&rdquo;（内逼近取上确界）。这个方向的选择决定了后面所有不等式的方向：外测度天然满足<strong>次</strong>可加性（2.8），而<strong>超</strong>可加性 $|A\cup B|\ge|A|+|B|$ 对不交集合并不成立——2.18 就要造出反例。若当初用内逼近定义，得到的会是一个满足超可加性但不满足次可加性的量，同样不能用。
+:::</p>
+<div class="callout example"><p class="thm-head">例 2.3（有限集的外测度为 $0$ / finite sets have outer measure 0）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A=\{a_1,\dots,a_n\}$ is a finite set of real numbers. Suppose $\varepsilon&gt;0$. Define a sequence $I_1,I_2,\dots$ of open intervals by
+$$
+I_k=
+\begin{cases}
+(a_k-\varepsilon,\ a_k+\varepsilon) &amp; \text{if } k\le n,\\
+\varnothing &amp; \text{if } k&gt;n.
+\end{cases}
+$$
+Then $I_1,I_2,\dots$ is a sequence of open intervals whose union contains $A$. Clearly $\sum_{k=1}^{\infty}\ell(I_k)=2\varepsilon n$. Hence $|A|\le 2\varepsilon n$. Because $\varepsilon$ is an arbitrary positive number, this implies that $|A|=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A=\{a_1,\dots,a_n\}$ 是有限集，$\varepsilon&gt;0$。按上式定义开区间序列：$k\le n$ 时取以 $a_k$ 为中心、半宽 $\varepsilon$ 的开区间，$k&gt;n$ 时取 $\varnothing$。则 $I_1,I_2,\dots$ 是覆盖 $A$ 的开区间序列，且显然 $\sum_{k=1}^{\infty}\ell(I_k)=2\varepsilon n$。于是 $|A|\le 2\varepsilon n$。由 $\varepsilon&gt;0$ 任意，得 $|A|=0$。</p></div></div>
+</div>
+<p>注意这里用到了&rdquo;$\varnothing$ 是长度为 $0$ 的开区间&rdquo;这一约定——它让我们可以把一个<strong>有限</strong>覆盖补成无穷序列而不改变总和。这个技巧在本节出现多次（例如 2.4 的证明、2.8 中补 $\varnothing$ 得有限次可加性）。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Outer measure has several nice properties that are discussed in this subsection. We begin with a result that improves upon the example above.</p></div><div class="bi-zh" lang="zh-CN"><p>（外测度有一串好性质，本小节逐条列出。）先从一条改进上面例子的结果开始。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.4（可数集的外测度为 $0$ / countable sets have outer measure 0）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every countable subset of $\mathbb{R}$ has outer measure $0$.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{R}$ 的每个可数子集外测度都为 $0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A=\{a_1,a_2,\dots\}$ is a countable subset of $\mathbb{R}$. Let $\varepsilon&gt;0$. For $k\in\mathbb{Z}^{+}$, let
+$$
+I_k=\Big(a_k-\frac{\varepsilon}{2^{k}},\ a_k+\frac{\varepsilon}{2^{k}}\Big).
+$$
+Then $I_1,I_2,\dots$ is a sequence of open intervals whose union contains $A$. Because $\sum_{k=1}^{\infty}\ell(I_k)=2\varepsilon$, we have $|A|\le 2\varepsilon$. Because $\varepsilon$ is an arbitrary positive number, this implies that $|A|=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A=\{a_1,a_2,\dots\}$ 是 $\mathbb{R}$ 的可数子集，$\varepsilon&gt;0$。对 $k\in\mathbb{Z}^{+}$ 令 $I_k$ 为以 $a_k$ 为中心、半宽 $\varepsilon/2^{k}$ 的开区间（上式）。则 $I_1,I_2,\dots$ 是覆盖 $A$ 的开区间序列。因为 $\sum_{k=1}^{\infty}\ell(I_k)=\sum_{k=1}^{\infty}2\varepsilon/2^{k}=2\varepsilon$，所以 $|A|\le 2\varepsilon$。由 $\varepsilon&gt;0$ 任意，得 $|A|=0$。 $\blacksquare$</p></div></div>
+</div>
+<p>证明的要点是几何级数：第 $k$ 个区间的长度按 $2^{-k}$ 衰减，于是无穷多个正长度加起来只有 $2\varepsilon$。这与 2.3 的差别是本质的：有限集用等长区间就够，可数集必须让长度可求和地衰减。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The result above, along with the result that the set $\mathbb{Q}$ of rational numbers is countable, implies that $\mathbb{Q}$ has outer measure $0$. We will soon show that there are far fewer rational numbers than real numbers (see 2.17). Thus the equation $|\mathbb{Q}|=0$ indicates that outer measure has a good property that we want any reasonable notion of size to possess.</p></div><div class="bi-zh" lang="zh-CN"><p>把 2.4 用在 $\mathbb{Q}$ 上（$\mathbb{Q}$ 可数），立刻得到 $|\mathbb{Q}|=0$。而 2A-6 会证明 $\mathbb{R}$ 不可数、且远比 $\mathbb{Q}$ &ldquo;多&rdquo;（见 2.17）。所以 $|\mathbb{Q}|=0$ 与 $|\mathbb{R}|=\infty$ 这两句话合起来说明：外测度具备任何一种合理的&rdquo;大小&rdquo;概念都该有的性质——一个稠密到能逼近每个实数的集合，其大小可以是零；大小不是基数，也不是稠密性。这正是我们想要的性质，而不是缺陷。</p></div></div>
+<h2 id="2a-3-order-preservation-and-translation-invariance">2A-3 保序性与平移不变性 / Order Preservation and Translation Invariance</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result shows that outer measure does the right thing with respect to set inclusion.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条结果说明：外测度在集合包含关系上的表现是正确的。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.5（外测度保序 / outer measure preserves order）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A$ and $B$ are subsets of $\mathbb{R}$ with $A\subset B$. Then $|A|\le|B|$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A,B\subset\mathbb{R}$ 且 $A\subset B$，则 $|A|\le|B|$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $I_1,I_2,\dots$ is a sequence of open intervals whose union contains $B$. Then the union of this sequence of open intervals also contains $A$. Hence $|A|\le\sum_{k=1}^{\infty}\ell(I_k)$. Taking the infimum over all sequences of open intervals whose union contains $B$, we have $|A|\le|B|$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $I_1,I_2,\dots$ 是并包含 $B$ 的开区间序列。那么这个序列的并也包含 $A$，于是 $|A|\le\sum_{k=1}^{\infty}\ell(I_k)$。对所有&rdquo;并包含 $B$&rdquo;的开区间序列取下确界，得 $|A|\le|B|$。 $\blacksquare$</p></div></div>
+</div>
+<p>证明只有一句话，但方向值得记住：$B$ 的覆盖自动是 $A$ 的覆盖，所以 $A$ 的下确界集合<strong>更大</strong>，下确界就更小。集合越大，可用的覆盖越少，代价越高。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We expect that the size of a subset of $\mathbb{R}$ should not change if the set is shifted to the right or to the left. The next definition allows us to be more precise.</p></div><div class="bi-zh" lang="zh-CN"><p>接下来是&rdquo;把集合左右平移不改变它的大小&rdquo;这条直觉。先给出精确说法。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.6（平移；$t+A$ / translation）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $t\in\mathbb{R}$ and $A\subset\mathbb{R}$, then the translation $t+A$ is defined by
+$$
+t+A=\{t+a:\ a\in A\}.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $t\in\mathbb{R}$、$A\subset\mathbb{R}$，则平移 $t+A$ 定义为上式，即把 $A$ 的每个元素都加上 $t$ 所得的集合。 当 $t&gt;0$ 时，$t+A$ 是把 $A$ 在实轴上向右移动 $t$ 个单位；当 $t&lt;0$ 时是向左移动 $|t|$ 个单位。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Translation does not change the length of an open interval. Specifically, if $t\in\mathbb{R}$ and $a,b\in[-\infty,\infty]$, then $t+(a,b)=(t+a,\ t+b)$ and thus $\ell\big(t+(a,b)\big)=\ell\big((a,b)\big)$. Here we are using the standard convention that $t+(-\infty)=-\infty$ and $t+\infty=\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>平移不改变开区间的长度。具体地，若 $t\in\mathbb{R}$、$a,b\in[-\infty,\infty]$，则 $t+(a,b)=(t+a,\ t+b)$，从而 $\ell\big(t+(a,b)\big)=\ell\big((a,b)\big)$；这里用了标准约定 $t+(-\infty)=-\infty$、$t+\infty=\infty$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result states that translation invariance carries over to outer measure.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条结果说：平移不变性可以搬到外测度上。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.7（外测度平移不变 / outer measure is translation invariant）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $t\in\mathbb{R}$ and $A\subset\mathbb{R}$. Then $|t+A|=|A|$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $t\in\mathbb{R}$、$A\subset\mathbb{R}$，则 $|t+A|=|A|$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $I_1,I_2,\dots$ is a sequence of open intervals whose union contains $A$. Then $t+I_1,t+I_2,\dots$ is a sequence of open intervals whose union contains $t+A$. Thus $|t+A|\le\sum_{k=1}^{\infty}\ell(t+I_k)=\sum_{k=1}^{\infty}\ell(I_k)$. Taking the infimum of the last term over all sequences $I_1,I_2,\dots$ of open intervals whose union contains $A$, we have $|t+A|\le|A|$. To get the inequality in the other direction, note that $A=-t+(t+A)$. Thus, applying the inequality from the previous paragraph with $A$ replaced by $t+A$ and $t$ replaced by $-t$, we have $|A|=|-t+(t+A)|\le|t+A|$. Hence $|t+A|=|A|$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $I_1,I_2,\dots$ 是并包含 $A$ 的开区间序列。则 $t+I_1,t+I_2,\dots$ 是并包含 $t+A$ 的开区间序列。因此 $|t+A|\le\sum_{k=1}^{\infty}\ell(t+I_k)=\sum_{k=1}^{\infty}\ell(I_k)$。对最后一式的所有&rdquo;并包含 $A$&rdquo;的开区间序列取下确界，得 $|t+A|\le|A|$。 为得反方向的不等式，注意 $A=-t+(t+A)$。于是把上一段的不等式用于 $t+A$（以 $-t$ 代替 $t$），得 $|A|=\big|-t+(t+A)\big|\le|t+A|$。两式合并即得 $|t+A|=|A|$。 $\blacksquare$</p></div></div>
+</div>
+<p>这条证明是&rdquo;一个方向 + 把结果反过来用一次&rdquo;的模板。注意第二段用的是 $A=-t+(t+A)$ 这个恒等式，而非重新做一遍覆盖论证——这是处理对称性命题的常用省力办法。后面 2.22 的证明会专门盘点&rdquo;2.18 用到了外测度的哪些性质&rdquo;，其中就有 2.7。</p>
+<h2 id="2a-4-countable-subadditivity">2A-4 可数次可加性 / Countable Subadditivity</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The union of the intervals $(1,4)$ and $(3,5)$ is the interval $(1,5)$. Thus $\ell\big((1,4)\cup(3,5)\big)&lt;\ell\big((1,4)\big)+\ell\big((3,5)\big)$, because the left side of the inequality above equals $4$ and the right side equals $5$. The direction of the inequality above is explained by noting that the interval $(3,4)$, which is the intersection of $(1,4)$ and $(3,5)$, has its length counted twice on the right side of the inequality above.</p></div><div class="bi-zh" lang="zh-CN"><p>先看一个解释不等式<strong>方向</strong>的例子。区间 $(1,4)$ 与 $(3,5)$ 的并是 $(1,5)$，因此 $\ell\big((1,4)\cup(3,5)\big)&lt;\ell\big((1,4)\big)+\ell\big((3,5)\big)$，因为左边等于 $4$ 而右边等于 $5$。方向的原因很直白：$(1,4)\cap(3,5)=(3,4)$ 这一段在右边被<strong>数了两次</strong>。凡是&rdquo;先分别量再相加&rdquo;，重叠部分一定重复计数，所以和只会偏大。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The example of the paragraph above should provide intuition for the direction of the inequality in the next result. The property of satisfying the inequality in the result below is called countable subadditivity because it applies to sequences of subsets.</p></div><div class="bi-zh" lang="zh-CN"><p>上面这一段的作用就是给下一条结果的不等式方向提供直觉。满足下面这条不等式的性质叫<strong>可数次可加性</strong>（countable subadditivity），因为它对集合的序列成立。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.8（外测度的可数次可加性 / countable subadditivity of outer measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A_1,A_2,\dots$ is a sequence of subsets of $\mathbb{R}$. Then
+$$
+\Big|\bigcup_{k=1}^{\infty}A_k\Big|\le\sum_{k=1}^{\infty}|A_k|.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A_1,A_2,\dots$ 是 $\mathbb{R}$ 的一列子集，则上式成立：并的外测度不超过各集合外测度之和。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $|A_k|=\infty$ for some $k\in\mathbb{Z}^{+}$, then the inequality above clearly holds. Thus assume $|A_k|&lt;\infty$ for all $k\in\mathbb{Z}^{+}$. Let $\varepsilon&gt;0$. For each $k\in\mathbb{Z}^{+}$, let $I_{1,k},I_{2,k},\dots$ be a sequence of open intervals whose union contains $A_k$ such that
+$$
+\sum_{j=1}^{\infty}\ell(I_{j,k})\le\frac{\varepsilon}{2^{k}}+|A_k| .
+$$
+Thus
+$$
+\sum_{k=1}^{\infty}\sum_{j=1}^{\infty}\ell(I_{j,k})\le\varepsilon+\sum_{k=1}^{\infty}|A_k| .
+\tag{2.9}
+$$
+The doubly indexed collection of open intervals $\{I_{j,k}:\ j,k\in\mathbb{Z}^{+}\}$ can be rearranged into a sequence of open intervals whose union contains $\bigcup_{k=1}^{\infty}A_k$ as follows, where in step $k$ (start with $k=2$, then $k=3,4,5,\dots$) we adjoin the $k-1$ intervals whose indices add up to $k$:
+$$
+\underbrace{I_{1,1}}_{\text{sum}=2},\ \underbrace{I_{1,2},I_{2,1}}_{\text{sum}=3},\ \underbrace{I_{1,3},I_{2,2},I_{3,1}}_{\text{sum}=4},\ \underbrace{I_{1,4},I_{2,3},I_{3,2},I_{4,1}}_{\text{sum}=5},\ \underbrace{I_{1,5},I_{2,4},I_{3,3},I_{4,2},I_{5,1}}_{\text{sum of the two indices is }6},\ \dots
+$$
+Inequality 2.9 shows that the sum of the lengths of the intervals listed above is less than or equal to $\varepsilon+\sum_{k=1}^{\infty}|A_k|$. Thus $\big|\bigcup_{k=1}^{\infty}A_k\big|\le\varepsilon+\sum_{k=1}^{\infty}|A_k|$. Because $\varepsilon$ is an arbitrary positive number, this implies that $\big|\bigcup_{k=1}^{\infty}A_k\big|\le\sum_{k=1}^{\infty}|A_k|$.</p></div><div class="bi-zh" lang="zh-CN"><p>若存在 $k\in\mathbb{Z}^{+}$ 使 $|A_k|=\infty$，则上式显然成立（右边为 $\infty$）。故可设 $|A_k|&lt;\infty$ 对一切 $k\in\mathbb{Z}^{+}$ 成立。 取 $\varepsilon&gt;0$。对每个 $k\in\mathbb{Z}^{+}$，取一列并包含 $A_k$ 的开区间 $I_{1,k},I_{2,k},\dots$，使得 $\sum_{j=1}^{\infty}\ell(I_{j,k})\le\varepsilon/2^{k}+|A_k|$，于是得到 2.9 式。 双下标族 $\{I_{j,k}:j,k\in\mathbb{Z}^{+}\}$ 可以重排成一个开区间序列，使其并包含 $\bigcup_{k=1}^{\infty}A_k$：在第 $k$ 步（从 $k=2$ 开始，然后 $k=3,4,5,\dots$）把两个下标之和等于 $k$ 的那 $k-1$ 个区间接上去，排法如上式所示。 2.9 说明上面列出的这些区间长度之和不超过 $\varepsilon+\sum_{k=1}^{\infty}|A_k|$。因此 $\big|\bigcup_{k=1}^{\infty}A_k\big|\le\varepsilon+\sum_{k=1}^{\infty}|A_k|$。由 $\varepsilon&gt;0$ 任意，得 $\big|\bigcup_{k=1}^{\infty}A_k\big|\le\sum_{k=1}^{\infty}|A_k|$。 $\blacksquare$</p></div></div>
+</div>
+<p>证明里有三件事值得单独记住：</p>
+<ol>
+<li><strong>$\varepsilon/2^{k}$ 的分配</strong>：给第 $k$ 个集合的覆盖只留 $\varepsilon/2^{k}$ 的额外开销，这样无穷多个额外开销加起来只有 $\varepsilon$。这是测度论里最常见的&rdquo;预算分配&rdquo;手法，2.4 的证明用的是同一个几何级数。</li>
+<li><strong>双下标转单下标</strong>：$\{I_{j,k}\}$ 是&rdquo;可数个可数集&rdquo;的并，它本身可数，所以能排成一个序列。按对角线分组（下标和递增）是最标准的排法；按行排会失败，因为第一行就无穷长，永远轮不到第二行。</li>
+<li><strong>重排不改总和</strong>：因为所有项非负，重排后级数的和不变。这一步在 2A-2 中已经交代过。</li>
+</ol>
+<div class="bi"><div class="bi-en" lang="en"><p>Countable subadditivity implies finite subadditivity, meaning that $|A_1\cup\cdots\cup A_n|\le|A_1|+\cdots+|A_n|$ for all $A_1,\dots,A_n\subset\mathbb{R}$, because we can take $A_k=\varnothing$ for $k&gt;n$ in 2.8.</p></div><div class="bi-zh" lang="zh-CN"><p>可数次可加性蕴含<strong>有限次可加性</strong>：在 2.8 中取 $A_k=\varnothing$（$k&gt;n$）可得 $|A_1\cup\cdots\cup A_n|\le |A_1|+\cdots+|A_n|$ 对一切 $A_1,\dots,A_n\subset\mathbb{R}$ 成立。这条看似琐碎，但 2.18 的反例正是靠&rdquo;有限次可加性成立而有限次<strong>加性</strong>不成立&rdquo;来制造的张力。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The countable subadditivity of outer measure, as proved above, adds to our list of nice properties enjoyed by outer measure.</p></div><div class="bi-zh" lang="zh-CN"><p>至此外测度的好性质清单已经有四条：单调（2.5）、平移不变（2.7）、可数次可加（2.8）、以及 2.3／2.4 给出的&rdquo;可数集为零&rdquo;。还差最关键的一条：闭区间的外测度必须正好等于它的长度。</p></div></div>
+<h2 id="2a-5-outer-measure-of-a-closed-bounded-interval">2A-5 闭区间的外测度 / Outer Measure of a Closed Bounded Interval</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>One more good property of outer measure that we should prove is that if $a&lt;b$, then the outer measure of the closed interval $[a,b]$ is $b-a$. Indeed, if $\varepsilon&gt;0$, then $(a-\varepsilon,\ b+\varepsilon),\varnothing,\varnothing,\dots$ is a sequence of open intervals whose union contains $[a,b]$. Thus $|[a,b]|\le b-a+2\varepsilon$. Because this inequality holds for all $\varepsilon&gt;0$, we conclude that
+$$
+|[a,b]|\le b-a . \tag{$\ast$}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>本小节要证明：若 $a&lt;b$，则 $|[a,b]|=b-a$。两个方向难度完全不对称。
+<strong>上界方向是送的。</strong> 若 $\varepsilon&gt;0$，则 $(a-\varepsilon,b+\varepsilon),\varnothing,\varnothing,\dots$ 是并包含 $[a,b]$ 的开区间序列，故 $|[a,b]|\le b-a+2\varepsilon$。因为这对一切 $\varepsilon&gt;0$ 成立，所以得到上式，记作 $(\ast)$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Is the inequality in the other direction obviously true to you? If so, think again, because a proof of the inequality in the other direction requires that the completeness of $\mathbb{R}$ is used in some form. For example, suppose $\mathbb{R}$ was a countable set (which is not true, as we will soon see, but the uncountability of $\mathbb{R}$ is not obvious). Then we would have $|[a,b]|=0$ (by 2.4). Thus something deeper than you might suspect is going on with the ingredients needed to prove that $|[a,b]|\ge b-a$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>下界方向并不显然。</strong> 反方向的不等式&rdquo;看起来&rdquo;该是显然的——闭区间总得比它的覆盖短吧？但请再想一次：证明 $|[a,b]|\ge b-a$ 必须用到 $\mathbb{R}$ 的<strong>完备性</strong>。理由是：假如 $\mathbb{R}$ 是可数集（当然不是，我们马上会看到它不可数，但&rdquo;$\mathbb{R}$ 不可数&rdquo;本身就一点也不显然），那么由 2.4 立刻得到 $|[a,b]|=0$，$(\ast)$ 就退化成 $0\le b-a$ 这种毫无内容的不等式，而等号根本不成立。所以，要证 $|[a,b]|\ge b-a$，所需的东西比想象中深得多——它必须排除&rdquo;$[a,b]$ 可数&rdquo;这种可能性，也就是必须动用 $\mathbb{R}$ 的完备性。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The following definition will be useful when we prove that $|[a,b]|\ge b-a$.</p></div><div class="bi-zh" lang="zh-CN"><p>下面这个定义是证明的工具。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 2.10（开覆盖 / open cover）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A\subset\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A\subset\mathbb{R}$。</p></div></div>
+<ul>
+<li>A collection $\mathcal{C}$ of open subsets of $\mathbb{R}$ is called an open cover of $A$ if $A$ is contained in the union of all the sets in $\mathcal{C}$.</li>
+<li>
+<p>An open cover $\mathcal{C}$ of $A$ is said to have a finite subcover if $A$ is contained in the union of some finite list of sets in $\mathcal{C}$.</p>
+</li>
+<li>
+<p>若 $A$ 包含在 $\mathcal{C}$ 中所有集合的并里，则称 $\mathbb{R}$ 的一族开集 $\mathcal{C}$ 是 $A$ 的<strong>开覆盖</strong>（open cover）。</p>
+</li>
+<li>若 $A$ 包含在 $\mathcal{C}$ 中某<strong>有限</strong>个集合的并里，则称 $A$ 的开覆盖 $\mathcal{C}$ 有<strong>有限子覆盖</strong>。</li>
+</ul>
+</div>
+<div class="callout example"><p class="thm-head">例 2.11（开覆盖与有限子覆盖 / open covers and finite subcovers）</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>The collection $\{(k,k+2):k\in\mathbb{Z}^{+}\}$ is an open cover of $[2,5]$ because $[2,5]\subset\bigcup_{k=1}^{\infty}(k,k+2)$. This open cover has a finite subcover because $[2,5]\subset(1,3)\cup(2,4)\cup(3,5)\cup(4,6)$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>族 $\{(k,k+2):k\in\mathbb{Z}^{+}\}$ 是 $[2,5]$ 的开覆盖，因为 $[2,5]\subset\bigcup_{k=1}^{\infty}(k,k+2)$。它有有限子覆盖，因为 $[2,5]\subset(1,3)\cup(2,4)\cup(3,5)\cup(4,6)$。</li>
+</ul></div></div>
+<ul>
+<li>The collection $\{(k,k+2):k\in\mathbb{Z}^{+}\}$ is an open cover of $[2,\infty)$ because $[2,\infty)\subset\bigcup_{k=1}^{\infty}(k,k+2)$. This open cover does not have a finite subcover because there do not exist finitely many sets of the form $(k,k+2)$ whose union contains $[2,\infty)$.</li>
+<li>
+<p>The collection $\{(0,2-\tfrac1k):k\in\mathbb{Z}^{+}\}$ is an open cover of $(1,2)$ because $(1,2)\subset\bigcup_{k=1}^{\infty}(0,2-\tfrac1k)$. This open cover does not have a finite subcover because there do not exist finitely many sets of the form $(0,2-\tfrac1k)$ whose union contains $(1,2)$.</p>
+</li>
+<li>
+<p>族 $\{(k,k+2):k\in\mathbb{Z}^{+}\}$ 是 $[2,\infty)$ 的开覆盖，因为 $[2,\infty)\subset\bigcup_{k=1}^{\infty}(k,k+2)$。它<strong>没有</strong>有限子覆盖，因为不存在有限多个形如 $(k,k+2)$ 的集合其并能包含 $[2,\infty)$。</p>
+</li>
+<li>族 $\{(0,2-\tfrac1k):k\in\mathbb{Z}^{+}\}$ 是 $(1,2)$ 的开覆盖，因为 $(1,2)\subset\bigcup_{k=1}^{\infty}(0,2-\tfrac1k)$。它<strong>没有</strong>有限子覆盖，因为不存在有限多个形如 $(0,2-\tfrac1k)$ 的集合其并能包含 $(1,2)$——有限多个这样的区间中必有一个最大者，设为 $(0,2-\tfrac1{m})$，它漏掉了 $[2-\tfrac1m,2)$ 这一段。</li>
+</ul>
+</div>
+<p>第二条与第三条的差别值得注意：第二条失去有限子覆盖是因为集合<strong>无界</strong>，第三条是因为集合<strong>不闭</strong>（缺了端点 $2$）。Heine–Borel 定理说的正是：这两条毛病都没有的时候，有限子覆盖一定存在。为了书写时有视觉提示，习惯上用 $F$ 表示闭集、$G$ 表示开集。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result will be our major tool in the proof that $|[a,b]|\ge b-a$. Although we need only the result as stated, be sure to see Exercise 4 in this section, which when combined with the next result gives a characterization of the closed bounded subsets of $\mathbb{R}$. Note that the following proof uses the completeness property of the real numbers (by asserting that the supremum of a certain nonempty bounded set exists).</p></div><div class="bi-zh" lang="zh-CN"><p>下一条结果是证明 $|[a,b]|\ge b-a$ 的主要工具。虽然我们只需要定理陈述的内容，但请注意本节习题 2A.4——它与下一条结果合起来给出闭有界子集的完整刻画。还要注意，下面的证明用到了实数的完备性（它断言某个非空有界集合的上确界存在）。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.12（Heine–Borel 定理 / Heine–Borel Theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every open cover of a closed bounded subset of $\mathbb{R}$ has a finite subcover.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{R}$ 的每个闭有界子集的每个开覆盖都有有限子覆盖。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $F$ is a closed bounded subset of $\mathbb{R}$ and $\mathcal{C}$ is an open cover of $F$. First consider the case where $F=[a,b]$ for some $a,b\in\mathbb{R}$ with $a&lt;b$. Thus $\mathcal{C}$ is an open cover of $[a,b]$. Let
+$$
+D=\{d\in[a,b]:\ [a,d] \text{ has a finite subcover from } \mathcal{C}\}.
+$$
+Note that $a\in D$ (because $a\in G$ for some $G\in\mathcal{C}$). Thus $D$ is not the empty set. Let
+$$
+s=\sup D .
+$$
+Thus $s\in[a,b]$. Hence there exists an open set $G\in\mathcal{C}$ such that $s\in G$. Let $\delta&gt;0$ be such that $(s-\delta,\ s+\delta)\subset G$. Because $s=\sup D$, there exist $d\in(s-\delta,\ s]$ and $n\in\mathbb{Z}^{+}$ and $G_1,\dots,G_n\in\mathcal{C}$ such that $[a,d]\subset G_1\cup\cdots\cup G_n$. Now
+$$
+[a,d']\subset G\cup G_1\cup\cdots\cup G_n
+\tag{2.13}
+$$
+for all $d'\in[s,\ s+\delta)$. Thus $d'\in D$ for all $d'\in[s,\ s+\delta)\cap[a,b]$. This implies that $s=b$. Furthermore, 2.13 with $d'=b$ shows that $[a,b]$ has a finite subcover from $\mathcal{C}$, completing the proof in the case where $F=[a,b]$. Now suppose $F$ is an arbitrary closed bounded subset of $\mathbb{R}$ and that $\mathcal{C}$ is an open cover of $F$. Let $a,b\in\mathbb{R}$ be such that $F\subset[a,b]$. Now $\mathcal{C}\cup\{\mathbb{R}\setminus F\}$ is an open cover of $\mathbb{R}$ and hence is an open cover of $[a,b]$ (here $\mathbb{R}\setminus F$ denotes the set complement of $F$ in $\mathbb{R}$). By our first case, there exist $G_1,\dots,G_n\in\mathcal{C}$ such that $[a,b]\subset G_1\cup\cdots\cup G_n\cup(\mathbb{R}\setminus F)$. Thus $F\subset G_1\cup\cdots\cup G_n$, completing the proof.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $F$ 是 $\mathbb{R}$ 的闭有界子集，$\mathcal{C}$ 是 $F$ 的开覆盖。
+<strong>第一步：先处理 $F=[a,b]$（$a&lt;b$）的情形。</strong> 此时 $\mathcal{C}$ 是 $[a,b]$ 的开覆盖。令 $D$ 为&rdquo;使 $[a,d]$ 有来自 $\mathcal{C}$ 的有限子覆盖&rdquo;的那些 $d\in[a,b]$ 之集（上式）。注意 $a\in D$（因为存在 $G\in\mathcal{C}$ 使 $a\in G$，于是 $\{a\}\subset[a,a]\subset G$），故 $D\neq\varnothing$。令 $s=\sup D$。这里用到了 $\mathbb{R}$ 的完备性：$D$ 非空且有上界 $b$，所以上确界存在。显然 $s\in[a,b]$。 于是存在开集 $G\in\mathcal{C}$ 使 $s\in G$。取 $\delta&gt;0$ 使 $(s-\delta,s+\delta)\subset G$。因为 $s=\sup D$，存在 $d\in(s-\delta,s]$ 以及 $n\in\mathbb{Z}^{+}$、$G_1,\dots,G_n\in\mathcal{C}$ 使 $[a,d]\subset G_1\cup\cdots\cup G_n$。现在 2.13 对一切 $d'\in[s,s+\delta)$ 成立（因为 $[a,d']=[a,d]\cup[d,d']$，前一段被 $G_1,\dots,G_n$ 覆盖，后一段落在 $(s-\delta,s+\delta)\subset G$ 里）。于是 $d'\in D$ 对一切 $d'\in[s,s+\delta)\cap[a,b]$ 成立。这迫使 $s=b$：若 $s&lt;b$，则可取 $d'\in(s,\min\{s+\delta,b\})$ 而 $d'&gt;s=\sup D$，与 $s$ 是 $D$ 的上界矛盾。进一步，2.13 取 $d'=b$ 表明 $[a,b]$ 有来自 $\mathcal{C}$ 的有限子覆盖，$F=[a,b]$ 的情形证完。
+<strong>第二步：一般闭有界集。</strong> 设 $F$ 是 $\mathbb{R}$ 的任意闭有界子集，$\mathcal{C}$ 是 $F$ 的开覆盖。取 $a,b\in\mathbb{R}$ 使 $F\subset[a,b]$。此时 $\mathcal{C}\cup\{\mathbb{R}\setminus F\}$ 是 $\mathbb{R}$ 的开覆盖，因而也是 $[a,b]$ 的开覆盖（这里 $\mathbb{R}\setminus F$ 是 $F$ 在 $\mathbb{R}$ 中的补集，由 $F$ 闭知它是开集）。由第一步，存在 $G_1,\dots,G_n\in\mathcal{C}$ 使 $[a,b]\subset G_1\cup\cdots\cup G_n\cup(\mathbb{R}\setminus F)$。于是 $F\subset G_1\cup\cdots\cup G_n$（$F$ 与 $\mathbb{R}\setminus F$ 不交，故 $F$ 中的点只能落在前 $n$ 个 $G_i$ 里），证完。 $\blacksquare$</p></div></div>
+</div>
+<p>第二步的技巧是&rdquo;把补集塞进覆盖里&rdquo;：开覆盖加上 $\mathbb{R}\setminus F$ 就成了全空间的开覆盖，从而可以调用第一步的区间版本；最后再把 $\mathbb{R}\setminus F$ 摘掉，落到 $F$ 上。这是把&rdquo;闭集&rdquo;化归为&rdquo;闭区间&rdquo;的标准手法。</p>
+<div class="callout warning"><p class="thm-head">易错点：Heine–Borel 的两个条件都不能去掉</p>
+<p>定理 2.12 要求 $F$ <strong>闭</strong>且<strong>有界</strong>。例 2.11 的第二条给出无界反例 $[2,\infty)$，第三条给出非闭反例 $(1,2)$。此外要留意 2.12 的<strong>逆命题也成立</strong>：若 $F\subset\mathbb{R}$ 的每个开覆盖都有有限子覆盖，则 $F$ 闭且有界（习题 2A.4）。所以 Heine–Borel 不只是充分条件，它是闭有界性的完整刻画——这也解释了为什么它在 $\mathbb{R}$ 上如此特殊（在一般拓扑空间里&rdquo;紧&rdquo;比&rdquo;闭且有界&rdquo;强得多）。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now we can prove that closed intervals have the expected outer measure.</p></div><div class="bi-zh" lang="zh-CN"><p>现在可以证主结果了。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.14（闭区间的外测度 / outer measure of a closed interval）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $a,b\in\mathbb{R}$, with $a&lt;b$. Then $|[a,b]|=b-a$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $a,b\in\mathbb{R}$，$a&lt;b$，则 $|[a,b]|=b-a$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>See the first paragraph of this subsection for the proof that $|[a,b]|\le b-a$. To prove the inequality in the other direction, suppose $I_1,I_2,\dots$ is a sequence of open intervals such that $[a,b]\subset\bigcup_{k=1}^{\infty}I_k$. By the Heine–Borel Theorem (2.12), there exists $n\in\mathbb{Z}^{+}$ such that
+$$
+[a,b]\subset I_1\cup\cdots\cup I_n .
+\tag{2.15}
+$$
+We will now prove by induction on $n$ that the inclusion above implies that
+$$
+\sum_{k=1}^{n}\ell(I_k)\ge b-a .
+\tag{2.16}
+$$
+This will then imply that $\sum_{k=1}^{\infty}\ell(I_k)\ge\sum_{k=1}^{n}\ell(I_k)\ge b-a$, completing the proof that $|[a,b]|\ge b-a$. To get started with our induction, note that 2.15 clearly implies 2.16 if $n=1$. Now for the induction step: Suppose $n&gt;1$ and 2.15 implies 2.16 for all choices of $a,b\in\mathbb{R}$ with $a&lt;b$. Suppose $I_1,\dots,I_n,I_{n+1}$ are open intervals such that $[a,b]\subset I_1\cup\cdots\cup I_n\cup I_{n+1}$. Thus $b$ is in at least one of the intervals $I_1,\dots,I_n,I_{n+1}$. By relabeling, we can assume that $b\in I_{n+1}$. Suppose $I_{n+1}=(c,d)$. If $c\le a$, then $\ell(I_{n+1})\ge b-a$ and there is nothing further to prove; thus we can assume that $a&lt;c&lt;b&lt;d$. Hence $[a,c]\subset I_1\cup\cdots\cup I_n$. By our induction hypothesis, we have $\sum_{k=1}^{n}\ell(I_k)\ge c-a$. Thus
+$$
+\begin{aligned}
+\sum_{k=1}^{n+1}\ell(I_k) &amp;\ge (c-a)+\ell(I_{n+1})\\
+&amp;= (c-a)+(d-c)\\
+&amp;= d-a\\
+&amp;\ge b-a,
+\end{aligned}
+$$
+completing the proof.</p></div><div class="bi-zh" lang="zh-CN"><p>不等式 $|[a,b]|\le b-a$ 见本小节第一段的论证（即式 $(\ast)$）。 为证反方向，设 $I_1,I_2,\dots$ 是一列开区间使 $[a,b]\subset\bigcup_{k=1}^{\infty}I_k$。由 Heine–Borel 定理（2.12），存在 $n\in\mathbb{Z}^{+}$ 使 2.15 成立。 下面用对 $n$ 的归纳法证明：上式蕴含 2.16。一旦证得，就有 $\sum_{k=1}^{\infty}\ell(I_k)\ge\sum_{k=1}^{n}\ell(I_k)\ge b-a$，从而 $|[a,b]|\ge b-a$，与 $(\ast)$ 合并即得结论。
+<strong>归纳起点。</strong> $n=1$ 时 2.15 显然蕴含 2.16：若 $[a,b]\subset I_1=(c,d)$，则 $c\le a&lt;b\le d$，故 $\ell(I_1)=d-c\ge b-a$。
+<strong>归纳步。</strong> 设 $n&gt;1$，且 2.15 $\Rightarrow$ 2.16 对一切 $a&lt;b$ 成立。设 $I_1,\dots,I_n,I_{n+1}$ 是开区间使 $[a,b]\subset I_1\cup\cdots\cup I_n\cup I_{n+1}$。于是 $b$ 至少落在这些区间之一中；重排下标，可设 $b\in I_{n+1}$。写 $I_{n+1}=(c,d)$。若 $c\le a$，则 $\ell(I_{n+1})=d-c\ge b-a$，已无需再证；故可设 $a&lt;c&lt;b&lt;d$（此时 $I_{n+1}$ 覆盖了 $[c,b]$ 这一段但漏掉了 $[a,c]$）。 于是 $[a,c]\subset I_1\cup\cdots\cup I_n$，因为 $[a,c]\subset[a,b]$ 而 $I_{n+1}=(c,d)$ 与 $[a,c]$ 不交（$c\notin(c,d)$），故 $[a,c]$ 必须被前 $n$ 个区间覆盖。由归纳假设，$\sum_{k=1}^{n}\ell(I_k)\ge c-a$。因此得到上面那个不等式的链，这就证完了 2.16，从而证完 $|[a,b]|\ge b-a$。 $\blacksquare$</p></div></div>
+</div>
+<p>归纳步的几何内容可以用一句话概括：最右边的区间 $I_{n+1}$ 从 $c$ 伸到 $d$，它包住了 $[c,b]$；剩下要覆盖的 $[a,c]$ 只能靠前 $n$ 个区间，于是总长度至少是 $(c-a)+(d-c)\ge b-a$。注意 $d\ge b$ 是关键——如果 $I_{n+1}$ 没有盖住 $b$，这个论证就断掉了。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The result above easily implies that the outer measure of each open interval equals its length (see Exercise 6).</p></div><div class="bi-zh" lang="zh-CN"><p>由 2.14 容易推出每个<strong>开</strong>区间的外测度也等于其长度（见习题 2A.6）：对 $a&lt;b$ 有 $|(a,b)|=|[a,b)|=|(a,b]|=b-a$。证明思路是两个方向夹：一方面 $|[a,b]|=b-a$ 而 $(a,b)\subset[a,b]$，故 $|(a,b)|\le b-a$；另一方面对任意 $\varepsilon&gt;0$ 有 $[a+\varepsilon,b-\varepsilon]\subset(a,b)$，故 $|(a,b)|\ge b-2\varepsilon$，令 $\varepsilon\to0$ 即得。</p></div></div>
+<h2 id="2a-6-nontrivial-intervals-are-uncountable">2A-6 推论：非平凡区间不可数 / Nontrivial Intervals Are Uncountable</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The previous result has the following important corollary. You may be familiar with Georg Cantor&rsquo;s (1845–1918) original proof of the next result. The proof using outer measure that is presented here gives an interesting alternative to Cantor&rsquo;s proof.</p></div><div class="bi-zh" lang="zh-CN"><p>上一条结果有如下重要推论。你可能见过 Georg Cantor（1845–1918）对下一条结果的原始证明；这里用外测度给出的证明是 Cantor 证明的一个有趣的替代。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.17（非平凡区间不可数 / nontrivial intervals are uncountable）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every interval in $\mathbb{R}$ that contains at least two distinct elements is uncountable.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{R}$ 中每个至少含两个不同元素的区间都是不可数的。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $I$ is an interval that contains $a,b\in\mathbb{R}$ with $a&lt;b$. Then
+$$
+|I|\ge|[a,b]|=b-a&gt;0,
+$$
+where the first inequality above holds because outer measure preserves order (see 2.5) and the equality above comes from 2.14. Because every countable subset of $\mathbb{R}$ has outer measure $0$ (see 2.4), we can conclude that $I$ is uncountable.</p></div><div class="bi-zh" lang="zh-CN"><p>设区间 $I$ 含 $a,b\in\mathbb{R}$ 且 $a&lt;b$。则上式成立：第一个不等号来自外测度的保序性（2.5，因为 $[a,b]\subset I$），等号来自 2.14。另一方面，$\mathbb{R}$ 的每个可数子集外测度都为 $0$（2.4）。既然 $|I|&gt;0$，$I$ 不可能是可数集，即 $I$ 不可数。 $\blacksquare$</p></div></div>
+</div>
+<p>这条推论的地位容易被低估：它是 Cantor 原始证明的一个<strong>替代证明</strong>，而且短得多。Cantor 的原始论证要对实数做小数展开并构造对角线；外测度的论证只说了一句话——&ldquo;可数集测度为零，而区间测度为正&rdquo;。这也说明 2.14（以及它背后的完备性）承载了&rdquo;$\mathbb{R}$ 不可数&rdquo;的全部内容。</p>
+<p>顺带得到一个常用的具体结论：$|[0,1]\setminus\mathbb{Q}|=1$。道理是
+$$
+1=|[0,1]|\le\big|[0,1]\setminus\mathbb{Q}\big|+|\mathbb{Q}\cap[0,1]|=|[0,1]\setminus\mathbb{Q}|+0,
+$$
+而反向不等式由 $[0,1]\setminus\mathbb{Q}\subset[0,1]$ 与 2.5 给出。这正是习题 2A.10。注意这里只用了<strong>次</strong>可加性，所以论证合法；如果误用加性，就会在 2A-7 的反例上翻车。</p>
+<h2 id="2a-7-outer-measure-is-not-additive">2A-7 外测度不可加 / Outer Measure Is Not Additive</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Outer measure led to the proof above that $\mathbb{R}$ is uncountable. This application of outer measure to prove a result that seems unconnected with outer measure is an indication that outer measure has serious mathematical value. We have had several results giving nice properties of outer measure. Now we come to an unpleasant property of outer measure.</p></div><div class="bi-zh" lang="zh-CN"><p>外测度让我们证明了 $\mathbb{R}$ 不可数。一个与&rdquo;大小&rdquo;看似无关的结论能被外测度证出来，本身就说明这套工具有真实的数学价值。到这里为止，我们见到的全是好性质；接下来是一条<strong>不好的</strong>性质。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>If outer measure were a perfect way to assign a size as an extension of the lengths of intervals, then the outer measure of the union of two disjoint sets would equal the sum of the outer measures of the two sets. Sadly, the next result states that outer measure does not have this property. In the next section, we begin the process of getting around the next result, which will lead us to measure theory.</p></div><div class="bi-zh" lang="zh-CN"><p>如果外测度真是&rdquo;把区间长度延拓成大小&rdquo;的完美方案，那么两个<strong>不交</strong>集合的并的外测度应当等于各自外测度之和。遗憾的是，下一条结果说外测度没有这个性质。下一节（<a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>）开始处理这个麻烦，而处理的过程就把我们引向测度论。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.18（外测度不可加 / nonadditivity of outer measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>There exist disjoint subsets $A$ and $B$ of $\mathbb{R}$ such that
+$$
+|A\cup B|\neq|A|+|B|.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>存在 $\mathbb{R}$ 的不交子集 $A,B$，使上式成立：并的外测度不等于外测度之和。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明（Vitali 构造 / Proof）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $a\in[-1,1]$, let $\tilde a$ be the set of numbers in $[-1,1]$ that differ from $a$ by a rational number. In other words,
+$$
+\tilde a=\{c\in[-1,1]:\ a-c\in\mathbb{Q}\}.
+$$
+Think of $\tilde a$ as the equivalence class of $a$ under the equivalence relation that declares $a,c\in[-1,1]$ to be equivalent if $a-c\in\mathbb{Q}$. If $a,b\in[-1,1]$ and $\tilde a\cap\tilde b\neq\varnothing$, then $\tilde a=\tilde b$. (Proof: Suppose there exists $d\in\tilde a\cap\tilde b$. Then $a-d$ and $b-d$ are rational numbers; subtracting, we conclude that $a-b$ is a rational number. The equation $a-c=(a-b)+(b-c)$ now implies that if $c\in[-1,1]$, then $a-c$ is a rational number if and only if $b-c$ is a rational number. In other words, $\tilde a=\tilde b$.) Clearly $a\in\tilde a$ for each $a\in[-1,1]$. Thus
+$$
+[-1,1]=\bigcup_{a\in[-1,1]}\tilde a .
+$$
+Let $V$ be a set that contains exactly one element in each of the distinct sets in $\{\tilde a:a\in[-1,1]\}$. In other words, for every $a\in[-1,1]$, the set $V\cap\tilde a$ has exactly one element. (This step involves the Axiom of Choice, as discussed after this proof.) Let $r_1,r_2,\dots$ be a sequence of distinct rational numbers such that
+$$
+[-2,2]\cap\mathbb{Q}=\{r_1,r_2,\dots\}.
+$$
+Then
+$$
+[-1,1]\subset\bigcup_{k=1}^{\infty}(r_k+V),
+$$
+where the set inclusion above holds because if $a\in[-1,1]$, then letting $v$ be the unique element of $V\cap\tilde a$, we have $a-v\in\mathbb{Q}$, which implies that $a=r_k+v\in r_k+V$ for some $k\in\mathbb{Z}^{+}$.
+The set inclusion above, the order-preserving property of outer measure (2.5), and the countable subadditivity of outer measure (2.8) imply
+$$
+|[-1,1]|\le\sum_{k=1}^{\infty}|r_k+V| .
+$$
+We know that $|[-1,1]|=2$ (from 2.14). The translation invariance of outer measure (2.7) thus allows us to rewrite the inequality above as
+$$
+2\le\sum_{k=1}^{\infty}|V| .
+$$
+Thus $|V|&gt;0$. Note that the sets $r_1+V,r_2+V,\dots$ are disjoint. (Proof: Suppose there exists $t\in(r_j+V)\cap(r_k+V)$. Then $t=r_j+v_1=r_k+v_2$ for some $v_1,v_2\in V$, which implies that $v_1-v_2=r_k-r_j\in\mathbb{Q}$. Our construction of $V$ now implies that $v_1=v_2$, which implies that $r_j=r_k$, which implies that $j=k$.) Let $n\in\mathbb{Z}^{+}$. Clearly
+$$
+\bigcup_{k=1}^{n}(r_k+V)\subset[-3,3]
+$$
+because $V\subset[-1,1]$ and each $r_k\in[-2,2]$. The set inclusion above implies that
+$$
+\Big|\bigcup_{k=1}^{n}(r_k+V)\Big|\le 6 .
+\tag{2.19}
+$$
+However
+$$
+\sum_{k=1}^{n}|r_k+V|=\sum_{k=1}^{n}|V|=n\,|V| .
+\tag{2.20}
+$$
+Now 2.19 and 2.20 suggest that we choose $n\in\mathbb{Z}^{+}$ such that $n|V|&gt;6$. Thus
+$$
+\Big|\bigcup_{k=1}^{n}(r_k+V)\Big|&lt;\sum_{k=1}^{n}|r_k+V| .
+\tag{2.21}
+$$
+If we had $|A\cup B|=|A|+|B|$ for all disjoint subsets $A,B$ of $\mathbb{R}$, then by induction on $n$ we would have
+$$
+\Big|\bigcup_{k=1}^{n}A_k\Big|=\sum_{k=1}^{n}|A_k|
+$$
+for all disjoint subsets $A_1,\dots,A_n$ of $\mathbb{R}$. However, 2.21 tells us that no such result holds. Thus there exist disjoint subsets $A,B$ of $\mathbb{R}$ such that $|A\cup B|\neq|A|+|B|$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $a\in[-1,1]$，令 $\tilde a$ 为 $[-1,1]$ 中与 $a$ 相差一个有理数的那些数构成的集合（上式）。把 $\tilde a$ 想成 $a$ 在如下等价关系下的等价类：称 $a,c\in[-1,1]$ 等价，若 $a-c\in\mathbb{Q}$。
+<strong>断言一：若 $a,b\in[-1,1]$ 且 $\tilde a\cap\tilde b\neq\varnothing$，则 $\tilde a=\tilde b$。</strong> 证明：设存在 $d\in\tilde a\cap\tilde b$。则 $a-d$ 与 $b-d$ 都是有理数；相减可知 $a-b$ 是有理数。等式 $a-c=(a-b)+(b-c)$ 现在表明：对 $c\in[-1,1]$，$a-c$ 是有理数当且仅当 $b-c$ 是有理数。换言之 $\tilde a=\tilde b$。 显然 $a\in\tilde a$ 对每个 $a\in[-1,1]$ 成立，因此 $[-1,1]$ 等于这些等价类之并。
+<strong>第二步：选代表元。</strong> 设 $V$ 是一个在 $\{\tilde a:a\in[-1,1]\}$ 的每个不同集合中恰含一个元素的集合。换言之，对每个 $a\in[-1,1]$，集合 $V\cap\tilde a$ 恰有一个元素。这一步用到<strong>选择公理</strong>（见本证明后的讨论）：等价类有不可数多个，我们要同时从每一个里挑出一个代表。 设 $r_1,r_2,\dots$ 是互不相同的有理数序列，使 $[-2,2]\cap\mathbb{Q}=\{r_1,r_2,\dots\}$。则 $[-1,1]\subset\bigcup_{k=1}^{\infty}(r_k+V)$，因为若 $a\in[-1,1]$，取 $v$ 为 $V\cap\tilde a$ 的唯一元素，则 $a-v\in\mathbb{Q}$ 且 $|a-v|\le2$，故 $a-v=r_k$ 对某个 $k\in\mathbb{Z}^{+}$ 成立，即 $a=r_k+v\in r_k+V$。 上面的集合包含关系、外测度的保序性（2.5）与外测度的可数次可加性（2.8）合起来给出 $|[-1,1]|\le\sum_{k=1}^{\infty}|r_k+V|$。由 2.14 知 $|[-1,1]|=2$，再由外测度的平移不变性（2.7）可把上式改写成 $2\le\sum_{k=1}^{\infty}|V|$。于是 $|V|&gt;0$。
+<strong>第三步：这些平移互不相交。</strong> 注意 $r_1+V,r_2+V,\dots$ 两两不交。证明：设存在 $t\in(r_j+V)\cap(r_k+V)$。则 $t=r_j+v_1=r_k+v_2$ 对某 $v_1,v_2\in V$ 成立，故 $v_1-v_2=r_k-r_j\in\mathbb{Q}$。由 $V$ 的构造（每个等价类只取一个元素）得 $v_1=v_2$，从而 $r_j=r_k$，从而 $j=k$。
+<strong>第四步：局部有界与整体发散。</strong> 设 $n\in\mathbb{Z}^{+}$。显然 $\bigcup_{k=1}^{n}(r_k+V)\subset[-3,3]$，因为 $V\subset[-1,1]$ 而每个 $r_k\in[-2,2]$。这个包含关系蕴含 2.19。然而 2.20 成立。现在 2.19 与 2.20 提示我们取 $n\in\mathbb{Z}^{+}$ 使 $n|V|&gt;6$，于是得到 2.21。 若 $|A\cup B|=|A|+|B|$ 对一切不交的 $A,B\subset\mathbb{R}$ 成立，则对 $n$ 归纳可得 $\big|\bigcup_{k=1}^{n}A_k\big|=\sum_{k=1}^{n}|A_k|$ 对一切不交的 $A_1,\dots,A_n\subset\mathbb{R}$ 成立。然而 2.21 说明这样的结论不成立。因此存在 $\mathbb{R}$ 的不交子集 $A,B$ 使 $|A\cup B|\neq|A|+|B|$。 $\blacksquare$</p></div></div>
+</div>
+<p>这个构造值得停下来看清它在做什么。集合 $V$（现在通称 <strong>Vitali 集</strong>）从 $[-1,1]$ 的每个&rdquo;有理平移类&rdquo;里只取一个点。由此产生两股方向相反的力：</p>
+<ul>
+<li><strong>把 $V$ 平移一个有理数</strong>得到的 $r_k+V$ 彼此不交（第三步），所以有限多个加起来&rdquo;应该&rdquo;是 $n|V|$（式 2.20）；</li>
+<li><strong>所有 $r_k+V$ 都落在 $[-3,3]$ 里</strong>（第四步），所以无论加多少个，外测度都上不去超过 $6$（式 2.19）。</li>
+</ul>
+<p>两者只能靠&rdquo;$|V|$ 既不是 $0$ 也不是正数&rdquo;来和解，而外测度的取值域 $[0,\infty]$ 不允许这种数存在。于是矛盾只能落在加性上：$|V|&gt;0$ 逼着 $n|V|\to\infty$，而 $6$ 是个硬上界。这就是 2.21 的实质。也正因为 $|V|&gt;0$ 且 $V$ 落在 $[-1,1]$ 里，$V$ 的内部必然为空、不含任何区间——一个&rdquo;处处稀疏但测度为正&rdquo;的病态集合，其结构完全依赖选择公理。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A small minority of mathematicians objects to the use of the Axiom of Choice. Thus we will keep track of where we need to use it. Even if you do not like to use the Axiom of Choice, the previous result warns us away from trying to prove that outer measure is additive (any such proof would need to contradict the Axiom of Choice, which is consistent with the standard axioms of set theory).</p></div><div class="bi-zh" lang="zh-CN"><p>少数数学家反对使用选择公理，所以我们要记录每次用到它的地方。本节的唯一用处是构造 $V$：等价类有不可数多个，要&rdquo;同时从每个等价类里挑一个元素&rdquo;，这不是集合论其余公理能保证的。选择公理属于集合论，其陈述是：若 $E$ 是一个集合，其元素都是互不相交的<strong>非空</strong>集合，则存在一个集合 $D$，它在 $E$ 的每个元素中恰含一个元素。我们正是用它构造了上面证明中的 $V$。
+即便不愿意用选择公理，2.18 也提供了一条重要警告：不要试图去证明外测度可加。任何这样的证明都必须与选择公理矛盾，而选择公理与集合论的标准公理是相容的。换句话说，加性的失败不是因为我们不够聪明，而是这套公理系统本身允许它失败。</p></div></div>
+<div class="callout tip"><p class="thm-head">一条实用推论：零测集可以随便加</p>
+<p>虽然加性一般失败，但&rdquo;并上一个零测集不改变外测度&rdquo;总是成立的：若 $|B|=0$，则 $|A\cup B|=|A|$（习题 2A.1）。证明只用次可加性与保序性：
+$$
+|A|\le|A\cup B|\le|A|+|B|=|A|.
+$$
+这条性质在 <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> 里会被反复使用，也是&rdquo;几乎处处&rdquo;这套语言的技术基础。</p>
+</div>
+<h2 id="2a-8-2a-exercises-2a-p4243">2A-8 习题 2A / Exercises 2A（原书 p.42–43）</h2>
+<div class="callout note"><p class="thm-head">习题 2A.1–2A.7</p>
+<p><strong>2A.1</strong> 证明：若 $A,B\subset\mathbb{R}$ 且 $|B|=0$，则 $|A\cup B|=|A|$。</p>
+<p><strong>2A.2</strong> 设 $A\subset\mathbb{R}$、$t\in\mathbb{R}$，令 $tA=\{ta:a\in A\}$。证明 $|tA|=|t|\,|A|$。（约定 $0\cdot\infty=0$。）</p>
+<p><strong>2A.3</strong> 证明：若 $A,B\subset\mathbb{R}$ 且 $|A|&lt;\infty$，则 $|B\setminus A|\ge|B|-|A|$。</p>
+<p><strong>2A.4</strong> 设 $F\subset\mathbb{R}$ 具有性质&rdquo;$F$ 的每个开覆盖都有有限子覆盖&rdquo;。证明 $F$ 闭且有界。</p>
+<p><strong>2A.5</strong> 设 $\mathcal{A}$ 是一族 $\mathbb{R}$ 的闭子集，且 $\bigcap_{F\in\mathcal{A}}F=\varnothing$。证明：若 $\mathcal{A}$ 中至少含一个<strong>有界</strong>集合，则存在 $n\in\mathbb{Z}^{+}$ 与 $F_1,\dots,F_n\in\mathcal{A}$ 使 $F_1\cap\cdots\cap F_n=\varnothing$。</p>
+<p><strong>2A.6</strong> 证明：若 $a,b\in\mathbb{R}$ 且 $a&lt;b$，则
+$$
+|(a,b)|=|[a,b)|=|(a,b]|=b-a .
+$$</p>
+<p><strong>2A.7</strong> 设 $a,b,c,d$ 是实数，$a&lt;b$、$c&lt;d$。证明
+$$
+|(a,b)\cup(c,d)|=(b-a)+(d-c)\iff (a,b)\cap(c,d)=\varnothing .
+$$</p>
+</div>
+<div class="callout note"><p class="thm-head">习题 2A.8–2A.11</p>
+<p><strong>2A.8</strong> 证明：若 $A\subset\mathbb{R}$ 且 $t&gt;0$，则
+$$
+|A|=\big|A\cap(-t,t)\big|+\big|A\cap(\mathbb{R}\setminus(-t,t))\big| .
+$$
+（这里要证的是<strong>等式</strong>，比一般的次可加性更强。关键观察：把覆盖 $A$ 的每个开区间 $I_k$ 沿 $(-t,t)$ 的边界切成两部分，每一部分至多是两个区间之并，且长度之和恰好等于 $\ell(I_k)$。）</p>
+<p><strong>2A.9</strong> 证明：对一切 $A\subset\mathbb{R}$ 有
+$$
+|A|=\lim_{t\to\infty}\big|A\cap(-t,t)\big| .
+$$</p>
+<p><strong>2A.10</strong> 证明 $\big|[0,1]\setminus\mathbb{Q}\big|=1$。</p>
+<p><strong>2A.11</strong> 证明：若 $I_1,I_2,\dots$ 是一列<strong>互不相交</strong>的开区间，则
+$$
+\Big|\bigcup_{k=1}^{\infty}I_k\Big|=\sum_{k=1}^{\infty}\ell(I_k).
+$$</p>
+</div>
+<div class="callout note"><p class="thm-head">习题 2A.12–2A.13</p>
+<p><strong>2A.12</strong> 设 $r_1,r_2,\dots$ 是一个包含每个有理数的序列。令
+$$
+F=\mathbb{R}\setminus\bigcup_{k=1}^{\infty}\Big(r_k-\frac{1}{2^{k}},\ r_k+\frac{1}{2^{k}}\Big).
+$$
+- (a) 证明 $F$ 是 $\mathbb{R}$ 的闭子集。
+- (b) 证明：若区间 $I$ 满足 $I\subset F$，则 $I$ 至多含一个元素。
+- (c) 证明 $|F|=\infty$。</p>
+<p><strong>2A.13</strong> 设 $\varepsilon&gt;0$。证明存在 $[0,1]$ 的子集 $F$，使 $F$ 闭、$F$ 的每个元素都是无理数、且 $|F|&gt;1-\varepsilon$。</p>
+</div>
+<div class="callout note"><p class="thm-head">习题 2A.14（&quot;面积去哪了&quot;）</p>
+<p>考虑原书 p.43 的图形（按比例精确绘制）：一个两直角边为 $20$ 与 $9$ 的直角三角形被分成三块——下方一个直角三角形、中间一个矩形、上方一个直角三角形。</p>
+<ul>
+<li>(a) 证明顶点为 $(0,0),(20,0),(20,9)$ 的直角三角形面积为 $90$。（面积尚未定义，此处直接用初等的三角形与矩形面积公式。）</li>
+<li>(b) 证明下方（黄色）直角三角形的面积为 $27.5$。</li>
+<li>(c) 证明红色矩形的面积为 $45$。</li>
+<li>(d) 证明上方（蓝色）直角三角形的面积为 $18$。</li>
+<li>(e) 把 (b)(c)(d) 的结果相加，说明着色区域的面积为 $90.5$。</li>
+<li>(f) 看到该图的人大多期待 (a) 与 (e) 给出同一个数，但 (a) 得 $90$、(e) 得 $90.5$。解释为什么两者不同。</li>
+</ul>
+<p>原书在此处附有一条提醒：不要以为这就是一个二维版的&rdquo;外测度不可加&rdquo;（2.18）。真正的不可加例子需要的集合比这里复杂得多——本题中三块图形的边界都是有限条直线段，它们的&rdquo;面积&rdquo;计算是初等的，只涉及斜率比较（两块的斜边斜率分别为 $9/20$ 与 $5/11$，不相等，因此拼接后那条&rdquo;斜边&rdquo;并不是一条直线，中间夹出一条极细的缝）。</p>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">外测度就是&quot;保守包围盒的极限&quot; / Outer measure as the limit of conservative bounds</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The shape of Definition 2.2 is: admit every cover, obtain a family of upper bounds, then take the smallest one. That is exactly how visibility and occlusion statistics are done in rendering — a BVH node, a screen-space AABB or a slab interval is a conservative cover whose measure is computable in closed form, and the mathematical $|A|$ is the infimum over all such covers, which no finite hierarchy ever reaches.</p></div><div class="bi-zh" lang="zh-CN"><p>定义 2.2 的形状是：先允许任何覆盖，得到一族上界，再取这些上界里最小的那个。这正是渲染里做可见性/遮挡统计时的做法。给定屏幕上的一块区域 $A$（比如某个物体投影覆盖的像素集合），我们先套一个保守的包围体层次（BVH 节点、屏幕空间 AABB、光线与三角形的 slab 区间），每个包围体给出 $A$ 的一个&rdquo;外套&rdquo;，其&rdquo;长度&rdquo;（面积、立体角）可解析算出；把所有可能的包围方案取最优，得到的就是 $|A|$。工程上我们永远只能拿到有限层 BVH 给出的<strong>上界</strong>，而数学上的 $|A|$ 是下确界——两者的差距就是保守性带来的 over-estimation，也是阴影贴图偏移（shadow bias）与漏光（light leak）的根源：包围体越松，$|A|$ 被高估得越多。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">次可加性 = alpha 混合的重复计数 / Subadditivity as double counting in alpha blending</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem 2.8 says the measure of a union is at most the sum of the measures. Two overlapping translucent surfaces blended by adding $\text{color}_1\cdot\alpha_1+\text{color}_2\cdot\alpha_2$ count the overlap twice and come out too bright — the same phenomenon as $\ell\big((1,4)\cup(3,5)\big)=4&lt;5=\ell(1,4)+\ell(3,5)$, where the deficit is exactly the length of the intersection.</p></div><div class="bi-zh" lang="zh-CN"><p>定理 2.8 的方向&rdquo;并的测度 $\le$ 测度之和&rdquo;在渲染里随处可见。最直白的例子是重叠几何的加法混合：两个半透明面片在屏幕上重叠，若按 $\text{color}_1\cdot\alpha_1+\text{color}_2\cdot\alpha_2$ 直接相加，重叠区域的能量被算了两次，图像偏亮——这和 2A-4 开头 $(1,4)\cup(3,5)$ 的例子是同一个现象：$\ell\big((1,4)\cup(3,5)\big)=4&lt;5=\ell(1,4)+\ell(3,5)$，差额正是交集 $(3,4)$ 的长度。渲染里修正它的手段（正确的 over 合成、MIS 的多重重要性采样权重、按并集去重的光源采样）本质上都是在把&rdquo;次可加的不等式&rdquo;逼成&rdquo;对不交部分成立的等式&rdquo;。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">病态集合与不可积函数：为什么采样器默默假设了可测性</p>
+<p>2A-7 的 Vitali 集 $V$ 是本篇最重要的&rdquo;反例机器&rdquo;，它在渲染里有非常具体的对应物。考虑把 $V$ 当作一张二值材质遮罩：$f=\mathbf{1}_V$，即在 $V$ 上反照率为 $1$、其余为 $0$。我们已知 $|V|&gt;0$，也知道 $V$ 不含任何区间（否则 $V$ 的平移副本会撑破 $[-3,3]$ 这个界限）。这个 $f$ 的性质糟到不可救药：</p>
+<ul>
+<li>它不是 Riemann 可积的。有界且 Riemann 可积的函数必几乎处处连续，从而是 Lebesgue 可测的（这是 <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> 的基本结论）；而 $\mathbf{1}_V$ 不可测，故它在任何区间上都不 Riemann 可积。换句话说，Riemann 和那套&rdquo;切小区间、取上下确界&rdquo;的机器在这里连极限都不存在。</li>
+<li>它甚至没有 Lebesgue 积分，因为 $V$ 不是可测集——而 <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> 会说明，积分只对可测函数有定义。</li>
+<li>蒙特卡洛估计 $\frac1N\sum f(x_i)$ 因此没有可收敛的目标值。你以为在估计&rdquo;$V$ 的面积占比&rdquo;，但那个占比根本不存在。</li>
+</ul>
+<p>反过来说，这句话是好消息：<strong>任何你真的能在着色器里写出来的谓词，定义的集合都是 Borel 集</strong>。因为代码里的谓词只由有限次（或可数次、可枚举的）比较、交、并、补，以及连续函数（$+,-,\times,/,\sqrt{\ },\exp,\dots$）复合而成，而 2B-5 会证明这些运算封闭在 Borel σ-代数里（见 2.41、2.46、2.48）。所以渲染器从不会遇到 Vitali 集，但<strong>它遇到的每一个集合之所以可测，是因为构造方式受限，而不是因为运气</strong>。这条界线划在哪里，正是 2B 全篇的内容。</p>
+<p>最后一点直觉：$|V|&gt;0$ 而 $V$ 不含区间，对应到采样上就是&rdquo;一个正概率事件，却没有任何一个像素区域完全落在它里面&rdquo;。这类集合只能靠<strong>测度</strong>而不能靠<strong>几何</strong>去描述——这就是为什么路径追踪的收敛性证明必须走测度论，而不能只靠&rdquo;像素足够小&rdquo;的连续性论证。</p>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Prove that $\big|(0,1)\cup(2,3)\big|=2$, and point out where the proof uses the gap between the two intervals.</p></div><div class="bi-zh" lang="zh-CN"><p>证明 $\big|(0,1)\cup(2,3)\big|=2$，并指出证明中哪一步用到了两个区间之间的&rdquo;缝隙&rdquo;。</p>
+<blockquote>
+<p>[!success]- 答案
+<strong>上界</strong>：取 $I_1=(0,1)$、$I_2=(2,3)$、$I_k=\varnothing\ (k\ge3)$。这是覆盖 $A=(0,1)\cup(2,3)$ 的开区间序列，且 $\sum_k\ell(I_k)=1+1=2$，故 $|A|\le 2$。</p>
+<p><strong>下界</strong>：设 $I_1,I_2,\dots$ 是 $A$ 的任意开区间覆盖。缝隙 $(1,2)$ 里的点 $1.5$ 不属于 $A$，用它把每个 $I_k$ 切成两段：
+$$
+&gt; I_k^{-}=I_k\cap(-\infty,1.5),\qquad I_k^{+}=I_k\cap(1.5,\infty).
+&gt; $$
+每一段至多是一个开区间（可能为空），且 $\ell(I_k^{-})+\ell(I_k^{+})=\ell(I_k)$。由于 $(0,1)\subset(-\infty,1.5)$，$\{I_k^{-}\}$ 是 $(0,1)$ 的开覆盖；由 2.14 的开区间版本（习题 2A.6）得 $\sum_k\ell(I_k^{-})\ge 1$。同理 $(2,3)\subset(1.5,\infty)$，$\{I_k^{+}\}$ 覆盖 $(2,3)$，故 $\sum_k\ell(I_k^{+})\ge1$。两式相加：
+$$
+&gt; \sum_{k=1}^{\infty}\ell(I_k)=\sum_{k=1}^{\infty}\ell(I_k^{-})+\sum_{k=1}^{\infty}\ell(I_k^{+})\ge 1+1=2 .
+&gt; $$
+对所有覆盖取下确界得 $|A|\ge2$。合并即 $|A|=2$。</p>
+<p><strong>缝隙的作用</strong>：正因为 $(1,2)$ 不属于 $A$，切点 $1.5$ 落在 $A$ 之外，切开后两族区间仍然各自覆盖 $(0,1)$ 与 $(2,3)$，两段长度估计才能分开做再相加。这一步实际上是在用&rdquo;两个分离的集合上外测度可加&rdquo;这一特殊情形；一旦两块<strong>贴着</strong>（例如 $(0,1)\cup(1,2)$），缝隙消失，就必须回到 2.14 的归纳论证，而不能这样切开。习题 2A.7 刻画的正是这条界线：$(a,b)\cup(c,d)$ 的长度等于两段长度之和，当且仅当两段不交。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the proof of 2.4 the $k$-th interval has length $2\varepsilon/2^{k}$. If every interval were taken to have the same length $2\varepsilon$, would $|A|=0$ still follow?</p></div><div class="bi-zh" lang="zh-CN"><p>2.4 的证明里，第 $k$ 个区间取长度 $2\varepsilon/2^{k}$。如果把所有区间都取成等长 $2\varepsilon$，还能得到 $|A|=0$ 吗？</p>
+<blockquote>
+<p>[!success]- 答案
+不能。取等长区间时，$n$ 个点的覆盖总长度是 $2\varepsilon n$，它随 $n$ 增长而发散，得不到与 $n$ 无关的上界。2.3（有限集）之所以能用等长区间，是因为 $n$ 固定、$\varepsilon$ 可以任意小，于是 $2\varepsilon n$ 仍可压到任意小；一旦 $n=\infty$，就必须让长度本身可求和。</p>
+<p>这解释了为什么定理 2.4 严格强于例 2.3，也解释了 $\varepsilon/2^k$ 这个&rdquo;预算分配&rdquo;手法为什么在 2.8 的证明里再次出现：可数多个对象要各自分到一点余量，总余量还得有限，唯一的办法是几何衰减。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We know $|\mathbb{Q}\cap[0,1]|=0$ and $|[0,1]|=1$. Is that a contradiction? Argue with 2.8 and Exercise 2A.1 in mind.</p></div><div class="bi-zh" lang="zh-CN"><p>已知 $|\mathbb{Q}\cap[0,1]|=0$ 且 $|[0,1]|=1$。这两句话矛盾吗？请用 2.8 与习题 2A.1 的态度说明。</p>
+<blockquote>
+<p>[!success]- 答案
+不矛盾，但也不能靠加性推出来。若加性成立，会得到 $|[0,1]\setminus\mathbb{Q}|=1-0=1$；这个结论<strong>碰巧是对的</strong>（习题 2A.10），但不能用加性证明，因为 2.18 说加性一般不成立。正确做法只用次可加性与保序性：
+$$
+&gt; 1=|[0,1]|\le\big|[0,1]\setminus\mathbb{Q}\big|+\big|\mathbb{Q}\cap[0,1]\big|=\big|[0,1]\setminus\mathbb{Q}\big|,
+&gt; $$
+反向不等式由 $[0,1]\setminus\mathbb{Q}\subset[0,1]$ 与 2.5 给出。所以 $|[0,1]\setminus\mathbb{Q}|=1$。</p>
+<p>更一般地，若 $|B|=0$ 则 $|A\cup B|=|A|$（习题 2A.1），这条&rdquo;零测集可以随便并&rdquo;是唯一被允许的加性式操作。凡是需要把 $|A\cup B|$ <strong>拆开</strong>成 $|A|+|B|$ 的地方，都必须先确认 $A,B$ 属于 <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> 意义上的可测集。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Which step of the proof of 2.18 uses the Axiom of Choice? If it were forbidden, where would the argument break?</p></div><div class="bi-zh" lang="zh-CN"><p>在 2.18 的证明中，哪一步用到选择公理？如果禁止使用它，论证会从哪里断掉？</p>
+<blockquote>
+<p>[!success]- 答案
+用在构造 $V$ 的那一步：&rdquo;设 $V$ 是一个在 $\{\tilde a:a\in[-1,1]\}$ 的每个不同集合中恰含一个元素的集合。&rdquo;等价类有不可数多个（因为 $[-1,1]$ 不可数而每个等价类可数），要从<strong>不可数多个</strong>非空集合中同时取一个元素，这不是其余集合论公理能保证的。</p>
+<p>若不用它，后面每一步都垮掉：没有 $V$ 就没有 $r_k+V$ 的覆盖（第三步）、没有&rdquo;$|V|&gt;0$&rdquo;（第二步结论）、没有 2.20 的 $n|V|$、也没有 2.21。整个矛盾来自&rdquo;一个正测度集合的有限多个不交平移副本被关在 $[-3,3]$ 里&rdquo;这个几何事实，而制造这个集合的唯一手段就是跨等价类同时选择。这也是为什么原文强调：任何试图证明外测度可加的论证都必须与选择公理矛盾。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Prove: if $|A|&lt;\infty$, then for every $\varepsilon&gt;0$ there is an open set $G\supset A$ with $|G|\le|A|+\varepsilon$.</p></div><div class="bi-zh" lang="zh-CN"><p>证明：若 $|A|&lt;\infty$，则对任意 $\varepsilon&gt;0$ 存在开集 $G\supset A$ 使 $|G|\le|A|+\varepsilon$。</p>
+<blockquote>
+<p>[!success]- 答案
+由 2A-2 的 (ii)，取开区间序列 $I_1,I_2,\dots$ 覆盖 $A$ 且 $\sum\ell(I_k)\le|A|+\varepsilon$。令 $G=\bigcup_{k=1}^{\infty}I_k$。则 $G$ 是开集、$G\supset A$。由定义 2.2，$G$ 的这个覆盖给出 $|G|\le\sum\ell(I_k)\le|A|+\varepsilon$。</p>
+<p>这条事实是&rdquo;外测度的外正则性&rdquo;的雏形：任何有限外测度的集合都能被开集从外面逼近到任意精度。它在 <a href="103-测度.html">103 测度</a> 与 <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> 里会被升级成定理（Carathéodory 判据的一个等价形式），也是&rdquo;可测集 = 能被开集和闭集夹住&rdquo;这一直觉的来源。</p>
+</blockquote></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Which property of outer measure does 2.19 use, and which does 2.20 use? If we switched to Lebesgue measure (defined only on measurable sets), would both still hold?</p></div><div class="bi-zh" lang="zh-CN"><p>2.19 与 2.20 各自用了外测度的哪条性质？如果改用 Lebesgue 测度（只对可测集有定义），这两条还成立吗？</p>
+<blockquote>
+<p>[!success]- 答案
+2.19（$\big|\bigcup_{k\le n}(r_k+V)\big|\le6$）用了<strong>保序性</strong>（2.5）与 2.14（$|[-3,3]|=6$）；2.20（$\sum_{k\le n}|r_k+V|=n|V|$）用了<strong>平移不变性</strong>（2.7）。而 2.18 证明开头那个&rdquo;$2\le\sum|V|$&rdquo;还用了<strong>可数次可加性</strong>（2.8）。三条性质合起来才逼出矛盾。</p>
+<p>换成 Lebesgue 测度 $\lambda$ 时，问题根本不出现：$V$ 不是 Lebesgue 可测集，$\lambda(V)$ 无定义，2.20 左边压根写不出来。这正是 2B 的起点——2.22 会证明&rdquo;对所有子集都有定义 + 区间上等于长度 + 可数可加 + 平移不变&rdquo;这四条无法并存，所以必须放弃第一条，把定义域收缩到一个 σ-代数上。</p>
+</blockquote></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> —— 本篇的失败（2.18）直接催生 σ-代数：既然不能对所有子集定义大小，就把&rdquo;允许被测量的集合&rdquo;作为数据写进定义。2.22 的不可延拓定理是两篇之间的桥。</li>
+<li><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> —— 把外测度限制到 Lebesgue 可测集上，就得到满足可数可加性的 Lebesgue 测度 $\lambda$；本篇的 2.2、2.5、2.7、2.8 在那里全部升级为等式或定理。</li>
+<li><a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a> —— Vitali 集的指示函数 $\mathbf{1}_V$ 是&rdquo;Riemann 不可积、Lebesgue 也不可积&rdquo;的极端样本，正好用来说明为什么积分理论必须先解决可测性。</li>
+<li><a href="103-测度.html">103 测度</a> —— 把本篇&rdquo;差一点就对&rdquo;的可数可加性抽出来当公理，配上 σ-代数，就是测度的定义；2.22 说明了为什么不能再多要一条。</li>
+<li><a href="803-定理速查.html">803 定理速查</a> —— Heine–Borel（2.12）、闭区间外测度（2.14）、不可加性（2.18）都在速查表里，按编号可查。</li>
+<li><a href="020-符号与约定.html">020 符号与约定</a> —— $|A|$、$\ell(I)$、$\tilde a$、$r_k$ 等记号的全库约定；本篇与 <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> 共用 $\lambda$ 与 $m^{*}$ 的区分口径。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="020-符号与约定.html">← 020 符号与约定</a></span><span><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="102-σ-代数与可测函数.html">102</a><a class="chip" href="103-测度.html">103</a><a class="chip" href="104-Lebesgue-测度.html">104</a><a class="chip" href="105-收敛模式.html">105</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

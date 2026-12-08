@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2 空间与球谐投影</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / L2 空间与球谐投影</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 704 · 应用</p><h1>L2 空间与球谐投影 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#applications">测度论 · 应用</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-7">从测度论到渲染</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#1-math19-hilbert-math20-is-a-hilbert-space">1. $L^2(S^2)$ 是 Hilbert 空间 / $L^2(S^2)$ is a Hilbert space</a></li><li><a href="#2-spherical-harmonics-form-an-orthonormal-basis">2. 球谐是标准正交基 / Spherical harmonics form an orthonormal basis</a></li><li><a href="#3-projection-is-best-approximation">3. 投影 = 最佳逼近 / Projection is best approximation</a></li><li><a href="#4-convolution-theorem-why-pre-integration-can-be-done-offline">4. 卷积定理：为什么预积分可以离线做 / Convolution theorem: why pre-integration can be done offline</a></li><li><a href="#5-relation-to-monte-carlo">5. 与蒙特卡洛的关系 / Relation to Monte Carlo</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">这一篇做什么 / What this note does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Spherical harmonics are usually handed to a graphics programmer as &ldquo;just a set of basis functions&rdquo;. What actually licenses the project–truncate–reconstruct pipeline is that $L^2(S^2,\sigma)$ is a Hilbert space and that the orthogonal projection is the best approximation. This note strings orthogonality, Parseval&rsquo;s identity, the convolution theorem, and irradiance pre-integration into one chain, and marks at each step which measure-theoretic fact is doing the work.</p></div><div class="bi-zh" lang="zh-CN"><p>球谐（spherical harmonics）在图形学里被当作&rdquo;一组基函数&rdquo;直接用，但它之所以能&rdquo;投影—截断—重建&rdquo;，靠的是 $L^2(S^2,\sigma)$ 是 Hilbert 空间、且投影是最佳逼近。这一篇把正交性、Parseval、卷积定理、辐照度预积分串成一条链。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>: existence of the $L^2$ inner product as an iterated integral.</li>
+<li><a href="703-立体角与半球测度.html">703 立体角与半球测度</a>: the measure $d\sigma$ and the factor $\cos\theta$.</li>
+<li>Linear algebra: inner products, orthogonal bases, projection (notation collected in <a href="020-符号与约定.html">020 符号与约定</a>).</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>：$L^2$ 内积的存在性</li>
+<li><a href="703-立体角与半球测度.html">703 立体角与半球测度</a>：$d\sigma$ 与 $\cos\theta$</li>
+<li>线性代数：内积、正交基、投影（<a href="020-符号与约定.html">020 符号与约定</a> 有记号）</li>
+</ul></div></div>
+<h2 id="1-math19-hilbert-math20-is-a-hilbert-space">1. $L^2(S^2)$ 是 Hilbert 空间 / $L^2(S^2)$ is a Hilbert space</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Define the quotient space of square-integrable functions on the sphere:</p></div><div class="bi-zh" lang="zh-CN"><p>定义</p></div></div>
+$$
+L^2(S^2)=\left\{f:S^2\to\mathbb{R}\ \Big|\ \int_{S^2}|f|^2\,d\sigma&lt;\infty\right\}\Big/\sim,
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>where $f\sim g$ holds if and only if $f=g$ $\sigma$-a.e., and equip it with the inner product and the induced norm</p></div><div class="bi-zh" lang="zh-CN"><p>其中 $f\sim g$ 当且仅当 $f=g$ $\sigma$-a.e.。内积</p></div></div>
+$$
+\langle f,g\rangle=\int_{S^2} f(\omega)g(\omega)\,d\sigma(\omega),
+\qquad \|f\|_2=\sqrt{\langle f,f\rangle}.
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Completeness (every Cauchy sequence converges) is guaranteed by the Riesz–Fischer theorem; this is the content of Chapters 7–8 of Axler, which this library does not translate in full, but the conclusion can be quoted directly: <strong>$L^2$ is a Hilbert space, hence the orthogonal projection theorem holds in it</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>完备性（Cauchy 序列收敛）由 Riesz–Fischer 定理保证；这是 Axler 第 7–8 章的内容，本库未全文翻译，但结论可直接引用：<strong>$L^2$ 是 Hilbert 空间，从而有正交投影定理</strong>。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / A common slip</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Treating $f$ and &ldquo;the version of $f$ modified on a null set&rdquo; as the same element is not laziness: it is forced by the definition of $L^2$. Without the quotient, $\|f\|_2=0$ would no longer imply $f=0$, and $\|\cdot\|_2$ would fail to be a norm.</p></div><div class="bi-zh" lang="zh-CN"><p>把 $f$ 和&rdquo;$f$ 在零测集上改动后的版本&rdquo;当成同一个元素，不是偷懒，而是 $L^2$ 的定义要求——否则 $\|f\|_2=0$ 推不出 $f=0$。</p></div></div>
+</div>
+<h2 id="2-spherical-harmonics-form-an-orthonormal-basis">2. 球谐是标准正交基 / Spherical harmonics form an orthonormal basis</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>For $l=0,1,2,\dots$ and $m=-l,\dots,l$, the spherical harmonics $Y_l^m$ satisfy the orthonormality relation</p></div><div class="bi-zh" lang="zh-CN"><p>对 $l=0,1,2,\dots$，$m=-l,\dots,l$，球谐 $Y_l^m$ 满足</p></div></div>
+$$
+\int_{S^2} Y_l^m(\omega)\,\overline{Y_{l'}^{m'}(\omega)}\,d\sigma(\omega)=\delta_{ll'}\delta_{mm'} .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>The first few orders, in the real-valued form that graphics uses:</p></div><div class="bi-zh" lang="zh-CN"><p>前几阶（实值形式，图形学常用）：</p></div></div>
+$$
+Y_0^0=\frac{1}{\sqrt{4\pi}},\qquad
+Y_1^{-1}=\sqrt{\frac{3}{4\pi}}\,y,\quad
+Y_1^{0}=\sqrt{\frac{3}{4\pi}}\,z,\quad
+Y_1^{1}=\sqrt{\frac{3}{4\pi}}\,x .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>The family $\{Y_l^m\}$ is a complete orthonormal basis of $L^2(S^2)$: it is the spherical version of the Fourier expansion. Completeness is the load-bearing hypothesis; orthonormality alone would only give a Bessel inequality, not an equality.</p></div><div class="bi-zh" lang="zh-CN"><p>$\{Y_l^m\}$ 构成 $L^2(S^2)$ 的完备正交基（Fourier 展开在球面上的版本）。</p></div></div>
+<h2 id="3-projection-is-best-approximation">3. 投影 = 最佳逼近 / Projection is best approximation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>For $f\in L^2(S^2)$ the coefficients are the inner products with the basis:</p></div><div class="bi-zh" lang="zh-CN"><p>对 $f\in L^2(S^2)$，系数</p></div></div>
+$$
+f_l^m=\langle f,Y_l^m\rangle=\int_{S^2} f(\omega)\,Y_l^m(\omega)\,d\sigma(\omega).
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Truncating at degree $L$ gives the band-limited part</p></div><div class="bi-zh" lang="zh-CN"><p>截断到 $l\le L$：</p></div></div>
+$$
+f_L=\sum_{l=0}^{L}\sum_{m=-l}^{l} f_l^m Y_l^m .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Hilbert projection theorem</strong>: $f_L$ is the orthogonal projection of $f$ onto the subspace $V_L=\mathrm{span}\{Y_l^m:l\le L\}$, therefore</p></div><div class="bi-zh" lang="zh-CN"><p><strong>Hilbert 投影定理</strong>：$f_L$ 是 $f$ 在子空间 $V_L=\mathrm{span}\{Y_l^m:l\le L\}$ 上的正交投影，因此</p></div></div>
+$$
+\|f-f_L\|_2=\min_{g\in V_L}\|f-g\|_2 .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>This is the entire reason &ldquo;store the environment light in 9 coefficients&rdquo; works: it is not a hand-tuned fit, it is optimality in the $L^2$ sense. The minimum is attained because $V_L$ is finite-dimensional and hence closed; the orthogonality of the residual is what makes the Pythagorean identity tight.</p></div><div class="bi-zh" lang="zh-CN"><p>这就是&rdquo;用 9 个系数存环境光&rdquo;能成立的全部理由：它不是拍脑袋的拟合，而是 $L^2$ 意义下的最优。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Parseval&rsquo;s identity, the statement that the expansion preserves the norm:</p></div><div class="bi-zh" lang="zh-CN"><p>Parseval 等式：</p></div></div>
+$$
+\|f\|_2^2=\sum_{l,m}|f_l^m|^2 .
+$$
+<h2 id="4-convolution-theorem-why-pre-integration-can-be-done-offline">4. 卷积定理：为什么预积分可以离线做 / Convolution theorem: why pre-integration can be done offline</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Let the kernel $h$ be <strong>rotationally symmetric</strong>, i.e. $h(\omega)=h(\omega\cdot\omega_0)$ for a fixed axis $\omega_0$, and define the spherical convolution</p></div><div class="bi-zh" lang="zh-CN"><p>设核 $h$ 是<strong>旋转对称</strong>的（$h(\omega)=h(\omega\cdot\omega_0)$），卷积</p></div></div>
+$$
+(f*h)(\omega)=\int_{S^2} f(\omega')\,h(\omega\cdot\omega')\,d\sigma(\omega').
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Expand $h$ in spherical harmonics; only the $m=0$ terms survive, write $h_l=h_l^0$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>把 $h$ 按球谐展开，只有 $m=0$ 项非零，记 $h_l=h_l^0$。则</p></div></div>
+$$
+(f*h)_l^m=\sqrt{\frac{4\pi}{2l+1}}\,h_l^0\, f_l^m ,
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>that is, <strong>spatial convolution becomes term-by-term multiplication in the frequency domain</strong>. This is exactly why prefiltered environment maps and irradiance maps can be computed ahead of time: the runtime cost collapses to a dot product of coefficient vectors. The factor $\sqrt{4\pi/(2l+1)}$ is the normalization that makes the rotationally symmetric kernel&rsquo;s coefficients comparable across degrees.</p></div><div class="bi-zh" lang="zh-CN"><p>即<strong>空间卷积 = 频域逐项相乘</strong>。这就是预滤波环境贴图（prefiltered env map）与辐照度贴图能预先算好的原因。</p></div></div>
+<div class="callout tip"><p class="thm-head">图形学视角 / Graphics view</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The spherical-harmonic coefficients of the diffuse kernel $\max(\cos\theta,0)/\pi$ decay fast beyond $l&gt;2$ (the $l=1$ term carries about $2/3$, the $l=2$ term about $1/4$, and $l\ge3$ is nearly $0$), so irradiance needs only 3 bands (9 coefficients) for a good approximation — the Ramamoorthi &amp; Hanrahan 2001 result. The mechanism is &ldquo;low-pass kernel + Parseval&rdquo;: the omitted coefficients are small, so the omitted $L^2$ energy is small.</p></div><div class="bi-zh" lang="zh-CN"><p>漫反射核 $\max(\cos\theta,0)/\pi$ 的球谐系数在 $l&gt;2$ 迅速衰减（$l=1$ 项约 $2/3$，$l=2$ 项约 $1/4$，$l\ge3$ 近 0），所以辐照度只需要 3 阶（9 个系数）就能很好近似——Ramamoorthi &amp; Hanrahan 2001 的结论，本质是&rdquo;核的低通性 + Parseval&rdquo;。</p></div></div>
+</div>
+<h2 id="5-relation-to-monte-carlo">5. 与蒙特卡洛的关系 / Relation to Monte Carlo</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The projection coefficients themselves can be estimated by Monte Carlo, with an importance-sampling weight:</p></div><div class="bi-zh" lang="zh-CN"><p>球谐投影系数本身也可以 Monte Carlo 估计：</p></div></div>
+$$
+\widehat{f}_l^m=\frac{1}{N}\sum_{i=1}^{N}\frac{f(\omega_i)Y_l^m(\omega_i)}{p(\omega_i)} .
+$$
+<div class="bi"><div class="bi-en" lang="en"><p>Unbiasedness and the variance formula are in <a href="701-期望就是积分.html">701 期望就是积分</a>. With uniform spherical sampling $p=1/(4\pi)$, and the estimator reduces to $\dfrac{4\pi}{N}\sum_i f(\omega_i)Y_l^m(\omega_i)$.</p></div><div class="bi-zh" lang="zh-CN"><p>无偏性与方差公式见 <a href="701-期望就是积分.html">701 期望就是积分</a>。用均匀球面采样时 $p=1/(4\pi)$，估计量就是 $\dfrac{4\pi}{N}\sum_i f(\omega_i)Y_l^m(\omega_i)$。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">三句话总结 / Three sentences</p>
+<div class="bi bi-single"></div>
+<ul>
+<li>Orthogonal basis $\Rightarrow$ coefficients are independent, so they can be truncated one by one.</li>
+<li>Hilbert projection $\Rightarrow$ truncation is the optimal $L^2$ approximation, not folklore.</li>
+<li>Convolution theorem $\Rightarrow$ a low-frequency kernel can be pre-integrated offline; at runtime you only take a dot product.</li>
+</ul>
+<div class="bi bi-single"></div>
+<ul>
+<li>正交基 → 系数独立，可以逐项截断。</li>
+<li>Hilbert 投影 → 截断是最优 $L^2$ 逼近，不是玄学。</li>
+<li>卷积定理 → 低频核可以离线预积分，运行时只做点乘。</li>
+</ul>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">1. 为什么 $f_L$ 是最佳逼近？ / Why is $f_L$ the best approximation?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<p>因为 $V_L$ 是闭子空间，Hilbert 空间有正交投影定理，投影误差与 $V_L$ 正交，故由勾股定理最小。 $V_L$ is a closed subspace; the Hilbert projection theorem applies, the residual is orthogonal to $V_L$, and Pythagoras makes the norm minimal.</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">2. 若核不是旋转对称的，卷积定理还成立吗？ / Does the convolution theorem survive a kernel that is not rotationally symmetric?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<p>不成立为&rdquo;逐项相乘&rdquo;，会变成 $m$ 之间的耦合（用 Wigner D 矩阵描述）。 Not as term-by-term multiplication: the modes with different $m$ couple, and the bookkeeping is by Wigner $D$-matrices.</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">3. Parseval 等式的测度论含义？ / What is the measure-theoretic content of Parseval's identity?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<p>$L^2$ 范数由内积诱导，完备正交基给出等距同构 $L^2(S^2)\cong\ell^2$。 The $L^2$ norm is induced by the inner product, and a complete orthonormal basis gives an isometric isomorphism $L^2(S^2)\cong\ell^2$.</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="703-立体角与半球测度.html">703 立体角与半球测度</a> —— 积分测度 / the measure being integrated against</li>
+<li><a href="701-期望就是积分.html">701 期望就是积分</a> —— 系数估计的无偏性 / unbiasedness of the coefficient estimator</li>
+<li><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> —— 权重与密度 / weights and densities</li>
+<li><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a> —— 总映射 / the overall map into rendering</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="703-立体角与半球测度.html">← 703 立体角与半球测度</a></span><span><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="701-期望就是积分.html">701</a><a class="chip" href="702-重要性采样与测度变换.html">702</a><a class="chip" href="703-立体角与半球测度.html">703</a><a class="chip" href="705-从测度论到路径追踪.html">705</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

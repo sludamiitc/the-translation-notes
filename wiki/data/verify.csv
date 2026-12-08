@@ -1,0 +1,547 @@
+﻿file,pages,title_match,verdict
+01-real-time-rendering\01-shadows\1977 - Shadow Algorithms for Computer Graphics (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\01-shadows\1978 - Casting Curved Shadows on Curved Surfaces (SIGGRAPH).pdf,5,1.0,ok
+01-real-time-rendering\01-shadows\1987 - Rendering Antialiased Shadows with Depth Maps (SIGGRAPH).pdf,9,1.0,ok
+01-real-time-rendering\01-shadows\1992 - Fast Shadows and Lighting Effects Using Texture Mapping (SIGGRAPH).pdf,4,1.0,ok
+01-real-time-rendering\01-shadows\2002 - Approximate Soft Shadows on Arbitrary Surfaces using Penumbra Wedges (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\01-shadows\2003 - All-Frequency Shadows Using Non-Linear Wavelet Lighting Approximation (SIGGRAPH).pdf,83,1.0,ok
+01-real-time-rendering\01-shadows\2005 - Reflective Shadow Maps (SIGGRAPH).pdf,4,0.67,ok
+01-real-time-rendering\01-shadows\2006 - Variance Shadow Maps (SIGGRAPH).pdf,5,1.0,ok
+01-real-time-rendering\01-shadows\2007 - Implicit Visibility and Antiradiance for Interactive Global Illuminati (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\01-shadows\2008 - Convolution Shadow Maps (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\01-shadows\2008 - Imperfect Shadow Maps for Efficient Computation of Indirect Illuminati (SIGGRAPH Asia).pdf,8,0.86,ok
+01-real-time-rendering\01-shadows\2010 - Ambient Occlusion Volumes (HPG).pdf,1,1.0,ok
+01-real-time-rendering\01-shadows\2011 - Making Imperfect Shadow Maps View-Adaptive High-Quality Global Illumin (EGSR).pdf,12,1.0,ok
+01-real-time-rendering\01-shadows\2013 - Temporally Coherent Adaptive Sampling for Imperfect Shadow Maps (EGSR).pdf,10,1.0,ok
+01-real-time-rendering\01-shadows\2014 - Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs (JCGT).pdf,60,1.0,ok
+01-real-time-rendering\01-shadows\2015 - Moment Shadow Mapping (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\01-shadows\2020 - Adaptive Matrix Completion for Fast Visibility Computations with Many (EGSR).pdf,12,1.0,ok
+01-real-time-rendering\01-shadows\2022 - Recolorable Posterization of Volumetric Radiance Fields via Visibility (EGSR).pdf,12,1.0,ok
+01-real-time-rendering\01-shadows\2025 - Many-Light Rendering Using ReSTIR-Sampled Shadow Maps (Eurographics).pdf,12,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2007 - Matrix Row-Column Sampling for the Many-Light Problem (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2009 - Virtual Spherical Lights for Many-Light Rendering of Glossy Scenes (SIGGRAPH Asia).pdf,6,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2011 - LightSlice Matrix Slice Sampling for the Many-Lights Problem (SIGGRAPH Asia).pdf,8,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2013 - Scalable Realistic Rendering with Many-Light Methods (Eurographics).pdf,16,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2016 - Real-Time Polygonal-Light Shading with Linearly Transformed Cosines (SIGGRAPH).pdf,8,1.0,ok
+"01-real-time-rendering\02-area-lights-many-lights\2016 - Real-Time Polygonal-Light Shading with Linearly Transformed Cosines (SIGGRAPH, slides).pdf",43,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2018 - Analytic Spherical Harmonic Coefficients for Polygonal Area Lights (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2018 - Importance Sampling of Many Lights with Adaptive Tree Splitting (HPG).pdf,2,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2019 - Adaptive BRDF-Oriented Multiple Importance Sampling of Many Lights (EGSR).pdf,11,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2019 - Dynamic Many-Light Sampling for Real-Time Ray Tracing (HPG).pdf,6,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2021 - BRDF Importance Sampling for Polygonal Lights (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2021 - Learning to Cluster for Rendering with Many Lights (SIGGRAPH Asia).pdf,10,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2022 - Recursive analytic spherical harmonics gradient for spherical lights (Eurographics).pdf,14,1.0,ok
+01-real-time-rendering\02-area-lights-many-lights\2025 - Neural Importance Sampling of Many Lights (SIGGRAPH).pdf,3,1.0,ok
+01-real-time-rendering\03-global-illumination\1997 - Instant Radiosity (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\03-global-illumination\2001 - An Efficient Representation for Irradiance Environment Maps (SIGGRAPH).pdf,4,0.8,ok
+"01-real-time-rendering\03-global-illumination\2002 - Precomputed Radiance Transfer for Real-Time Rendering in Dynamic, Low- (SIGGRAPH).pdf",10,1.0,ok
+01-real-time-rendering\03-global-illumination\2004 - Triple Product Wavelet Integrals for All-Frequency Relighting (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\03-global-illumination\2005 - Fast and Detailed Approximate Global Illumination by Irradiance Decomp (SIGGRAPH).pdf,7,1.0,ok
+01-real-time-rendering\03-global-illumination\2006 - All-Frequency Precomputed Radiance Transfer using Spherical Radial Bas (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2006 - Simulating Multiple Scattering in Hair Using a Photon Mapping Approach (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\03-global-illumination\2006 - Statistical Acceleration for Animated Global Illumination (SIGGRAPH).pdf,6,1.0,ok
+01-real-time-rendering\03-global-illumination\2009 - An Efficient GPU-based Approach for Interactive Global Illumination (SIGGRAPH).pdf,8,0.83,ok
+01-real-time-rendering\03-global-illumination\2009 - Approximating Dynamic Global Illumination in Image Space (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\03-global-illumination\2009 - Hardware-Accelerated Global Illumination by Image Space Photon Mapping (HPG).pdf,14,1.0,ok
+01-real-time-rendering\03-global-illumination\2009 - Stochastic Progressive Photon Mapping (SIGGRAPH Asia).pdf,8,1.0,ok
+01-real-time-rendering\03-global-illumination\2010 - A PCA Decomposition for Realtime BRDF Editing and Relighting with Glob (EGSR).pdf,10,0.86,ok
+01-real-time-rendering\03-global-illumination\2010 - Cascaded Light Propagation Volumes for Real-Time Indirect Illumination (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2010 - Global Illumination Compensation for Spatially Augmented Reality ( ) (Eurographics).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2010 - Multi-Image Based Photon Tracing for Interactive Global Illumination o (EGSR).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2011 - Coherent Out-of-Core Point-Based Global Illumination (EGSR).pdf,8,1.0,ok
+01-real-time-rendering\03-global-illumination\2011 - Improved Stochastic Progressive Photon Mapping with Metropolis Samplin (EGSR).pdf,9,1.0,ok
+01-real-time-rendering\03-global-illumination\2011 - Interactive Indirect Illumination Using Voxel Cone Tracing (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2011 - Real-Time Diffuse Global Illumination Using Radiance Hints (HPG).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2012 - Practical Hessian-Based Error Control for Irradiance Caching (SIGGRAPH Asia).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2012 - Reconstructing the Indirect Light Field for Global Illumination (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2012 - Stochastic Progressive Photon Mapping for Dynamic Scenes (Eurographics).pdf,8,1.0,ok
+01-real-time-rendering\03-global-illumination\2013 - Adaptive Progressive Photon Mapping (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\03-global-illumination\2013 - Adaptive Ray-bundle Tracing with Memory Usage Prediction Efficient Glo (Pacific Graphics).pdf,19,1.0,ok
+01-real-time-rendering\03-global-illumination\2014 - Ink-and-Ray Bas-Relief Meshes for Adding Global Illumination Effects t (SIGGRAPH).pdf,15,1.0,ok
+01-real-time-rendering\03-global-illumination\2015 - Distributed Out-of-Core Stochastic Progressive Photon Mapping (EGSR).pdf,13,1.0,ok
+01-real-time-rendering\03-global-illumination\2016 - Parallel Multiple-Bounce Irradiance Caching (EGSR).pdf,10,1.0,ok
+01-real-time-rendering\03-global-illumination\2017 - Real-time Global Illumination by Precomputed Local Reconst (SIGGRAPH Asia).pdf,13,1.0,ok
+01-real-time-rendering\03-global-illumination\2018 - Efficient Caustic Rendering with Lightweight Photon Mapping (EGSR).pdf,10,0.83,ok
+01-real-time-rendering\03-global-illumination\2018 - Second-order occlusion-aware volumetric radiance caching (SIGGRAPH).pdf,2,1.0,ok
+"01-real-time-rendering\03-global-illumination\2019 - Photon surfaces for robust, unbiased volumetric density estimation (SIGGRAPH).pdf",12,1.0,ok
+01-real-time-rendering\03-global-illumination\2019 - The Relightables Volumetric Performance Capture of Humans with Realist (SIGGRAPH Asia).pdf,19,1.0,ok
+01-real-time-rendering\03-global-illumination\2020 - Deep Relightable Textures Volumetric Performance Capture with Neural R (SIGGRAPH Asia).pdf,21,1.0,ok
+01-real-time-rendering\03-global-illumination\2020 - Deferred Neural Lighting Free-Viewpoint Relighting from Unstructured P (SIGGRAPH Asia).pdf,4,0.5,ok
+01-real-time-rendering\03-global-illumination\2020 - Glossy Probe Reprojection for Interactive Global Illumination (SIGGRAPH Asia).pdf,16,1.0,ok
+01-real-time-rendering\03-global-illumination\2021 - Real-time Neural Radiance Caching for Path Tracing (SIGGRAPH).pdf,16,1.0,ok
+01-real-time-rendering\03-global-illumination\2022 - Dynamic Diffuse Global Illumination Resampling (EGSR).pdf,13,1.0,ok
+01-real-time-rendering\03-global-illumination\2024 - Differentiable Photon Mapping using Generalized Path Gradients (SIGGRAPH Asia).pdf,14,1.0,ok
+01-real-time-rendering\03-global-illumination\2025 - Vertex Features for Neural Global Illumination (SIGGRAPH Asia).pdf,11,1.0,ok
+01-real-time-rendering\03-global-illumination\2026 - Bridging Gaussian Splatting and Texture Mapping for Relightable and Ed (Eurographics).pdf,17,1.0,ok
+01-real-time-rendering\03-global-illumination\2026 - Neural Progressive Photon Mapping (Eurographics).pdf,13,1.0,ok
+01-real-time-rendering\03-global-illumination\2026 - Real-time Rendering with a Neural Irradiance Volume (Eurographics).pdf,15,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2001 - Interleaved Sampling (SIGGRAPH).pdf,9,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2016 - Specular Lobe-Aware Filtering and Upsampling for Interactive Indirect (Eurographics).pdf,12,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2018 - A Unified Manifold Framework for Efficient BRDF Sampling based on Para (EGSR).pdf,12,0.75,ok
+01-real-time-rendering\04-sampling-resampling\2019 - Adaptive Temporal Sampling for Volumetric Path Tracing of Medical Data (EGSR).pdf,10,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2020 - Neural Temporal Adaptive Sampling and Denoising (Eurographics).pdf,9,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2020 - Spatiotemporal Reservoir Resampling for Real-Time Ray Tracing With Dyn (SIGGRAPH).pdf,17,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2021 - Rearchitecting Spatiotemporal Resampling for Production (HPG).pdf,19,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2022 - Single-pass stratified importance resampling (EGSR).pdf,9,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2022 - Temporally Stable Real-Time Joint Neural Denoising and Supersampling (HPG).pdf,22,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2023 - Conditional Resampled Importance Sampling and ReSTIR (SIGGRAPH Asia).pdf,11,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2024 - Area ReSTIR Resampling for Real-Time Defocus and Antialiasing (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2024 - ReSTIR Subsurface Scattering for Real-Time Path Tracing (HPG).pdf,19,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2025 - PatchEX High-Quality Real-Time Temporal Supersampling through Patch-ba (SIGGRAPH Asia).pdf,36,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2025 - ReSTIR PG Path Guiding with Spatiotemporally Resampled Paths (SIGGRAPH Asia).pdf,11,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2025 - Reservoir Splatting for Temporal Path Resampling and Motion Blur (SIGGRAPH).pdf,3,1.0,ok
+01-real-time-rendering\04-sampling-resampling\2025 - Sample Space Partitioning and Spatiotemporal Resampling for Specular M (SIGGRAPH Asia).pdf,10,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2013 - Mesh Denoising Via L0 Minimization (SIGGRAPH).pdf,7,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2013 - Removing the Noise in Monte Carlo Rendering with General Image Denoisi (Eurographics).pdf,10,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2016 - Nonlinearly Weighted First-Order Regression for Denoising Monte Carlo (EGSR).pdf,11,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2017 - Spatiotemporal Variance-Guided Filtering Real-Time Reconstruction for (HPG).pdf,12,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2018 - Robust Solving of Optical Motion Capture Data by Denoising (SIGGRAPH).pdf,12,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2020 - Neural Denoising for Path Tracing of Medical Volumetric Data (HPG).pdf,18,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2020 - PointCleanNet Learning to Denoise and Remove Outliers from Dense Point (Eurographics).pdf,17,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2020 - Real-time Monte Carlo Denoising with the Neural Bilateral Grid (EGSR).pdf,12,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2022 - Automatic Feature Selection for Denoising Volumetric Renderings (EGSR).pdf,15,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2023 - Deep Compositional Denoising on Frame Sequences (EGSR).pdf,4,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2025 - Bracket Diffusion HDR Image Generation by Consistent LDR Denoising (Eurographics).pdf,13,1.0,ok
+01-real-time-rendering\05-denoising-reconstruction\2025 - Nonlinear Noise2Noise for Efficient Monte Carlo Denoiser Training (SIGGRAPH Asia).pdf,1,0.88,ok
+01-real-time-rendering\06-volumetric-atmosphere\1988 - Volume Rendering (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2008 - Efficient Multiple Scattering in Hair Using Spherical Harmonics (SIGGRAPH).pdf,7,0.83,ok
+01-real-time-rendering\06-volumetric-atmosphere\2008 - Precomputed Atmospheric Scattering (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2010 - Physical Reproduction of Materials with Specified Subsurface Scatterin (SIGGRAPH).pdf,10,0.83,ok
+01-real-time-rendering\06-volumetric-atmosphere\2011 - Progressive Expectation-Maximization for Hierarchical Volumetric Photo (EGSR).pdf,11,0.8,ok
+01-real-time-rendering\06-volumetric-atmosphere\2013 - Interactive Albedo Editing in Path-Traced Volumetric Materials (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2013 - Real Time Dynamic Fracture with Volumetric Approximate Convex Decompos (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2013 - Scalable Real-time Volumetric Surface Reconstruction (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2015 - Directional Dipole Model for Subsurface Scattering (SIGGRAPH).pdf,12,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2016 - Fairy Lights in Femtoseconds Aerial and Volumetric Graphics Rendered b (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2017 - Deep Scattering Rendering Atmospheric Clouds with Radiance-Predicting (SIGGRAPH Asia).pdf,11,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2018 - Soft Transparency for Point Cloud Rendering (EGSR).pdf,12,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2019 - An Analysis of Region Clustered BVH Volume Rendering on GPU (HPG).pdf,9,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2019 - Clear Skies Ahead Towards Real-Time Automatic Sky Replacement in Video (Eurographics).pdf,12,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2020 - A Scalable and Production Ready Sky and Atmosphere Rendering Technique (EGSR).pdf,10,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2020 - Efficient Adaptive Deferred Shading with Hardware Scatter Tiles (HPG).pdf,17,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2020 - Interactive Meso-scale Simulation of Skyscapes (Eurographics).pdf,12,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2020 - Sparse Cholesky Updates for Interactive Mesh Parameterization (SIGGRAPH Asia).pdf,14,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2021 - A Fitted Radiance and Attenuation Model for Realistic Atmospheres (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2021 - An Analytic BRDF for Materials with Spherical Lambertian Scatterers (EGSR).pdf,11,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2021 - Interactive Modelling of Volumetric Musculoskeletal Anatomy (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2021 - Learning Multiple-Scattering Solutions for Sphere-Tracing of Volumetri (Eurographics).pdf,13,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2021 - Rendering Point Clouds with Compute Shaders and Vertex Order Optimizat (EGSR).pdf,18,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2022 - Dual Octree Graph Networks for Learning Adaptive Volumetric Shape Repr (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2022 - SkyGAN Towards realistic cloud imagery for image based lighting (EGSR).pdf,12,0.88,ok
+01-real-time-rendering\06-volumetric-atmosphere\2023 - Expansion Cones A Progressive Volumetric Mapping Framework (SIGGRAPH).pdf,18,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2023 - GPU-Accelerated LOD Generation for Point Clouds (HPG).pdf,11,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2023 - High-Resolution Volumetric Reconstruction for Clothed Humans (SIGGRAPH Asia).pdf,15,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2023 - Neural Volumetric Reconstruction for Coherent Synthetic Aperture Sonar (SIGGRAPH).pdf,28,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2024 - Bijective Volumetric Mapping via Star Decomposition (SIGGRAPH Asia).pdf,11,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2024 - Interactive Invigoration Volumetric Modeling of Trees with Strands (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2024 - Real-Time Decompression and Rasterization of Massive Point Clouds (HPG).pdf,15,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2024 - Representing Long Volumetric Video with Temporal Gaussian Hierarchy (SIGGRAPH Asia).pdf,18,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2024 - Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric (SIGGRAPH Asia).pdf,15,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2024 - Volcanic Skies coupling ejection with atmospheric simulation to create (Eurographics).pdf,13,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2025 - Adaptive Algebraic Reuse of Reordering in Cholesky Factorizations with (SIGGRAPH).pdf,17,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2025 - Detail Enhanced Gaussian Splatting for Large-Scale Volumetric Capture (SIGGRAPH Asia).pdf,13,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2025 - Does 3D Gaussian Splatting Need Accurate Volumetric Rendering (Eurographics).pdf,50,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2025 - Don't Splat your Gaussians Volumetric Ray-Traced Primitives for Modeli (SIGGRAPH).pdf,18,1.0,ok
+01-real-time-rendering\06-volumetric-atmosphere\2026 - CAGS Color-Adaptive Volumetric Video Streaming with Dynamic 3D Gaussia (SIGGRAPH).pdf,25,1.0,ok
+01-real-time-rendering\07-materials-brdf\1981 - A Reflectance Model for Computer Graphics (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\07-materials-brdf\1999 - Interactive Rendering with Arbitrary BRDFs using Separable Approximati (SIGGRAPH).pdf,7,0.67,ok
+01-real-time-rendering\07-materials-brdf\2000 - An Anisotropic Phong BRDF Model (SIGGRAPH).pdf,9,0.75,ok
+01-real-time-rendering\07-materials-brdf\2001 - Homomorphic Factorization of BRDFs for High-Performance Rendering (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\07-materials-brdf\2003 - A Data-Driven Reflectance Model (SIGGRAPH).pdf,115,0.67,ok
+01-real-time-rendering\07-materials-brdf\2007 - Microfacet Models for Refraction through Rough Surfaces (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\07-materials-brdf\2008 - A Precomputed Polynomial Representation for Interactive BRDF Editing W (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\07-materials-brdf\2022 - Sparse Ellipsometry Portable Acquisition of Polarimetric SVBRDF and Sh (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\08-antialiasing\2009 - Morphological Antialiasing (SIGGRAPH).pdf,15,1.0,ok
+01-real-time-rendering\08-antialiasing\2011 - SMAA Enhanced Subpixel Morphological Antialiasing (SIGGRAPH).pdf,15,1.0,ok
+01-real-time-rendering\08-antialiasing\2023 - Anti-Aliased Neural Implicit Surfaces with Encoding Level of Detail (SIGGRAPH Asia).pdf,11,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\1984 - Ray Tracing Volume Densities (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\1988 - High-Performance Polygon Rendering (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\1997 - Triangle Scan Conversion using 2D Homogeneous Coordinates (SIGGRAPH).pdf,7,1.0,ok
+"01-real-time-rendering\09-gpu-pipeline\1999 - Realistic, Hardware-accelerated Shading and Lighting (SIGGRAPH).pdf",8,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2001 - A User-Programmable Vertex Engine (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2003 - Cg A System for Programming Graphics Hardware in a C-like Language (SIGGRAPH).pdf,12,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2003 - Sparse Matrix Solvers on the GPU Conjugate Gradients and Multigrid (SIGGRAPH).pdf,8,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2006 - The Direct3D 10 System (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2007 - A Survey of General-Purpose Computation on Graphics Hardware (SIGGRAPH).pdf,32,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2009 - Approximating Subdivision Surfaces with Gregory Patches for Hardware T (SIGGRAPH Asia).pdf,9,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2009 - Approximating Subdivision Surfaces with Gregory Patches for Hardware T (SIGGRAPH).pdf,9,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2009 - Automatic Bounding of Programmable Shaders for Efficient Global Illumi (SIGGRAPH Asia).pdf,10,0.86,ok
+01-real-time-rendering\09-gpu-pipeline\2012 - Adaptive Tessellation of Subdivision Surfaces with Displacement Mappin (SIGGRAPH).pdf,86,0.5,ok
+01-real-time-rendering\09-gpu-pipeline\2013 - Multi-Layer Alpha Blending (SIGGRAPH).pdf,2,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2013 - Weighted Blended Order-Independent Transparency (JCGT).pdf,20,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2015 - Efficient Ray Tracing of Subdivision Surfaces using Tessellation Cachi (HPG).pdf,8,0.86,ok
+01-real-time-rendering\09-gpu-pipeline\2018 - Chunked Bounding Volume Hierarchies for Fast Digital Prototyping using (SCA).pdf,14,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2023 - Data Parallel Multi-GPU Path Tracing using Ray Queue Cycling (HPG).pdf,16,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2023 - Interactive Hair Simulation on the GPU Using ADMM (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2023 - Real-Time Ray Tracing of Micro-Poly Geometry with Hierarchical Level o (HPG).pdf,11,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2023 - Real-time Rendering of Glossy Reflections using Ray Tracing and Two-le (SIGGRAPH Asia).pdf,4,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2025 - Reshadable Impostors with Level-of-Detail for Real-Time Distant Object (EGSR).pdf,9,1.0,ok
+01-real-time-rendering\09-gpu-pipeline\2025 - UBVH Unified Bounding Volume and Scene Geometry Representation for Ray (HPG).pdf,10,1.0,ok
+01-real-time-rendering\10-curves-points\2002 - Efficient High Quality Rendering of Point Sampled Geometry (SIGGRAPH).pdf,13,0.86,ok
+01-real-time-rendering\10-curves-points\2005 - Resolution Independent Curve Rendering using Programmable Graphics Har (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\10-curves-points\2019 - Differentiable Surface Splatting for Point-based Geometry Processing (SIGGRAPH Asia).pdf,14,1.0,ok
+01-real-time-rendering\10-curves-points\2025 - Clustered Error Correction with Grouped 4D Gaussian Splatting (SIGGRAPH Asia).pdf,16,1.0,ok
+01-real-time-rendering\10-curves-points\2026 - GauSmoke Hybrid Physics-Optical Gaussian Splatting for Sparse Smoke Re (SIGGRAPH).pdf,13,1.0,ok
+01-real-time-rendering\1981 - A Reflectance Model for Computer Graphics (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\99-misc\1990 - Comprehensible Rendering of 3-D Shapes (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\99-misc\1998 - Rendering Synthetic Objects into Real Scenes Bridging Traditional and (SIGGRAPH).pdf,77,0.71,ok
+01-real-time-rendering\99-misc\1999 - A Practical Analytic Model for Daylight (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\99-misc\2001 - A Real-Time Procedural Shading System for Programmable Graphics Hardwa (SIGGRAPH).pdf,12,1.0,ok
+01-real-time-rendering\99-misc\2002 - Fast Bilateral Filtering for the Display of High-Dynamic-Range Images (SIGGRAPH).pdf,10,1.0,ok
+01-real-time-rendering\99-misc\2002 - Photographic Tone Reproduction for Digital Images (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\99-misc\2003 - Sequential Point Trees (SIGGRAPH).pdf,40,0.67,ok
+01-real-time-rendering\99-misc\2011 - ManyLoDs Parallel Many-View Level-of-Detail Selection for Real-Time Gl (EGSR).pdf,8,1.0,ok
+01-real-time-rendering\99-misc\2012 - Clustered Deferred and Forward Shading (HPG).pdf,10,0.75,ok
+01-real-time-rendering\99-misc\2017 - Flow-based Temporal Selection for Interactive Volume Visualization (Eurographics).pdf,13,1.0,ok
+01-real-time-rendering\99-misc\2017 - Vectorized Production Path Tracing (HPG).pdf,11,1.0,ok
+01-real-time-rendering\99-misc\2019 - Real-Time Hybrid Hair Rendering (EGSR).pdf,8,1.0,ok
+01-real-time-rendering\99-misc\2020 - Analytic Spherical Harmonic Gradients for Real-Time Rendering With Man (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\99-misc\2022 - R2E2 Low-Latency Path Tracing of Terabyte-Scale Scenes using Thousands (SIGGRAPH).pdf,14,1.0,ok
+01-real-time-rendering\99-misc\2023 - Perceptually Adaptive Real-Time Tone Mapping (SIGGRAPH Asia).pdf,3,1.0,ok
+01-real-time-rendering\99-misc\2023 - Practical Temporal and Stereoscopic Filtering for Real-Time Monte Carl (EGSR).pdf,8,0.71,ok
+01-real-time-rendering\99-misc\2024 - Constrained Spectral Uplifting for HDR Environment Maps (EGSR).pdf,11,1.0,ok
+01-real-time-rendering\99-misc\2024 - H-PLOC Hierarchical Parallel Locally-Ordered Clustering for Bounding V (HPG).pdf,14,1.0,ok
+01-real-time-rendering\99-misc\2024 - Spin-Weighted Spherical Harmonics for Polarized Light Transport (SIGGRAPH).pdf,24,1.0,ok
+01-real-time-rendering\99-misc\2024 - Stereo-consistent Screen Space Reflection (EGSR).pdf,11,1.0,ok
+01-real-time-rendering\99-misc\2024 - TailorMe Self-Supervised Learning of an Anatomically Constrained Volum (Eurographics).pdf,15,0.83,ok
+01-real-time-rendering\99-misc\2025 - Real-Time Knit Deformation and Rendering (SIGGRAPH).pdf,12,1.0,ok
+01-real-time-rendering\99-misc\2025 - RenderFormer Transformer-based Neural Rendering of Triangle Meshes wit (SIGGRAPH).pdf,11,1.0,ok
+01-real-time-rendering\99-misc\2025 - Spherical Harmonic Exponentials for Efficient Glossy Reflections (HPG).pdf,11,1.0,ok
+01-real-time-rendering\99-misc\2025 - Topology-Aware Optimization of Gaussian Primitives for Human-Centric V (SIGGRAPH Asia).pdf,12,1.0,ok
+"01-real-time-rendering\99-misc\2025 - VolTeMorph Realtime, Controllable and Generalisable Animation of Volum (Eurographics).pdf",18,1.0,ok
+02-physics-simulation\01-fluids\1996 - Realistic Animation of Liquids (SIGGRAPH).pdf,24,1.0,ok
+02-physics-simulation\01-fluids\1999 - Stable Fluids (SIGGRAPH).pdf,8,1.0,ok
+02-physics-simulation\01-fluids\2001 - Practical Animation of Liquids (SIGGRAPH).pdf,8,1.0,ok
+02-physics-simulation\01-fluids\2001 - Visual Simulation of Smoke (SIGGRAPH).pdf,8,1.0,ok
+02-physics-simulation\01-fluids\2003 - Particle-Based Fluid Simulation for Interactive Applications (SIGGRAPH).pdf,7,1.0,ok
+02-physics-simulation\01-fluids\2005 - Animating Sand as a Fluid (SIGGRAPH).pdf,8,1.0,ok
+02-physics-simulation\01-fluids\2005 - Coupling Water and Smoke to Thin Deformable and Rigid Shells (SIGGRAPH).pdf,9,1.0,ok
+02-physics-simulation\01-fluids\2006 - A Fast Variational Framework for Accurate Solid-Fluid Coupling (SIGGRAPH).pdf,7,1.0,ok
+02-physics-simulation\01-fluids\2007 - Weakly Compressible SPH for Free Surface Flows (SIGGRAPH).pdf,9,0.83,ok
+"02-physics-simulation\01-fluids\2008 - Accurate Viscous Free Surfaces for Buckling, Coiling and Rotating Liqu (SCA).pdf",10,1.0,ok
+02-physics-simulation\01-fluids\2008 - Evolving Sub-Grid Turbulence for Smoke Animation (SCA).pdf,7,1.0,ok
+02-physics-simulation\01-fluids\2009 - Guiding of Smoke Animations Through Variational Coupling of Simulation (SCA).pdf,10,1.0,ok
+02-physics-simulation\01-fluids\2010 - Discrete Viscous Threads (SIGGRAPH).pdf,10,1.0,ok
+02-physics-simulation\01-fluids\2011 - Pattern-Guided Smoke Animation with Lagrangian Coherent Structure (SIGGRAPH Asia).pdf,8,1.0,ok
+02-physics-simulation\01-fluids\2012 - Linear-Time Smoke Animation with Vortex Sheet Meshes (SCA).pdf,9,1.0,ok
+02-physics-simulation\01-fluids\2013 - Highly Adaptive Liquid Simulations on Tetrahedral Meshes (SIGGRAPH).pdf,10,1.0,ok
+02-physics-simulation\01-fluids\2013 - Position Based Fluids (SIGGRAPH).pdf,7,0.67,ok
+02-physics-simulation\01-fluids\2015 - Continuum Foam A Material Point Method for Shear-Dependent Flows (SIGGRAPH).pdf,20,1.0,ok
+02-physics-simulation\01-fluids\2015 - Implicit Formulation for SPH-based Viscous Fluids (Eurographics).pdf,10,1.0,ok
+02-physics-simulation\01-fluids\2017 - A Multi-Scale Model for Simulating Liquid-Hair Interactions (SIGGRAPH).pdf,17,1.0,ok
+02-physics-simulation\01-fluids\2017 - Interpolations of Smoke and Liquid Simulations (SIGGRAPH).pdf,15,1.0,ok
+02-physics-simulation\01-fluids\2018 - A Physically Consistent Implicit Viscosity Solver for SPH Fluids (Eurographics).pdf,24,0.57,ok
+02-physics-simulation\01-fluids\2018 - A Skinned Tetrahedral Mesh for Hair Animation and Hair-Water Interacti (SCA).pdf,4,0.86,ok
+02-physics-simulation\01-fluids\2018 - An Implicit SPH Formulation for Incompressible Linearly Elastic Solids (Eurographics).pdf,13,1.0,ok
+02-physics-simulation\01-fluids\2018 - Automatically Distributing Eulerian and Hybrid Fluid Simulations in th (SIGGRAPH).pdf,14,1.0,ok
+02-physics-simulation\01-fluids\2018 - Eulerian-on-Lagrangian Cloth Simulation (SIGGRAPH).pdf,11,1.0,ok
+02-physics-simulation\01-fluids\2018 - Fast Fluid Simulations with Sparse Volumes on the GPU (Eurographics).pdf,11,1.0,ok
+02-physics-simulation\01-fluids\2018 - MPM simulation of interactive and reactive fluids and solids (SCA).pdf,11,0.67,ok
+02-physics-simulation\01-fluids\2019 - A Geometrically Consistent Viscous Fluid Solver with Two-Way Fluid-Sol (Eurographics).pdf,10,1.0,ok
+02-physics-simulation\01-fluids\2019 - Interlinked SPH Pressure Solvers for Strong Fluid-Rigid Coupling (SIGGRAPH).pdf,28,0.57,ok
+02-physics-simulation\01-fluids\2020 - A Hybrid LagrangianEulerian Collocated Velocity Advection and Projecti (SCA).pdf,13,0.83,ok
+02-physics-simulation\01-fluids\2020 - An Implicit Compressible SPH Solver for Snow Simulation (SIGGRAPH).pdf,28,0.67,ok
+02-physics-simulation\01-fluids\2020 - An Implicit Updated Lagrangian Formulation for Liquids with Large Surf (SIGGRAPH Asia).pdf,31,0.71,ok
+02-physics-simulation\01-fluids\2020 - Efficient 2D Fluid Simulation on Moving 3D Surfaces (SCA).pdf,12,0.6,ok
+02-physics-simulation\01-fluids\2020 - Implicit Density Projection for Volume Conserving Liquids (TVCG) (SCA).pdf,11,0.86,ok
+02-physics-simulation\01-fluids\2020 - Local Bases for Model-reduced Smoke Simulations (Eurographics).pdf,14,1.0,ok
+02-physics-simulation\01-fluids\2020 - Turbulent Details Simulation for SPH Fluids via Vorticity Refinement ( (SCA).pdf,13,0.86,ok
+02-physics-simulation\01-fluids\2021 - Dynamic Upsampling of Smoke through Dictionary-based Learning (SIGGRAPH).pdf,17,1.0,ok
+02-physics-simulation\01-fluids\2021 - Fast Corotated Elastic SPH Solids with Implicit Zero-Energy Mode Contr (SCA).pdf,21,1.0,ok
+02-physics-simulation\01-fluids\2021 - Fast and Versatile Fluid-Solid Coupling for Turbulent Flow Simulation (SIGGRAPH Asia).pdf,23,0.57,ok
+02-physics-simulation\01-fluids\2021 - Incompressible Flow Simulation on Vortex Segment Clouds (SIGGRAPH).pdf,12,1.0,ok
+02-physics-simulation\01-fluids\2021 - Stream-Guided Smoke Simulations (SIGGRAPH).pdf,7,1.0,ok
+02-physics-simulation\01-fluids\2021 - Thin-Film Smoothed Particle Hydrodynamics Fluid (SIGGRAPH).pdf,16,1.0,ok
+02-physics-simulation\01-fluids\2022 - A Moving Eulerian-Lagrangian Particle Method for Thin Film and Foam Si (SIGGRAPH).pdf,17,1.0,ok
+02-physics-simulation\01-fluids\2022 - Deep Reconstruction of 3D Smoke Densities from Artist Sketches (Eurographics).pdf,14,1.0,ok
+02-physics-simulation\01-fluids\2022 - ElastoMonolith A Monolithic Optimization-based Liquid Solver for Conta (SIGGRAPH Asia).pdf,20,1.0,ok
+02-physics-simulation\01-fluids\2022 - Guided Bubbles and Wet Foam for Realistic Whitewater Simulation (SIGGRAPH).pdf,16,1.0,ok
+02-physics-simulation\01-fluids\2022 - Physics Informed Neural Fields for Smoke Reconstruction with Sparse Da (SIGGRAPH).pdf,15,1.0,ok
+02-physics-simulation\01-fluids\2023 - Fluid Simulation on Neural Flow Maps (SIGGRAPH Asia).pdf,21,1.0,ok
+02-physics-simulation\01-fluids\2023 - Generalizing Shallow Water Simulations with Dispersive Surface Waves (SIGGRAPH).pdf,12,1.0,ok
+02-physics-simulation\01-fluids\2023 - Improved Water Sound Synthesis using Coupled Bubbles (SIGGRAPH).pdf,13,1.0,ok
+02-physics-simulation\01-fluids\2023 - Monolithic Friction and Contact Handling for Rigid Bodies and Fluids u (Eurographics).pdf,28,0.57,ok
+02-physics-simulation\01-fluids\2023 - PolyStokes A Polynomial Model Reduction Method for Viscous Fluid Simul (SIGGRAPH).pdf,13,1.0,ok
+02-physics-simulation\01-fluids\2023 - Real-time Height-field Simulation of Sand and Water Mixtures (SIGGRAPH Asia).pdf,13,1.0,ok
+02-physics-simulation\01-fluids\2024 - Neural Implicit Reduced Fluid Simulation (SIGGRAPH Asia).pdf,11,1.0,ok
+02-physics-simulation\01-fluids\2025 - A Divide-and-Conquer Approach for Global Orientation of Non-Watertight (SIGGRAPH).pdf,15,1.0,ok
+02-physics-simulation\01-fluids\2025 - An Adjoint Method for Differentiable Fluid Simulation on Flow Maps (SIGGRAPH Asia).pdf,15,1.0,ok
+02-physics-simulation\01-fluids\2025 - Fast Subspace Fluid Simulation with a Temporally-Aware Basis (SIGGRAPH).pdf,18,1.0,ok
+02-physics-simulation\01-fluids\2025 - Fluid Simulation on Compressible Flow Maps (SIGGRAPH).pdf,17,1.0,ok
+02-physics-simulation\01-fluids\2025 - Fluid Simulation on Vortex Particle Flow Maps (SIGGRAPH).pdf,24,1.0,ok
+02-physics-simulation\01-fluids\2025 - Implicit Incompressible Porous Flow using SPH (SIGGRAPH Asia).pdf,13,1.0,ok
+02-physics-simulation\01-fluids\2025 - Implicit Position-Based Fluids (SIGGRAPH Asia).pdf,9,1.0,ok
+02-physics-simulation\01-fluids\2025 - Leapfrog Flow Maps for Real-Time Fluid Simulation (SIGGRAPH).pdf,12,1.0,ok
+02-physics-simulation\01-fluids\2025 - Quadtree Tall Cells for Eulerian Liquid Simulation (SIGGRAPH).pdf,11,1.0,ok
+02-physics-simulation\01-fluids\2025 - The Granule-In-Cell Method for Simulating Sand-Water Mixtures (SIGGRAPH Asia).pdf,19,0.8,ok
+02-physics-simulation\01-fluids\2025 - Underwater Optical Backscatter Communications using Acousto-Optic Beam (SIGGRAPH Asia).pdf,13,0.83,ok
+02-physics-simulation\02-contact-friction\1992 - Dynamic Simulation of Non-Penetrating Flexible Bodies (SIGGRAPH).pdf,6,1.0,ok
+"02-physics-simulation\02-contact-friction\2002 - Robust Treatment of Collisions, Contact and Friction for Cloth Animati (SIGGRAPH).pdf",10,1.0,ok
+02-physics-simulation\02-contact-friction\2005 - Simulating Complex Hair with Robust Collision Handling (SCA).pdf,9,1.0,ok
+02-physics-simulation\02-contact-friction\2006 - Fast Simulation of Deformable Models in Contact Using Dynamic Deformat (SCA).pdf,10,1.0,ok
+02-physics-simulation\02-contact-friction\2007 - Continuous Collision Detection for Articulated Models using Taylor Mod (SIGGRAPH).pdf,10,1.0,ok
+02-physics-simulation\02-contact-friction\2008 - Robust Treatment of Simultaneous Collisions (SIGGRAPH).pdf,4,1.0,ok
+02-physics-simulation\02-contact-friction\2008 - Staggered Projections for Frictional Contact in Multibody Systems (SIGGRAPH).pdf,11,1.0,ok
+02-physics-simulation\02-contact-friction\2011 - A Hybrid Iterative Solver for Robustly Capturing Coulomb Friction in H (SIGGRAPH Asia).pdf,12,1.0,ok
+02-physics-simulation\02-contact-friction\2011 - Efficient Elasticity for Character Skinning with Contact and Collision (SIGGRAPH).pdf,11,0.83,ok
+02-physics-simulation\02-contact-friction\2012 - Efficient Geometrically Exact Continuous Collision Detection (SIGGRAPH).pdf,16,0.83,ok
+02-physics-simulation\02-contact-friction\2013 - Inverse Dynamic Hair Modeling with Frictional Contact (SIGGRAPH Asia).pdf,10,1.0,ok
+02-physics-simulation\02-contact-friction\2016 - CAMA Contact-Aware Matrix Assembly with Unified Collision Handling for (Eurographics).pdf,11,0.86,ok
+"02-physics-simulation\02-contact-friction\2017 - Anisotropic Elastoplasticity for Cloth, Knit, and Hair Frictional Cont (SIGGRAPH).pdf",14,1.0,ok
+02-physics-simulation\02-contact-friction\2017 - Geometric Stiffness for Real-time Constrained Multibody Dynamics (Eurographics).pdf,12,1.0,ok
+02-physics-simulation\02-contact-friction\2018 - An Efficient Solver for Two-way Coupling Rigid Bodies with Incompressi (SCA).pdf,10,0.86,ok
+02-physics-simulation\02-contact-friction\2018 - An Implicit Frictional Contact Solver for Adaptive Cloth Simulation (SIGGRAPH).pdf,15,1.0,ok
+02-physics-simulation\02-contact-friction\2018 - Collision-Aware and Online Compression of Rigid Body Simulations via I (SCA).pdf,10,1.0,ok
+"02-physics-simulation\02-contact-friction\2020 - Incremental Potential Contact Intersection- and Inversion-free, Large- (SIGGRAPH).pdf",20,1.0,ok
+02-physics-simulation\02-contact-friction\2020 - Monolith A Monolithic Pressure-Viscosity-Contact Solver for Strong Two (SIGGRAPH Asia).pdf,19,1.0,ok
+02-physics-simulation\02-contact-friction\2021 - Frictional Contact on Smooth Elastic Solids (SIGGRAPH).pdf,17,1.0,ok
+02-physics-simulation\02-contact-friction\2021 - FrictionalMonolith A Monolithic Optimization-based Approach for Granul (SIGGRAPH Asia).pdf,20,1.0,ok
+02-physics-simulation\02-contact-friction\2022 - DiffCloth Differentiable Cloth Simulation with Dry Frictional Contact (SIGGRAPH).pdf,21,1.0,ok
+02-physics-simulation\02-contact-friction\2022 - Optimized Processing of Localized Collisions in Projective Dynamics (Eurographics).pdf,12,1.0,ok
+02-physics-simulation\02-contact-friction\2023 - High-order Incremental Potential Contact for Elastodynamic Simulation (SIGGRAPH).pdf,11,1.0,ok
+02-physics-simulation\02-contact-friction\2023 - In-Timestep Remeshing for Contacting Elastodynamics (SIGGRAPH).pdf,15,1.0,ok
+02-physics-simulation\02-contact-friction\2024 - A Time-Dependent Inclusion-Based Method for Continuous Collision Detec (SIGGRAPH Asia).pdf,11,1.0,ok
+02-physics-simulation\02-contact-friction\2025 - INF-3DP Implicit Neural Fields for Collision-Free Multi-Axis 3D Printi (SIGGRAPH Asia).pdf,18,1.0,ok
+02-physics-simulation\03-cloth-shells\1995 - Deformation Constraints in a Mass-Spring Model to Describe Rigid Cloth (SIGGRAPH).pdf,33,1.0,ok
+02-physics-simulation\03-cloth-shells\1998 - Large Steps in Cloth Simulation (SIGGRAPH).pdf,40,1.0,ok
+02-physics-simulation\03-cloth-shells\2002 - Stable but Responsive Cloth (SIGGRAPH).pdf,30,0.5,ok
+02-physics-simulation\03-cloth-shells\2003 - Simulation of Clothing with Folds and Wrinkles (SIGGRAPH).pdf,10,1.0,ok
+02-physics-simulation\03-cloth-shells\2008 - Simulating Knitted Cloth at the Yarn Level (SIGGRAPH).pdf,9,1.0,ok
+02-physics-simulation\03-cloth-shells\2012 - Adaptive Anisotropic Remeshing for Cloth Simulation (SIGGRAPH Asia).pdf,1,1.0,ok
+02-physics-simulation\03-cloth-shells\2012 - Stitch Meshes for Modeling Knitted Clothing with Yarn-level Detail (SIGGRAPH).pdf,11,0.57,ok
+02-physics-simulation\03-cloth-shells\2014 - Adaptive Tearing and Cracking of Thin Sheets (SIGGRAPH).pdf,9,1.0,ok
+02-physics-simulation\03-cloth-shells\2020 - P-Cloth Interactive Complex Cloth Simulation on Multi-GPU Systems usin (SIGGRAPH Asia).pdf,14,1.0,ok
+02-physics-simulation\03-cloth-shells\2022 - Estimation of Yarn-Level Simulation Models for Production Fabrics (SIGGRAPH).pdf,15,1.0,ok
+02-physics-simulation\03-cloth-shells\2023 - Kirchhoff-Love Shells with Arbitrary Hyperelastic Materials (SIGGRAPH Asia).pdf,15,1.0,ok
+02-physics-simulation\03-cloth-shells\2024 - Curved Three-Director Cosserat Shells with Strong Coupling (SCA).pdf,16,1.0,ok
+02-physics-simulation\03-cloth-shells\2024 - Efficient GPU Cloth Simulation with Non-distance Barriers and Subspace (SIGGRAPH Asia).pdf,16,1.0,ok
+02-physics-simulation\03-cloth-shells\2024 - Volumetric Homogenization for Knitwear Simulation (SIGGRAPH Asia).pdf,19,1.0,ok
+02-physics-simulation\04-hair-fibers\2008 - A Mass Spring Model for Hair Simulation (SIGGRAPH).pdf,12,1.0,ok
+02-physics-simulation\04-hair-fibers\2009 - Detail-Preserving Continuum Simulation of Straight Hair (SIGGRAPH).pdf,6,0.8,ok
+02-physics-simulation\04-hair-fibers\2009 - Hair Meshes (SIGGRAPH Asia).pdf,7,1.0,ok
+02-physics-simulation\04-hair-fibers\2012 - Coupled 3D Reconstruction of Sparse Facial Hair and Skin (SIGGRAPH).pdf,10,1.0,ok
+02-physics-simulation\04-hair-fibers\2012 - Simulation Guided Hair Dynamics Modeling from Video (Pacific Graphics).pdf,8,1.0,ok
+02-physics-simulation\04-hair-fibers\2013 - Structure-Aware Hair Capture (SIGGRAPH).pdf,11,1.0,ok
+02-physics-simulation\04-hair-fibers\2016 - A Practical and Controllable Hair and Fur Model for Production Path Tr (Eurographics).pdf,9,1.0,ok
+02-physics-simulation\04-hair-fibers\2018 - HairControl A Tracking Solution for Directable Hair Simulation (SCA).pdf,9,1.0,ok
+02-physics-simulation\04-hair-fibers\2023 - Lifted Curls A Model for Tightly Coiled Hair Simulation (SCA).pdf,19,1.0,ok
+02-physics-simulation\04-hair-fibers\2023 - Sag-free Initialization for Strand-based Hybrid Hair Simulation (SIGGRAPH).pdf,14,1.0,ok
+02-physics-simulation\04-hair-fibers\2025 - Auto Hair Card Extraction for Smooth Hair with Differentiable Renderin (SIGGRAPH Asia).pdf,12,1.0,ok
+02-physics-simulation\04-hair-fibers\2026 - Neuralocks Real-Time Dynamic Neural Hair Simulation (Eurographics).pdf,11,1.0,ok
+02-physics-simulation\05-solvers-deformables\2002 - Stable Real-Time Deformations (SIGGRAPH).pdf,8,1.0,ok
+02-physics-simulation\05-solvers-deformables\2006 - Discrete Elastic Rods (SIGGRAPH).pdf,12,1.0,ok
+02-physics-simulation\05-solvers-deformables\2007 - FastLSM Fast Lattice Shape Matching for Robust Real-Time Deformation (SIGGRAPH).pdf,6,1.0,ok
+02-physics-simulation\05-solvers-deformables\2007 - Position Based Dynamics (SIGGRAPH).pdf,10,1.0,ok
+02-physics-simulation\05-solvers-deformables\2007 - Volume-Conserving Finite Element Simulation of Deformable Models (SIGGRAPH).pdf,6,0.83,ok
+02-physics-simulation\05-solvers-deformables\2014 - Deformation Embedded for Point-Based Elastoplastic Simulation (SIGGRAPH).pdf,9,1.0,ok
+02-physics-simulation\05-solvers-deformables\2016 - XPBD Position-Based Simulation of Compliant Constrained Dynamics (SIGGRAPH).pdf,6,1.0,ok
+02-physics-simulation\05-solvers-deformables\2017 - Fast Simulation of Mass-Spring Systems (SIGGRAPH).pdf,7,1.0,ok
+02-physics-simulation\05-solvers-deformables\2018 - Cosserat Rods with Projective Dynamics (SCA).pdf,11,1.0,ok
+02-physics-simulation\05-solvers-deformables\2018 - Direct Position-Based Solver for Stiff Rods (Eurographics).pdf,12,1.0,ok
+02-physics-simulation\05-solvers-deformables\2019 - Latent-space Dynamics for Reduced Deformable Simulation (Eurographics).pdf,13,1.0,ok
+02-physics-simulation\05-solvers-deformables\2019 - VIPER Volume Invariant Position-based Elastic Rods (SCA).pdf,14,1.0,ok
+02-physics-simulation\05-solvers-deformables\2020 - IQ-MPM An Interface Quadrature Material Point Method for Non-sticky St (SIGGRAPH).pdf,16,1.0,ok
+02-physics-simulation\05-solvers-deformables\2021 - A Unified Second-Order Accurate in Time MPM Formulation for Simulating (SIGGRAPH).pdf,18,1.0,ok
+02-physics-simulation\05-solvers-deformables\2022 - High-Order Elasticity Interpolants for Microstructure Simulation (SCA).pdf,12,1.0,ok
+02-physics-simulation\05-solvers-deformables\2023 - DiffXPBD Differentiable Position-Based Simulation of Compliant Constra (SCA).pdf,9,1.0,ok
+02-physics-simulation\05-solvers-deformables\2023 - Second-Order Finite Elements for Deformable Surfaces (SIGGRAPH Asia).pdf,10,1.0,ok
+02-physics-simulation\05-solvers-deformables\2023 - Two-Way Coupling of Skinning Transformations and Position Based Dynami (SCA).pdf,18,1.0,ok
+02-physics-simulation\05-solvers-deformables\2024 - Accelerate Neural Subspace-Based Reduced-Order Solver of Deformable Si (SIGGRAPH Asia).pdf,11,1.0,ok
+02-physics-simulation\05-solvers-deformables\2025 - Rest Shape Optimization for Sag-Free Discrete Elastic Rods (Eurographics).pdf,14,1.0,ok
+02-physics-simulation\05-solvers-deformables\2025 - StiffGIPC Advancing GPU IPC for stiff affine-deformable simulation (SIGGRAPH).pdf,28,1.0,ok
+02-physics-simulation\05-solvers-deformables\2026 - STAGED Stress-Tensor Assisted Global-local-global solver for interacti (Eurographics).pdf,3,0.83,ok
+02-physics-simulation\07-coupling-control\2018 - Hybrid Grains Adaptive Coupling of Discrete and Continuum Simulations (SIGGRAPH Asia).pdf,19,1.0,ok
+02-physics-simulation\99-misc\2013 - A Novel Projection Technique with Detail Capture and Shape Correction (Eurographics).pdf,9,1.0,ok
+02-physics-simulation\99-misc\2014 - Unified Particle Physics for Real-Time Applications (SIGGRAPH).pdf,12,0.8,ok
+02-physics-simulation\99-misc\2019 - Small Steps in Physics Simulation (SIGGRAPH).pdf,7,0.5,ok
+02-physics-simulation\99-misc\2020 - ADD Analytically Differentiable Dynamics for Multi-Body Systems with F (SIGGRAPH Asia).pdf,15,1.0,ok
+02-physics-simulation\99-misc\2021 - Practical product sampling for single scattering in media (EGSR).pdf,2,1.0,ok
+02-physics-simulation\99-misc\2023 - Neural-Singular-Hessian Implicit Neural Representation of Unoriented P (SIGGRAPH Asia).pdf,24,1.0,ok
+02-physics-simulation\99-misc\2025 - FLAMEFORGE Combustion Simulation of Wooden Structures (SCA).pdf,12,0.8,ok
+02-physics-simulation\99-misc\2025 - Interactive Facial Animation Enhancing Facial Rigs With Real-Time Shel (SCA).pdf,21,1.0,ok
+02-physics-simulation\99-misc\2025 - Sphere Carving Bounding Volumes for Signed Distance Fields (SIGGRAPH).pdf,12,1.0,ok
+02-physics-simulation\99-misc\2025 - Viscous Vortex Dynamics on Surfaces (SIGGRAPH Asia).pdf,21,1.0,ok
+02-physics-simulation\99-misc\2026 - LagrangianSplats Divergence-Free Transport of Gaussian Primitives for (SIGGRAPH).pdf,1,1.0,ok
+03-geometry\01-reconstruction\1987 - Marching Cubes A High Resolution 3D Surface Construction Algorithm (SIGGRAPH).pdf,7,1.0,ok
+03-geometry\01-reconstruction\1996 - A Volumetric Method for Building Complex Models from Range Images (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\01-reconstruction\2001 - Reconstruction and Representation of 3D Objects with Radial Basis Func (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\01-reconstruction\2002 - Dual Contouring of Hermite Data (SIGGRAPH).pdf,8,1.0,ok
+03-geometry\01-reconstruction\2004 - Dual Marching Cubes Primal Contouring of Dual Grids (SIGGRAPH).pdf,7,1.0,ok
+03-geometry\01-reconstruction\2005 - Signed Distance Computation Using the Angle Weighted Pseudonormal (TVCG).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2006 - 3D Distance Fields A Survey of Techniques and Applications (TVCG).pdf,19,1.0,ok
+03-geometry\01-reconstruction\2006 - Poisson Surface Reconstruction (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\01-reconstruction\2009 - Consolidation of Unorganized Point Clouds for Surface Reconstruction (SIGGRAPH Asia).pdf,8,1.0,ok
+03-geometry\01-reconstruction\2010 - Binary Orientation Trees for Volume and Surface Reconstruction from Un (Pacific Graphics).pdf,9,1.0,ok
+03-geometry\01-reconstruction\2013 - Real-time 3D Reconstruction at Scale using Voxel Hashing (SIGGRAPH).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2013 - Screened Poisson Surface Reconstruction (SIGGRAPH).pdf,13,1.0,ok
+03-geometry\01-reconstruction\2018 - Laplace-Beltrami Operator on Point Clouds based on Anisotropic Voronoi (Eurographics).pdf,12,0.71,ok
+03-geometry\01-reconstruction\2018 - PCPNET Learning Local Shape Properties from Raw Point Clouds (Eurographics).pdf,11,0.88,ok
+03-geometry\01-reconstruction\2019 - DeepSDF Learning Continuous Signed Distance Functions for Shape Repres (CVPR).pdf,19,1.0,ok
+03-geometry\01-reconstruction\2019 - Occupancy Networks Learning 3D Reconstruction in Function Space (NeurIPS).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2020 - Massively Parallel Rendering of Complex Closed-Form Implicit Surfaces (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\01-reconstruction\2021 - NeuS Learning Neural Implicit Surfaces by Volume Rendering for Multi-v (NeurIPS).pdf,23,1.0,ok
+03-geometry\01-reconstruction\2021 - Neural Marching Cubes (ICCV).pdf,15,1.0,ok
+03-geometry\01-reconstruction\2021 - Three Dimensional Reconstruction of Botanical Trees with Simulatable G (SCA).pdf,16,1.0,ok
+03-geometry\01-reconstruction\2021 - Volume Rendering of Neural Implicit Surfaces (CVPR).pdf,19,1.0,ok
+03-geometry\01-reconstruction\2022 - MoRig Motion-Aware Rigging of Character Meshes from Point Clouds (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2022 - Neural Dual Contouring (CVPR).pdf,22,1.0,ok
+03-geometry\01-reconstruction\2022 - NeuralRoom Geometry-Constrained Neural Implicit Surfaces for Indoor Sc (SIGGRAPH Asia).pdf,15,1.0,ok
+03-geometry\01-reconstruction\2022 - NeuralTailor Reconstructing Sewing Pattern Structures from 3D Point Cl (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\01-reconstruction\2022 - Robust Computation of Implicit Surface Networks for Piecewise Linear F (SIGGRAPH).pdf,3,1.0,ok
+03-geometry\01-reconstruction\2023 - Mesh Density Adaptation for Template-based Shape Reconstruction (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\01-reconstruction\2023 - Neuralangelo High-Fidelity Neural Surface Reconstruction (CVPR).pdf,18,1.0,ok
+03-geometry\01-reconstruction\2023 - Reach For the Spheres Tangency-Aware Surface Reconstruction of SDFs (SIGGRAPH Asia).pdf,13,1.0,ok
+03-geometry\01-reconstruction\2023 - Surface Reconstruction From Point Clouds Without Normals by Parametriz (SIGGRAPH; slides).pdf,28,1.0,ok
+03-geometry\01-reconstruction\2024 - 3DGSR Implicit Surface Reconstruction with 3D Gaussian Splatting (SIGGRAPH Asia).pdf,12,1.0,ok
+03-geometry\01-reconstruction\2024 - Direct Manipulation of Procedural Implicit Surfaces (SIGGRAPH Asia).pdf,12,1.0,ok
+03-geometry\01-reconstruction\2024 - Neural Laplacian Operator for 3D Point Clouds (SIGGRAPH Asia).pdf,14,1.0,ok
+03-geometry\01-reconstruction\2024 - Path-Space Differentiable Rendering of Implicit Surfaces (SIGGRAPH).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2025 - NeuVAS Neural Implicit Surfaces for Variational Shape Modeling (SIGGRAPH Asia).pdf,14,1.0,ok
+03-geometry\01-reconstruction\2025 - Neural Geometry Processing via Spherical Neural Surfaces (Eurographics).pdf,14,1.0,ok
+03-geometry\01-reconstruction\2025 - Patch-Grid An Efficient and Feature-Preserving Neural Implicit Surface (SIGGRAPH).pdf,22,1.0,ok
+03-geometry\01-reconstruction\2025 - Practical Gaussian process implicit surfaces with sparse convolutions (SIGGRAPH Asia).pdf,18,1.0,ok
+03-geometry\01-reconstruction\2025 - Single View Garment Reconstruction Using Diffusion Mapping Via Pattern (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\01-reconstruction\2025 - Spectral Reconstruction with Uncertainty Quantification via Differenti (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2026 - Explicit flows for implicit surfaces (SIGGRAPH).pdf,12,0.5,ok
+03-geometry\01-reconstruction\2026 - Manifold k-NN Accelerated k-NN Queries for Manifold Point Clouds (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\01-reconstruction\2026 - Topologically Consistent Multi-view 3D Head Reconstruction via Coarse- (SIGGRAPH).pdf,11,1.0,ok
+03-geometry\01-reconstruction\2026 - TreeON Reconstructing 3D Tree Point Clouds from Orthophotos and Height (Eurographics).pdf,10,1.0,ok
+03-geometry\02-parameterization-fields\2002 - Least Squares Conformal Maps for Automatic Texture Atlas Generation (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\02-parameterization-fields\2006 - Periodic Global Parameterization (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\02-parameterization-fields\2011 - Simple Quad Domains for Field Aligned Mesh Parametrization (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\02-parameterization-fields\2012 - Improving the Parameterization of Approximate Subdivision Surfaces (Pacific Graphics).pdf,8,1.0,ok
+03-geometry\02-parameterization-fields\2015 - Instant Field-Aligned Meshes (SIGGRAPH).pdf,15,1.0,ok
+03-geometry\02-parameterization-fields\2017 - Spatiotemporal Atlas Parameterization for Evolving Meshes (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\02-parameterization-fields\2018 - Discrete Geodesic Nets for Modeling Developable Surfaces (SIGGRAPH).pdf,18,1.0,ok
+03-geometry\02-parameterization-fields\2022 - Dev2PQ Planar Quadrilateral Strip Remeshing of Developable Surfaces (SIGGRAPH).pdf,18,1.0,ok
+03-geometry\02-parameterization-fields\2022 - Volume Parametrization Quantization for Hexahedral Meshing (SIGGRAPH).pdf,19,1.0,ok
+03-geometry\02-parameterization-fields\2023 - Developable Quad Meshes and Contact Element Nets (SIGGRAPH Asia).pdf,13,1.0,ok
+03-geometry\02-parameterization-fields\2024 - Unfolding via Mesh Approximation using Surface Flows (Eurographics).pdf,16,1.0,ok
+03-geometry\02-parameterization-fields\2025 - CrossGen Learning and Generating Cross Fields for Quad Meshing (SIGGRAPH Asia).pdf,15,1.0,ok
+03-geometry\02-parameterization-fields\2025 - Local Surface Parameterizations via Smoothed Geodesic Splines (SIGGRAPH Asia).pdf,14,1.0,ok
+03-geometry\02-parameterization-fields\2025 - Mesh Simplification for Unfolding (Eurographics).pdf,12,1.0,ok
+03-geometry\03-meshing-remeshing\2003 - Anisotropic Polygonal Remeshing (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\03-meshing-remeshing\2003 - Discrete Differential-Geometry Operators for Triangulated 2-Manifolds (SIGGRAPH).pdf,26,0.8,ok
+03-geometry\03-meshing-remeshing\2004 - A Remeshing Approach to Multiresolution Modeling (SIGGRAPH).pdf,8,1.0,ok
+03-geometry\03-meshing-remeshing\2007 - Isosurface Stuffing Fast Tetrahedral Meshes with Good Dihedral Angles (SIGGRAPH).pdf,10,0.88,ok
+"03-geometry\03-meshing-remeshing\2009 - Fast, Exact, Linear Booleans (SIGGRAPH).pdf",10,1.0,ok
+03-geometry\03-meshing-remeshing\2013 - Mixed-Integer Quadrangulation (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\03-meshing-remeshing\2016 - Interactively Controlled Quad Remeshing of High Resolution 3D Models (SIGGRAPH Asia).pdf,13,1.0,ok
+03-geometry\03-meshing-remeshing\2016 - Mesh Arrangements for Solid Geometry (SIGGRAPH).pdf,15,1.0,ok
+03-geometry\03-meshing-remeshing\2019 - Finding Hexahedrizations for Small Quadrangulations of the Sphere (SIGGRAPH).pdf,13,1.0,ok
+03-geometry\03-meshing-remeshing\2021 - Interactive All-Hex Meshing via Cuboid Decomposition (SIGGRAPH Asia).pdf,17,1.0,ok
+03-geometry\03-meshing-remeshing\2021 - Reliable Feature-Line Driven Quad-Remeshing (SIGGRAPH).pdf,17,1.0,ok
+03-geometry\03-meshing-remeshing\2022 - EMBER Exact Mesh Booleans via Efficient and Robust Local Arrangements (SIGGRAPH).pdf,15,1.0,ok
+03-geometry\03-meshing-remeshing\2022 - SurfaceVoronoi Efficiently Computing Voronoi Diagrams over Mesh Surfac (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\03-meshing-remeshing\2023 - Surface Maps via Adaptive Triangulations (Eurographics).pdf,15,1.0,ok
+03-geometry\03-meshing-remeshing\2024 - A Progressive Embedding Approach to Bijective Tetrahedral Maps driven (SIGGRAPH Asia).pdf,14,1.0,ok
+03-geometry\03-meshing-remeshing\2024 - Q3T Prisms A Linear-Quadratic Solid Shell Element for Elastoplastic Su (SIGGRAPH Asia).pdf,12,0.5,ok
+03-geometry\03-meshing-remeshing\2025 - Optimal r-Adaptive In-Timestep Remeshing for Elastodynamics (SIGGRAPH).pdf,19,1.0,ok
+03-geometry\03-meshing-remeshing\2025 - Solid-Shell Labeling for Discrete Surfaces (SIGGRAPH Asia).pdf,3,1.0,ok
+03-geometry\03-meshing-remeshing\2025 - TetWeave Isosurface Extraction using On-The-Fly Delaunay Tetrahedral G (SIGGRAPH).pdf,19,1.0,ok
+03-geometry\03-meshing-remeshing\2026 - Volume Quantization with Flexible Singularities for Hexahedral Meshing (Eurographics).pdf,19,1.0,ok
+03-geometry\04-simplification-subdivision\1993 - Mesh Optimization (SIGGRAPH).pdf,8,1.0,ok
+03-geometry\04-simplification-subdivision\1996 - Progressive Meshes (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\04-simplification-subdivision\1997 - Quadric Error Metric Simplification (SIGGRAPH).pdf,8,0.75,ok
+03-geometry\04-simplification-subdivision\1997 - Surface Simplification Using Quadric Error Metrics (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\04-simplification-subdivision\1997 - View-Dependent Refinement of Progressive Meshes (SIGGRAPH).pdf,10,0.75,ok
+03-geometry\04-simplification-subdivision\1998 - Exact Evaluation of Catmull-Clark Subdivision Surfaces at Arbitrary Pa (SIGGRAPH).pdf,22,1.0,ok
+03-geometry\04-simplification-subdivision\1999 - New Quadric Metric for Simplifying Meshes with Appearance Attributes (IEEE Visualization).pdf,8,1.0,ok
+03-geometry\04-simplification-subdivision\2000 - sqrt(3)-Subdivision (SIGGRAPH).pdf,23,1.0,ok
+03-geometry\04-simplification-subdivision\2013 - Sphere-Meshes Shape Approximation using Spherical Quadric Error Metric (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\04-simplification-subdivision\2014 - Real-Time Deformation of Subdivision Surfaces from Object Collisions (HPG).pdf,8,1.0,ok
+03-geometry\04-simplification-subdivision\2016 - Efficient GPU Rendering of Subdivision Surfaces using Adaptive Quadtre (SIGGRAPH).pdf,12,0.86,ok
+03-geometry\04-simplification-subdivision\2019 - Filtered Quadrics for High Speed Geometry Smoothing and Clustering (Eurographics).pdf,13,1.0,ok
+03-geometry\04-simplification-subdivision\2020 - Spectral Mesh Simplification (Eurographics).pdf,10,0.67,ok
+03-geometry\04-simplification-subdivision\2021 - Sampling from Quadric-Based CSG Surfaces (HPG).pdf,16,1.0,ok
+03-geometry\04-simplification-subdivision\2023 - ConTesse Accurate Occluding Contours for Subdivision Surfaces (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\04-simplification-subdivision\2025 - Light-SQ Structure-aware Shape Abstraction with Superquadrics for Gene (SIGGRAPH Asia).pdf,12,1.0,ok
+03-geometry\05-differential-geometry\1988 - Fronts Propagating with Curvature-Dependent Speed Algorithms Based on (JCP).pdf,38,1.0,ok
+03-geometry\05-differential-geometry\2002 - Filling Holes in Complex Surfaces using Volumetric Diffusion (SIGGRAPH).pdf,11,1.0,ok
+03-geometry\05-differential-geometry\2004 - Laplacian Surface Editing (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\05-differential-geometry\2005 - Large Mesh Deformation Using the Volumetric Graph Laplacian (SIGGRAPH).pdf,8,0.83,ok
+03-geometry\05-differential-geometry\2005 - Mean Value Coordinates for Closed Triangular Meshes (SIGGRAPH).pdf,6,1.0,ok
+03-geometry\05-differential-geometry\2007 - Harmonic Coordinates for Character Articulation (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\05-differential-geometry\2010 - Trivial Connections on Discrete Surfaces (SIGGRAPH).pdf,9,1.0,ok
+03-geometry\05-differential-geometry\2011 - Bounded Biharmonic Weights for Real-Time Deformation (SIGGRAPH).pdf,8,1.0,ok
+03-geometry\05-differential-geometry\2013 - Geodesics in Heat A New Approach to Computing Distance Based on Heat F (SIGGRAPH).pdf,23,1.0,ok
+03-geometry\05-differential-geometry\2014 - Weighted Averages on Surfaces (SIGGRAPH).pdf,11,1.0,ok
+03-geometry\05-differential-geometry\2018 - Laplacian Kernel Splatting for Efficient Depth-of-field and Motion Blu (SIGGRAPH).pdf,11,0.86,ok
+03-geometry\05-differential-geometry\2018 - Localized manifold harmonics for spectral shape analysis (Eurographics).pdf,15,1.0,ok
+03-geometry\05-differential-geometry\2019 - Discrete Geodesic Parallel Coordinates (SIGGRAPH Asia).pdf,34,0.5,ok
+03-geometry\05-differential-geometry\2019 - Steklov Spectral Geometry for Extrinsic Shape Analysis (SIGGRAPH).pdf,20,1.0,ok
+03-geometry\05-differential-geometry\2020 - A Laplacian for Nonmanifold Triangle Meshes (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\05-differential-geometry\2020 - Inter-Surface Maps via Constant-Curvature Metrics (SIGGRAPH).pdf,15,1.0,ok
+03-geometry\05-differential-geometry\2020 - On Elastic Geodesic Grids and Their Planar to Spatial Deployment (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\05-differential-geometry\2021 - Generalized Deployable Elastic Geodesic Grids (SIGGRAPH Asia).pdf,15,1.0,ok
+03-geometry\05-differential-geometry\2021 - HodgeNet Learning Spectral Geometry on Triangle Meshes (SIGGRAPH).pdf,14,1.0,ok
+03-geometry\05-differential-geometry\2022 - Learning Spectral Unions of Partial Deformable 3D Shapes (Eurographics).pdf,11,1.0,ok
+03-geometry\05-differential-geometry\2023 - Learning the Geodesic Embedding with Graph Neural Networks (SIGGRAPH Asia).pdf,12,1.0,ok
+03-geometry\05-differential-geometry\2023 - One-to-Many Spectral Upsampling of Reflectances and Transmittances (EGSR).pdf,11,1.0,ok
+03-geometry\05-differential-geometry\2024 - DARTS Diffusion Approximated Residual Time Sampling for Time-of-flight (SIGGRAPH Asia).pdf,15,1.0,ok
+03-geometry\05-differential-geometry\2025 - Curvature Enthusiasm Correspondence-Free Interpolation and Matching of (SIGGRAPH Asia).pdf,24,1.0,ok
+03-geometry\05-differential-geometry\2026 - Constant Mean Curvature Surfaces from Discrete Harmonic Maps (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\05-differential-geometry\2026 - Learning Laplacian Eigenspace with Mass-Aware Neural Operators on Poin (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\06-deformation-shape\2000 - As-Rigid-As-Possible Shape Interpolation (SIGGRAPH).pdf,8,1.0,ok
+03-geometry\06-deformation-shape\2004 - Deformation Transfer for Triangle Meshes (SIGGRAPH).pdf,7,1.0,ok
+03-geometry\06-deformation-shape\2004 - Shape Matching and Anisotropy (SIGGRAPH).pdf,7,1.0,ok
+03-geometry\06-deformation-shape\2006 - Partial and Approximate Symmetry Detection for 3D Geometry (SIGGRAPH; slides).pdf,23,1.0,ok
+03-geometry\06-deformation-shape\2007 - As-Rigid-As-Possible Surface Modeling (SIGGRAPH).pdf,8,1.0,ok
+03-geometry\06-deformation-shape\2007 - Kinodynamic skinning using volume-preserving deformations (SCA).pdf,8,0.5,ok
+03-geometry\06-deformation-shape\2008 - Consistent Mesh Partitioning and Skeletonisation using the Shape Diame (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\06-deformation-shape\2011 - A Simple Geometric Model for Elastic Deformations (SIGGRAPH).pdf,5,1.0,ok
+03-geometry\06-deformation-shape\2019 - SDM-NET Deep Generative Network for Structured Deformable Mesh (SIGGRAPH Asia).pdf,15,1.0,ok
+03-geometry\06-deformation-shape\2020 - Real-Time Deformation with Coupled Cages and Skeletons (CGF) (SCA).pdf,14,0.83,ok
+03-geometry\06-deformation-shape\2023 - Explorable Mesh Deformation Subspaces from Unstructured 3D Generative (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\06-deformation-shape\2023 - Symmetric Volume Maps Order-invariant Volumetric Mesh Correspondence W (SIGGRAPH).pdf,21,1.0,ok
+03-geometry\06-deformation-shape\2024 - Dynamic Skeletonization via Variational Medial Axis Sampling (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\06-deformation-shape\2024 - MATTopo Topology-preserving Medial Axis Transform with Restricted Powe (SIGGRAPH Asia).pdf,4,1.0,ok
+03-geometry\06-deformation-shape\2025 - DeMapGS Simultaneous Mesh Deformation and Surface Attribute Mapping vi (SIGGRAPH Asia).pdf,14,1.0,ok
+03-geometry\06-deformation-shape\2025 - MATStruct High-quality Medial Mesh Computation via Structure-aware Var (SIGGRAPH Asia).pdf,19,1.0,ok
+03-geometry\07-analysis-fabrication\2001 - Feature Sensitive Surface Extraction from Volume Data (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\07-analysis-fabrication\2010 - Fabricating Spatially-Varying Subsurface Scattering (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\07-analysis-fabrication\2010 - Matching Fluid Simulation Elements to Surface Geometry and Topology (SIGGRAPH).pdf,9,1.0,ok
+03-geometry\07-analysis-fabrication\2013 - Interactive Learning for Point-Cloud Motion Segmentation (Pacific Graphics).pdf,10,1.0,ok
+03-geometry\07-analysis-fabrication\2018 - CoreCavity Interactive Shell Decomposition for Fabrication with Two-Pi (SIGGRAPH).pdf,13,1.0,ok
+03-geometry\07-analysis-fabrication\2019 - Geometry-Aware Scattering Compensation for 3D Printing (SIGGRAPH).pdf,14,1.0,ok
+03-geometry\07-analysis-fabrication\2019 - Surface2Volume Surface Segmentation Conforming Assemblable Volumetric (SIGGRAPH).pdf,16,1.0,ok
+03-geometry\07-analysis-fabrication\2020 - Persistence Analysis of Multi-scale Planar Structure Graph in Point Cl (Eurographics).pdf,16,1.0,ok
+03-geometry\07-analysis-fabrication\2020 - Reinforcement of General Shell Structures (SIGGRAPH).pdf,20,1.0,ok
+03-geometry\07-analysis-fabrication\2021 - Unsupervised Learning for Cuboid Shape Abstraction via Joint Segmentat (SIGGRAPH).pdf,11,1.0,ok
+03-geometry\07-analysis-fabrication\2022 - Shape from Release Inverse Design and Fabrication of Controlled Releas (SIGGRAPH Asia).pdf,5,1.0,ok
+03-geometry\07-analysis-fabrication\2023 - Hair Tubes Stylized Hair from Polygonal Meshes of Arbitrary Topology (SIGGRAPH Asia).pdf,4,1.0,ok
+03-geometry\07-analysis-fabrication\2023 - Masonry Shell Structures with Discrete Equivalence Classes (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\07-analysis-fabrication\2023 - Progressive Shell Quasistatics for Unstructured Meshes (SIGGRAPH Asia).pdf,19,1.0,ok
+03-geometry\07-analysis-fabrication\2024 - Multi-Material Mesh-Based Surface Tracking with Implicit Topology Chan (SIGGRAPH).pdf,14,1.0,ok
+03-geometry\07-analysis-fabrication\2024 - PCO Precision-Controllable Offset Surfaces with Sharp Features (SIGGRAPH Asia).pdf,16,1.0,ok
+03-geometry\07-analysis-fabrication\2024 - Polar Interpolants for Thin-Shell Microstructure Homogenization (SIGGRAPH Asia).pdf,10,1.0,ok
+03-geometry\07-analysis-fabrication\2025 - Marching Neurons Accurate Surface Extraction for Neural Implicit Shape (SIGGRAPH Asia).pdf,12,1.0,ok
+03-geometry\07-analysis-fabrication\2026 - FreeShell A Context-Free 4D Printing Technique for Fabricating Complex (SIGGRAPH).pdf,12,1.0,ok
+03-geometry\07-analysis-fabrication\2026 - Shellular Metamaterial Design via Compact Electric Potential Parametri (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\99-misc\2006 - PriMo Coupled Prisms for Intuitive Surface Modeling (SIGGRAPH).pdf,10,1.0,ok
+03-geometry\99-misc\2011 - KinectFusion Real-Time Dense Surface Mapping and Tracking (ISMAR).pdf,10,1.0,ok
+03-geometry\99-misc\2020 - Implicit Neural Representations with Periodic Activation Functions (NeurIPS).pdf,35,1.0,ok
+03-geometry\99-misc\2023 - Projective Sampling for Differentiable Rendering of Geometry (SIGGRAPH Asia).pdf,14,1.0,ok
+03-geometry\99-misc\2023 - ShaDDR Real-Time Example-Based Geometry and Texture Generation via 3D (SIGGRAPH Asia).pdf,28,0.83,ok
+03-geometry\99-misc\2024 - SpaceMesh A Continuous Representation for Learning Manifold Surface Me (SIGGRAPH Asia).pdf,11,1.0,ok
+03-geometry\99-misc\2025 - Differentiable Light Transport with Gaussian Surfels via Adapted Radio (SIGGRAPH Asia).pdf,25,1.0,ok
+03-geometry\99-misc\2025 - Kinetic Free-Surface Flows and Foams with Sharp Interfaces (SIGGRAPH Asia).pdf,17,1.0,ok
+03-geometry\99-misc\2025 - MILo Mesh-In-the-Loop Gaussian Splatting for Detailed and Efficient Su (SIGGRAPH Asia).pdf,15,1.0,ok
+03-geometry\99-misc\2025 - Neural Texture Splatting Expressive 3D Gaussian Splatting for View Syn (SIGGRAPH Asia).pdf,16,1.0,ok
+03-geometry\99-misc\2025 - Radiative Backpropagation with Non-Static Geometry (EGSR).pdf,9,1.0,ok
+03-geometry\99-misc\2025 - TRS Triangle Rejection Sampling for Density-equipped Meshes on GPU (HPG).pdf,11,0.86,ok
+03-geometry\99-misc\2026 - GS-2M Material-aware Gaussian Splatting for High-fidelity Mesh Reconst (Eurographics).pdf,22,1.0,ok
+03-geometry\99-misc\2026 - SAND Spatially Adaptive Network Depth for Fast Sampling of Neural Impl (SIGGRAPH).pdf,14,1.0,ok
+03-geometry\99-misc\2026 - Uncertainty-aware geometry processing on Gaussian Process Implicit Sur (SIGGRAPH).pdf,14,1.0,ok
+03-geometry\99-misc\2026 - gCDT A Highly Parallel GPU Algorithm for Large-Scale Constrained Delau (SIGGRAPH).pdf,12,1.0,ok
+"04-other\00-other\2018 - tempoGAN A Temporally Coherent, Volumetric GAN for Super-resolution Fl (SIGGRAPH).pdf",15,1.0,ok
+04-other\00-other\2019 - Transport-Based Neural Style Transfer for Smoke Simulations (SIGGRAPH Asia).pdf,11,1.0,ok
+04-other\00-other\2022 - Efficient Neural Style Transfer For Volumetric Simulations (SIGGRAPH Asia).pdf,10,1.0,ok
+04-other\00-other\2023 - Close the Design-to-Manufacturing Gap in Computational Optics with a ’ (SIGGRAPH Asia).pdf,13,1.0,ok
+04-other\00-other\2023 - Drag Your GAN Interactive Point-based Manipulation on the Generative I (SIGGRAPH).pdf,11,1.0,ok
+04-other\00-other\2023 - Neural Point-based Volumetric Avatar Surface-guided Neural Points for (SIGGRAPH Asia).pdf,12,1.0,ok
+04-other\00-other\2024 - Towards Unified 3D Hair Reconstruction from Single-View Portraits (SIGGRAPH Asia).pdf,19,1.0,ok
+04-other\00-other\2025 - BlendSim Simulation on Parametric Blendshapes using Spacetime Projecti (Eurographics).pdf,12,1.0,ok
+04-other\00-other\2025 - CHARM Control-point-based 3D Anime Hairstyle Auto-Regressive Modeling (SIGGRAPH Asia).pdf,17,1.0,ok
+04-other\00-other\2025 - ReConForM Real-time Contact-aware Motion Retargeting for more Diverse (Eurographics).pdf,28,1.0,ok
+04-other\00-other\2026 - Single-View Holographic Volumetric 3D Printing with Coupled Differenti (SIGGRAPH).pdf,16,1.0,ok

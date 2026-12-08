@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 术语表</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1901 · 参考</p><h1>术语表 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#reference">测度论 · 参考</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-19">参考</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#analysis">分析 / Analysis</a></li><li><a href="#linear-algebra">线性代数 / Linear algebra</a></li><li><a href="#probability-and-monte-carlo">概率与蒙特卡洛 / Probability and Monte Carlo</a></li><li><a href="#measure-theory">测度论 / Measure theory</a></li><li><a href="#signals">信号 / Signals</a></li><li><a href="#geometry">几何 / Geometry</a></li><li><a href="#optimization-and-rendering">优化与渲染 / Optimization and rendering</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">怎么用</p>
+<div class="bi"><div class="bi-en" lang="en"><p>English term, Chinese rendering, one-line meaning, and where it is developed. Use <code>Ctrl+F</code> on the English column when reading a paper.</p></div><div class="bi-zh" lang="zh-CN"><p>英文术语、中文译名、一句话解释、出处。读论文时在英文列上 <code>Ctrl+F</code>。</p></div></div>
+</div>
+<h2 id="analysis">分析 / Analysis</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>supremum / infimum</td>
+<td>上确界 / 下确界</td>
+<td>最小上界 / 最大下界</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a></td>
+</tr>
+<tr>
+<td>Cauchy sequence</td>
+<td>Cauchy 列</td>
+<td>项间距离趋于 0</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a></td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>完备性</td>
+<td>每个 Cauchy 列收敛</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a></td>
+</tr>
+<tr>
+<td>absolute convergence</td>
+<td>绝对收敛</td>
+<td>$\sum\lvert a_n\rvert$ 收敛</td>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a></td>
+</tr>
+<tr>
+<td>compactness</td>
+<td>紧性</td>
+<td>每个开覆盖有有限子覆盖</td>
+<td><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a></td>
+</tr>
+<tr>
+<td>connectedness</td>
+<td>连通性</td>
+<td>不能分成两个不交开集</td>
+<td><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a></td>
+</tr>
+<tr>
+<td>uniform continuity</td>
+<td>一致连续</td>
+<td>同一 $\delta$ 对所有点有效</td>
+<td><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a></td>
+</tr>
+<tr>
+<td>uniform convergence</td>
+<td>一致收敛</td>
+<td>$\sup\lvert f_n-f\rvert\to0$</td>
+<td><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a></td>
+</tr>
+<tr>
+<td>equicontinuity</td>
+<td>等度连续</td>
+<td>族内函数共用 $\delta$</td>
+<td><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a></td>
+</tr>
+<tr>
+<td>Arzelà–Ascoli</td>
+<td>Arzelà–Ascoli 定理</td>
+<td>等度连续 + 有界 ⇒ 紧</td>
+<td><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a></td>
+</tr>
+<tr>
+<td>Fréchet derivative</td>
+<td>Fréchet 导数</td>
+<td>最佳线性逼近</td>
+<td><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a></td>
+</tr>
+<tr>
+<td>contraction mapping</td>
+<td>压缩映射</td>
+<td>Lipschitz 常数 $&lt;1$</td>
+<td><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a></td>
+</tr>
+<tr>
+<td>inverse function theorem</td>
+<td>反函数定理</td>
+<td>非奇异导数 ⇒ 局部可逆</td>
+<td><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a></td>
+</tr>
+<tr>
+<td>implicit function theorem</td>
+<td>隐函数定理</td>
+<td>方程可解出隐函数</td>
+<td><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="linear-algebra">线性代数 / Linear algebra</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basis</td>
+<td>基</td>
+<td>线性无关且张成</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a></td>
+</tr>
+<tr>
+<td>dimension</td>
+<td>维数</td>
+<td>基的势</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a></td>
+</tr>
+<tr>
+<td>linear map</td>
+<td>线性映射</td>
+<td>保加法与数乘</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a></td>
+</tr>
+<tr>
+<td>null space / range</td>
+<td>零空间 / 值域</td>
+<td>核与像</td>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a></td>
+</tr>
+<tr>
+<td>eigenvalue</td>
+<td>特征值</td>
+<td>$Tv=\lambda v$ 的 $\lambda$</td>
+<td><a href="1202-特征值与对角化.html">1202 特征值与对角化</a></td>
+</tr>
+<tr>
+<td>generalized eigenvector</td>
+<td>广义特征向量</td>
+<td>$(T-\lambda I)^k v=0$</td>
+<td><a href="1202-特征值与对角化.html">1202 特征值与对角化</a></td>
+</tr>
+<tr>
+<td>Jordan form</td>
+<td>Jordan 形</td>
+<td>上三角 + 对角块</td>
+<td><a href="1202-特征值与对角化.html">1202 特征值与对角化</a></td>
+</tr>
+<tr>
+<td>inner product</td>
+<td>内积</td>
+<td>正定对称双线性型</td>
+<td><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+</tr>
+<tr>
+<td>adjoint</td>
+<td>伴随</td>
+<td>$\langle Tv,w\rangle=\langle v,T^*w\rangle$</td>
+<td><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+</tr>
+<tr>
+<td>self-adjoint</td>
+<td>自伴</td>
+<td>$T=T^*$</td>
+<td><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+</tr>
+<tr>
+<td>spectral theorem</td>
+<td>谱定理</td>
+<td>自伴 ⇒ 正交对角化</td>
+<td><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+</tr>
+<tr>
+<td>singular value decomposition</td>
+<td>奇异值分解</td>
+<td>$A=U\Sigma V^*$</td>
+<td><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+</tr>
+<tr>
+<td>QR factorization</td>
+<td>QR 分解</td>
+<td>正交 × 上三角</td>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></td>
+</tr>
+<tr>
+<td>least squares</td>
+<td>最小二乘</td>
+<td>最小化 $\lVert Ax-b\rVert_2$</td>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></td>
+</tr>
+<tr>
+<td>condition number</td>
+<td>条件数</td>
+<td>相对误差放大倍数</td>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></td>
+</tr>
+<tr>
+<td>backward stability</td>
+<td>向后稳定性</td>
+<td>解是近似问题的精确解</td>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="probability-and-monte-carlo">概率与蒙特卡洛 / Probability and Monte Carlo</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>probability space</td>
+<td>概率空间</td>
+<td>$P(\Omega)=1$ 的测度空间</td>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+</tr>
+<tr>
+<td>random variable</td>
+<td>随机变量</td>
+<td>可测函数</td>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+</tr>
+<tr>
+<td>expectation</td>
+<td>期望</td>
+<td>关于 $P$ 的积分</td>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+</tr>
+<tr>
+<td>independence</td>
+<td>独立</td>
+<td>联合 = 边缘之积</td>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+</tr>
+<tr>
+<td>estimator</td>
+<td>估计量</td>
+<td>样本的函数</td>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a></td>
+</tr>
+<tr>
+<td>unbiased</td>
+<td>无偏</td>
+<td>期望等于真值</td>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a></td>
+</tr>
+<tr>
+<td>variance</td>
+<td>方差</td>
+<td>二阶中心矩</td>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a></td>
+</tr>
+<tr>
+<td>stratified sampling</td>
+<td>分层抽样</td>
+<td>分层内独立采样</td>
+<td><a href="1303-方差缩减.html">1303 方差缩减</a></td>
+</tr>
+<tr>
+<td>control variates</td>
+<td>控制变量</td>
+<td>减去已知期望的项</td>
+<td><a href="1303-方差缩减.html">1303 方差缩减</a></td>
+</tr>
+<tr>
+<td>antithetic variates</td>
+<td>对偶变量</td>
+<td>用 $1-u$ 配对</td>
+<td><a href="1303-方差缩减.html">1303 方差缩减</a></td>
+</tr>
+<tr>
+<td>importance sampling</td>
+<td>重要性采样</td>
+<td>换测度乘权重</td>
+<td><a href="1304-重要性采样.html">1304 重要性采样</a></td>
+</tr>
+<tr>
+<td>effective sample size</td>
+<td>有效样本量</td>
+<td>$(\sum w)^2/\sum w^2$</td>
+<td><a href="1304-重要性采样.html">1304 重要性采样</a></td>
+</tr>
+<tr>
+<td>self-normalized IS</td>
+<td>自归一化重要性采样</td>
+<td>权重归一化，略有偏</td>
+<td><a href="1304-重要性采样.html">1304 重要性采样</a></td>
+</tr>
+<tr>
+<td>quasi-Monte Carlo</td>
+<td>拟蒙特卡洛</td>
+<td>低差异序列</td>
+<td><a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="measure-theory">测度论 / Measure theory</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>σ-algebra</td>
+<td>σ-代数</td>
+<td>对补与可数并封闭</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a></td>
+</tr>
+<tr>
+<td>measurable function</td>
+<td>可测函数</td>
+<td>原像可测</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a></td>
+</tr>
+<tr>
+<td>outer measure</td>
+<td>外测度</td>
+<td>覆盖下确界</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a></td>
+</tr>
+<tr>
+<td>almost everywhere</td>
+<td>几乎处处</td>
+<td>除零测集外</td>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a></td>
+</tr>
+<tr>
+<td>monotone convergence theorem</td>
+<td>单调收敛定理</td>
+<td>非负单调可换极限</td>
+<td><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a></td>
+</tr>
+<tr>
+<td>Fatou&rsquo;s lemma</td>
+<td>Fatou 引理</td>
+<td>下极限不等式</td>
+<td><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a></td>
+</tr>
+<tr>
+<td>dominated convergence theorem</td>
+<td>控制收敛定理</td>
+<td>被可积函数控制可换序</td>
+<td><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a></td>
+</tr>
+<tr>
+<td>product measure</td>
+<td>乘积测度</td>
+<td>矩形上等于乘积</td>
+<td><a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+</tr>
+<tr>
+<td>Tonelli / Fubini</td>
+<td>Tonelli / Fubini 定理</td>
+<td>换序</td>
+<td><a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+</tr>
+<tr>
+<td>Radon–Nikodym derivative</td>
+<td>Radon–Nikodym 导数</td>
+<td>密度</td>
+<td><a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="signals">信号 / Signals</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fourier series</td>
+<td>傅里叶级数</td>
+<td>周期函数的三角展开</td>
+<td><a href="1501-傅里叶级数.html">1501 傅里叶级数</a></td>
+</tr>
+<tr>
+<td>Fourier transform</td>
+<td>傅里叶变换</td>
+<td>非周期函数的频率分解</td>
+<td><a href="1502-傅里叶变换.html">1502 傅里叶变换</a></td>
+</tr>
+<tr>
+<td>convolution</td>
+<td>卷积</td>
+<td>$(f*g)(t)=\int f(\tau)g(t-\tau)d\tau$</td>
+<td><a href="1502-傅里叶变换.html">1502 傅里叶变换</a></td>
+</tr>
+<tr>
+<td>Plancherel</td>
+<td>Plancherel 定理</td>
+<td>变换保 $L^2$ 范数</td>
+<td><a href="1502-傅里叶变换.html">1502 傅里叶变换</a></td>
+</tr>
+<tr>
+<td>sampling theorem</td>
+<td>采样定理</td>
+<td>带宽限制 ⇒ 可重建</td>
+<td><a href="1503-采样定理与重建.html">1503 采样定理与重建</a></td>
+</tr>
+<tr>
+<td>aliasing</td>
+<td>混叠</td>
+<td>高频折叠成低频</td>
+<td><a href="1503-采样定理与重建.html">1503 采样定理与重建</a></td>
+</tr>
+<tr>
+<td>reconstruction filter</td>
+<td>重建滤波器</td>
+<td>理想为 sinc</td>
+<td><a href="1503-采样定理与重建.html">1503 采样定理与重建</a></td>
+</tr>
+<tr>
+<td>DFT</td>
+<td>离散傅里叶变换</td>
+<td>有限序列的频域表示</td>
+<td><a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></td>
+</tr>
+<tr>
+<td>FFT</td>
+<td>快速傅里叶变换</td>
+<td>$O(N\log N)$ 算法</td>
+<td><a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></td>
+</tr>
+<tr>
+<td>circular convolution</td>
+<td>循环卷积</td>
+<td>DFT 下的卷积</td>
+<td><a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="geometry">几何 / Geometry</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>regular curve</td>
+<td>正则曲线</td>
+<td>切向量非零</td>
+<td><a href="1601-曲线与曲面.html">1601 曲线与曲面</a></td>
+</tr>
+<tr>
+<td>first fundamental form</td>
+<td>第一基本形式</td>
+<td>内蕴度量</td>
+<td><a href="1601-曲线与曲面.html">1601 曲线与曲面</a></td>
+</tr>
+<tr>
+<td>second fundamental form</td>
+<td>第二基本形式</td>
+<td>外蕴曲率信息</td>
+<td><a href="1602-曲率.html">1602 曲率</a></td>
+</tr>
+<tr>
+<td>Gaussian curvature</td>
+<td>Gauss 曲率</td>
+<td>$K=\det(S)$</td>
+<td><a href="1602-曲率.html">1602 曲率</a></td>
+</tr>
+<tr>
+<td>mean curvature</td>
+<td>平均曲率</td>
+<td>$H=\tfrac12\operatorname{tr}(S)$</td>
+<td><a href="1602-曲率.html">1602 曲率</a></td>
+</tr>
+<tr>
+<td>geodesic</td>
+<td>测地线</td>
+<td>局部最短路径</td>
+<td><a href="1602-曲率.html">1602 曲率</a></td>
+</tr>
+<tr>
+<td>manifold</td>
+<td>流形</td>
+<td>局部同胚于 $\mathbb{R}^n$</td>
+<td><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a></td>
+</tr>
+<tr>
+<td>tangent space</td>
+<td>切空间</td>
+<td>一点处的方向空间</td>
+<td><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a></td>
+</tr>
+<tr>
+<td>differential form</td>
+<td>微分形式</td>
+<td>反对称张量场</td>
+<td><a href="1604-微分形式与积分.html">1604 微分形式与积分</a></td>
+</tr>
+<tr>
+<td>exterior derivative</td>
+<td>外微分</td>
+<td>$d^2=0$</td>
+<td><a href="1604-微分形式与积分.html">1604 微分形式与积分</a></td>
+</tr>
+<tr>
+<td>Stokes&rsquo; theorem</td>
+<td>Stokes 定理</td>
+<td>$\int_{\partial M}\omega=\int_M d\omega$</td>
+<td><a href="1604-微分形式与积分.html">1604 微分形式与积分</a></td>
+</tr>
+<tr>
+<td>simplicial complex</td>
+<td>单纯复形</td>
+<td>单纯形的粘合</td>
+<td><a href="1605-离散微分几何.html">1605 离散微分几何</a></td>
+</tr>
+<tr>
+<td>cotangent Laplacian</td>
+<td>余切 Laplace 算子</td>
+<td>网格上的 $\Delta$</td>
+<td><a href="1605-离散微分几何.html">1605 离散微分几何</a></td>
+</tr>
+<tr>
+<td>homology</td>
+<td>同调</td>
+<td>洞的代数计数</td>
+<td><a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+</tr>
+<tr>
+<td>Betti number</td>
+<td>Betti 数</td>
+<td>第 $k$ 个洞的个数</td>
+<td><a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="optimization-and-rendering">优化与渲染 / Optimization and rendering</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>一句话</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>convex set</td>
+<td>凸集</td>
+<td>连线仍在集合内</td>
+<td><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a></td>
+</tr>
+<tr>
+<td>convex function</td>
+<td>凸函数</td>
+<td>$f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)$</td>
+<td><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a></td>
+</tr>
+<tr>
+<td>duality</td>
+<td>对偶</td>
+<td>Lagrange 乘子与对偶问题</td>
+<td><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a></td>
+</tr>
+<tr>
+<td>line search</td>
+<td>线搜索</td>
+<td>沿方向选步长</td>
+<td><a href="1702-无约束优化.html">1702 无约束优化</a></td>
+</tr>
+<tr>
+<td>quasi-Newton</td>
+<td>拟牛顿</td>
+<td>近似 Hessian</td>
+<td><a href="1702-无约束优化.html">1702 无约束优化</a></td>
+</tr>
+<tr>
+<td>radiance</td>
+<td>辐射亮度</td>
+<td>单位投影面积单位立体角通量</td>
+<td><a href="1801-辐射度量学.html">1801 辐射度量学</a></td>
+</tr>
+<tr>
+<td>BRDF</td>
+<td>双向反射分布函数</td>
+<td>出射亮度对入射辐照度的密度</td>
+<td><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a></td>
+</tr>
+<tr>
+<td>solid angle</td>
+<td>立体角</td>
+<td>球面面积测度</td>
+<td><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a></td>
+</tr>
+<tr>
+<td>spherical harmonics</td>
+<td>球谐函数</td>
+<td>$L^2(S^2)$ 的标准正交基</td>
+<td><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a></td>
+</tr>
+<tr>
+<td>multiple importance sampling</td>
+<td>多重重要性采样</td>
+<td>权重的单位分解</td>
+<td><a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+</tr>
+<tr>
+<td>Russian roulette</td>
+<td>俄罗斯轮盘赌</td>
+<td>概率截断保持无偏</td>
+<td><a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+</tr>
+<tr>
+<td>path integral</td>
+<td>路径积分</td>
+<td>路径空间上的积分</td>
+<td><a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a></td>
+</tr>
+<tr>
+<td>throughput</td>
+<td>吞吐量</td>
+<td>路径上 BRDF 与几何项之积</td>
+<td><a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a></li>
+<li><a href="1902-定理速查.html">1902 定理速查</a></li>
+<li><a href="1000-首页.html">1000 首页</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1808-粗糙表面折射的微表面模型.html">← 1808 粗糙表面折射的微表面模型（EGSR 2007）</a></span><span><a href="1902-定理速查.html">1902 定理速查 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="801-Folland-对照.html">801</a><a class="chip" href="802-Capinski-与-Bartle-对照.html">802</a><a class="chip" href="803-定理速查.html">803</a><a class="chip" href="804-术语表.html">804</a><a class="chip" href="1902-定理速查.html">1902</a><a class="chip" href="1903-书单与章节映射.html">1903</a><a class="chip" href="1904-符号-公式索引.html">1904</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光线追踪与加速结构 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>光线追踪与加速结构</span></div>
+<p class="kicker">渲染与光传输 · Ray Tracing &amp; Acceleration Structures</p>
+<h1>光线追踪与加速结构</h1>
+<p class="lede">光线追踪与加速结构研究如何高效地生成光线、与场景求交并组织几何：BVH/kd-tree/八叉树等层次结构决定遍历复杂度，射线-三角形/包围盒求交决定内核吞吐，路径追踪与 RTX 硬件把电影级渲染推向实时。它同时覆盖渲染器架构与可见性剔除，是理解现代离线/实时渲染系统性能瓶颈的核心领域。</p>
+<p class="meta-line">162 篇论文 · 28 条推荐 · 1 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>162</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>1</b><span>2020 年后论文</span></div><div class="fig"><b>2</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">数据结构与算法</span><span class="chip">几何求交基础</span><span class="chip">并行计算与 SIMD</span></div>
+<div class="callout quote">先读 Whitted 与 Kajiya 两篇奠基论文，再用《Ray Tracing in One Weekend》亲手写完一个路径追踪器；接着按「BVH 起源→SAH 构建→GPU 并行遍历→压缩宽 BVH/硬件遍历」主线精读进阶论文，并对照 Embree 或 pbrt 源码理解工程实现；最后用 R2E2、微多边形 LOD 等 2020 年后工作检验对前沿的把握。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">5 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Ray%20Tracing%20in%20One%20Weekend%20%28Book%29.pdf" target="_blank" rel="noopener">Ray Tracing in One Weekend</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2016</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">最佳起步实践书：用 C++ 从零实现带蒙特卡洛积分的路径追踪器，边读边写即可建立光线生成、求交、材质与采样的完整闭环。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1989%20-%20The%20Design%20and%20Analysis%20of%20Spatial%20Data%20Structures%20%28Book%29.pdf" target="_blank" rel="noopener">The Design and Analysis of Spatial Data Structures</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1989</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">系统讲解四叉树、八叉树、kd-tree 等空间数据结构的构建与查询复杂度，是理解 BVH/kd-tree 为何能加速求交的理论底座，重点看构建与遍历代价分析。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1980%20-%20An%20Improved%20Illumination%20Model%20for%20Shaded%20Display%20%28ACM%29.pdf" target="_blank" rel="noopener">An Improved Illumination Model for Shaded Display</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1980</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">递归光线追踪的开山之作，首次把反射、折射与阴影统一进同一光线投射框架；注意它如何定义光线树与递归终止条件。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1986%20-%20The%20Rendering%20Equation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Rendering Equation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1986</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">提出渲染方程，把全局光照写成积分方程；读懂它才能明白路径追踪在估计什么，以及加速结构只是达成手段而非目的。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1989%20-%20Essential%20Ray%20Tracing%20Algorithms%20%28Paper%29.pdf" target="_blank" rel="noopener">Essential Ray Tracing Algorithms</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1989</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">90 年代前的光线追踪算法综述，覆盖求交、加速与采样要点；适合在动手实现前建立术语表与算法地图。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1986%20-%20Ray%20Tracing%20Complex%20Scenes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Ray Tracing Complex Scenes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1986</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">BVH 的源头：用包围体层次把求交从线性降为对数，重点看层次划分方式与命中率权衡，这是之后所有加速结构讨论的起点。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1987%20-%20Automatic%20Creation%20of%20Object%20Hierarchies%20for%20Ray%20Tracing%20%28IEEE%29.pdf" target="_blank" rel="noopener">Automatic Creation of Object Hierarchies for Ray Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1987</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">首次系统讨论自动构建对象层次（自顶向下/自底向上）与代价模型；理解「自动建树」如何取代手工层次，是 BVH 构建研究的前身。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1990%20-%20Heuristics%20for%20Ray%20Tracing%20Using%20Space%20Subdivision%20%28Paper%29.pdf" target="_blank" rel="noopener">Heuristics for Ray Tracing Using Space Subdivision</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1990</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">kd-tree 启发式构建与终止准则的经典论文；注意空间划分结构与 BVH 在节点重叠、遍历顺序和场景自适应上的本质差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1993%20-%20Hierarchical%20Z-Buffer%20Visibility%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Hierarchical Z-Buffer Visibility</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1993</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把层次 Z 缓冲用于可见性剔除，是 GPU 早期遮挡剔除与层次遍历的思想来源；理解保守可见性测试如何复用层次结构。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1997%20-%20Fast%2C%20Minimum%20Storage%20Ray-Triangle%20Intersection%20%28JGT%29.pdf" target="_blank" rel="noopener">Fast, Minimum Storage Ray-Triangle Intersection</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1997</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">最小存储的射线-三角形求交，工业界事实标准；重点记重心坐标判定与避免除法后的边界情况，这是所有光追内核的落脚点。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Fast%203D%20Triangle-Box%20Overlap%20Testing%20%28JGT%29.pdf" target="_blank" rel="noopener">Fast 3D Triangle-Box Overlap Testing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">射线与包围盒 slab 测试的经典实现，属于 BVH 遍历内层循环的性能关键；对比不同分支与 SIMD 写法能看清常数因子的来源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20SaarCOR%20-%20A%20Hardware%20Architecture%20for%20Ray%20Tracing%20%28Eurographics%29.pdf" target="_blank" rel="noopener">SaarCOR - A Hardware Architecture for Ray Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">首个较完整的光线追踪硬件架构，理解固定功能光栅管线之外的另一种硬件组织方式，为阅读 RTX 类工作铺垫。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20KD-Tree%20Acceleration%20Structures%20for%20a%20GPU%20Raytracer%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">KD-Tree Acceleration Structures for a GPU Raytracer</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">在早期 GPU 上实现 kd-tree 遍历的工程论文，重点看栈式遍历如何映射到 GPU 线程、以及内存布局对性能的影响。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20Instant%20Ray%20Tracing%20The%20Bounding%20Interval%20Hierarchy%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Instant Ray Tracing The Bounding Interval Hierarchy</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">包围区间层次（BIH）在 BVH 与 kd-tree 之间折中，构建快、内存小；读它是理解「结构选择取决于场景与硬件」的好例子。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20On%20fast%20Construction%20of%20SAH-based%20Bounding%20Volume%20Hierarchies%20%28IEEE%29.pdf" target="_blank" rel="noopener">On fast Construction of SAH-based Bounding Volume Hierarchies</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">SAH 引导的自顶向下 BVH 构建，奠定现代 BVH 质量基准；重点看 SAH 代价函数与分桶加速，之后所有建树论文都在与它比较。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20State%20of%20the%20Art%20in%20Ray%20Tracing%20Animated%20Scenes%20%28CGF%29.pdf" target="_blank" rel="noopener">State of the Art in Ray Tracing Animated Scenes</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2009</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">动态场景光追综述：重建、更新与 refit 的取舍，作为进入专家的过渡，先建立「动态几何」问题的全景与术语。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Understanding%20the%20Efficiency%20of%20Ray%20Traversal%20on%20GPUs%20%28HPG%29.pdf" target="_blank" rel="noopener">Understanding the Efficiency of Ray Traversal on GPUs</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">GPU 光线遍历效率分析的经典：用占用率与射线发散的量化模型解释 BVH 为何在 GPU 上快；必读其测量方法与模型假设。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2010%20-%20HLBVH-%20Hierarchical%20LBVH%20Construction%20for%20Real-Time%20Ray%20Tracing%20of%20Dynamic%20Geometry%20%28HPG%29.pdf" target="_blank" rel="noopener">HLBVH- Hierarchical LBVH Construction for Real-Time Ray Tracing of Dynamic Geometry</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2010</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">层次 LBVH:先用 Morton 码快速聚簇、再局部优化，兼顾构建速度与遍历质量；理解实时动态场景建树的核心折中。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Maximizing%20Parallelism%20in%20the%20Construction%20of%20BVHs%2C%20Octrees%2C%20and%20k-d%20trees%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d trees</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 BVH/八叉树/kd-tree 构建统一为并行归约，是所有 GPU 并行建树的基础论文；重点看 Morton 排序与自底向上归约的并行化。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Watertight%20Ray-Triangle%20Intersection%20%28JCGT%29.pdf" target="_blank" rel="noopener">Watertight Ray-Triangle Intersection</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">水密射线-三角形求交，解决浮点误差导致的漏检与裂缝；做 RTX 或生产级渲染器时这是正确性必读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Megakernels%20Considered%20Harmful-%20Wavefront%20Path%20Tracing%20on%20GPUs%20%28HPG%29.pdf" target="_blank" rel="noopener">Megakernels Considered Harmful- Wavefront Path Tracing on GPUs</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">波前路径追踪与超大内核之争：GPU 渲染器架构的经典辩论；理解队列化着色如何改善射线相干性与资源利用。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Embree%20-%20A%20Kernel%20Framework%20for%20Efficient%20CPU%20Ray%20Tracing%20%28ACM%29.pdf" target="_blank" rel="noopener">Embree - A Kernel Framework for Efficient CPU Ray Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">Intel Embree 的内核框架与 SIMD 遍历设计，工程实现的重要参考；读其 BVH 布局、packet 与 stream 模式的取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Efficient%20Incoherent%20Ray%20Traversal%20on%20GPUs%20Through%20Compressed%20Wide%20BVHs%20%28HPG%29.pdf" target="_blank" rel="noopener">Efficient Incoherent Ray Traversal on GPUs Through Compressed Wide BVHs</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">压缩宽 BVH（BVH8 类）如何以带宽换节点数，是 RTX 硬件遍历的关键思想；把握「带宽瓶颈」这条主线。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20SIGGRAPH%20Path%20Tracing%20in%20Production%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Path Tracing in Production</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程合集，覆盖生产级路径追踪器的采样、光线调度与场景管理；适合作为进阶完成后的系统性工程读物。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20R2E2%20Low-Latency%20Path%20Tracing%20of%20Terabyte-Scale%20Scenes%20using%20Thousands%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">R2E2 Low-Latency Path Tracing of Terabyte-Scale Scenes using Thousands</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">面向 TB 级场景的低延迟路径追踪系统，展示分布式光线调度与内存管理；读它理解大规模实时光追的系统瓶颈。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Real-Time%20Ray%20Tracing%20of%20Micro-Poly%20Geometry%20with%20Hierarchical%20Level%20o%20%28HPG%29.pdf" target="_blank" rel="noopener">Real-Time Ray Tracing of Micro-Poly Geometry with Hierarchical Level o</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">微多边形几何与层次 LOD 的实时射线追踪，代表电影级细分几何进入实时管线的方向；关注 LOD 与 BVH 的耦合方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20H-PLOC%20Hierarchical%20Parallel%20Locally-Ordered%20Clustering%20for%20Bounding%20V%20%28HPG%29.pdf" target="_blank" rel="noopener">H-PLOC Hierarchical Parallel Locally-Ordered Clustering for Bounding V</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">GPU 上层次化 PLOC 并行 BVH 构建，追求构建吞吐与树质量的平衡；对比 LBVH/HLBVH 的并行策略与实际开销量级。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20UBVH%20Unified%20Bounding%20Volume%20and%20Scene%20Geometry%20Representation%20for%20Ray%20%28HPG%29.pdf" target="_blank" rel="noopener">UBVH Unified Bounding Volume and Scene Geometry Representation for Ray</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">统一包围体与场景几何表示的新尝试，把 BVH 与几何布局合并以改善缓存与带宽；代表加速结构研究的最新动向。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/12-path-tracing.html">
+  <span class="card-num">Category</span>
+  <h3>路径追踪与实时光线追踪</h3>
+  <p class="card-en">01-real-time-rendering/12-path-tracing</p>
+  <p class="card-desc">路径追踪、光传输、Monte Carlo 渲染、实时光线追踪渲染器架构。</p>
+  <p class="card-meta"><span><b>33</b> 篇论文</span></p>
+</a><a class="card" href="../library/01-real-time-rendering/18-acceleration-raycast.html">
+  <span class="card-num">Category</span>
+  <h3>加速结构、可见性与求交</h3>
+  <p class="card-en">01-real-time-rendering/18-acceleration-raycast</p>
+  <p class="card-desc">BVH/kd-tree/octree 等加速结构、光线遍历、求交测试、空间裁剪与可见性剔除。</p>
+  <p class="card-meta"><span><b>129</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=ray-tracing-acceleration">在论文库中检索本领域全部 162 篇论文</a></p>
+<div class="entry-nav"><a href="antialiasing-postfx.html"><span class="dir">上一领域</span>← 抗锯齿与图像空间效果</a><a href="image-based-rendering.html" style="text-align:right"><span class="dir">下一领域</span>图像渲染与光场 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

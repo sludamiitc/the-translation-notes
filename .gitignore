@@ -1,0 +1,32 @@
+# ── 原始文件：28.7 GB，且含版权材料，绝不上传 ───────────────────
+library/
+
+# ── 调试与临时产物：1.3 GB 截图、chrome profile、页面转储 ─────────
+test/
+# 但构建链与体检脚本是生成站点所必需的，单独放行
+!test/build/
+!test/build/**
+!test/check_docs_links.py
+!test/check_katex.py
+!test/lint_notes.py
+
+# ── 独立仓库（Astro 博客，有它自己的 remote）────────────────────
+blog/
+
+# ── 工具配置、草稿箱 ───────────────────────────────────────────
+.dsh/
+inbox/
+
+# ── 缓存与生成物 ───────────────────────────────────────────────
+__pycache__/
+*.pyc
+.pytest_cache/
+**/_chrome-profile/
+**/.katex-check/
+**/node_modules/
+*.pdf
+
+# ── 系统文件 ───────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store

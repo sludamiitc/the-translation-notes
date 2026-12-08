@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>几何重建与获取 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>几何重建与获取</span></div>
+<p class="kicker">几何与内容创作 · Geometry Acquisition &amp; Reconstruction</p>
+<h1>几何重建与获取</h1>
+<p class="lede">本领域研究如何从三维扫描、深度相机、多视图图像或原始点云中恢复可信的表面几何，核心困难是噪声、缺失数据与拓扑变化。技术栈从点云配准、隐式距离场表示、等值面多边形化，一路走到 KinectFusion 式实时融合与神经隐式表面重建。它是数字内容生产、文物数字化、AR/VR 与三维打印的上游环节，直接决定后续几何处理与渲染能拿到什么样的输入。</p>
+<p class="meta-line">57 篇论文 · 29 条推荐 · 29 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>57</b><span>本领域论文（库内）</span></div><div class="fig"><b>29</b><span>推荐阅读条目</span></div><div class="fig"><b>29</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">线性代数与优化</span><span class="chip">多视图几何</span><span class="chip">隐式曲面表示</span></div>
+<div class="callout quote">先读 Szeliski 的相关章节与 Marching Cubes、TSDF 两篇奠基工作，建立从测量到隐式场再到网格的链路；然后亲手实现一个 TSDF 融合加 marching cubes 的小系统，再按清单逐步加入泊松重建与双轮廓。检验标准：给定一团带噪声的点云，能判断该用隐式还是显式方法，并能预判参数会带来过平滑还是过拟合。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Computer%20Vision%20Algorithms%20and%20Applications%20%28Book%29.pdf" target="_blank" rel="noopener">Computer Vision Algorithms and Applications</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Szeliski 的计算机视觉教材，覆盖多视图几何、特征匹配与立体视觉；走摄影测量或 SLAM 路线时，把相关章节当作数学准备。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2009%20-%20Implicit%20Curves%20and%20Surfaces-%20Mathematics%2C%20Data%20Structures%20and%20Algorithms%20%28Book%29.pdf" target="_blank" rel="noopener">Implicit Curves and Surfaces- Mathematics, Data Structures and Algorithms</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2009</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">系统讲隐式曲线曲面的数学、数据结构与算法，正好补上 SDF 与水平集的理论基础；与 Marching Cubes 对照阅读效果最好。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1987%20-%20Marching%20Cubes%20A%20High%20Resolution%203D%20Surface%20Construction%20Algorithm%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Marching Cubes A High Resolution 3D Surface Construction Algorithm</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1987</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Lorensen &amp; Cline 的等值面提取算法，几乎是所有表面重建输出的最后一步；必须逐格推演立方体的 15 种拓扑配置。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1996%20-%20A%20Volumetric%20Method%20for%20Building%20Complex%20Models%20from%20Range%20Images%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Volumetric Method for Building Complex Models from Range Images</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Curless &amp; Levoy 的 TSDF 融合经典，用加权平均的截断符号距离把多帧深度图合成一致表面；KinectFusion 一脉的共同源头。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2000%20-%20The%20Digital%20Michelangelo%20Project-%203D%20Scanning%20of%20Large%20Statues%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Digital Michelangelo Project- 3D Scanning of Large Statues</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">大规模文物扫描的工程里程碑，讲清配准、拼接与误差来源；读它理解真实获取流程中算法之外的困难与工作流。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2006%20-%203D%20Distance%20Fields%20A%20Survey%20of%20Techniques%20and%20Applications%20%28TVCG%29.pdf" target="_blank" rel="noopener">3D Distance Fields A Survey of Techniques and Applications</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2006</span><span>·</span><span>TVCG</span></p>
+    <p class="entry-note">三维距离场的综述，覆盖构造、压缩与查询加速；作为 SDF 专题的工具书，重建与碰撞检测两边的应用都能查。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2017%20-%20A%20Survey%20of%20Surface%20Reconstruction%20from%20Point%20Clouds%20%28CGF%29.pdf" target="_blank" rel="noopener">A Survey of Surface Reconstruction from Point Clouds</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2017</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">点云表面重建的系统综述，把隐式拟合、Delaunay 与学习式方法放进统一框架；读完它再决定往哪条路线深入。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1994%20-%20Piecewise%20Smooth%20Surface%20Reconstruction%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Piecewise Smooth Surface Reconstruction</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1994</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Hoppe 等从带噪点云重建分片光滑曲面并估计不连续边，是重建即优化的早期范式；重点是能量项如何同时处理平滑与折痕。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1994%20-%201994%5D%20An%20Implicit%20Surface%20Polygonizer%20%28%5BGraphics%20Gems%20IV%29.pdf" target="_blank" rel="noopener">1994] An Implicit Surface Polygonizer</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1994</span><span>·</span><span>[Graphics Gems IV</span></p>
+    <p class="entry-note">Bloomenthal 的隐式曲面多边形化实现，补充 Marching Cubes 之外的连续追踪思路；写自己的重建器时可当参考实现。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2000%20-%20Adaptively%20Sampled%20Distance%20Fields-%20A%20General%20Representation%20of%20Shape%20for%20Computer%20Graphics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Adaptively Sampled Distance Fields- A General Representation of Shape for Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Frisken 等的 ADF，用自适应八叉树存距离场，把精度放到需要的区域；理解表示决定重建质量的关键一篇。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2001%20-%20Reconstruction%20and%20Representation%20of%203D%20Objects%20with%20Radial%20Basis%20Func%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Reconstruction and Representation of 3D Objects with Radial Basis Func</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Carr 等用全局 RBF 拟合无组织点云，得到平滑且可外插的隐式表面；注意它的 O(n^3) 代价与后续加速改造的动机。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2002%20-%20Dual%20Contouring%20of%20Hermite%20Data%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Dual Contouring of Hermite Data</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Ju 等的对偶轮廓，利用 Hermite 数据在网格上恢复尖锐特征；这是从等值面提取走向特征保持重建的转折点。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2004%20-%20Dual%20Marching%20Cubes%20Primal%20Contouring%20of%20Dual%20Grids%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Dual Marching Cubes Primal Contouring of Dual Grids</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Schaefer &amp; Warren 在对偶网格上做等值面提取，兼顾自适应分辨率与拓扑；与 Dual Contouring 对照读能看清对偶方法的族谱。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2005%20-%20Signed%20Distance%20Computation%20Using%20the%20Angle%20Weighted%20Pseudonormal%20%28TVCG%29.pdf" target="_blank" rel="noopener">Signed Distance Computation Using the Angle Weighted Pseudonormal</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>TVCG</span></p>
+    <p class="entry-note">用角度加权伪法线把点云转成高质量 SDF，是重建前处理的关键技巧；它对噪声与采样不均的鲁棒性值得细读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2006%20-%20Poisson%20Surface%20Reconstruction%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Poisson Surface Reconstruction</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Kazhdan 的泊松重建，把表面重建变成求解泊松方程，是全球最常用的点云重建方法；必须理解指示函数与散度的推导。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2009%20-%20Consolidation%20of%20Unorganized%20Point%20Clouds%20for%20Surface%20Reconstruction%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Consolidation of Unorganized Point Clouds for Surface Reconstruction</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把带噪、带离群点的无序点云整理成可重建的点集；读它理解先清理再重建在实战中的必要性与具体算子。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2011%20-%20KinectFusion%20Real-Time%20Dense%20Surface%20Mapping%20and%20Tracking%20%28ISMAR%29.pdf" target="_blank" rel="noopener">KinectFusion Real-Time Dense Surface Mapping and Tracking</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>ISMAR</span></p>
+    <p class="entry-note">实时稠密 SLAM 加 TSDF 融合的开创工作，定义了一整代消费级重建管线；重点读 ICP 跟踪与体素融合如何耦合。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2013%20-%20Real-time%203D%20Reconstruction%20at%20Scale%20using%20Voxel%20Hashing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-time 3D Reconstruction at Scale using Voxel Hashing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用稀疏体素哈希把 KinectFusion 扩展到大规模场景，解决内存瓶颈；读它是从桌面级走向房间级、街区级的关键一步。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2013%20-%20Screened%20Poisson%20Surface%20Reconstruction%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Screened Poisson Surface Reconstruction</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">带筛选项的泊松重建，改善过度平滑并保住细节；实际项目里通常直接用这一版，读它与 2006 版的差异即可上手。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2016%20-%20OpenSfM%20-%20A%20Collaborative%20Structure-from-Motion%20System%20%28Thesis%29.pdf" target="_blank" rel="noopener">OpenSfM - A Collaborative Structure-from-Motion System</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>Thesis</span></p>
+    <p class="entry-note">开源增量式 Structure-from-Motion 系统的工程论文，覆盖特征、匹配、增量重建与光束法平差；摄影测量路线的必读实现参考。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2018%20-%20PCPNET%20Learning%20Local%20Shape%20Properties%20from%20Raw%20Point%20Clouds%20%28Eurographics%29.pdf" target="_blank" rel="noopener">PCPNET Learning Local Shape Properties from Raw Point Clouds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">从原始点云学习局部几何属性（法线、曲率），是数据驱动几何处理的早期代表；作为从经典重建走向学习的桥来读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20DeepSDF%20Learning%20Continuous%20Signed%20Distance%20Functions%20for%20Shape%20Repres%20%28CVPR%29.pdf" target="_blank" rel="noopener">DeepSDF Learning Continuous Signed Distance Functions for Shape Repres</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">用神经网络表示连续 SDF，把形状表示为隐函数的零水平集；神经隐式表示的开端之一，注意其自解码器结构与 latent 空间。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20Occupancy%20Networks%20Learning%203D%20Reconstruction%20in%20Function%20Space%20%28NeurIPS%29.pdf" target="_blank" rel="noopener">Occupancy Networks Learning 3D Reconstruction in Function Space</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>NeurIPS</span></p>
+    <p class="entry-note">用占用概率隐式表示三维形状并支持任意分辨率查询；与 DeepSDF 互补，理解分类器即形状表示的视角。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2020%20-%20Massively%20Parallel%20Rendering%20of%20Complex%20Closed-Form%20Implicit%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Massively Parallel Rendering of Complex Closed-Form Implicit Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用并行区间算术直接渲染闭式隐式曲面，绕开网格化；做隐式造型与高效求交的前沿参考，注意其区间算术的正确性处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20Neural%20Marching%20Cubes%20%28ICCV%29.pdf" target="_blank" rel="noopener">Neural Marching Cubes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>ICCV</span></p>
+    <p class="entry-note">用网络学习 marching cubes 的局部拓扑，改善低分辨率下的尖锐特征；把经典多边形化与学习结合的代表，读它如何构造训练数据。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20NeuS%20Learning%20Neural%20Implicit%20Surfaces%20by%20Volume%20Rendering%20for%20Multi-v%20%28NeurIPS%29.pdf" target="_blank" rel="noopener">NeuS Learning Neural Implicit Surfaces by Volume Rendering for Multi-v</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>NeurIPS</span></p>
+    <p class="entry-note">用体积渲染监督神经隐式表面，把 SDF 与体渲染权重对齐；神经表面重建的核心论文之一，务必理解其无偏权重设计。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20Volume%20Rendering%20of%20Neural%20Implicit%20Surfaces%20%28CVPR%29.pdf" target="_blank" rel="noopener">Volume Rendering of Neural Implicit Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">VolSDF，用拉普拉斯分布的密度把 SDF 与体渲染严格联系起来；与 NeuS 对照读，看清两种偏差控制路线各自的代价。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2022%20-%20Neural%20Dual%20Contouring%20%28CVPR%29.pdf" target="_blank" rel="noopener">Neural Dual Contouring</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">用网络做对偶轮廓，从点云或隐式场直接提取带特征的网格；承上启下的近期工作，关注它对 Hermite 数据的处理方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20Neuralangelo%20High-Fidelity%20Neural%20Surface%20Reconstruction%20%28CVPR%29.pdf" target="_blank" rel="noopener">Neuralangelo High-Fidelity Neural Surface Reconstruction</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>CVPR</span></p>
+    <p class="entry-note">多分辨率哈希网格配合数值梯度的高保真神经表面重建，把细节做到接近扫描级；当前神经重建的强基线，读它的数值细节。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/03-geometry/01-reconstruction.html">
+  <span class="card-num">Category</span>
+  <h3>表面重建</h3>
+  <p class="card-en">03-geometry/01-reconstruction</p>
+  <p class="card-desc">表面重建、SDF/水平集、marching cubes、KinectFusion/视觉 SLAM、点云重建。</p>
+  <p class="card-meta"><span><b>57</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=geometry-acquisition">在论文库中检索本领域全部 57 篇论文</a></p>
+<div class="entry-nav"><a href="image-based-rendering.html"><span class="dir">上一领域</span>← 图像渲染与光场</a><a href="geometry-processing.html" style="text-align:right"><span class="dir">下一领域</span>几何处理与建模 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

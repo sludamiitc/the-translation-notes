@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期望就是积分</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 期望就是积分</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 701 · 应用</p><h1>期望就是积分 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#applications">测度论 · 应用</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">本库自写应用文（配 Axler §3A–3B、§4 与 §10）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-7">从测度论到渲染</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#1-1-a-probability-space-is-a-measure-space-of-total-measure-1">1. 概率空间就是总测度为 1 的测度空间 / A probability space is a measure space of total measure 1</a></li><li><a href="#2-math31-math32-from-math33-to-math34-the-pushforward-measure">2. 从 $\Omega$ 搬到 $\mathbb{R}$：像测度 / From $\Omega$ to $\mathbb{R}$: the pushforward measure</a></li><li><a href="#3-the-estimator-is-a-measurable-function">3. 估计量是一个可测函数 / The estimator is a measurable function</a></li><li><a href="#4-math69-variance-is-an-math70-distance">4. 方差是 $L^2$ 距离 / Variance is an $L^{2}$ distance</a></li><li><a href="#5-convergence-the-measure-theoretic-weak-law">5. 收敛：弱大数定律的测度论版本 / Convergence: the measure-theoretic weak law</a></li><li><a href="#6-russian-roulette-a-rigorous-geometric-series">6. 俄罗斯轮盘赌：几何级数的严格版本 / Russian roulette: a rigorous geometric series</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">这一篇做什么 / What this note does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We turn the engineering slogan &ldquo;Monte Carlo estimation&rdquo; back into a measure-theoretic statement: <strong>expectation is a Lebesgue integral, and an estimator is a measurable function of the sample</strong>. After reading you should be able to answer: why is unbiasedness an integral identity? why does the definition of variance contain an $L^{2}$ norm? why can &ldquo;the number of samples tends to infinity&rdquo; be handled by a law of large numbers rather than by &ldquo;it feels like it converges&rdquo;?</p></div><div class="bi-zh" lang="zh-CN"><p>把&rdquo;蒙特卡洛估计&rdquo;从工程口诀还原成一条测度论命题：<strong>期望是 Lebesgue 积分，估计量是积分的一个可测函数</strong>。读完后你应该能回答：为什么无偏性是一个积分等式？为什么方差的定义里出现 $L^2$ 范数？为什么&rdquo;采样数趋于无穷&rdquo;能用大数定律而不是&rdquo;感觉上会收敛&rdquo;？</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Four prerequisites, each with the reason it is needed:</p>
+<ul>
+<li>
+<p><a href="201-非负函数积分.html">201 非负函数积分</a>: the definition of the integral (lower Lebesgue sums and their supremum).</p>
+</li>
+<li>
+<p><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>: linearity of the integral, the MCT, and modifications on null sets.</p>
+</li>
+<li>
+<p><a href="601-概率空间与独立性.html">601 概率空间与独立性</a>: random variables as measurable functions, independence.</p>
+</li>
+<li>
+<p><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>: the weak law of large numbers, which supplies the convergence statement.</p>
+</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p>四项准备，每项都注明为什么需要：</p>
+<ul>
+<li>
+<p><a href="201-非负函数积分.html">201 非负函数积分</a>：积分的定义（下 Lebesgue 和及其上确界）。</p>
+</li>
+<li>
+<p><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>：积分线性性、单调收敛定理、零测集上的修改。</p>
+</li>
+<li>
+<p><a href="601-概率空间与独立性.html">601 概率空间与独立性</a>：随机变量作为可测函数、独立性。</p>
+</li>
+<li>
+<p><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>：弱大数定律，它提供收敛性陈述。</p>
+</li>
+</ul></div></div>
+<h2 id="1-1-a-probability-space-is-a-measure-space-of-total-measure-1">1. 概率空间就是总测度为 1 的测度空间 / A probability space is a measure space of total measure 1</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>A probability space is a triple $(\Omega,\mathcal{F},\mathbb{P})$ with $\mathbb{P}(\Omega)=1$. A random variable is not &ldquo;a number that varies&rdquo; but a <strong>measurable function</strong>
+$$
+X : (\Omega,\mathcal{F}) \longrightarrow (\mathbb{R},\mathcal{B}), \qquad X^{-1}(B)\in\mathcal{F}\ \ \forall B\in\mathcal{B}.
+\tag{1.1}
+$$</p>
+<p>The word &ldquo;measurable&rdquo; is the source of all the technical content: it guarantees that $\{X \le t\}$ is an event, hence that the distribution function $F_X(t)=\mathbb{P}(X\le t)$ is defined. See <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>.</p>
+<p>Expectation is then the Lebesgue integral of $X$ with respect to $\mathbb{P}$:
+$$
+\mathbb{E}[X] = \int_{\Omega} X(\omega)\,d\mathbb{P}(\omega).
+\tag{1.2}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>概率空间是三元组 $(\Omega, \mathcal{F}, P)$，其中 $P(\Omega)=1$。随机变量不是&rdquo;会变的数&rdquo;，而是一个<strong>可测函数</strong>，即上式 (1.1)：对每个 Borel 集 $B$，原像 $X^{-1}(B)$ 都落在 $\mathcal{F}$ 里。</p>
+<p>&ldquo;可测&rdquo;这两个字是全部技术内容的来源：它保证 $\{X \le t\}$ 是事件，从而分布函数 $F_X(t)=P(X\le t)$ 有定义。见 <a href="601-概率空间与独立性.html">601 概率空间与独立性</a>。</p>
+<p>期望则是 $X$ 关于 $P$ 的 Lebesgue 积分，即上式 (1.2)。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / A common slip</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The existence of $\mathbb{E}[X]$ requires $\int |X|\,dP&lt;\infty$. Many &ldquo;the expectation diverges&rdquo; bugs in rendering (for instance an unbiased estimator with infinite variance) come from skipping this check.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{E}[X]$ 存在要求 $\int |X|\,dP&lt;\infty$。很多&rdquo;期望发散&rdquo;的渲染问题（例如无偏但方差无穷的估计量）就是这条没检查。</p></div></div>
+</div>
+<h2 id="2-math31-math32-from-math33-to-math34-the-pushforward-measure">2. 从 $\Omega$ 搬到 $\mathbb{R}$：像测度 / From $\Omega$ to $\mathbb{R}$: the pushforward measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Actual computation is never done on the abstract $\Omega$. Define the <strong>pushforward measure</strong>
+$$
+\mu_X(B) := P(X^{-1}(B)) = P(X\in B), \qquad B\in\mathcal{B},
+\tag{2.1}
+$$</p>
+<p>which is nothing but the distribution of $X$. It gives the change-of-variable formula (a direct corollary of <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>):
+$$
+\int_{\Omega} g(X(\omega))\,dP(\omega) = \int_{\mathbb{R}} g(x)\,d\mu_X(x).
+\tag{2.2}
+$$</p>
+<p>If $\mu_X$ is absolutely continuous with respect to Lebesgue measure $\lambda$, that is $\mu_X \ll \lambda$, then by <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> there is a density $p_X = \dfrac{d\mu_X}{d\lambda}$, and (2.2) becomes the familiar
+$$
+\mathbb{E}[g(X)] = \int_{\mathbb{R}} g(x)\,p_X(x)\,dx.
+\tag{2.3}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>实际计算从不在抽象 $\Omega$ 上做。定义<strong>像测度</strong>（pushforward measure）为上式 (2.1)：$\mu_X(B) := P(X^{-1}(B)) = P(X\in B)$，它就是 $X$ 的分布。于是有换元公式 (2.2)，这是 <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a> 的直接推论。</p>
+<p>如果 $\mu_X$ 关于 Lebesgue 测度 $\lambda$ 绝对连续，即 $\mu_X \ll \lambda$，那么由 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> 存在密度 $p_X = \dfrac{d\mu_X}{d\lambda}$，换元公式就变成熟悉的 (2.3)：$\mathbb{E}[g(X)] = \int_{\mathbb{R}} g(x)\,p_X(x)\,dx$。</p></div></div>
+<div class="callout tip"><p class="thm-head">图形学视角 / The graphics reading</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This is the complete answer to &ldquo;where does the pdf come from&rdquo;: the pdf is the Radon–Nikodym derivative of the distribution measure with respect to Lebesgue measure. Without $\mu_X \ll \lambda$ there is no pdf; a discrete distribution (such as choosing a light source) uses the RN derivative with respect to counting measure, which formally is just the probability mass function.</p></div><div class="bi-zh" lang="zh-CN"><p>这就是&rdquo;pdf 从哪来&rdquo;的完整答案：pdf 是分布测度对 Lebesgue 测度的 Radon–Nikodym 导数。没有 $\mu_X \ll \lambda$，就没有 pdf；离散分布（如光源选择）用的是对计数测度的 RN 导数，形式上就是概率质量函数。</p></div></div>
+</div>
+<h2 id="3-the-estimator-is-a-measurable-function">3. 估计量是一个可测函数 / The estimator is a measurable function</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $X_1,\dots,X_N$ be independent and identically distributed with density $p$, and let
+$$
+\widehat{F}_N(\omega) = \frac{1}{N}\sum_{i=1}^{N} \frac{f(X_i(\omega))}{p(X_i(\omega))}
+\tag{3.1}
+$$</p>
+<p>be the estimator. It is itself a measurable function $(\Omega,\mathcal{F})\to(\mathbb{R},\mathcal{B})$ (finite sums and compositions of measurable functions stay measurable, see <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>). <strong>Unbiasedness</strong> is then an integral identity:
+$$
+\mathbb{E}\big[\widehat{F}_N\big]
+= \frac{1}{N}\sum_{i=1}^{N}\int_{\Omega}\frac{f(X_i)}{p(X_i)}\,dP
+= \int_{\mathbb{R}} \frac{f(x)}{p(x)}\,p(x)\,dx
+= \int_{\mathbb{R}} f(x)\,dx .
+\tag{3.2}
+$$</p>
+<p>The last step cancels where $p&gt;0$, and requires $f=0$ where $p=0$ (otherwise the integral is undefined) — this is the rigorous version of &ldquo;importance sampling needs support coverage&rdquo;, see <a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X_1,\dots,X_N$ 独立同分布于 $p$，估计量如上式 (3.1)：$\widehat{F}_N(\omega) = \frac{1}{N}\sum_{i=1}^{N} \frac{f(X_i(\omega))}{p(X_i(\omega))}$。它本身是 $(\Omega,\mathcal{F})\to(\mathbb{R},\mathcal{B})$ 的可测函数（可测函数的有限和、复合仍可测，见 <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>）。</p>
+<p><strong>无偏性</strong>是一个积分等式，即上式 (3.2)：期望等于 $\frac{1}{N}\sum_i\int_\Omega f(X_i)/p(X_i)\,dP$，换元后等于 $\int_{\mathbb{R}} \frac{f(x)}{p(x)}\,p(x)\,dx$，最后在 $p&gt;0$ 处约分得到 $\int_{\mathbb{R}} f(x)\,dx$。</p>
+<p>最后一步用了 $p&gt;0$ 处约分、$p=0$ 处 $f$ 必须为 $0$（否则积分无定义）——这正是&rdquo;重要性采样要求支撑覆盖&rdquo;的严格版本，见 <a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a>。</p></div></div>
+<h2 id="4-math69-variance-is-an-math70-distance">4. 方差是 $L^2$ 距离 / Variance is an $L^{2}$ distance</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Since the samples are independent,
+$$
+\operatorname{Var}\big[\widehat{F}_N\big]
+= \mathbb{E}\big[(\widehat{F}_N-\mathbb{E}\widehat{F}_N)^2\big]
+= \frac{1}{N}\operatorname{Var}\!\left[\frac{f(X)}{p(X)}\right]
+= \frac{1}{N}\left(\int \frac{f^2}{p}\,dx - \left(\int f\,dx\right)^2\right).
+\tag{4.1}
+$$</p>
+<p>Hence &ldquo;finite variance&rdquo; is equivalent to $\dfrac{f}{p}\in L^2(p)$, that is
+$$
+\int \frac{f(x)^2}{p(x)}\,dx &lt; \infty .
+\tag{4.2}
+$$</p>
+<p>This inequality is the common target of every variance-reduction trick: make $p$ as close as possible to $|f|/\int|f|$, and the ratio approaches a constant, so the variance tends to $0$. See <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>由于各样本独立，方差为上式 (4.1)：$\operatorname{Var}[\widehat{F}_N]=\frac{1}{N}\operatorname{Var}[f(X)/p(X)]=\frac{1}{N}\big(\int f^2/p\,dx-(\int f\,dx)^2\big)$。</p>
+<p>所以&rdquo;方差有限&rdquo;等价于 $\dfrac{f}{p}\in L^2(p)$，即上式 (4.2)：$\int \frac{f(x)^2}{p(x)}\,dx &lt; \infty$。</p>
+<p>这条不等式是所有&rdquo;降低方差&rdquo;技巧的共同靶子：让 $p$ 尽量接近 $|f|/\int|f|$，这个比值就接近常数，方差趋于 0。见 <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>。</p></div></div>
+<h2 id="5-convergence-the-measure-theoretic-weak-law">5. 收敛：弱大数定律的测度论版本 / Convergence: the measure-theoretic weak law</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>That $\widehat{F}_N \to \int f$ in probability is the weak law of large numbers of <a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>; almost-sure convergence is the strong law and needs harder tools (not developed in this vault). What engineering actually uses is:</p>
+<ul>
+<li>
+<p><strong>Unbiased</strong>: $\mathbb{E}\widehat{F}_N=\int f$ holds for every $N$.</p>
+</li>
+<li>
+<p><strong>Uniform integrability</strong> is what upgrades &ldquo;convergence in probability&rdquo; to &ldquo;$L^1$ convergence&rdquo;, i.e. $\mathbb{E}|\widehat{F}_N-\int f|\to 0$.</p>
+</li>
+<li>
+<p><strong>Bias</strong> comes from an estimator that is not unbiased (a finite-sample MIS approximation, a denoiser); the error then splits as $\text{bias}^2+\text{variance}$.</p>
+</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p>$\widehat{F}_N \to \int f$ 依概率，是 <a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a> 的弱大数定律；几乎处处收敛是强大数定律，需要更硬的工具（本库未展开）。工程上真正用到的是：</p>
+<ul>
+<li>
+<p><strong>无偏</strong>：$\mathbb{E}\widehat{F}_N=\int f$，对每个 $N$ 成立。</p>
+</li>
+<li>
+<p><strong>一致可积</strong>才能把&rdquo;依概率收敛&rdquo;升级为&rdquo;$L^1$ 收敛&rdquo;，即 $\mathbb{E}|\widehat{F}_N-\int f|\to 0$。</p>
+</li>
+<li>
+<p><strong>偏差</strong>（bias）来自估计量本身不是无偏的（例如有限样本的 MIS 近似、denoiser），这时误差分解为 $\text{bias}^2+\text{variance}$。</p>
+</li>
+</ul></div></div>
+<h2 id="6-russian-roulette-a-rigorous-geometric-series">6. 俄罗斯轮盘赌：几何级数的严格版本 / Russian roulette: a rigorous geometric series</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>In path tracing we continue with probability $q$ and terminate otherwise, dividing the contribution by $q$. Model &ldquo;whether to terminate&rdquo; as an independent random variable $T\sim\mathrm{Bernoulli}(q)$; the output is $\dfrac{C}{q}\mathbf{1}_{T=1}$, so
+$$
+\mathbb{E}\!\left[\frac{C}{q}\mathbf{1}_{T=1}\right] = \frac{1}{q}\mathbb{E}[C]\,P(T=1) = \mathbb{E}[C].
+\tag{6.1}
+$$</p>
+<p>One line via indicators and linearity of the integral (<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>) — no &ldquo;the probabilities cancel out by feel&rdquo; is needed.</p></div><div class="bi-zh" lang="zh-CN"><p>路径追踪里以概率 $q$ 继续、否则终止，并把贡献除以 $q$。把&rdquo;是否终止&rdquo;建成独立随机变量 $T\sim\mathrm{Bernoulli}(q)$，输出为 $\dfrac{C}{q}\mathbf{1}_{T=1}$，于是期望满足上式 (6.1)：$\mathbb{E}[C/q\cdot\mathbf{1}_{T=1}]=\frac{1}{q}\mathbb{E}[C]\,P(T=1)=\mathbb{E}[C]$。</p>
+<p>用指示函数和积分线性性（<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>）一步到位，不需要&rdquo;感觉上概率抵消&rdquo;。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">三个直接对应 / Three direct correspondences</p>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>Expectation = integral</strong>: $\mathbb{E}[L]$ is exactly the integral over the hemisphere $\int_{H^2} L_i \cos\theta\,d\omega$, see <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>期望=积分</strong>：$\mathbb{E}[L]$ 就是半球上的积分 $\int_{H^2} L_i \cos\theta\,d\omega$，见 <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>。</li>
+</ol></div></div>
+<ol start="2">
+<li>
+<p><strong>Estimator = measurable function</strong>: the colour of a pixel is one realization of $\widehat{F}_N$, not &ldquo;the true value&rdquo;.</p>
+</li>
+<li>
+<p><strong>Variance = $L^{2}$ norm</strong>: a denoiser is in essence estimating the $L^{2}$ error of $\widehat{F}_N$, not a per-pixel error.</p>
+</li>
+<li>
+<p><strong>估计量=可测函数</strong>：像素颜色是 $\widehat{F}_N$ 的一次实现，不是&rdquo;真实值&rdquo;。</p>
+</li>
+<li>
+<p><strong>方差=$L^2$ 范数</strong>：降噪器本质上在估计 $\widehat{F}_N$ 的 $L^2$ 误差，而不是逐像素误差。</p>
+</li>
+</ol>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">1. 为什么&quot;pdf 积分必须为 1&quot;？ / Why must a pdf integrate to 1?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because $p=\frac{d\mu_X}{d\lambda}$ is a Radon–Nikodym derivative, so $\int p\,d\lambda=\mu_X(\mathbb{R})=P(X\in\mathbb{R})=1$.</p></div><div class="bi-zh" lang="zh-CN"><p>因为 $p=\frac{d\mu_X}{d\lambda}$ 是 RN 导数，$\int p\,d\lambda=\mu_X(\mathbb{R})=P(X\in\mathbb{R})=1$。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">2. 若 $p(x)=0$ 但 $f(x)\ne 0$，无偏性还成立吗？ / Is the estimator still unbiased if $p(x)=0$ but $f(x)\ne0$?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>No. Then $\int f^2/p$ diverges and the expectation of the estimator is undefined; the weight $f/p$ blows up where $p=0$. This is the precise meaning of &ldquo;the support must cover the integration domain&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>不成立。此时 $\int f^2/p$ 发散，估计量的期望无定义；权重 $f/p$ 在 $p=0$ 处爆炸。这就是&rdquo;支撑必须覆盖积分域&rdquo;的严格含义。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">3. 写出方差与 $L^2(p)$ 范数的关系。 / Relate the variance to the $L^{2}(p)$ norm.</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\operatorname{Var}[\widehat F_N]=\frac1N\big(\|f/p\|_{L^2(p)}^2-(\int f)^2\big)$.</p></div><div class="bi-zh" lang="zh-CN"><p>$\operatorname{Var}[\widehat F_N]=\frac1N\big(\|f/p\|_{L^2(p)}^2-(\int f)^2\big)$。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">4. 为什么俄罗斯轮盘赌不引入偏差？ / Why does Russian roulette introduce no bias?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The output is $\frac{C}{q}\mathbf 1_{T=1}$ with $T$ independent of $C$, so taking expectations gives $\frac1q\mathbb E[C]\cdot q=\mathbb E[C]$.</p></div><div class="bi-zh" lang="zh-CN"><p>输出写成 $\frac{C}{q}\mathbf 1_{T=1}$，$T$ 与 $C$ 独立，取期望得 $\frac1q\mathbb E[C]\cdot q=\mathbb E[C]$。</p></div></div>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> —— 权重 $p/q$ 的严格来源 / where the weight $p/q$ comes from.</li>
+<li><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a> —— 收敛性 / convergence of the estimator.</li>
+<li><a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> —— 方差作为 $L^2$ 量 / variance as an $L^{2}$ quantity.</li>
+<li><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a> —— 总映射 / the overall map from measure theory to path tracing.</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="602-分布、密度与大数定律.html">← 602 分布、密度与大数定律</a></span><span><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="702-重要性采样与测度变换.html">702</a><a class="chip" href="703-立体角与半球测度.html">703</a><a class="chip" href="704-L2-空间与球谐投影.html">704</a><a class="chip" href="705-从测度论到路径追踪.html">705</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

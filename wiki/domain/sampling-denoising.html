@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采样、蒙特卡洛与去噪 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>采样、蒙特卡洛与去噪</span></div>
+<p class="kicker">渲染与光传输 · Sampling, Monte Carlo &amp; Denoising</p>
+<h1>采样、蒙特卡洛与去噪</h1>
+<p class="lede">本领域研究如何用有限采样高效估计渲染积分，并把带噪声的结果重建为高质量图像。核心问题分两条线：采样端包括分层与蓝噪声、准蒙特卡洛、重要性采样、路径引导以及 reservoir 重采样；重建端包括空域与时域滤波、回归模型和神经网络降噪。它决定路径追踪能否实时化，也是离线渲染降本与实时光线追踪画质的关键，并与信号处理、概率统计、图像重建紧密相连。</p>
+<p class="meta-line">56 篇论文 · 28 条推荐 · 18 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>56</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>18</b><span>2020 年后论文</span></div><div class="fig"><b>2</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">概率论与统计</span><span class="chip">蒙特卡洛积分</span><span class="chip">信号处理与滤波</span></div>
+<div class="callout quote">先补齐概率与信号处理，配合《Ray Tracing: The Rest of Your Life》动手实现带 PDF 与重要性采样的路径追踪；然后用综述与经典论文建立采样模式和重建滤波的谱系，按采样模式→重要性采样→空域滤波→时域与回归→学习式降噪→ReSTIR 重采样的顺序推进。每读一种方法都在同一场景上对比噪声与时间曲线，并检验自己是否能说清其偏差性质与无偏条件。最后精读 ReSTIR 与神经降噪的近期论文并复现其中一个。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Ray%20Tracing%20-%20The%20Rest%20of%20Your%20Life%20%28Book%29.pdf" target="_blank" rel="noopener">Ray Tracing - The Rest of Your Life</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2016</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">从蒙特卡洛积分、PDF 与重要性采样一路讲到路径追踪实现，代码驱动且门槛低；动手敲完即可获得对采样、估计与方差的第一手感。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1983%20-%20Digital%20Filtering%20Tutorial%20for%20Computer%20Graphics%20%28Paper%29.pdf" target="_blank" rel="noopener">Digital Filtering Tutorial for Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>1983</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">图形学滤波的经典教程，解释重建核、频域与采样定理在像素上的含义；是理解降噪算子为何如此设计的信号处理底子。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2007%20-%20A%20Gentle%20Introduction%20to%20Bilateral%20Filtering%20and%20Its%20Applications%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Gentle Introduction to Bilateral Filtering and Its Applications course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">双侧滤波的入门课程，讲清空域加值域加权的保边机制；降噪滤波几乎都由此演化，先把核函数与参数含义吃透。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2016%20-%20Advanced%20Computer%20Graphics-%20Sampling%20%28Paper%29.pdf" target="_blank" rel="noopener">Advanced Computer Graphics- Sampling</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2016</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">系统梳理采样模式、分层、蓝噪声与准蒙特卡洛的课程讲义；可作为采样端的术语地图，配合点集可视化实验理解质量差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1986%20-%20Stochastic%20Sampling%20in%20Computer%20Graphics%20%28ACM%29.pdf" target="_blank" rel="noopener">Stochastic Sampling in Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1986</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">把随机采样引入图形学并讨论噪声与走样权衡的经典论文；读它理解随机采样与规则采样在频谱上的差异。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1988%20-%20Reconstruction%20Filters%20in%20Computer%20Graphics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Reconstruction Filters in Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1988</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">系统比较各类重建滤波器的经典论文，是像素重构与降噪滤波的理论源头；重点看频域响应与支撑域大小的取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Recent%20Advances%20in%20Adaptive%20Sampling%20and%20Reconstruction%20for%20Monte%20Carlo%20Rendering%20%28CGF%29.pdf" target="_blank" rel="noopener">Recent Advances in Adaptive Sampling and Reconstruction for Monte Carlo Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">自适应采样与重建的权威综述，把蒙特卡洛降噪方法分类并横向比较；读完应能画出采样与重建的方法谱系图。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Interleaved%20Sampling%20%28EGSR%29.pdf" target="_blank" rel="noopener">Interleaved Sampling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">在屏幕空间交错使用不同采样模式，用空间复用换取方差下降；读它理解样本复用如何突破单像素采样数的限制。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20A%20Family%20of%20Inexpensive%20Sampling%20Schemes%20%28CGF%29.pdf" target="_blank" rel="noopener">A Family of Inexpensive Sampling Schemes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">提出一族低成本高质量采样点集的构造方法；适合照着实现，并用量化指标比较点集的分层性与蓝噪声性质。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Real-Time%20Shading%20with%20Filtered%20Importance%20Sampling%20%28Paper%29.pdf" target="_blank" rel="noopener">Real-Time Shading with Filtered Importance Sampling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">把重要性采样与预滤波结合用于实时着色，解决高光反射采样不足；重点看 mip 层级与采样数之间的近似关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Practical%20Product%20Importance%20Sampling%20for%20Direct%20Illumination%20%28CGF%29.pdf" target="_blank" rel="noopener">Practical Product Importance Sampling for Direct Illumination</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">对光照乘 BRDF 的乘积分布做重要性采样；读它理解为什么直接采样单项会在两者都尖锐时失效。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Importance%20Sampling%20Spherical%20Harmonics%20%28CGF%29.pdf" target="_blank" rel="noopener">Importance Sampling Spherical Harmonics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">给出从球谐表示中高效采样的方法，是 PRT 环境光渲染与采样理论的桥梁；注意其近似方式与拒绝采样策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Decoupled%20Sampling%20for%20Graphics%20Pipelines%20%28ACM%29.pdf" target="_blank" rel="noopener">Decoupled Sampling for Graphics Pipelines</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">把着色采样与可见性采样解耦，在低采样率下仍保住几何边缘质量；读它理解采样维度分离对实时管线的影响。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Spherical%20Fibonacci%20Point%20Sets%20for%20Illumination%20Integrals%20%28CGF%29.pdf" target="_blank" rel="noopener">Spherical Fibonacci Point Sets for Illumination Integrals</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">用 Fibonacci 点集做球面积分的准蒙特卡洛方案，构造简单且误差可控；建议动手实现并与随机点集比较收敛速度。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2010%20-%20Edge-Avoiding%20%C3%80-Trous%20Wavelet%20Transform%20for%20fast%20Global%20Illumination%20Filtering%20%28HPG%29.pdf" target="_blank" rel="noopener">Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2010</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">用多级 à-trous 小波做保边 GI 滤波，是实时降噪的里程碑；重点看深度与法线引导权重以及多尺度滤波的稳定性。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Nonlinearly%20Weighted%20First-order%20Regression%20for%20Denoising%20Monte%20Carlo%20Renderings%20%28CGF%29.pdf" target="_blank" rel="noopener">Nonlinearly Weighted First-order Regression for Denoising Monte Carlo Renderings</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">把蒙特卡洛降噪表述为局部一阶回归的经典工作；理解其非线性权重与特征选择，以及如何避免过模糊。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Spatiotemporal%20Variance-Guided%20Filtering%20-%20Real-Time%20Reconstruction%20for%20Path-Traced%20Global%20%28HPG%29.pdf" target="_blank" rel="noopener">Spatiotemporal Variance-Guided Filtering - Real-Time Reconstruction for Path-Traced Global Illumination</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">时空方差引导滤波，实时路径追踪降噪的标杆方法；重点理解方差估计、时域累积与历史样本重投影的处理。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Kernel-Predicting%20Convolutional%20Networks%20for%20Denoising%20Monte%20Carlo%20Renderings%20%28ACM%29.pdf" target="_blank" rel="noopener">Kernel-Predicting Convolutional Networks for Denoising Monte Carlo Renderings</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">核预测卷积网络，让 CNN 为每像素预测滤波核而非直接输出颜色；读它理解网络加重建核为何比端到端更稳健。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Interactive%20Reconstruction%20of%20Monte%20Carlo%20Image%20Sequences%20Using%20a%20Recurrent%20Denoising%20Autoencoder%20%28ACM%29.pdf" target="_blank" rel="noopener">Interactive Reconstruction of Monte Carlo Image Sequences Using a Recurrent Denoising Autoencoder</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用循环自编码器做蒙特卡洛序列的时空重建；重点看时序反馈结构如何抑制帧间闪烁。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Gradient%20Estimation%20for%20Real-Time%20Adaptive%20Temporal%20Filtering%20%28HPG%29.pdf" target="_blank" rel="noopener">Gradient Estimation for Real-Time Adaptive Temporal Filtering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">估计梯度做自适应时域滤波，在运动与遮挡变化处自动调整历史权重；读它理解时域降噪的滞后与拖影权衡。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Noise2Noise-%20Learning%20Image%20Restoration%20without%20Clean%20Data%20%28ICML%29.pdf" target="_blank" rel="noopener">Noise2Noise- Learning Image Restoration without Clean Data</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>ICML</span></p>
+    <p class="entry-note">证明可用成对噪声图像训练去噪器而无需干净目标；这是蒙特卡洛降噪器训练成本大幅下降的关键思想。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Neural%20Temporal%20Adaptive%20Sampling%20and%20Denoising%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Neural Temporal Adaptive Sampling and Denoising</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把采样预算分配与神经降噪联合优化；读它理解自适应采样与重建形成闭环后如何进一步节省样本。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Spatiotemporal%20Reservoir%20Resampling%20for%20Real-Time%20Ray%20Tracing%20With%20Dyn%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Spatiotemporal Reservoir Resampling for Real-Time Ray Tracing With Dyn</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">时空 reservoir 重采样，用极少量样本实现动态场景多光源直接光；是本领域近年最重要的方法，必须精读其无偏性与复用策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Real-time%20Monte%20Carlo%20Denoising%20with%20the%20Neural%20Bilateral%20Grid%20%28EGSR%29.pdf" target="_blank" rel="noopener">Real-time Monte Carlo Denoising with the Neural Bilateral Grid</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">把双侧网格做成可学习的实时降噪结构；注意其切片式滤波如何同时兼顾速度与边缘保持。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20Rearchitecting%20Spatiotemporal%20Resampling%20for%20Production%20%28HPG%29.pdf" target="_blank" rel="noopener">Rearchitecting Spatiotemporal Resampling for Production</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">面向生产的 ReSTIR 工程化重构，讨论偏差、显存与稳定性；读它把论文方法转化为可落地的实现。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Conditional%20Resampled%20Importance%20Sampling%20and%20ReSTIR%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Conditional Resampled Importance Sampling and ReSTIR</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">推广重采样重要性采样的理论框架并据此改进 ReSTIR；读它补全无偏条件与估计量推导。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Area%20ReSTIR%20Resampling%20for%20Real-Time%20Defocus%20and%20Antialiasing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Area ReSTIR Resampling for Real-Time Defocus and Antialiasing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 ReSTIR 从光源采样扩展到面积采样、景深与抗锯齿；读它理解重采样如何用于区域采样与镜头效果。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20ReSTIR%20PG%20Path%20Guiding%20with%20Spatiotemporally%20Resampled%20Paths%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">ReSTIR PG Path Guiding with Spatiotemporally Resampled Paths</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把路径引导与时空调制重采样结合，提升复杂可见性下的路径采样效率；读它把握当前采样研究的合流趋势。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/04-sampling-resampling.html">
+  <span class="card-num">Category</span>
+  <h3>采样与重采样</h3>
+  <p class="card-en">01-real-time-rendering/04-sampling-resampling</p>
+  <p class="card-desc">采样模式、Monte Carlo / 重要性采样、蓝噪声、Quasi-Monte Carlo、reservoir 与重采样。</p>
+  <p class="card-meta"><span><b>26</b> 篇论文</span></p>
+</a><a class="card" href="../library/01-real-time-rendering/05-denoising-reconstruction.html">
+  <span class="card-num">Category</span>
+  <h3>降噪与重建</h3>
+  <p class="card-en">01-real-time-rendering/05-denoising-reconstruction</p>
+  <p class="card-desc">路径追踪降噪、时间滤波、自适应重建、上采样与超分。</p>
+  <p class="card-meta"><span><b>30</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=sampling-denoising">在论文库中检索本领域全部 56 篇论文</a></p>
+<div class="entry-nav"><a href="volumetric-rendering.html"><span class="dir">上一领域</span>← 体积渲染与参与介质</a><a href="texturing.html" style="text-align:right"><span class="dir">下一领域</span>纹理与几何细节 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

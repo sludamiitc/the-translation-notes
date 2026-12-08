@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离散微分几何</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 离散微分几何</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1605 · 几何</p><h1>离散微分几何 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#geometry">几何 / 微分几何 / 李群</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Crane, Discrete Differential Geometry: An Applied Introduction, Ch.2–6</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-16">几何</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#21-abstract-simplicial-complex">2.1 抽象单纯复形 / Abstract Simplicial Complex</a></li><li><a href="#23-orientation">2.3 定向 / Orientation</a></li><li><a href="#2425-adjacency-matrices-and-halfedge-meshes">2.4–2.5 邻接矩阵与半边网格 / Adjacency Matrices and Halfedge Meshes</a></li><li><a href="#3-a-quick-tour-of-smooth-geometry">3 光滑几何速览 / A Quick Tour of Smooth Geometry</a></li><li><a href="#4-exterior-calculus-and-dec">4 外微分与离散外微分 / Exterior Calculus and DEC</a></li><li><a href="#5-discrete-curvature">5 离散曲率 / Discrete Curvature</a></li><li><a href="#6-laplace-the-discrete-laplacian">6 离散 Laplace 算子 / The Discrete Laplacian</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#exercises">习题 / Exercises</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This note follows Crane&rsquo;s notes through Chapter 2 (combinatorial surfaces: abstract simplicial complexes, star/closure/link, halfedge meshes), Chapter 3 (a quick tour of smooth surface geometry), Chapter 4 (exterior calculus and its discrete counterpart), Chapter 5 (discrete curvature via angle defect and the cotan formula), and Chapter 6 (the discrete Laplace operator, its matrix, and the Poisson problem).</p></div><div class="bi-zh" lang="zh-CN"><p>本篇沿 Crane 讲义走完第 2 章（组合曲面：抽象单纯复形、星/闭包/链、半边网格）、第 3 章（光滑曲面几何速览）、第 4 章（外微分及其离散对应）、第 5 章（用角亏与 cotan 公式定义离散曲率）、第 6 章（离散 Laplace 算子、其矩阵与 Poisson 问题）。</p></div></div>
+</div>
+<div class="callout abstract"><p class="thm-head">为什么它是几何方向的枢纽 / Why this is the hinge of the geometry strand</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Everything downstream — smoothing, parameterization, deformation, curvature visualization, spectral shape analysis — is the same operator: a discrete Laplace matrix built from cotangent weights. This note connects three strands: the combinatorial data structure (<a href="1606-计算拓扑.html">1606 计算拓扑</a>), the smooth theory it approximates (<a href="1602-曲率.html">1602 曲率</a>, <a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>), and the linear algebra used to solve with it (<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>, <a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a>).</p></div><div class="bi-zh" lang="zh-CN"><p>下游的一切——平滑、参数化、形变、曲率可视化、谱形状分析——用的都是同一个算子：由余切权构造的离散 Laplace 矩阵。本篇把三条线接起来：组合数据结构（<a href="1606-计算拓扑.html">1606 计算拓扑</a>）、它所逼近的光滑理论（<a href="1602-曲率.html">1602 曲率</a>、<a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>），以及用来求解的线性代数（<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>、<a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a>）。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">编号约定 / On numbering</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Crane&rsquo;s note numbers <em>sections</em> (2.1, 2.2, …) and <em>exercises</em> (Exercise 2.1 … 6.9), but its definition and theorem boxes carry no stable numbers in the text used here. Results below are therefore cited by section, e.g. &ldquo;§2.1 定义&rdquo;, while exercises keep their original numbers. Where the smooth and discrete statements are paired, the smooth one is cited by its standard name.</p></div><div class="bi-zh" lang="zh-CN"><p>Crane 讲义给<strong>小节</strong>编号（2.1、2.2……）并给<strong>习题</strong>编号（Exercise 2.1 … 6.9），但本处所用文本中的定义/定理框没有稳定编号。因此下文按小节引用，例如&rdquo;§2.1 定义&rdquo;；习题保留原编号。凡光滑与离散结论成对出现处，光滑结论用其通行名称引用。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>You need: (i) vectors, bases, and linear maps (<a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>) to read the cotan matrix as a linear operator; (ii) eigenvalues and positive definiteness (<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>, <a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>) to understand why the Laplace matrix is positive semidefinite and why its eigenvectors are the &ldquo;frequencies&rdquo; of a mesh; (iii) the smooth notions of curvature and tangent space (<a href="1602-曲率.html">1602 曲率</a>, <a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>) so that the discrete formulas have something to approximate.</p></div><div class="bi-zh" lang="zh-CN"><p>需要：(i) 向量、基与线性映射（<a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>），才能把 cotan 矩阵读成线性算子；(ii) 特征值与正定性（<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>、<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>），才能理解 Laplace 矩阵为何半正定、其特征向量为何是网格的&rdquo;频率&rdquo;；(iii) 曲率与切空间的光滑概念（<a href="1602-曲率.html">1602 曲率</a>、<a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>），离散公式才有逼近对象。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>No prior exposure to exterior calculus is assumed: §4 below builds $k$-forms from scratch, and the discrete version is defined by explicit sums over simplices. What you should bring is patience with indices — the whole subject is an exercise in keeping primal and dual straight.</p></div><div class="bi-zh" lang="zh-CN"><p>不预设外微分基础：下文 §4 从零构造 $k$-形式，离散版本直接用单形上的显式和定义。需要带来的是对指标的耐心——这门学问本质上就是&rdquo;把原始（primal）与对偶（dual）分清楚&rdquo;。</p></div></div>
+<h2 id="21-abstract-simplicial-complex">2.1 抽象单纯复形 / Abstract Simplicial Complex</h2>
+<div class="callout definition"><p class="thm-head">§2.1 定义（抽象单形与抽象单纯复形 / Abstract simplex and simplicial complex）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Start with a vertex set $V=\{0,1,\dots,n\}$. An <strong>abstract $k$-simplex</strong> is a set of $k+1$ distinct vertices; $k$ is its <strong>degree</strong>. A collection $K$ of simplices is an <strong>abstract simplicial complex</strong> if for every $\sigma\in K$, every face $\sigma'\subseteq\sigma$ also lies in $K$. Any nonempty subset of a simplex is a <strong>face</strong>; a strict subset is a <strong>proper face</strong>. A <strong>subcomplex</strong> $K'\subseteq K$ is a subset that is again a simplicial complex, and $K$ is <strong>pure $k$-dimensional</strong> if every simplex is contained in some $k$-simplex.</p></div><div class="bi-zh" lang="zh-CN"><p>从顶点集 $V=\{0,1,\dots,n\}$ 出发。<strong>抽象 $k$-单形</strong>是 $k+1$ 个互不相同顶点构成的集合；$k$ 称为它的<strong>次数</strong>。单形的集合 $K$ 若满足&rdquo;对每个 $\sigma\in K$，其每个面 $\sigma'\subseteq\sigma$ 也在 $K$ 中&rdquo;，则称 $K$ 为<strong>抽象单纯复形</strong>。单形的任一非空子集称为<strong>面</strong>；真子集称为<strong>真面</strong>。若子集 $K'\subseteq K$ 本身也是单纯复形，则称它为<strong>子复形</strong>；若 $K$ 中每个单形都包含在某个 $k$-单形中，则称 $K$ 是<strong>纯 $k$ 维的</strong>。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Concretely: a $2$-simplex $\{3,4,2\}$ is a triangle, a $1$-simplex $\{3,5\}$ is an edge, and a $0$-simplex is a single vertex. Order does not matter — $\{2,3,4\}$, $\{3,2,4\}$ and $\{3,4,2\}$ are the same simplex — and no coordinates are involved, which is exactly why the object is called <em>abstract</em>. A pile of triangles alone is not a complex; you must also include all their edges and vertices.</p></div><div class="bi-zh" lang="zh-CN"><p>具体地：$2$-单形 $\{3,4,2\}$ 是三角形，$1$-单形 $\{3,5\}$ 是边，$0$-单形是单个顶点。顺序无关——$\{2,3,4\}$、$\{3,2,4\}$ 与 $\{3,4,2\}$ 是同一个单形——也不涉及坐标，这正是称其为<strong>抽象</strong>的原因。一堆三角形本身不是复形；必须同时包含它们的所有边与顶点。</p></div></div>
+<div class="callout note"><p class="thm-head">一句要紧的话 / The one-line summary</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Crane&rsquo;s punchline: &ldquo;an abstract simplicial complex is just a subset of the integers, closed under the operation of taking subsets.&rdquo; This deceivingly simple object exactly encodes the topology of any surface, no matter how complicated.</p></div><div class="bi-zh" lang="zh-CN"><p>Crane 的原话要点：&rdquo;抽象单纯复形不过是整数集合的一个子集族，对取子集运算封闭。&rdquo;这个看似简单到可疑的对象，能精确编码任意复杂曲面的拓扑。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§2.2 定义（星、闭包、链 / Star, closure, link）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For a subset $S$ of a complex $K$ (not necessarily a subcomplex):</p></div><div class="bi-zh" lang="zh-CN"><p>对复形 $K$ 的子集 $S$（不必是子复形）：</p></div></div>
+<ul>
+<li>the <strong>star</strong> $\operatorname{St}(S)$ is the collection of all simplices of $K$ containing some simplex of $S$;</li>
+<li>the <strong>closure</strong> $\operatorname{Cl}(S)$ is the smallest subcomplex of $K$ containing $S$;</li>
+<li>
+<p>the <strong>link</strong> is $\operatorname{Lk}(S)=\operatorname{Cl}(\operatorname{St}(S))\setminus\operatorname{St}(\operatorname{Cl}(S))$.</p>
+</li>
+<li>
+<p><strong>星</strong> $\operatorname{St}(S)$ 是 $K$ 中所有包含 $S$ 中某个单形的单形之集合；</p>
+</li>
+<li><strong>闭包</strong> $\operatorname{Cl}(S)$ 是 $K$ 中包含 $S$ 的最小子复形；</li>
+<li><strong>链</strong> $\operatorname{Lk}(S)=\operatorname{Cl}(\operatorname{St}(S))\setminus\operatorname{St}(\operatorname{Cl}(S))$。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The link is what remains after you take the star and then close it: for a vertex $i$ of a triangle mesh, $\operatorname{St}(i)$ is the fan of triangles and edges at $i$, $\operatorname{Cl}(\operatorname{St}(i))$ adds the outer ring of edges, and $\operatorname{Lk}(i)$ is precisely that outer ring — the &ldquo;cycle of neighbours&rdquo; of $i$. Confusing the (simplicial) star with the Hodge star $\star$ is a classic slip; they are unrelated objects.</p></div><div class="bi-zh" lang="zh-CN"><p>链就是&rdquo;先取星、再取闭包&rdquo;之后余下的部分：对三角网格的顶点 $i$，$\operatorname{St}(i)$ 是 $i$ 处的三角形与边构成的扇形，$\operatorname{Cl}(\operatorname{St}(i))$ 补上外面一圈边，而 $\operatorname{Lk}(i)$ 恰是那圈边——即 $i$ 的&rdquo;邻域环&rdquo;。把（单纯）星与 Hodge 星 $\star$ 混为一谈是经典失误，两者毫无关系。</p></div></div>
+<h2 id="23-orientation">2.3 定向 / Orientation</h2>
+<div class="callout definition"><p class="thm-head">§2.3 定义（定向单形 / Oriented simplex）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An <strong>oriented $k$-simplex</strong> is a $k$-simplex together with an ordering of its vertices, modulo even permutations. Writing the oriented simplex as $(i_0,\dots,i_k)$,
+$$(i_{\pi(0)},\dots,i_{\pi(k)})=\operatorname{sign}(\pi)\,(i_0,\dots,i_k),$$
+so swapping two vertices flips the sign. Consequently, on a triangle mesh the three vertices of a face can be listed clockwise or counterclockwise, and an edge can be traversed in two directions.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>定向 $k$-单形</strong>是 $k$-单形连同其顶点的一个排序，模去偶置换。把定向单形写作 $(i_0,\dots,i_k)$，则
+$$(i_{\pi(0)},\dots,i_{\pi(k)})=\operatorname{sign}(\pi)\,(i_0,\dots,i_k),$$
+即交换两个顶点会改变符号。因此在三角网格上，一个面的三个顶点可按顺时针或逆时针列出，一条边可沿两个方向遍历。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example（定向与置换符号 / Orientation as a sign）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For the face $\{1,2,3\}$, the orderings $(1,2,3)$ and $(2,3,1)$ are even permutations of each other and represent the same oriented face; $(1,3,2)$ represents the opposite orientation, since it differs by one transposition. This sign is exactly what makes discrete exterior calculus work: a $1$-form is an assignment of numbers to <em>oriented</em> edges that changes sign when the edge is reversed.</p></div><div class="bi-zh" lang="zh-CN"><p>对面 $\{1,2,3\}$，排序 $(1,2,3)$ 与 $(2,3,1)$ 互为偶置换，代表同一个定向面；$(1,3,2)$ 代表相反定向，因为它相差一次对换。这个符号正是离散外微分能运转的原因：$1$-形式就是给<strong>定向</strong>边赋数值、并在边反向时变号的函数。</p></div></div>
+</div>
+<h2 id="2425-adjacency-matrices-and-halfedge-meshes">2.4–2.5 邻接矩阵与半边网格 / Adjacency Matrices and Halfedge Meshes</h2>
+<div class="callout note"><p class="thm-head">§2.4 邻接矩阵 / Adjacency matrices</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A complex can also be encoded by matrices. With vertices indexed $0,\dots,n$, the <strong>vertex-edge adjacency matrix</strong> $A\in\mathbb{R}^{|V|\times|E|}$ has $A_{i,e}=1$ if vertex $i$ is an endpoint of edge $e$ and $0$ otherwise; the <strong>edge-face adjacency matrix</strong> records which edges bound which faces. Such matrices are sparse, easy to build, and immediately usable in linear algebra — but they mix up primal and dual structure, which is why halfedge meshes are preferred for geometry processing.</p></div><div class="bi-zh" lang="zh-CN"><p>复形也可用矩阵编码。顶点编号为 $0,\dots,n$ 时，<strong>顶点-边邻接矩阵</strong> $A\in\mathbb{R}^{|V|\times|E|}$ 定义为：若顶点 $i$ 是边 $e$ 的端点则 $A_{i,e}=1$，否则 $0$；<strong>边-面邻接矩阵</strong>记录哪些边围成哪些面。这类矩阵稀疏、易构造、可直接进入线性代数运算——但它们把原始与对偶结构混在一起，这正是几何处理更偏爱半边网格的原因。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§2.5 半边网格 / Halfedge mesh</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>halfedge mesh</strong> stores, for each (unoriented) edge, its two oriented halves. Each halfedge $h$ carries: its <strong>twin</strong> $h^{\mathrm{twin}}$ (the opposite half), its <strong>next</strong> halfedge $h^{\mathrm{next}}$ (continuing around the same face), its <strong>vertex</strong> (the vertex it points to), its <strong>edge</strong>, and its <strong>face</strong>. From these five pointers, every traversal a mesh algorithm needs — walking a face, walking the link of a vertex, walking a boundary loop — becomes a short loop.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>半边网格</strong>为每条（无向）边存储两个有向半边。每个半边 $h$ 携带：<strong>孪生</strong> $h^{\mathrm{twin}}$（反向的那一半）、<strong>下一条</strong> $h^{\mathrm{next}}$（绕同一面继续）、<strong>顶点</strong>（它指向的顶点）、<strong>边</strong>、<strong>面</strong>。有了这五个指针，网格算法所需的任何遍历——走一个面、走某顶点的链、走一条边界环——都变成几行循环。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The halfedge structure also handles boundaries gracefully: a boundary halfedge has a twin with no face, and marking such halfedges lets you walk the boundary loop without special cases inside the geometry routines. This is why virtually every mesh library (OpenMesh, libigl, Geometry Central) is built on halfedges.</p></div><div class="bi-zh" lang="zh-CN"><p>半边结构也能优雅处理边界：边界半边的孪生没有面，标记这类半边即可走遍边界环，而不必在几何子程序里到处写特例。这就是几乎所有网格库（OpenMesh、libigl、Geometry Central）都建在半边上 的原因。</p></div></div>
+<h2 id="3-a-quick-tour-of-smooth-geometry">3 光滑几何速览 / A Quick Tour of Smooth Geometry</h2>
+<div class="callout note"><p class="thm-head">§3.1 为什么先看光滑版本 / Why start smooth</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A discrete theory earns its name only by agreeing with the smooth one in the limit. Crane&rsquo;s strategy is to (i) recall the smooth object, (ii) write it in a coordinate-free or integral form, and (iii) integrate that form exactly over a mesh cell. Step (iii) is what makes the result &ldquo;discrete&rdquo; rather than &ldquo;approximate&rdquo;: the discrete operator is not a finite-difference stencil, it is the exact integral of the smooth operator over a dual cell.</p></div><div class="bi-zh" lang="zh-CN"><p>离散理论之所以名副其实，只因为它在极限下与光滑理论一致。Crane 的策略是：(i) 回顾光滑对象；(ii) 把它写成无坐标形式或积分形式；(iii) 在网格单元上对该形式做<strong>精确积分</strong>。第 (iii) 步正是&rdquo;离散&rdquo;而非&rdquo;近似&rdquo;的关键：离散算子不是差分模板，而是光滑算子在对偶单元上的精确积分。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§3.2 定义（第一基本形式与度量 / First fundamental form）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For a parameterized surface $f:U\to\mathbb{R}^3$ with coordinates $(u^1,u^2)$, the <strong>first fundamental form</strong> is
+$$g_{ij}=\Big\langle \frac{\partial f}{\partial u^i},\frac{\partial f}{\partial u^j}\Big\rangle,\qquad i,j\in\{1,2\},$$
+so that the length of a tangent vector $X=X^i\partial_i f$ is $\|X\|^2=g_{ij}X^iX^j$. The matrix $(g_{ij})$ is symmetric and positive definite; it is the entire metric information of the surface.</p></div><div class="bi-zh" lang="zh-CN"><p>对参数化曲面 $f:U\to\mathbb{R}^3$，坐标 $(u^1,u^2)$，<strong>第一基本形式</strong>为
+$$g_{ij}=\Big\langle \frac{\partial f}{\partial u^i},\frac{\partial f}{\partial u^j}\Big\rangle,\qquad i,j\in\{1,2\},$$
+于是切向量 $X=X^i\partial_i f$ 的长度满足 $\|X\|^2=g_{ij}X^iX^j$。矩阵 $(g_{ij})$ 对称正定；它承载了曲面的全部度量信息。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§3.3 定义（主曲率、Gauss 曲率、平均曲率 / Principal, Gaussian, mean curvature）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $N$ be the unit normal and $dN$ the differential of the Gauss map. The <strong>shape operator</strong> (Weingarten map) is $S=-dN$ restricted to the tangent plane; its eigenvalues $\kappa_1,\kappa_2$ are the <strong>principal curvatures</strong>, its eigenvectors the <strong>principal directions</strong>. Then
+$$K=\kappa_1\kappa_2=\det(S),\qquad H=\tfrac12(\kappa_1+\kappa_2)=\tfrac12\operatorname{tr}(S).$$
+$K$ is the <strong>Gaussian curvature</strong> and $H$ the <strong>mean curvature</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $N$ 为单位法向，$dN$ 为 Gauss 映射的微分。<strong>形状算子</strong>（Weingarten 映射）是 $S=-dN$ 限制在切平面上；其特征值 $\kappa_1,\kappa_2$ 为<strong>主曲率</strong>，特征向量为<strong>主方向</strong>。于是
+$$K=\kappa_1\kappa_2=\det(S),\qquad H=\tfrac12(\kappa_1+\kappa_2)=\tfrac12\operatorname{tr}(S).$$
+$K$ 是 <strong>Gauss 曲率</strong>，$H$ 是<strong>平均曲率</strong>。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">圆点处的退化 / Umbilic points</p>
+<div class="bi"><div class="bi-en" lang="en"><p>When $\kappa_1=\kappa_2$ the principal directions are not uniquely defined — every tangent direction is principal. Crane flags this explicitly, because it is the geometric reason why principal-curvature fields on real meshes have singularities that no smoothing can remove: the field has no continuous choice of direction near an umbilic.</p></div><div class="bi-zh" lang="zh-CN"><p>当 $\kappa_1=\kappa_2$ 时主方向不唯一——每个切方向都是主方向。Crane 特别点出这一点，因为它是真实网格上主曲率场必然出现奇异（无论怎么平滑都去不掉）的几何原因：在脐点附近，方向场无法连续选取。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§3.4 定义（Laplace–Beltrami 算子 / Laplace–Beltrami operator）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For a smooth function $\phi:M\to\mathbb{R}$ on a surface with metric $g$, the <strong>Laplace–Beltrami operator</strong> is
+$$\Delta\phi=\frac{1}{\sqrt{|g|}}\frac{\partial}{\partial u^i}\Big(\sqrt{|g|}\,g^{ij}\frac{\partial\phi}{\partial u^j}\Big),$$
+where $|g|=\det(g_{ij})$ and $(g^{ij})=(g_{ij})^{-1}$. It is the divergence of the gradient, $\Delta\phi=\nabla\cdot\nabla\phi$.</p></div><div class="bi-zh" lang="zh-CN"><p>对曲面 $M$（度量 $g$）上的光滑函数 $\phi:M\to\mathbb{R}$，<strong>Laplace–Beltrami 算子</strong>为
+$$\Delta\phi=\frac{1}{\sqrt{|g|}}\frac{\partial}{\partial u^i}\Big(\sqrt{|g|}\,g^{ij}\frac{\partial\phi}{\partial u^j}\Big),$$
+其中 $|g|=\det(g_{ij})$，$(g^{ij})=(g_{ij})^{-1}$。它是梯度的散度：$\Delta\phi=\nabla\cdot\nabla\phi$。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">这个公式为什么&quot;没用&quot; / Why this formula is useless in practice</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Crane is blunt: the coordinate expression is &ldquo;damn-near useless when it comes to discretization&rdquo;, because a triangle mesh never carries a coordinate representation of $g$. Worse, it hides what $\Delta$ <em>does</em>. The productive route is either the intrinsic form $\Delta=\star\,d\star d$ (§4) or the conformal-coordinate trick: since a conformal parameterization always exists, write $\Delta$ as a rescaling of the flat Laplacian, $\Delta_{\text{surf}}=e^{-2u}\Delta_{\text{plane}}$.</p></div><div class="bi-zh" lang="zh-CN"><p>Crane 说得很直白：这个坐标表达式&rdquo;在离散化时几乎毫无用处&rdquo;，因为三角网格从不携带 $g$ 的坐标表示。更糟的是它掩盖了 $\Delta$ <strong>做了什么</strong>。有效的路线要么是内蕴形式 $\Delta=\star\,d\star d$（§4），要么是共形坐标技巧：由于共形参数化总是存在，可把 $\Delta$ 写成平坦 Laplacian 的缩放，$\Delta_{\text{surf}}=e^{-2u}\Delta_{\text{plane}}$。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">平均曲率法向恒等式 / Mean curvature normal identity</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For a surface $f:M\to\mathbb{R}^3$ embedded in space, applying $\Delta$ to the position vector gives
+$$\Delta f=2HN,$$
+where $H$ is mean curvature and $N$ the unit normal. This single identity is the bridge to practice: discretize $\Delta f$ and you get a discrete mean-curvature normal, hence discrete vertex normals, hence a curvature-driven flow — and, remarkably, the most obvious discretization of $\Delta$ reproduces the cotan formula obtained independently from the area gradient (§5.2).</p></div><div class="bi-zh" lang="zh-CN"><p>对嵌入空间中的曲面 $f:M\to\mathbb{R}^3$，把 $\Delta$ 作用在位置向量上得
+$$\Delta f=2HN,$$
+其中 $H$ 为平均曲率、$N$ 为单位法向。这一条等式是通往实践的桥：离散化 $\Delta f$ 就得到离散平均曲率法向，进而得到离散顶点法向，进而得到曲率驱动的流动——而且 $\Delta$ 最朴素的离散化恰好复现了由面积梯度独立得到的 cotan 公式（§5.2）。</p></div></div>
+</div>
+<h2 id="4-exterior-calculus-and-dec">4 外微分与离散外微分 / Exterior Calculus and DEC</h2>
+<div class="callout definition"><p class="thm-head">§4.1 定义（$k$-形式 / $k$-forms）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>$k$-form</strong> on a vector space $V$ is a completely antisymmetric multilinear map
+$$\alpha:\underbrace{V\times\cdots\times V}_{k}\to\mathbb{R},$$
+i.e. $\alpha(\dots,X,\dots,Y,\dots)=-\alpha(\dots,Y,\dots,X,\dots)$. On a surface one writes $0$-forms (functions), $1$-forms (cotangent vectors, integrated along curves) and $2$-forms (area elements, integrated over regions). The <strong>wedge product</strong> $\wedge$ is the antisymmetrized tensor product, so $\alpha\wedge\beta=(-1)^{kl}\beta\wedge\alpha$ for a $k$-form $\alpha$ and an $l$-form $\beta$.</p></div><div class="bi-zh" lang="zh-CN"><p>向量空间 $V$ 上的 <strong>$k$-形式</strong>是完全反对称的多重线性映射
+$$\alpha:\underbrace{V\times\cdots\times V}_{k}\to\mathbb{R},$$
+即 $\alpha(\dots,X,\dots,Y,\dots)=-\alpha(\dots,Y,\dots,X,\dots)$。曲面上会用到 $0$-形式（函数）、$1$-形式（余切向量，沿曲线积分）与 $2$-形式（面积元，在区域上积分）。<strong>楔积</strong> $\wedge$ 是反对称化的张量积，故对 $k$-形式 $\alpha$ 与 $l$-形式 $\beta$ 有 $\alpha\wedge\beta=(-1)^{kl}\beta\wedge\alpha$。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 1–3（楔积的计算 / Computing wedge products）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(Ex. 1) For $u=e_1+2e_2$ and $v=e_1+e_2-e_3$ in $\mathbb{R}^3$,
+$$u\wedge v=(e_1+2e_2)\wedge(e_1+e_2-e_3)=e_1\wedge e_2-e_1\wedge e_3-2e_2\wedge e_3 .$$
+(Ex. 2) Wedging the $2$-vector $w=-e_1\wedge e_2-e_1\wedge e_3-2e_2\wedge e_3$ with a $1$-vector produces a $3$-vector; in $\mathbb{R}^3$ every $3$-vector is a scalar multiple of $e_1\wedge e_2\wedge e_3$. (Ex. 3) For $u=e_1+e_2+e_3$, $v=e_1+2e_2+3e_3$, $w=e_1-e_3$, the triple wedge $u\wedge v\wedge w$ equals $\det(u,v,w)\,e_1\wedge e_2\wedge e_3$ — the determinant reappears as the volume form.</p></div><div class="bi-zh" lang="zh-CN"><p>（例 1）对 $\mathbb{R}^3$ 中的 $u=e_1+2e_2$ 与 $v=e_1+e_2-e_3$，
+$$u\wedge v=(e_1+2e_2)\wedge(e_1+e_2-e_3)=e_1\wedge e_2-e_1\wedge e_3-2e_2\wedge e_3 .$$
+（例 2）把 $2$-向量 $w=-e_1\wedge e_2-e_1\wedge e_3-2e_2\wedge e_3$ 与一个 $1$-向量作楔积得到 $3$-向量；在 $\mathbb{R}^3$ 中每个 $3$-向量都是 $e_1\wedge e_2\wedge e_3$ 的标量倍。 （例 3）对 $u=e_1+e_2+e_3$、$v=e_1+2e_2+3e_3$、$w=e_1-e_3$，三重楔积 $u\wedge v\wedge w=\det(u,v,w)\,e_1\wedge e_2\wedge e_3$——行列式以体积形式的面貌重新出现。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§4.2 定义（外微分 / Exterior derivative）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The <strong>exterior derivative</strong> $d$ maps $k$-forms to $(k+1)$-forms. In coordinates,
+$$d\Big(\sum_{I}\alpha_I\,dx^{I}\Big)=\sum_{I}d\alpha_I\wedge dx^{I},\qquad dx^{I}=dx^{i_1}\wedge\cdots\wedge dx^{i_k},$$
+with $df=\sum_i \partial_i f\,dx^i$ for a function. Its defining property is nilpotency:
+$$d(d\alpha)=0\quad\text{for every form}\ \alpha .$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>外微分</strong> $d$ 把 $k$-形式映为 $(k+1)$-形式。在坐标下，
+$$d\Big(\sum_{I}\alpha_I\,dx^{I}\Big)=\sum_{I}d\alpha_I\wedge dx^{I},\qquad dx^{I}=dx^{i_1}\wedge\cdots\wedge dx^{i_k},$$
+对函数有 $df=\sum_i \partial_i f\,dx^i$。它的定义性质是幂零性：
+$$d(d\alpha)=0\quad\text{对任意形式}\ \alpha .$$</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">为什么 $d^2=0$ / Why $d^2=0$</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because partial derivatives commute and the wedge product is antisymmetric: the mixed second derivatives cancel pairwise with opposite signs. This single algebraic accident is the source of de Rham cohomology, of the existence of potentials for closed forms, and — discretely — of the fact that the discrete $d$ is also nilpotent, so the discrete theory inherits exactness properties for free.</p></div><div class="bi-zh" lang="zh-CN"><p>因为偏导数可交换而楔积反对称：混合二阶导数成对以相反符号相消。这一处代数巧合是 de Rham 上同调、闭形式存在势函数、以及（离散地）离散 $d$ 也幂零的根源；离散理论因此免费继承了正合性。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§4.3 定义（Hodge 星与余微分 / Hodge star and codifferential）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The <strong>Hodge star</strong> $\star$ maps $k$-forms to $(n-k)$-forms on an $n$-manifold and encodes the metric: on a surface with area form $dA$,
+$$\star\,1=dA,\qquad \star\,dA=1,\qquad \star\,dx=g^{ij}\iota_{\partial_j}dA .$$
+The <strong>codifferential</strong> is $\delta=(-1)^{nk+n+1}\star d\star$, and the <strong>Laplace–de Rham operator</strong> is
+$$\Delta=\delta d+d\delta .$$
+On functions ($0$-forms) in flat $\mathbb{R}^2$ this reduces to $\Delta=\star d\star d$, which is the form Crane discretizes.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>Hodge 星</strong> $\star$ 把 $n$ 维流形上的 $k$-形式映为 $(n-k)$-形式，并编码度量：在面积为 $dA$ 的曲面上，
+$$\star\,1=dA,\qquad \star\,dA=1,\qquad \star\,dx=g^{ij}\iota_{\partial_j}dA .$$
+<strong>余微分</strong>为 $\delta=(-1)^{nk+n+1}\star d\star$，<strong>Laplace–de Rham 算子</strong>为
+$$\Delta=\delta d+d\delta .$$
+在平坦 $\mathbb{R}^2$ 上作用于函数（$0$-形式）时化为 $\Delta=\star d\star d$，这正是 Crane 所离散的形式。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§4.4 定义（离散 $k$-上链与离散外微分 / Discrete cochains and discrete $d$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>discrete $k$-form</strong> (a $k$-cochain) is a real number assigned to each oriented $k$-simplex, antisymmetric under reversal of orientation. The <strong>discrete exterior derivative</strong> is defined by evaluation on simplices:
+$$(df)_{ij}=f_j-f_i \qquad (0\text{-form}\to 1\text{-form}),$$
+$$(d\alpha)_{ijk}=\alpha_{ij}+\alpha_{jk}+\alpha_{ki}\qquad (1\text{-form}\to 2\text{-form}).$$
+Both are just sums over the boundary, so $d$ is the <strong>incidence matrix</strong> of the complex, and $d^2=0$ holds by antisymmetry of the boundary — every triangle has each edge traversed once in each direction.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>离散 $k$-形式</strong>（$k$-上链）是给每个定向 $k$-单形赋一个实数、并在定向反转时变号的函数。<strong>离散外微分</strong>由在单形上的取值定义：
+$$(df)_{ij}=f_j-f_i \qquad (0\text{-形式}\to 1\text{-形式}),$$
+$$(d\alpha)_{ijk}=\alpha_{ij}+\alpha_{jk}+\alpha_{ki}\qquad (1\text{-形式}\to 2\text{-形式}).$$
+两者都只是沿边界求和，故 $d$ 就是复形的<strong>关联矩阵</strong>，而 $d^2=0$ 由边界的反对称性自动成立——每个三角形的每条边都恰好被正向、反向各走一次。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">离散外微分的三条红利 / Three payoffs of DEC</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(i) $d$ is <strong>exact and sparse</strong>: an integer incidence matrix, so no numerical error at all in the derivative — Stokes&rsquo; theorem holds identically, not approximately. (ii) Only $\star$ carries metric information, so combinatorial operations (topology, cohomology) separate cleanly from geometric ones (lengths, angles). (iii) $\Delta=\star d\star d$ then gives a Laplacian that is automatically symmetric, and positive semidefinite once $\star$ is positive — which is exactly the structure §6 exploits.</p></div><div class="bi-zh" lang="zh-CN"><p>(i) $d$ 是<strong>精确且稀疏</strong>的：整数关联矩阵，求导过程没有数值误差——Stokes 定理是恒等式而非近似。(ii) 只有 $\star$ 携带度量信息，于是组合运算（拓扑、上同调）与几何运算（长度、角度）干净分离。(iii) 于是 $\Delta=\star d\star d$ 给出的 Laplacian 自动对称，且只要 $\star$ 正定就半正定——这正是 §6 所利用的结构。</p></div></div>
+</div>
+<h2 id="5-discrete-curvature">5 离散曲率 / Discrete Curvature</h2>
+<div class="callout definition"><p class="thm-head">§5.1 定义（角亏 / Angle defect）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For a vertex $i$ of a triangle mesh, let $\theta_i^{jk}$ denote the interior angle of triangle $ijk$ at $i$. The <strong>angle defect</strong> at an interior vertex is
+$$\kappa_i=2\pi-\sum_{ijk\ni i}\theta_i^{jk},$$
+and at a boundary vertex the same formula with $2\pi$ replaced by $\pi$. Intuitively $\kappa_i$ measures how much the mesh &ldquo;fails to be flat&rdquo; at $i$: a flat vertex has angle sum $2\pi$ and defect $0$, a cone tip has positive defect, a saddle has negative defect.</p></div><div class="bi-zh" lang="zh-CN"><p>对三角网格的顶点 $i$，记 $\theta_i^{jk}$ 为三角形 $ijk$ 在 $i$ 处的内角。内部顶点的<strong>角亏</strong>为
+$$\kappa_i=2\pi-\sum_{ijk\ni i}\theta_i^{jk},$$
+边界顶点用同一公式但把 $2\pi$ 换成 $\pi$。直觉上 $\kappa_i$ 度量网格在 $i$ 处&rdquo;不平坦&rdquo;的程度：平坦顶点角和为 $2\pi$、角亏为 $0$；锥尖角亏为正；鞍点角亏为负。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">§5.5 离散 Gauss–Bonnet 定理 / Discrete Gauss–Bonnet theorem</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $K$ be a connected, orientable simplicial surface with finitely many vertices $V$, edges $E$ and faces $F$. Then
+$$\sum_{i\in V}\kappa_i=2\pi\chi,\qquad \chi=|V|-|E|+|F| .$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $K$ 是连通可定向的单纯曲面，顶点、边、面数分别为 $V,E,F$。则
+$$\sum_{i\in V}\kappa_i=2\pi\chi,\qquad \chi=|V|-|E|+|F| .$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof（思路 / Idea）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Sum the defects over all vertices and split the sum into the $2\pi$ part and the angle part. Each interior vertex contributes $2\pi$; boundary vertices contribute $\pi$, and the count of boundary vertices is exactly the number of boundary edges, so the $2\pi$ part totals $2\pi|V|$. For the angles: each triangle contributes $\pi$, so the total angle sum is $\pi|F|$. Euler&rsquo;s polyhedral formula gives $|V|-|E|+|F|=\chi$, and counting edge-incidences yields $2|E|=3|F|+|\partial F|$. Substituting,
+$$\sum_i\kappa_i=2\pi|V|-\pi|F|=2\pi\Big(|V|-\tfrac{|F|}{2}\Big)=2\pi\big(|V|-|E|+|F|\big)=2\pi\chi,$$
+where the middle step uses $|E|=\tfrac32|F|$ for a closed mesh.</p></div><div class="bi-zh" lang="zh-CN"><p>把所有顶点的角亏相加，拆成 $2\pi$ 部分与角度部分。每个内部顶点贡献 $2\pi$，边界顶点贡献 $\pi$，而边界顶点数恰为边界边数，故 $2\pi$ 部分合计 $2\pi|V|$。角度部分：每个三角形贡献 $\pi$，故总角和为 $\pi|F|$。Euler 多面体公式给出 $|V|-|E|+|F|=\chi$，而边-面关联计数给出 $2|E|=3|F|+|\partial F|$。代入得
+$$\sum_i\kappa_i=2\pi|V|-\pi|F|=2\pi\Big(|V|-\tfrac{|F|}{2}\Big)=2\pi\big(|V|-|E|+|F|\big)=2\pi\chi,$$
+中间一步对闭网格用了 $|E|=\tfrac32|F|$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">这条定理的真正含义 / What the theorem really says</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The left side depends on <em>geometry</em> (angles), the right side only on <em>combinatorics</em> (counts). So no matter how you move the vertices — crush, inflate, jitter — the total angle defect cannot change as long as the connectivity is fixed. In the coding exercises Crane asks you to verify exactly this: press the deformation key repeatedly and watch the total defect stay put. This is the discrete mirror of the smooth Gauss–Bonnet theorem $\int_M K\,dA=2\pi\chi(M)$.</p></div><div class="bi-zh" lang="zh-CN"><p>左端依赖<strong>几何</strong>（角度），右端只依赖<strong>组合</strong>（计数）。因此只要连通性不变，无论怎么移动顶点——压扁、膨胀、抖动——总角亏都不可能改变。Crane 在编程练习里正是要你验证这一点：反复按形变键，看总角亏纹丝不动。这就是光滑 Gauss–Bonnet 定理 $\int_M K\,dA=2\pi\chi(M)$ 的离散镜像。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§5.1 从角亏到逐点曲率 / From defect to pointwise curvature</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The defect is an <em>integrated</em> quantity: it is the total Gaussian curvature over the vertex&rsquo;s dual cell $C_i$,
+$$\kappa_i=\int_{C_i}K\,dA .$$
+To get a pointwise curvature you must divide by area, $K_i=\kappa_i/|C_i|$, and the result depends on how you choose the dual cell (barycentric, circumcentric, mixed). This is a general lesson of DDG: pointwise quantities are ambiguous, integrated quantities are canonical.</p></div><div class="bi-zh" lang="zh-CN"><p>角亏是<strong>积分量</strong>：它是顶点对偶单元 $C_i$ 上 Gauss 曲率的积分，
+$$\kappa_i=\int_{C_i}K\,dA .$$
+要得到逐点曲率须除以面积，$K_i=\kappa_i/|C_i|$，而结果依赖对偶单元的选法（重心、外心、混合）。这是离散微分几何的普遍教训：逐点量有歧义，积分量才是典范的。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Exercise 5.4（面积梯度与 cotan 公式 / Area gradient and the cotan formula）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The surface area $A$ of a triangle mesh, viewed as a function of the vertex positions $p_i$, has gradient
+$$\nabla_{p_i}A=\frac12\sum_{j}\big(\cot\alpha_j+\cot\beta_j\big)(p_j-p_i),$$
+where the sum runs over the neighbours $j$ of $i$, and $\alpha_j,\beta_j$ are the two angles opposite the edge $(p_i,p_j)$. The derivation is purely mechanical: each triangle&rsquo;s area gradient is $\tfrac12$ times the outward normal to the opposite edge, and summing over the triangles at $i$ converts those normals into cotangents of the two opposite angles.</p></div><div class="bi-zh" lang="zh-CN"><p>把三角网格的表面积 $A$ 看作顶点位置 $p_i$ 的函数，其梯度为
+$$\nabla_{p_i}A=\frac12\sum_{j}\big(\cot\alpha_j+\cot\beta_j\big)(p_j-p_i),$$
+其中求和遍历 $i$ 的邻点 $j$，$\alpha_j,\beta_j$ 是边 $(p_i,p_j)$ 两侧相对的两个角。推导纯属机械操作：每个三角形的面积梯度是&rdquo;对边外法向&rdquo;的 $\tfrac12$ 倍，把 $i$ 处的各三角形相加，这些法向就化成两个对角的余切。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">同一个公式的三次出现 / One formula, three appearances</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The cotan expression appears (i) as the area gradient, (ii) as the mean curvature normal via $\Delta f=2HN$, and (iii) as the discrete Laplacian in §6. Their agreement is not a coincidence — it is the discrete manifestation of $\Delta f=2HN$ together with the first variation of area. This triple identity is the single most reused fact in geometry processing.</p></div><div class="bi-zh" lang="zh-CN"><p>cotan 表达式出现三次：(i) 面积梯度；(ii) 经 $\Delta f=2HN$ 得到的平均曲率法向；(iii) §6 的离散 Laplacian。三者一致绝非巧合——它是 $\Delta f=2HN$ 与面积第一变分在离散层面的共同表现。这条三重恒等式是几何处理中被复用最多的事实。</p></div></div>
+</div>
+<h2 id="6-laplace-the-discrete-laplacian">6 离散 Laplace 算子 / The Discrete Laplacian</h2>
+<div class="callout definition"><p class="thm-head">§6.1 定义（余切权与 cotan Laplacian / Cotan weights and the discrete Laplacian）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For each interior edge $ij$ shared by triangles with opposite angles $\alpha_{ij}$ and $\beta_{ij}$, define the <strong>cotan weight</strong>
+$$w_{ij}=\tfrac12\big(\cot\alpha_{ij}+\cot\beta_{ij}\big).$$
+The <strong>discrete Laplacian</strong> acting on a per-vertex function $f$ is
+$$(\Delta f)_i=\frac{1}{|C_i|}\sum_{j}w_{ij}\,(f_j-f_i),$$
+where $|C_i|$ is the area of the dual cell at $i$ (often taken as $\tfrac13$ of the incident triangle areas). Equivalently, in matrix form $L=M^{-1}L_0$ with
+$$(L_0)_{ij}=w_{ij}\ (i\neq j),\qquad (L_0)_{ii}=-\sum_{j}w_{ij},\qquad M=\operatorname{diag}(|C_i|).$$</p></div><div class="bi-zh" lang="zh-CN"><p>对每条由两个三角形共享的内部边 $ij$，设其对角的角为 $\alpha_{ij}$ 与 $\beta_{ij}$，定义<strong>余切权</strong>
+$$w_{ij}=\tfrac12\big(\cot\alpha_{ij}+\cot\beta_{ij}\big).$$
+<strong>离散 Laplacian</strong> 作用在逐顶点函数 $f$ 上为
+$$(\Delta f)_i=\frac{1}{|C_i|}\sum_{j}w_{ij}\,(f_j-f_i),$$
+其中 $|C_i|$ 是 $i$ 处对偶单元的面积（常取相邻三角形面积的三分之一）。等价地，矩阵形式 $L=M^{-1}L_0$，其中
+$$(L_0)_{ij}=w_{ij}\ (i\neq j),\qquad (L_0)_{ii}=-\sum_{j}w_{ij},\qquad M=\operatorname{diag}(|C_i|).$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">§6.2 性质（对称、行和为零、半正定 / Symmetry, zero row sums, positive semidefiniteness）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The matrix $L_0\in\mathbb{R}^{|V|\times|V|}$ defined above satisfies: (a) $L_0$ is symmetric, because $w_{ij}=w_{ji}$; (b) every row sums to zero, so $L_0\mathbf{1}=0$: constants are in the kernel; (c) $L_0$ is negative semidefinite, i.e. $-L_0$ is positive semidefinite, for any nondegenerate embedding — even when some weights $w_{ij}$ are negative (obtuse opposite angles). Consequently $\Delta=M^{-1}L_0$ has real nonpositive eigenvalues, and $0$ is an eigenvalue with multiplicity equal to the number of connected components.</p></div><div class="bi-zh" lang="zh-CN"><p>上述矩阵 $L_0\in\mathbb{R}^{|V|\times|V|}$ 满足： (a) $L_0$ 对称，因为 $w_{ij}=w_{ji}$； (b) 每行元素之和为零，故 $L_0\mathbf{1}=0$：常向量在核中； (c) 对任何非退化嵌入，$L_0$ 负半定，即 $-L_0$ 半正定——即使某些权 $w_{ij}$ 为负（对角为钝角）也成立。 于是 $\Delta=M^{-1}L_0$ 的特征值为实数且非正，特征值 $0$ 的重数等于连通分支数。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof（(c) 的关键论证 / The key argument for (c)）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Decompose $L_0$ triangle by triangle. For a single triangle $ijk$ with area $A$, the $3\times3$ block that its three edges contribute can be written as
+$$L_{\triangle}=-\frac{1}{4A}\,B^{\mathsf T}B,$$</p>
+<!-- 公式按上下文重建 -->
+<p>where $B$ is the $2\times3$ matrix whose columns are the edge vectors of the triangle rotated by $90^\circ$ in the plane of the triangle. Since $B^{\mathsf T}B$ is positive semidefinite, each $L_\triangle$ is negative semidefinite, and a sum of negative semidefinite matrices is negative semidefinite. Therefore $L_0=\sum_{\triangle}L_{\triangle}$ is negative semidefinite regardless of whether individual weights are negative. The same computation shows that $f^{\mathsf T}(-L_0)f=\sum_{\triangle}A_\triangle\|\nabla f\|^2_\triangle\ge0$, i.e. $-L_0$ is the stiffness matrix of the Dirichlet energy.</p></div><div class="bi-zh" lang="zh-CN"><p>把 $L_0$ 逐个三角形分解。对面积为 $A$ 的三角形 $ijk$，它三条边贡献的 $3\times3$ 块可写成
+$$L_{\triangle}=-\frac{1}{4A}\,B^{\mathsf T}B,$$
+其中 $B$ 是 $2\times3$ 矩阵，其各列为三角形三条边向量在三角形所在平面内旋转 $90^\circ$ 后的结果。由于 $B^{\mathsf T}B$ 半正定，每个 $L_\triangle$ 都负半定，而负半定矩阵之和仍负半定。故 $L_0=\sum_{\triangle}L_{\triangle}$ 负半定，与单个权是否为负无关。 同一计算还给出 $f^{\mathsf T}(-L_0)f=\sum_{\triangle}A_\triangle\|\nabla f\|^2_\triangle\ge0$，即 $-L_0$ 是 Dirichlet 能量的刚度矩阵。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">§6.3 定义（Dirichlet 能量与调和函数 / Dirichlet energy and harmonic functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The <strong>Dirichlet energy</strong> of a per-vertex function $f$ is
+$$E(f)=\tfrac12 f^{\mathsf T}(-L_0)f=\tfrac14\sum_{ij}w_{ij}\,(f_i-f_j)^2,$$
+and $f$ is <strong>discrete harmonic</strong> at an interior vertex $i$ if $(\Delta f)_i=0$, i.e.
+$$\sum_j w_{ij}(f_j-f_i)=0 .$$
+By (c) above, $E\ge0$ and $E(f)=0$ iff $f$ is constant on each connected component. Harmonic functions are exactly the critical points of $E$ with respect to the interior values.</p></div><div class="bi-zh" lang="zh-CN"><p>逐顶点函数 $f$ 的 <strong>Dirichlet 能量</strong>为
+$$E(f)=\tfrac12 f^{\mathsf T}(-L_0)f=\tfrac14\sum_{ij}w_{ij}\,(f_i-f_j)^2,$$
+若在某内部顶点 $i$ 处 $(\Delta f)_i=0$，即
+$$\sum_j w_{ij}(f_j-f_i)=0,$$
+则称 $f$ 在 $i$ 处<strong>离散调和</strong>。由上面 (c)，$E\ge0$ 且 $E(f)=0$ 当且仅当 $f$ 在每个连通分支上为常数。调和函数恰是 $E$ 关于内部取值的临界点。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">钝角、负权与最大值原理 / Obtuse angles, negative weights, and the maximum principle</p>
+<div class="bi"><div class="bi-en" lang="en"><p>When an opposite angle exceeds $90^\circ$, $\cot$ is negative and so is $w_{ij}$. Then $L_0$ is no longer a diagonally dominant M-matrix, and the discrete maximum principle can fail: a harmonic function may attain its maximum in the interior. This is not a bug in the discretization — it is the discrete echo of the fact that on a saddle-shaped (negatively curved) surface, harmonic functions genuinely can have interior maxima. Requiring all weights nonnegative is exactly the <strong>Delaunay</strong> condition, which is why Delaunay remeshing is the standard preprocessing step before solving Laplace problems.</p></div><div class="bi-zh" lang="zh-CN"><p>当对角超过 $90^\circ$ 时 $\cot$ 为负，$w_{ij}$ 也为负。此时 $L_0$ 不再是按行对角占优的 M-矩阵，离散最大值原理可能失效：调和函数可以在内部取到最大值。这不是离散化的缺陷，而是&rdquo;在鞍形（负曲率）曲面上调和函数确实可以有内部极大值&rdquo;这一事实的离散回声。要求所有权非负，恰好就是 <strong>Delaunay</strong> 条件——这正是 Delaunay 重网格化成为求解 Laplace 问题前标准预处理步骤的原因。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">§6.6–6.7 Poisson 问题与边界条件 / The Poisson problem and boundary conditions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The <strong>Poisson equation</strong> $\Delta u=f$ is discretized by asking that the values integrate equally over each dual cell,
+$$\int_{C_i}\Delta u\,dA=\int_{C_i}f\,dA\quad\Longleftrightarrow\quad\sum_j w_{ij}(u_j-u_i)=|C_i|f_i .$$
+With <strong>Dirichlet</strong> data the boundary values are prescribed and the interior system is square, symmetric, and positive definite (after the sign flip), hence uniquely solvable. With <strong>Neumann</strong> data $\partial u/\partial n=h$ the problem is solvable only if $\int_{\partial M}h\,ds=\int_M f\,dA$ (&ldquo;what goes in must come out&rdquo;), and then the solution is unique only up to an additive constant. At boundary vertices the dual cell is clipped, so the edge weight is the one-sided $\tfrac12\cot\beta_j$ and an extra boundary term $\int_{\partial C_i\cap\partial M}n\cdot\nabla u$ must be added — that term is precisely where the prescribed flux $h_i$ enters.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>Poisson 方程</strong> $\Delta u=f$ 的离散化，是要求在每个对偶单元上两侧积分相等：
+$$\int_{C_i}\Delta u\,dA=\int_{C_i}f\,dA\quad\Longleftrightarrow\quad\sum_j w_{ij}(u_j-u_i)=|C_i|f_i .$$
+给定 <strong>Dirichlet</strong> 边界值时，内部方程组是方阵、对称、正定（取符号翻转后），故唯一可解。给定 <strong>Neumann</strong> 条件 $\partial u/\partial n=h$ 时，仅当 $\int_{\partial M}h\,ds=\int_M f\,dA$（&rdquo;进多少出多少&rdquo;）才有解，且解只在相差一个常数的意义下唯一。在边界顶点处对偶单元被裁剪，故边权变为单侧的 $\tfrac12\cot\beta_j$，并须补上边界项 $\int_{\partial C_i\cap\partial M}n\cdot\nabla u$——给定的通量 $h_i$ 正是从这里进入。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">1. 网格 Laplacian 平滑 / Mesh Laplacian smoothing</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The simplest smoother is the <strong>umbrella operator</strong> $U(f)_i=\frac{1}{\deg i}\sum_{j\sim i}(f_j-f_i)$, which is the cotan Laplacian with all weights set to $1/\deg i$. Explicit iteration $f\leftarrow f+t\,U(f)$ is a diffusion step, but it shrinks the mesh (mean curvature flow shrinks a sphere to a point in finite time). <strong>Taubin smoothing</strong> alternates a positive and a slightly larger negative step, $f\leftarrow (I+\lambda L)(I+\mu L)f$ with $\mu&lt;-\lambda$, which damps high frequencies without moving low ones — the discrete version of &ldquo;filter in the frequency domain&rdquo;. <strong>Implicit fairing</strong> instead solves $(I-tL)f'=f$, which is unconditionally stable and needs exactly the symmetric positive definite solve that §6 provides.</p></div><div class="bi-zh" lang="zh-CN"><p>最简单的平滑器是<strong>伞算子</strong> $U(f)_i=\frac{1}{\deg i}\sum_{j\sim i}(f_j-f_i)$，即把所有权取为 $1/\deg i$ 的 cotan Laplacian。显式迭代 $f\leftarrow f+t\,U(f)$ 是一步扩散，但会使网格收缩（平均曲率流会让球在有限时间内缩成一点）。<strong>Taubin 平滑</strong>交替使用一个正步与一个绝对值略大的负步，$f\leftarrow (I+\lambda L)(I+\mu L)f$（$\mu&lt;-\lambda$），压制高频而不移动低频——这是&rdquo;在频域滤波&rdquo;的离散版本。<strong>隐式光顺</strong>则解 $(I-tL)f'=f$，无条件稳定，且恰好需要 §6 提供的对称正定求解。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">2. 曲率可视化 / Curvature visualization</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Angle defect gives a per-vertex scalar that is <em>integrated</em> curvature, so a direct colour map of $\kappa_i$ is biased by vertex area; the standard practice is to divide by the dual area, $K_i=\kappa_i/|C_i|$, and to clamp the range. Mean curvature comes for free from the same operator: $H_i=\tfrac12\|(\Delta f)_i\|$ with $f$ the vertex positions, since $\Delta f=2HN$. Principal curvatures require the shape operator, which on a mesh is a $2\times2$ tensor per vertex estimated by least squares over the one-ring — and, as §3 warned, its eigenvector field has unavoidable singularities at umbilics, which is why principal-curvature field visualization always needs singular-point markers.</p></div><div class="bi-zh" lang="zh-CN"><p>角亏给出逐顶点的<strong>积分</strong>曲率标量，直接用 $\kappa_i$ 上色会被顶点面积带偏；标准做法是除以对偶面积 $K_i=\kappa_i/|C_i|$ 并裁剪值域。平均曲率由同一算子免费得到：$H_i=\tfrac12\|(\Delta f)_i\|$（$f$ 为顶点位置），因为 $\Delta f=2HN$。主曲率需要形状算子，网格上它是逐顶点的 $2\times2$ 张量，由一环邻域最小二乘估计——而正如 §3 所警告，其特征向量场在脐点处必有奇异，这就是主曲率场可视化总需要标注奇异点的原因。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3. 参数化 / Parameterization</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Tutte&rsquo;s theorem</strong> says that if a disk-topology mesh is mapped so that its boundary lands on a convex polygon and every interior vertex is placed at the weighted average of its neighbours with positive weights, the map is a bijection. That is exactly &ldquo;solve $L_0f=0$ with Dirichlet boundary data&rdquo; — a sparse SPD system. <strong>Harmonic parameterization</strong> uses cotan weights and minimizes Dirichlet energy, which is conformal in the continuum limit; <strong>LSCM</strong> adds the Cauchy–Riemann constraints to reduce conformal distortion further. In every case the matrix being factored is the same $L_0$ from §6, which is why a single sparse Cholesky factorization serves smoothing, parameterization, and ARAP.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>Tutte 定理</strong>说：若把圆盘拓扑网格的边界映到凸多边形上、并让每个内部顶点位于其邻点的正权平均处，则该映射是双射。这恰好就是&rdquo;用 Dirichlet 边界条件解 $L_0f=0$&rdquo;——一个稀疏 SPD 系统。<strong>调和参数化</strong>用 cotan 权并最小化 Dirichlet 能量，在连续极限下是共形的；<strong>LSCM</strong> 再加入 Cauchy–Riemann 约束以进一步降低共形畸变。无论哪种，被分解的矩阵都是 §6 的同一个 $L_0$，所以一次稀疏 Cholesky 分解可同时服务平滑、参数化与 ARAP。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">4. ARAP 与局部-全局迭代 / ARAP and local–global iteration</p>
+<div class="bi"><div class="bi-en" lang="en"><p>As-rigid-as-possible deformation alternates two steps. <em>Local:</em> for each vertex, fit the best rotation $R_i$ to the one-ring (a small SVD, <a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a>). <em>Global:</em> solve
+$$\sum_{j}w_{ij}\big(R_i+R_j\big)(p_j-p_i)=0 \quad\text{for all interior } i,$$
+which is again a Poisson system with the cotan Laplacian as its matrix — only the right-hand side changes. Convergence is fast because the global step is a linear solve with a fixed, symmetric, positive definite matrix; the whole algorithm is a fixed-point iteration whose linearization is exactly §6.</p></div><div class="bi-zh" lang="zh-CN"><p>尽可能刚性（ARAP）形变交替两步。<em>局部</em>：对每个顶点，用一环邻域拟合最佳旋转 $R_i$（一个小 SVD，<a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a>）。<em>全局</em>：解
+$$\sum_{j}w_{ij}\big(R_i+R_j\big)(p_j-p_i)=0 \quad\text{对每个内部顶点}\ i,$$
+这仍是 Poisson 系统，矩阵就是 cotan Laplacian，只有右端改变。收敛快的原因是全局步是对一个固定、对称、正定矩阵的线性求解；整个算法是不动点迭代，其线性化正是 §6。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">5. 谱分析与流形调和 / Spectral analysis and manifold harmonics</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Solving the generalized eigenproblem $L_0\phi=\lambda M\phi$ (<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>) yields the <strong>manifold harmonics</strong>: $\lambda_0=0$ with constant eigenvector, then low-frequency modes that look like smooth global deformations, then high-frequency modes localized near curvature. Because $L_0$ is symmetric and $M$ positive definite, the eigenvectors are orthogonal in the $M$-inner product and the eigenvalues are real and nonnegative after the sign flip — the discrete analogue of the spectral theorem for the Laplace–Beltrami operator. This is the basis of mesh compression, shape matching, and heat-kernel signatures.</p></div><div class="bi-zh" lang="zh-CN"><p>解广义特征问题 $L_0\phi=\lambda M\phi$（<a href="1202-特征值与对角化.html">1202 特征值与对角化</a>）得到<strong>流形调和基</strong>：$\lambda_0=0$ 对应常向量，随后是看起来像光滑整体形变的低频模态，再往后是聚集在曲率附近的高频模态。由于 $L_0$ 对称、$M$ 正定，特征向量在 $M$-内积下正交，特征值（符号翻转后）为实数且非负——这就是 Laplace–Beltrami 算子谱定理的离散对应。网格压缩、形状匹配与热核签名都以此为基础。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：四面体的总角亏</p>
+<p>正四面体：4 顶点、6 边、4 面。验证离散 Gauss–Bonnet。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>每个面是等边三角形，每个顶点处有 3 个 $60^\circ$ 角，角和 $=180^\circ=\pi$，故 $\kappa=2\pi-\pi=\pi$。总和 $=4\pi$。而 $\chi=4-6+4=2$，$2\pi\chi=4\pi$ ✓。注意每个顶点角和小于 $2\pi$，说明四面体&rdquo;处处是锥点&rdquo;，这与它无法展平到平面一致。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：等边三角形网格上的 cotan 权</p>
+<p>平面正三角网格，边长 $1$。求内部边的 $w_{ij}$，并说明 $\sum_j w_{ij}(f_j-f_i)$ 在 $f$ 为线性函数时为零。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>对角 $\alpha=\beta=60^\circ$，$\cot 60^\circ=1/\sqrt3$，故 $w_{ij}=\tfrac12(2/\sqrt3)=1/\sqrt3$。若 $f$ 是线性函数，$f_j-f_i=\nabla f\cdot(p_j-p_i)$，而正三角网格的六个邻点方向之和为零（三重对称），故 $\sum_j w_{ij}(f_j-f_i)=\tfrac{1}{\sqrt3}\nabla f\cdot\sum_j(p_j-p_i)=0$。这说明线性函数在内部是离散调和的——非常重要的<strong>精确性</strong>（linear precision）性质。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：为什么常数在核里，能量何时为零</p>
+<p>证明 $L_0\mathbf{1}=0$，并说明 $E(f)=0$ 的充要条件。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>行和为零是构造出来的：$(L_0\mathbf{1})_i=\sum_{j\neq i}w_{ij}+(-\sum_j w_{ij})=0$。于是 $L_0\mathbf{1}=0$，$\mathbf{1}$ 是特征值 $0$ 的特征向量。由 $E(f)=\tfrac14\sum_{ij}w_{ij}(f_i-f_j)^2$ 与 $-L_0$ 半正定，$E(f)=0$ 当且仅当每条边上 $f_i=f_j$，即 $f$ 在每个连通分支上为常数。这与&rdquo;$0$ 特征值重数 = 连通分支数&rdquo;一致。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：钝角三角形会不会让矩阵失去正定性</p>
+<p>一个含 $120^\circ$ 角的三角形网格，某条边的 $w_{ij}&lt;0$。$L_0$ 还半正定吗？最大值原理还成立吗？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>仍半正定。由 §6.2 的证明，$L_0=\sum_\triangle -\frac{1}{4A}B^{\mathsf T}B$，每个三角形块负半定，与单个权符号无关；等价地 $E(f)=\sum_\triangle A_\triangle\|\nabla f\|^2_\triangle\ge0$。但最大值原理可能失效：负权破坏了 M-矩阵性质，调和函数可在内部取极大值。若要恢复 M-矩阵性质，需做 Delaunay 边翻转使所有 $w_{ij}\ge0$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：uniform 与 cotan 的差别</p>
+<p>同一几何形状用两种不同三角剖分（一个均匀、一个高度非均匀）。用 uniform 权重（$w_{ij}=1$）与 cotan 权重分别算 Laplacian，哪一个在网格加密时收敛到 Laplace–Beltrami？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>cotan 权重。uniform Laplacian 只依赖组合结构，不同剖分给出不同的极限算子（它近似的是与剖分相关的某个加权平均，而非 $\Delta$）；cotan 权重由角度（即度量）决定，满足 $\sum_j w_{ij}(p_j-p_i)=2A\,\nabla(\text{area})$ 的一致性，在非钝角、形状正则的三角形序列下收敛到 Laplace–Beltrami。这正是&rdquo;离散算子要由积分精确导出，而不是拍脑袋取平均&rdquo;的最好例证。</p>
+</div>
+</div>
+<h2 id="exercises">习题 / Exercises</h2>
+<div class="callout note"><p class="thm-head">习题编号 / Exercise numbers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Exercises are not translated here. The source numbers them 2.1–2.15 (combinatorial surfaces), 4.1–4.2 (exterior calculus), 5.1–5.10 (curvature, area gradient, Gauss–Bonnet) and 6.1–6.9 (Laplacian, Poisson, boundary conditions). Exercise 5.4 (area gradient, quoted in §5) and the Exercise 6 series (cotan derivation, boundary terms) are the ones referenced in this note.</p></div><div class="bi-zh" lang="zh-CN"><p>习题不在本篇翻译。原文编号为 2.1–2.15（组合曲面）、4.1–4.2（外微分）、5.1–5.10（曲率、面积梯度、Gauss–Bonnet）、6.1–6.9（Laplacian、Poisson、边界条件）。本篇引用的是 Exercise 5.4（面积梯度，见 §5）与 Exercise 6 系列（cotan 推导、边界项）。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1602-曲率.html">1602 曲率</a> —— 光滑侧：主曲率、Gauss/平均曲率与 Gauss–Bonnet；本篇的角亏与 cotan 公式是它们的离散对应。</li>
+<li><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a> —— $\Delta=\star d\star d$、Hodge 星与余微分的流形版本；本篇 §4 是它的离散化。</li>
+<li><a href="1604-微分形式与积分.html">1604 微分形式与积分</a> —— $k$-形式、楔积、Stokes 定理的完整处理；离散 $d$ 是关联矩阵，Stokes 成为恒等式。</li>
+<li><a href="1606-计算拓扑.html">1606 计算拓扑</a> —— Euler 特征数 $\chi$、可定向性、同调；本篇的离散 Gauss–Bonnet 把 $\chi$ 与几何量绑在一起。</li>
+<li><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>、<a href="1202-特征值与对角化.html">1202 特征值与对角化</a> —— $L_0$ 是对称矩阵，流形调和基是它的特征向量；谱分析全靠这两篇。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— ARAP 的局部步是小 SVD，全局步是稀疏 SPD 求解，条件数决定收敛速度。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1604-微分形式与积分.html">← 1604 微分形式与积分</a></span><span><a href="1606-计算拓扑.html">1606 计算拓扑 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1601-曲线与曲面.html">1601</a><a class="chip" href="1602-曲率.html">1602</a><a class="chip" href="1603-光滑流形与切空间.html">1603</a><a class="chip" href="1604-微分形式与积分.html">1604</a><a class="chip" href="1606-计算拓扑.html">1606</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

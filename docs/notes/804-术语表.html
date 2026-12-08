@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 术语表</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 804 · 参考</p><h1>术语表 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#reference">测度论 · 参考</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-8">参考与速查</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#ac">A–C</a></li><li><a href="#dh">D–H</a></li><li><a href="#im">I–M</a></li><li><a href="#nr">N–R</a></li><li><a href="#sz">S–Z</a></li><li><a href="#glossary-graphics-side">图形学侧对照 / Glossary, graphics side</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">怎么用 / How to use this note</p>
+<div class="bi"><div class="bi-en" lang="en"><p>English term, fixed Chinese rendering, a one-line definition, and where it appears. Reading an English paper, search by the English column; writing a note, search by the Chinese one. The Chinese renderings here are normative: the whole library uses them, so a divergence elsewhere is a bug in that note, not a new convention.</p></div><div class="bi-zh" lang="zh-CN"><p>中英对照 + 一句话定义 + 出处。读英文论文时按 <code>Ctrl+F</code> 查英文；写笔记时按中文查统一译名。译名以本表为准，全库一致。</p></div></div>
+</div>
+<h2 id="ac">A–C</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The first block is the vocabulary of &ldquo;small sets&rdquo; and of absolute continuity: what it means for one measure to vanish wherever another vanishes, what a null set is, what an atom is, and the two convergence notions attached to those ideas. Almost every later mistake in a renderer&rsquo;s probability code traces back to one of these words being used loosely.</p></div><div class="bi-zh" lang="zh-CN"><p>第一组是&rdquo;小集合&rdquo;与绝对连续这一族的词汇：一个测度在另一个为零的地方也为零是什么意思、零测集、原子，以及挂在这些概念上的两种收敛。渲染器概率代码里后来出的错，几乎都能追到这一组词被用松了。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（一句话 / 出处）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>absolutely continuous</td>
+<td>绝对连续</td>
+<td>$\nu\ll\mu$：$\mu(E)=0\Rightarrow\nu(E)=0$ / <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a></td>
+</tr>
+<tr>
+<td>almost everywhere (a.e.)</td>
+<td>几乎处处</td>
+<td>除一个零测集外成立 / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>almost uniform convergence</td>
+<td>几乎一致收敛</td>
+<td>去掉小测度集后一致收敛 / <a href="105-收敛模式.html">105 收敛模式</a></td>
+</tr>
+<tr>
+<td>atom</td>
+<td>原子</td>
+<td>单点测度非零的集合 / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>Borel set</td>
+<td>Borel 集</td>
+<td>由开集生成的 σ-代数中的元素 / <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+</tr>
+<tr>
+<td>bounded convergence theorem</td>
+<td>有界收敛定理</td>
+<td>有限测度 + 一致有界 ⇒ 可交换 / <a href="203-控制收敛定理.html">203 控制收敛定理</a></td>
+</tr>
+<tr>
+<td>Cantor set</td>
+<td>Cantor 集</td>
+<td>零测但不可数的闭集 / <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a></td>
+</tr>
+<tr>
+<td>Carathéodory&rsquo;s criterion</td>
+<td>Carathéodory 判据</td>
+<td>$m^*(A)=m^*(A\cap E)+m^*(A\cap E^c)$ / <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a></td>
+</tr>
+<tr>
+<td>characteristic function</td>
+<td>特征函数</td>
+<td>$\varphi_X(t)=\mathbb{E}[e^{itX}]$；与测度论里的 $\chi_A$ 不同名同物，注意区分 / <a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a></td>
+</tr>
+<tr>
+<td>counting measure</td>
+<td>计数测度</td>
+<td>集合元素个数 / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>convergence in measure</td>
+<td>依测度收敛</td>
+<td>对任意 $\varepsilon$，$\mu(|f_n-f|&gt;\varepsilon)\to0$ / <a href="105-收敛模式.html">105 收敛模式</a></td>
+</tr>
+<tr>
+<td>countable subadditivity</td>
+<td>可数次可加性</td>
+<td>$\mu(\bigcup E_n)\le\sum\mu(E_n)$ / <a href="101-外测度.html">101 外测度</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dh">D–H</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This block is dominated by two families: differentiation (density function, density point) and the convergence theorems (dominated convergence, Fatou, Egorov). Note that &ldquo;characteristic function&rdquo; appears in the A–C block with the probabilistic meaning $\varphi_X(t)=Ee^{itX}$; measure theory uses the same words for $\chi_A$, which is why this library keeps $\mathbf{1}_A$ for the indicator.</p></div><div class="bi-zh" lang="zh-CN"><p>这一组被两族词占据：微分（密度函数、密度点）与收敛定理（控制收敛、Fatou、Egorov）。注意&rdquo;特征函数&rdquo;在 A–C 组里是概率意义 $\varphi_X(t)=Ee^{itX}$；测度论用同样的词指 $\chi_A$，所以本库坚持把指示函数写成 $\mathbf{1}_A$。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（一句话 / 出处）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>density function</td>
+<td>密度函数</td>
+<td>分布对 Lebesgue 测度的 RN 导数 / <a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a></td>
+</tr>
+<tr>
+<td>density point</td>
+<td>密度点</td>
+<td>局部测度密度为 1 的点 / <a href="303-密度点与不定积分.html">303 密度点与不定积分</a></td>
+</tr>
+<tr>
+<td>dominated convergence theorem</td>
+<td>控制收敛定理</td>
+<td>被可积函数控制 ⇒ 可交换极限 / <a href="203-控制收敛定理.html">203 控制收敛定理</a></td>
+</tr>
+<tr>
+<td>Dynkin&rsquo;s theorem</td>
+<td>Dynkin 定理</td>
+<td>π-系 + λ-系 ⇒ σ-代数 / <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+</tr>
+<tr>
+<td>Egorov&rsquo;s theorem</td>
+<td>Egorov 定理</td>
+<td>逐点收敛 ⇒ 几乎一致收敛（有限测度） / <a href="105-收敛模式.html">105 收敛模式</a></td>
+</tr>
+<tr>
+<td>expectation</td>
+<td>期望</td>
+<td>随机变量关于 $P$ 的积分 / <a href="701-期望就是积分.html">701 期望就是积分</a></td>
+</tr>
+<tr>
+<td>extended real line</td>
+<td>扩展实数轴</td>
+<td>$\overline{\mathbb{R}}=\mathbb{R}\cup\{\pm\infty\}$ / <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+</tr>
+<tr>
+<td>Fatou&rsquo;s lemma</td>
+<td>Fatou 引理</td>
+<td>$\int\liminf f_n\le\liminf\int f_n$ / <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a></td>
+</tr>
+<tr>
+<td>Hahn decomposition</td>
+<td>Hahn 分解</td>
+<td>把空间分成正集与负集 / <a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a></td>
+</tr>
+<tr>
+<td>Hardy–Littlewood maximal function</td>
+<td>Hardy–Littlewood 极大函数</td>
+<td>局部平均的上确界 / <a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="im">I–M</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The largest block: the objects themselves — space, measure, function, integral — plus the two structural words &ldquo;monotone class&rdquo; and &ldquo;monotone convergence&rdquo;, which are different things and are constantly confused. Independence also sits here; it is the one entry in the whole glossary that has no measure-theoretic counterpart at all.</p></div><div class="bi-zh" lang="zh-CN"><p>最大的一组：空间、测度、函数、积分这些对象本身，再加上&rdquo;单调类&rdquo;与&rdquo;单调收敛&rdquo;这两个常被混淆的结构性词——它们是两件不同的事。独立性也在这里；它是整份术语表里唯一一条在测度论中<strong>没有</strong>对应物的词。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（一句话 / 出处）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>independence</td>
+<td>独立</td>
+<td>$P(A\cap B)=P(A)P(B)$；测度论里没有对应概念 / <a href="601-概率空间与独立性.html">601 概率空间与独立性</a></td>
+</tr>
+<tr>
+<td>indicator function</td>
+<td>指示函数</td>
+<td>$x\in A$ 取 1，否则 0 / <a href="201-非负函数积分.html">201 非负函数积分</a></td>
+</tr>
+<tr>
+<td>integral</td>
+<td>积分</td>
+<td>简单函数积分的上确界 / <a href="201-非负函数积分.html">201 非负函数积分</a></td>
+</tr>
+<tr>
+<td>Jordan decomposition</td>
+<td>Jordan 分解</td>
+<td>$\mu=\mu^+-\mu^-$ / <a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a></td>
+</tr>
+<tr>
+<td>Lebesgue decomposition</td>
+<td>Lebesgue 分解</td>
+<td>$\nu=\nu_{ac}+\nu_s$ / <a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a></td>
+</tr>
+<tr>
+<td>Lebesgue differentiation theorem</td>
+<td>Lebesgue 微分定理</td>
+<td>局部平均 a.e. 收敛到函数值 / <a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a></td>
+</tr>
+<tr>
+<td>Lebesgue measure</td>
+<td>Lebesgue 测度</td>
+<td>$\mathbb{R}^n$ 上的平移不变测度 / <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a></td>
+</tr>
+<tr>
+<td>Lebesgue&rsquo;s criterion</td>
+<td>Lebesgue 判据</td>
+<td>Riemann 可积 ⇔ 不连续点零测 / <a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a></td>
+</tr>
+<tr>
+<td>$L^p$ space</td>
+<td>$L^p$ 空间</td>
+<td>$\int\|f\|^p&lt;\infty$ 的函数模去 a.e. 相等 / <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a></td>
+</tr>
+<tr>
+<td>measurable function</td>
+<td>可测函数</td>
+<td>原像落在 σ-代数里 / <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+</tr>
+<tr>
+<td>measurable space</td>
+<td>可测空间</td>
+<td>$(X,\mathcal{S})$ / <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+</tr>
+<tr>
+<td>measure</td>
+<td>测度</td>
+<td>非负、空集为 0、可数可加 / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>measure space</td>
+<td>测度空间</td>
+<td>$(X,\mathcal{S},\mu)$ / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>monotone class</td>
+<td>单调类</td>
+<td>对单调并/交封闭的族 / <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+</tr>
+<tr>
+<td>monotone convergence theorem</td>
+<td>单调收敛定理</td>
+<td>非负单调 ⇒ 极限可交换 / <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a></td>
+</tr>
+<tr>
+<td>monotone class theorem</td>
+<td>单调类定理</td>
+<td>从代数推到 σ-代数 / <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="nr">N–R</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Here we get the constructions that build new measures out of old: products, pushforwards, and densities. &ldquo;Pushforward&rdquo; and &ldquo;image measure&rdquo; name the same object; this library writes &ldquo;推前测度（像测度）&rdquo; so that either English word lands on the same entry. The Radon–Nikodym derivative is the last row for a reason: it presupposes the rest.</p></div><div class="bi-zh" lang="zh-CN"><p>这一组是&rdquo;用旧测度造新测度&rdquo;的几种构造：乘积、推前、密度。&rdquo;Pushforward&rdquo;与&rdquo;image measure&rdquo;是同一个对象；本库统一写成&rdquo;推前测度（像测度）&rdquo;，两个英文词都落到同一条。Radon–Nikodym 导数放在最后是有理由的：它以其余各条为前提。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（一句话 / 出处）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>null set</td>
+<td>零测集</td>
+<td>测度为 0 的集合 / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>outer measure</td>
+<td>外测度</td>
+<td>覆盖下确界定义的大小 / <a href="101-外测度.html">101 外测度</a></td>
+</tr>
+<tr>
+<td>$\pi$-system</td>
+<td>$\pi$-系</td>
+<td>对有限交封闭的族 / <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+</tr>
+<tr>
+<td>probability space</td>
+<td>概率空间</td>
+<td>总测度为 1 的测度空间 / <a href="601-概率空间与独立性.html">601 概率空间与独立性</a></td>
+</tr>
+<tr>
+<td>product measure</td>
+<td>乘积测度</td>
+<td>$\mu\times\nu$，在矩形上等于乘积 / <a href="402-乘积测度.html">402 乘积测度</a></td>
+</tr>
+<tr>
+<td>product σ-algebra</td>
+<td>乘积 σ-代数</td>
+<td>由可测矩形生成 / <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+</tr>
+<tr>
+<td>pushforward measure</td>
+<td>推前测度（像测度）</td>
+<td>$\mu_X(B)=P(X\in B)$ / <a href="701-期望就是积分.html">701 期望就是积分</a></td>
+</tr>
+<tr>
+<td>Radon–Nikodym derivative</td>
+<td>Radon–Nikodym 导数</td>
+<td>$d\nu/d\mu$，密度的严格版本 / <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a></td>
+</tr>
+<tr>
+<td>random variable</td>
+<td>随机变量</td>
+<td>可测函数 $X:\Omega\to\mathbb{R}$ / <a href="601-概率空间与独立性.html">601 概率空间与独立性</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sz">S–Z</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The closing block mixes the two faces of &ldquo;size&rdquo;: total variation and singularity measure how far a signed measure is from being honest, while simple functions and sections are the tools used to build integrals. Uniform integrability is the hypothesis you need when you want convergence of integrals without a single dominating function.</p></div><div class="bi-zh" lang="zh-CN"><p>最后一组混着&rdquo;大小&rdquo;的两副面孔：全变差与奇异度衡量一个符号测度离&rdquo;合格&rdquo;有多远；简单函数与截口则是搭建积分的工具。一致可积是&rdquo;没有单一控制函数、却仍想积分收敛&rdquo;时所需要的那条假设。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（一句话 / 出处）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>section</td>
+<td>截口</td>
+<td>$E_x=\{y:(x,y)\in E\}$ / <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+</tr>
+<tr>
+<td>σ-algebra</td>
+<td>σ-代数</td>
+<td>含全集、对补与可数并封闭 / <a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+</tr>
+<tr>
+<td>σ-finite</td>
+<td>σ-有限</td>
+<td>可数并覆盖且每块有限测度 / <a href="103-测度.html">103 测度</a></td>
+</tr>
+<tr>
+<td>signed measure</td>
+<td>符号测度</td>
+<td>取值可为负、可数可加 / <a href="501-全变差.html">501 全变差</a></td>
+</tr>
+<tr>
+<td>simple function</td>
+<td>简单函数</td>
+<td>有限个指示函数的线性组合 / <a href="201-非负函数积分.html">201 非负函数积分</a></td>
+</tr>
+<tr>
+<td>singular</td>
+<td>奇异</td>
+<td>$\mu\perp\nu$：存在集使一方为 0 / <a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a></td>
+</tr>
+<tr>
+<td>solid angle measure</td>
+<td>立体角测度</td>
+<td>球面面积测度 / <a href="703-立体角与半球测度.html">703 立体角与半球测度</a></td>
+</tr>
+<tr>
+<td>total variation</td>
+<td>全变差</td>
+<td>$\|\mu\|(E)=\sup\sum\|\mu(E_i)\|$ / <a href="501-全变差.html">501 全变差</a></td>
+</tr>
+<tr>
+<td>Tonelli&rsquo;s theorem</td>
+<td>Tonelli 定理</td>
+<td>非负函数可换序 / <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a></td>
+</tr>
+<tr>
+<td>Fubini&rsquo;s theorem</td>
+<td>Fubini 定理</td>
+<td>可积函数可换序 / <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a></td>
+</tr>
+<tr>
+<td>uniform integrability</td>
+<td>一致可积</td>
+<td>尾部一致小 / <a href="203-控制收敛定理.html">203 控制收敛定理</a></td>
+</tr>
+<tr>
+<td>Vitali covering lemma</td>
+<td>Vitali 覆盖引理</td>
+<td>从覆盖抽不交子族 / <a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a></td>
+</tr>
+<tr>
+<td>weak law of large numbers</td>
+<td>弱大数定律</td>
+<td>样本均值依概率收敛到期望 / <a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="glossary-graphics-side">图形学侧对照 / Glossary, graphics side</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Rendering terms, their Chinese renderings, and the measure-theoretic object each one actually denotes. This is the shortest lookup when you need to translate a renderer&rsquo;s vocabulary back into measure theory.</p></div><div class="bi-zh" lang="zh-CN"><p>渲染术语、中文译名、以及它实际对应的测度论对象。需要把渲染器的词汇翻回测度论时，查这一张表最快。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（对应测度论对象）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>radiance</td>
+<td>辐射亮度</td>
+<td>可测函数 $L$</td>
+</tr>
+<tr>
+<td>solid angle</td>
+<td>立体角</td>
+<td>测度 $\sigma$</td>
+</tr>
+<tr>
+<td>projected solid angle</td>
+<td>投影立体角</td>
+<td>测度 $\sigma^\perp$，密度 $\cos\theta$</td>
+</tr>
+<tr>
+<td>probability density function</td>
+<td>概率密度函数</td>
+<td>RN 导数 $dP/d\lambda$</td>
+</tr>
+<tr>
+<td>multiple importance sampling</td>
+<td>多重重要性采样</td>
+<td>权重的划分（partition of unity）</td>
+</tr>
+<tr>
+<td>Russian roulette</td>
+<td>俄罗斯轮盘赌</td>
+<td>指示函数 + 几何分布</td>
+</tr>
+<tr>
+<td>environment map</td>
+<td>环境贴图</td>
+<td>球面函数的球谐系数</td>
+</tr>
+<tr>
+<td>white furnace test</td>
+<td>白炉测试</td>
+<td>全变差/能量守恒的数值检验</td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="020-符号与约定.html">020 符号与约定</a></li>
+<li><a href="803-定理速查.html">803 定理速查</a></li>
+<li><a href="000-首页.html">000 首页</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="803-定理速查.html">← 803 定理速查</a></span><span><a href="999-demo.html">999 示例笔记：方言与渲染链 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="801-Folland-对照.html">801</a><a class="chip" href="802-Capinski-与-Bartle-对照.html">802</a><a class="chip" href="803-定理速查.html">803</a><a class="chip" href="1901-术语表.html">1901</a><a class="chip" href="1902-定理速查.html">1902</a><a class="chip" href="1903-书单与章节映射.html">1903</a><a class="chip" href="1904-符号-公式索引.html">1904</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

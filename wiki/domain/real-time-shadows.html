@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实时阴影 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>实时阴影</span></div>
+<p class="kicker">渲染与光传输 · Real-Time Shadows</p>
+<h1>实时阴影</h1>
+<p class="lede">实时阴影研究如何在有限算力下判断着色点的可见性，并生成可信的硬阴影与软阴影。核心问题包括阴影贴图的分辨率分配、偏差与走样，软阴影的滤波顺序与半影宽度估计，以及阴影体、环境光遮蔽、体素化阴影和可见性缓存之间的工程权衡。它直接决定实时画面中的空间关系与光照接触是否可信，是渲染管线里视觉收益与开销最敏感的环节之一。</p>
+<p class="meta-line">124 篇论文 · 28 条推荐 · 3 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>124</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>3</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">投影与光照基础</span><span class="chip">深度缓冲与光栅化</span><span class="chip">采样与滤波基础</span></div>
+<div class="callout quote">先通读 Eisemann 等的《Real-Time Shadows》建立术语，再对照 2012 年 SIGGRAPH 课程与 2003 年软阴影综述画出技术族谱。建议每阶段配一个最小实现：先做 shadow map 加 PCF，观察 bias、peter-panning 与走样；再实现 PCSS 与 VSM/ESM 对比滤波质量；最后用 GPU 计时与显存占用评估方案。能用统一指标解释各方法的取舍，即算掌握。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">6 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Real-Time%20Shadows%20%28Book%29.pdf" target="_blank" rel="noopener">Real-Time Shadows</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">本领域唯一的系统性教材，先读前几章建立 shadow map、shadow volume、软阴影与环境光遮蔽的统一术语框架，作为后续论文的索引。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Efficient%20Real-Time%20Shadows%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Efficient Real-Time Shadows course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2012</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程讲义，把硬阴影、滤波软阴影与工程实现串成一条线；配合教材快速建立全貌，注意它的分类方式与性能讨论。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20A%20Survey%20of%20Real-Time%20Soft%20Shadows%20Algorithms%20%28CGF%29.pdf" target="_blank" rel="noopener">A Survey of Real-Time Soft Shadows Algorithms</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2003</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">经典软阴影综述，按阴影贴图、阴影体与几何方法分族梳理；重点看每类方法的假设、伪影与适用场景，先建立算法地图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1977%20-%20Shadow%20Algorithms%20for%20Computer%20Graphics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Shadow Algorithms for Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1977</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Crow 的奠基论文，理解阴影体与多边形阴影的最初思路，重点看它如何把遮挡判断转化为几何体的构造与计数问题。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1978%20-%20Casting%20Curved%20Shadows%20on%20Curved%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Casting Curved Shadows on Curved Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1978</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Williams 提出 shadow map，全文短小；核心是从光源视角存深度、渲染时逐像素比较的两次渲染结构，务必读懂其几何假设。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1987%20-%20Rendering%20Antialiased%20Shadows%20with%20Depth%20Maps%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Rendering Antialiased Shadows with Depth Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1987</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">PCF 的源头，说明阴影贴图为何走样、如何用深度比较的比例近似滤波积分，是理解整个软阴影路线的入口。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1992%20-%20Fast%20Shadows%20and%20Lighting%20Effects%20Using%20Texture%20Mapping%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Fast Shadows and Lighting Effects Using Texture Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1992</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把阴影写成投影纹理的早期硬件友好方案，理解投影矩阵、纹理坐标与接收面绑定，是后续 shadow map 工程化的前身。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20Practical%20and%20Robust%20Stenciled%20Shadow%20Volumes%20for%20Hardware-Accelerated%20Rendering%20%28NVIDIA%29.pdf" target="_blank" rel="noopener">Practical and Robust Stenciled Shadow Volumes for Hardware-Accelerated Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>NVIDIA</span></p>
+    <p class="entry-note">NVIDIA 的阴影体工程白皮书，讲 stencil 计数与 z-pass/z-fail 的稳健性处理；读它理解阴影体路线在 GPU 上如何真正落地。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20Perspective%20Shadow%20Maps%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Perspective Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">首次系统处理阴影贴图分辨率在各处不均的问题，重点看透视变换、光源空间参数化与近平面奇点等局限。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%20Cascaded%20Shadow%20Maps%20%28ShaderX%29.pdf" target="_blank" rel="noopener">Cascaded Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>2006</span><span>·</span><span>ShaderX</span></p>
+    <p class="entry-note">CSM 的经典工程文章，讲如何按视锥分段分配分辨率并处理级间过渡；这是今天引擎阴影的标准做法，需掌握其参数选择。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20Percentage-Closer%20Soft%20Shadows%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Percentage-Closer Soft Shadows</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">PCSS 用遮挡体距离估计半影宽度并做变核 PCF，是实时软阴影的里程碑；重点看 blocker 搜索与滤波半径带来的开销。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20Variance%20Shadow%20Maps%20%28ACM%29.pdf" target="_blank" rel="noopener">Variance Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用深度的一、二阶矩与切比雪夫不等式替代逐样本比较，使阴影可预滤波；注意其单边假设与 light bleeding 伪影。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Convolution%20Shadow%20Maps%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Convolution Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把可见性展开为傅里叶级数再做卷积滤波，是理解可滤波阴影表达的关键一步；对比 VSM 看频域截断与振铃的取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Exponential%20Shadow%20Maps%20%28Graphics%20Interface%29.pdf" target="_blank" rel="noopener">Exponential Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>Graphics Interface</span></p>
+    <p class="entry-note">用指数函数近似阶跃可见性，实现简单且可直接 mipmap 模糊；重点理解近似误差、漏光与参数调优的工程细节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20Sample%20Distribution%20Shadow%20Maps%20%28ACM%29.pdf" target="_blank" rel="noopener">Sample Distribution Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">SDSM 依据深度统计自适应确定光源投影范围与分辨率，减少浪费的纹素；是阴影贴图分辨率分配的重要思路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Moment%20Shadow%20Mapping%20%28ACM%29.pdf" target="_blank" rel="noopener">Moment Shadow Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用高阶矩重建可见性分布，显著改善 VSM/ESM 的漏光与半影质量；重点读矩匹配、重建与数值稳定性的处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Paper%20-%20Image-Space%20Horizon-Based%20Aambient%20Occlusion%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Paper - Image-Space Horizon-Based Aambient Occlusion</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">HBAO 在屏幕空间沿方向找最大水平角来估计遮蔽，是实时环境光遮蔽的主流方案；注意半径、方向数与深度重建误差。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Paper%20-%20Scalable%20Ambient%20Obscurance%20%28HPG%29.pdf" target="_blank" rel="noopener">Paper - Scalable Ambient Obscurance</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">SAO 改进采样与降噪，使环境光遮蔽可在高分辨率下实时；重点看采样图案、边缘检测与时间稳定性的工程权衡。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Adaptive%20Depth%20Bias%20for%20Shadow%20Maps%20%28JCGT%29.pdf" target="_blank" rel="noopener">Adaptive Depth Bias for Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">系统处理 bias 随深度与法线变化的解析推导，读完能解释 peter-panning、shadow acne 与自阴影漏光的根源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Dynamic%20Occlusion%20with%20Signed%20Distance%20Fields%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Dynamic Occlusion with Signed Distance Fields</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用有符号距离场做动态遮蔽与接触阴影的代表工作，理解距离场表示如何换取高质量近距遮蔽与实时性能。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Frustum-Traced%20Raster%20Shadows%20Revisiting%20Irregular%20Z-Buffers%20%28ACM%29.pdf" target="_blank" rel="noopener">Frustum-Traced Raster Shadows Revisiting Irregular Z-Buffers</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">重访 irregular z-buffer 做逐像素精确硬阴影，是光栅化内嵌光线追踪的关键论文；注意其构建、遍历代价与内存结构。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Efficient%20Shadows%20from%20Many%20Lights%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Efficient Shadows from Many Lights</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">多光源阴影的核心难题：如何避免为每盏灯建一张 shadow map；重点看可见性聚类、裁剪与近似策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20More%20Efficient%20Virtual%20Shadow%20Maps%20for%20Many%20Lights%20%28IEEE%29.pdf" target="_blank" rel="noopener">More Efficient Virtual Shadow Maps for Many Lights</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">虚拟 shadow map 与多光源结合的资源管理方案；读它理解 tile 化可见性缓存的分配、复用与更新策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20HFTS-%20Hybrid%20Frustum-Traced%20Shadows%20in%20The%20Division%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">HFTS- Hybrid Frustum-Traced Shadows in The Division</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">《全境封锁》的混合视锥追踪阴影生产实践，展示精确硬阴影如何与缓存、滤波及性能预算结合，是工业级范例。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Improved%20Moment%20Shadow%20Maps%20for%20Translucent%20Occluders%2C%20Soft%20Shadows%20and%20Single%20Scattering%20%28JCGT%29.pdf" target="_blank" rel="noopener">Improved Moment Shadow Maps for Translucent Occluders, Soft Shadows and Single Scattering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">把矩阴影扩展到半透明遮挡与单次散射，说明可滤波可见性表达如何统一处理复杂材质，是进阶滤波的重要补充。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Adaptive%20Matrix%20Completion%20for%20Fast%20Visibility%20Computations%20with%20Many%20%28EGSR%29.pdf" target="_blank" rel="noopener">Adaptive Matrix Completion for Fast Visibility Computations with Many</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">把多光源可见性矩阵当作低秩补全问题求解，是近年用数值方法算阴影的代表；注意其误差界与采样策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20Recolorable%20Posterization%20of%20Volumetric%20Radiance%20Fields%20via%20Visibility%20%28EGSR%29.pdf" target="_blank" rel="noopener">Recolorable Posterization of Volumetric Radiance Fields via Visibility</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">以可见性为核心处理体积辐射场的可重着色分段，展示可见性计算如何服务于非传统阴影需求；读其问题建模思路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20Many-Light%20Rendering%20Using%20ReSTIR-Sampled%20Shadow%20Maps%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Many-Light Rendering Using ReSTIR-Sampled Shadow Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">用 ReSTIR 重采样构建多光源 shadow map，代表时域重采样与阴影结合的活跃方向；重点读出其采样复用与偏差控制。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/01-shadows.html">
+  <span class="card-num">Category</span>
+  <h3>阴影</h3>
+  <p class="card-en">01-real-time-rendering/01-shadows</p>
+  <p class="card-desc">阴影算法、shadow map / shadow volume、软阴影、环境光遮蔽（AO/SSAO）、可见性。</p>
+  <p class="card-meta"><span><b>124</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=real-time-shadows">在论文库中检索本领域全部 124 篇论文</a></p>
+<div class="entry-nav"><a href="math-foundations.html"><span class="dir">上一领域</span>← 图形学数学与数值方法</a><a href="global-illumination.html" style="text-align:right"><span class="dir">下一领域</span>全局光照与光传输 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

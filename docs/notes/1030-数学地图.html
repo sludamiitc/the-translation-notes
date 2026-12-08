@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学地图</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 数学地图</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1030 · 索引</p><h1>数学地图 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#overview">总论 / 符号与约定</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-10">索引</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1-overview">1. 总图 / Overview</a></li><li><a href="#2">2. 每条线解决什么问题</a></li><li><a href="#3">3. 五条最常用的”桥”</a></li><li><a href="#4-lookup-by-paper-type">4. 按论文类型查 / Lookup by paper type</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">一张图看清八条线</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Eight strands, one destination: being able to read and derive the mathematics in a graphics paper. Arrows mean &ldquo;uses&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>八条线，一个终点：能读懂并自己推出图形学论文里的数学。箭头表示&rdquo;用到&rdquo;。</p></div></div>
+</div>
+<h2 id="1-overview">1. 总图 / Overview</h2>
+<pre><code class="language-mermaid">graph LR
+  subgraph 基础
+    A[分析] --&gt; B[测度论]
+    A --&gt; C[线性代数]
+  end
+  subgraph 工具
+    B --&gt; D[概率与蒙特卡洛]
+    C --&gt; E[信号与频域]
+    C --&gt; F[几何与拓扑]
+    C --&gt; G[优化与数值]
+  end
+  subgraph 应用
+    D --&gt; H[渲染数学]
+    E --&gt; H
+    F --&gt; H
+    G --&gt; H
+  end
+</code></pre>
+<h2 id="2">2. 每条线解决什么问题</h2>
+<table>
+<thead>
+<tr>
+<th>线</th>
+<th>核心问题</th>
+<th>关键工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析</td>
+<td>极限、连续、收敛能不能交换</td>
+<td>ε-δ、一致收敛、紧性</td>
+</tr>
+<tr>
+<td>线性代数</td>
+<td>空间、变换、投影</td>
+<td>基、特征值、谱定理、SVD</td>
+</tr>
+<tr>
+<td>概率与 MC</td>
+<td>怎么用随机样本估积分</td>
+<td>期望、方差、重要性采样</td>
+</tr>
+<tr>
+<td>测度论</td>
+<td>积分与密度的严格基础</td>
+<td>σ-代数、MCT/DCT、RN 定理</td>
+</tr>
+<tr>
+<td>信号与频域</td>
+<td>采样、滤波、重建</td>
+<td>傅里叶变换、采样定理、FFT</td>
+</tr>
+<tr>
+<td>几何与拓扑</td>
+<td>形状、曲率、离散结构</td>
+<td>基本形式、流形、同调</td>
+</tr>
+<tr>
+<td>优化与数值</td>
+<td>怎么算得又快又稳</td>
+<td>凸性、牛顿法、条件数</td>
+</tr>
+<tr>
+<td>渲染数学</td>
+<td>把上面全部用在光传输上</td>
+<td>辐射度量、BRDF、路径积分</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 五条最常用的&rdquo;桥&rdquo;</h2>
+<ol>
+<li><strong>积分换序</strong>：<a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a> → <a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a> → 半球积分与面积积分互换。</li>
+<li><strong>密度</strong>：<a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a> → <a href="1304-重要性采样.html">1304 重要性采样</a> → 权重 $p/q$。</li>
+<li><strong>正交投影</strong>：<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> → <a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a> → 预滤波环境贴图。</li>
+<li><strong>采样</strong>：<a href="1503-采样定理与重建.html">1503 采样定理与重建</a> → <a href="1703-数值积分与快速变换.html">1703 数值积分与快速变换</a> → mipmap 与重建滤波。</li>
+<li><strong>离散几何</strong>：<a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a> → <a href="1605-离散微分几何.html">1605 离散微分几何</a> → 网格上的 Laplace/曲率。</li>
+</ol>
+<h2 id="4-lookup-by-paper-type">4. 按论文类型查 / Lookup by paper type</h2>
+<table>
+<thead>
+<tr>
+<th>论文类型</th>
+<th>先读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>采样 / 降噪</td>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a>、<a href="1304-重要性采样.html">1304 重要性采样</a>、<a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+</tr>
+<tr>
+<td>BRDF / 材质</td>
+<td><a href="1801-辐射度量学.html">1801 辐射度量学</a>、<a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a></td>
+</tr>
+<tr>
+<td>全局光照</td>
+<td><a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a>、<a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+</tr>
+<tr>
+<td>球谐 / 环境光</td>
+<td><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a>、<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+</tr>
+<tr>
+<td>几何处理</td>
+<td><a href="1605-离散微分几何.html">1605 离散微分几何</a>、<a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+</tr>
+<tr>
+<td>纹理 / 滤波</td>
+<td><a href="1502-傅里叶变换.html">1502 傅里叶变换</a>、<a href="1503-采样定理与重建.html">1503 采样定理与重建</a></td>
+</tr>
+<tr>
+<td>优化 / 拟合</td>
+<td><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a>、<a href="1702-无约束优化.html">1702 无约束优化</a>、<a href="1205-矩阵微积分.html">1205 矩阵微积分</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1000-首页.html">1000 首页</a></li>
+<li><a href="1010-学习路线.html">1010 学习路线</a></li>
+<li><a href="1903-书单与章节映射.html">1903 书单与章节映射</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1020-符号与约定.html">← 1020 符号与约定</a></span><span><a href="1101-实数完备性与数列.html">1101 实数完备性与数列 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="999-demo.html">999</a><a class="chip" href="1000-首页.html">1000</a><a class="chip" href="1001-使用说明.html">1001</a><a class="chip" href="1010-学习路线.html">1010</a><a class="chip" href="1020-符号与约定.html">1020</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>几何处理与建模 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>几何处理与建模</span></div>
+<p class="kicker">几何与内容创作 · Geometry Processing &amp; Modeling</p>
+<h1>几何处理与建模</h1>
+<p class="lede">几何处理研究如何用网格与体网格表示三维形状，并对其做参数化、简化、细分、重网格、形变、形状分析与可制造性优化。它把微分几何与数值优化落成可计算的离散算子：余切拉普拉斯、方向场、二次误差度量与稀疏线性系统，是数字内容创作、CAD/CAM、3D 打印与逆向工程的共同底座。本清单按「数学与经典算法 → 技术族谱 → 前沿专题」组织，兼顾七大子方向。</p>
+<p class="meta-line">213 篇论文 · 28 条推荐 · 56 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>213</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>56</b><span>2020 年后论文</span></div><div class="fig"><b>7</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">线性代数与矩阵分析</span><span class="chip">微分几何基础</span><span class="chip">数值优化</span></div>
+<div class="callout quote">先补微分几何与计算几何，再从参数化、简化、重网格三条主线各读一篇综述建立地图；然后按清单顺序精读经典论文，并至少动手实现 half-edge 数据结构、QEM 简化、余切拉普拉斯与 ARAP 各一次。判断掌握的标准是：给定一个新形状与新约束，能判断该用哪类表示与哪类算子，并说清其代价与失效情形。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1976%20-%20Differential%20Geometry%20of%20Curves%20and%20Surfaces%20%28Book%29.pdf" target="_blank" rel="noopener">Differential Geometry of Curves and Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1976</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">先建立曲面论语言：第一/第二基本形式、高斯与平均曲率、测地线。后面读离散微分几何与参数化论文时，几乎全部符号都来自这里。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2008%20-%20Computational%20Geometry%20Algorithms%20and%20Applications%2C%20Third%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Computational Geometry Algorithms and Applications, Third Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2008</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">补齐 Delaunay 三角化、排列、点定位与布尔等算法基础，是后续网格生成、精确布尔与几何求交的敲门砖；读前六章即可。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2000%20-%20Subdivision%20for%20Modeling%20and%20Animation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Subdivision for Modeling and Animation</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">从 Catmull-Clark 与 Loop 两类细分出发，理解细分规则、极限曲面与细分矩阵；建议手写一次细分循环，掌握细分曲面的术语体系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2007%20-%20SIGGRAPH%20Mesh%20Parameterization-%20Theory%20and%20Practice%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Mesh Parameterization- Theory and Practice course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">系统讲参数化的失真度量（共形/等积/ARAP）与求解框架；读完再看 LSCM、ABF++ 等论文，能迅速定位其能量函数与约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2001%20-%20A%20Developer%27s%20Survey%20of%20Polygonal%20Simplification%20Algorithms%20%28IEEE%29.pdf" target="_blank" rel="noopener">A Developer&#x27;s Survey of Polygonal Simplification Algorithms</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2001</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">横向梳理顶点聚类、增量退化、重采样等简化路线与误差度量，先建立 LOD 与简化的问题地图，再进入具体算法细节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1993%20-%20Mesh%20Optimization%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Mesh Optimization</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1993</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把简化写成能量最小化（点、面、拓扑三类操作），是后续 QEM 与渐进网格的共同源头；注意能量项设计与优化流程。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2008%20-%20A%20survey%20on%20Mesh%20Segmentation%20Techniques%20%28CGF%29.pdf" target="_blank" rel="noopener">A survey on Mesh Segmentation Techniques</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2008</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">以分割为入口理解形状的部件结构与特征；后面读形变、形状对应与可制造性论文时，分割与骨架是常用前置概念。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1995%20-%20Surface%20Simplification%20Using%20Quadric%20Error%20Metrics%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Surface Simplification Using Quadric Error Metrics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1995</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">几何处理最常被引用的简化算法：用二次误差度量排序边折叠；读它要弄清误差矩阵的累加方式与拓扑合法性检查。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1996%20-%20Progressive%20Meshes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Progressive Meshes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把简化过程组织成可逆的边折叠序列，形成连续 LOD 与渐进传输；注意 vsplit/ecol 的可逆性与视点相关细化的数据组织。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/1998%20-%20Exact%20Evaluation%20of%20Catmull-Clark%20Subdivision%20Surfaces%20at%20Arbitrary%20Parameter%20Values%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Exact Evaluation of Catmull-Clark Subdivision Surfaces at Arbitrary Parameter Values</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">解决细分曲面在任意参数处精确求值的问题，是细分曲面真正可渲染、可建模的关键；重点看其参数域划分与求值公式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2002%20-%20Least%20Squares%20Conformal%20Maps%20for%20Automatic%20Texture%20Atlas%20Generation%20%28ACM%29.pdf" target="_blank" rel="noopener">Least Squares Conformal Maps for Automatic Texture Atlas Generation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">共形参数化的最小二乘解法，是纹理图集自动生成的经典起点；重点看共形能量的线性化与边界钉住方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2003%20-%20Discrete%20Differential-Geometry%20Operators%20for%20Triangulated%202-Manifolds%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Discrete Differential-Geometry Operators for Triangulated 2-Manifolds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">离散 Laplace-Beltrami、平均曲率与高斯曲率的统一构造，含余切权重与 Voronoi 面积；后续几乎所有网格算子论文的基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2003%20-%20Anisotropic%20Polygonal%20Remeshing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Anisotropic Polygonal Remeshing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用主曲率方向驱动各向异性重网格，得到沿特征线的三角形/四边形；重点看方向场如何平滑以及重采样如何保持特征。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2004%20-%20Laplacian%20Surface%20Editing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Laplacian Surface Editing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">拉普拉斯坐标保持细节的编辑范式：局部微分坐标加全局最小二乘重建；注意微分坐标缺旋转不变性后如何补偿。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2007%20-%20As-Rigid-As-Possible%20Surface%20Modeling%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">As-Rigid-As-Possible Surface Modeling</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">局部/全局迭代求解的 ARAP 能量，是形变领域的分水岭；读懂局部最优旋转的 SVD 计算与全局稀疏线性系统即可触类旁通。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2013%20-%20Mixed-Integer%20Quadrangulation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Mixed-Integer Quadrangulation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把方向场、位置场与整数量化统一为混合整数优化，生成全局对齐的四边形布局；看整数约束如何保证无缝与特征对齐。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2015%20-%20Instant%20Field-Aligned%20Meshes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Instant Field-Aligned Meshes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">局部投影—全局平滑的 field-aligned 重网格，速度快且易实现；重点理解方向与位置两套变量交替优化的设计。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20Steklov%20Spectral%20Geometry%20for%20Extrinsic%20Shape%20Analysis%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Steklov Spectral Geometry for Extrinsic Shape Analysis</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用 Steklov 特征问题构造外在形状描述子，弥补 Laplace-Beltrami 只看内蕴几何的局限；关注边界条件选择与形状相似性实验。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20Surface2Volume%20Surface%20Segmentation%20Conforming%20Assemblable%20Volumetric%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Surface2Volume Surface Segmentation Conforming Assemblable Volumetric</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">面向装配式制造：把曲面分割并生成可拼装的体块，使模型可打印、可组装；看其分割约束与可装配性如何进入优化目标。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2020%20-%20Spectral%20Mesh%20Simplification%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Spectral Mesh Simplification</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">从谱/矩阵近似角度做网格简化的路线，与 QEM 的几何误差目标形成对照；读时抓它如何定义并保住「谱」意义上的重要结构。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20HodgeNet%20Learning%20Spectral%20Geometry%20on%20Triangle%20Meshes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">HodgeNet Learning Spectral Geometry on Triangle Meshes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">在网格上学习离散外微分算子（Hodge 拉普拉斯）用于谱几何，是几何深度学习与传统 DDG 结合的代表；重点看算子如何参数化。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2021%20-%20Reliable%20Feature-Line%20Driven%20Quad-Remeshing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Reliable Feature-Line Driven Quad-Remeshing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">以特征线为硬约束的鲁棒四边形重网格，面向真实扫描的噪声与不完整；关注特征线提取、对齐布局与失败情形的处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2022%20-%20EMBER%20Exact%20Mesh%20Booleans%20via%20Efficient%20and%20Robust%20Local%20Arrangements%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">EMBER Exact Mesh Booleans via Efficient and Robust Local Arrangements</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">局部排列加精确谓词的网格布尔，兼顾精确性与速度；理解它如何把全局布尔分解为局部重网格，以及浮点过滤策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2022%20-%20Volume%20Parametrization%20Quantization%20for%20Hexahedral%20Meshing%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Volume Parametrization Quantization for Hexahedral Meshing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">通过体参数化量化生成六面体网格，是当前 hex meshing 的主流路线；重点看量化如何决定内部奇异结构与网格质量。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20Learning%20the%20Geodesic%20Embedding%20with%20Graph%20Neural%20Networks%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Learning the Geodesic Embedding with Graph Neural Networks</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用图神经网络学习测地嵌入以加速测地距离计算；关注训练数据构造、跨网格泛化能力以及与传统热方法的精度对比。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20Symmetric%20Volume%20Maps%20Order-invariant%20Volumetric%20Mesh%20Correspondence%20W%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Symmetric Volume Maps Order-invariant Volumetric Mesh Correspondence W</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把表面映射推广到体网格的对称映射优化，强调对应与顺序无关性；注意对称约束与双射/低扭曲约束如何共同建模。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2024%20-%20PCO%20Precision-Controllable%20Offset%20Surfaces%20with%20Sharp%20Features%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">PCO Precision-Controllable Offset Surfaces with Sharp Features</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">精确可控的偏移曲面构造，处理尖锐特征与自交，直接服务 3D 打印壁厚控制；看其几何保证与失效案例。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2026%20-%20gCDT%20A%20Highly%20Parallel%20GPU%20Algorithm%20for%20Large-Scale%20Constrained%20Delau%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">gCDT A Highly Parallel GPU Algorithm for Large-Scale Constrained Delau</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2026</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">GPU 上大规模约束 Delaunay 三角化的并行算法，代表网格生成与计算几何的硬件化趋势；关注并行冲突处理与鲁棒性。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/03-geometry/02-parameterization-fields.html">
+  <span class="card-num">Category</span>
+  <h3>参数化与方向场</h3>
+  <p class="card-en">03-geometry/02-parameterization-fields</p>
+  <p class="card-desc">参数化/展平、UV 映射、方向场与框架场、共形与调和映射。</p>
+  <p class="card-meta"><span><b>24</b> 篇论文</span></p>
+</a><a class="card" href="../library/03-geometry/03-meshing-remeshing.html">
+  <span class="card-num">Category</span>
+  <h3>网格生成与重网格</h3>
+  <p class="card-en">03-geometry/03-meshing-remeshing</p>
+  <p class="card-desc">网格生成与重网格、四面体/六面体/四边形化、网格布尔与排列、网格分割。</p>
+  <p class="card-meta"><span><b>27</b> 篇论文</span></p>
+</a><a class="card" href="../library/03-geometry/04-simplification-subdivision.html">
+  <span class="card-num">Category</span>
+  <h3>简化与细分</h3>
+  <p class="card-en">03-geometry/04-simplification-subdivision</p>
+  <p class="card-desc">网格简化、LOD、细分曲面、多分辨率几何。</p>
+  <p class="card-meta"><span><b>65</b> 篇论文</span></p>
+</a><a class="card" href="../library/03-geometry/05-differential-geometry.html">
+  <span class="card-num">Category</span>
+  <h3>离散微分几何</h3>
+  <p class="card-en">03-geometry/05-differential-geometry</p>
+  <p class="card-desc">Laplacian、测地线、曲率、谱与热核、离散外微分。</p>
+  <p class="card-meta"><span><b>28</b> 篇论文</span></p>
+</a><a class="card" href="../library/03-geometry/06-deformation-shape.html">
+  <span class="card-num">Category</span>
+  <h3>形变与形状</h3>
+  <p class="card-en">03-geometry/06-deformation-shape</p>
+  <p class="card-desc">网格形变、形状插值/morphing、蒙皮与骨骼、ARAP、形状匹配。</p>
+  <p class="card-meta"><span><b>33</b> 篇论文</span></p>
+</a><a class="card" href="../library/03-geometry/07-analysis-fabrication.html">
+  <span class="card-num">Category</span>
+  <h3>形状分析与制造</h3>
+  <p class="card-en">03-geometry/07-analysis-fabrication</p>
+  <p class="card-desc">3D 打印与制造、结构/稳定性、超材料、编织与装配、形状分析。</p>
+  <p class="card-meta"><span><b>20</b> 篇论文</span></p>
+</a><a class="card" href="../library/03-geometry/09-computational-geometry.html">
+  <span class="card-num">Category</span>
+  <h3>计算几何与几何查询</h3>
+  <p class="card-en">03-geometry/09-computational-geometry</p>
+  <p class="card-desc">凸包、Delaunay/Voronoi、多边形运算、点定位、几何鲁棒性与空间数据结构。</p>
+  <p class="card-meta"><span><b>16</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=geometry-processing">在论文库中检索本领域全部 213 篇论文</a></p>
+<div class="entry-nav"><a href="geometry-acquisition.html"><span class="dir">上一领域</span>← 几何重建与获取</a><a href="vector-graphics.html" style="text-align:right"><span class="dir">下一领域</span>曲线、字体与矢量图形 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

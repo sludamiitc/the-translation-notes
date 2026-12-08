@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 知识库 · 统一门户</title>
+<link rel="stylesheet" href="web/style.css">
+<style>
+  .status { font-size: .86em; color: var(--ink-soft); }
+  .status b { color: var(--ink); font-weight: 600; }
+  .tree { font-family: var(--mono); font-size: .84em; line-height: 1.6;
+          background: var(--code-bg); border: 1px solid var(--line-soft);
+          border-left: 3px solid var(--line); padding: .9em 1.1em; margin: 1em 0 1.6em; }
+  .tree i { color: var(--ink-soft); font-style: normal; }
+</style>
+</head>
+<body>
+
+<header class="portal">
+  <div class="inner">
+    <h1>Paper 知识库</h1>
+    <span class="sub">原始文件 · 翻译阐释 · 博客</span>
+    <nav>
+      <a href="wiki/index.html">wiki</a>
+      <a href="docs/index.html">docs</a>
+      <a href="blog/">blog</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="搜索论文 / 书籍 / 笔记…（按 / 聚焦）" autocomplete="off">
+    <button type="button" onclick="document.getElementById('q').focus()">搜索</button>
+  </div>
+  <p class="search-hint" id="search-hint">正在载入索引…</p>
+  <div id="results"></div>
+
+  <h2>三个模块</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>① 原始文件 <span class="badge">library/</span></h3>
+      <p class="meta">只增 / 移动，禁止删除与改动。扁平存放，分类交给索引。</p>
+      <ul>
+        <li><a href="library/papers/">papers/</a> — 论文，按 4 个领域分</li>
+        <li><a href="library/books/">books/</a> — 书籍、书稿 bundle</li>
+        <li><a href="library/slides/">slides/</a> — PPT / PPTX</li>
+        <li><a href="library/theses/">theses/</a> — 学位论文</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>② 浏览索引 <span class="badge">wiki/</span></h3>
+      <p class="meta">Wikipedia 风格：领域地图、分类页、按年 / 按会议。</p>
+      <ul>
+        <li><a href="wiki/index.html">入口</a></li>
+        <li><a href="wiki/domains.html">领域地图</a></li>
+        <li><a href="wiki/papers.html">全库检索</a></li>
+        <li><a href="wiki/reading-list.html">阅读清单</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>③ 翻译与阐释 <span class="badge">docs/</span></h3>
+      <p class="meta">83 篇，两个系列。中英按段落左右并排，公式 KaTeX 本地排版（离线可用）。七套索引，和 wiki 同构。</p>
+      <ul>
+        <li><a href="docs/index.html">入口</a> <span class="badge">83 篇</span></li>
+        <li><a href="docs/map.html">领域地图</a> <i>两系列 · 主线 · 依赖图</i></li>
+        <li><a href="docs/catalogue.html">总目录</a> <i>章节段 + 规模指标</i></li>
+        <li><a href="docs/theorems/index.html">定理 · 定义索引</a> <i>1,186 条</i></li>
+        <li><a href="docs/topics/index.html">按主题</a> · <a href="docs/sources/index.html">按文献</a> · <a href="docs/notes/index.html">按编号</a></li>
+        <li><a href="docs/search.html">站内搜索</a> <i>docs 范围</i></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>④ 博客 <span class="badge">blog/</span></h3>
+      <p class="meta">Astro 项目，独立 git 仓库。本库只保留入口，不改动其内容。</p>
+      <ul>
+        <li><a href="blog/">站内入口</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h2>目录骨架</h2>
+  <div class="tree">
+Paper/
+├─ <a href="library/">library/</a>        <i>① 原始文件（只增 / 移动）</i>
+│   ├─ papers/        <i>论文 · 4 个领域，领域以下不再分目录</i>
+│   ├─ books/         <i>书籍与书稿 bundle</i>
+│   ├─ slides/        <i>PPT / PPTX</i>
+│   └─ theses/        <i>学位论文</i>
+├─ <a href="wiki/index.html">wiki/</a>           <i>① 的索引 · Wikipedia 风格</i>
+├─ <a href="docs/index.html">docs/</a>           <i>③ 翻译与阐释 · cppreference 风格</i>
+├─ <a href="web/README.md">web/</a>            <i>共享样式与搜索（门户前端）</i>
+├─ blog/             <i>② 博客 · 独立 git 仓库</i>
+├─ vaults/ notes/    <i>③ 的源材料（Obsidian）</i>
+└─ test/             <i>工程调试 · 定期清理</i>
+  </div>
+
+  <h2>重组状态</h2>
+  <table>
+    <thead><tr><th>项</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>目录骨架</td><td><b>已完成</b></td><td>library / wiki / docs / web / test 各就位</td></tr>
+      <tr><td>原始文件迁移</td><td><b>已完成</b></td><td>2,565 条目，字节守恒，0 丢失（<code>test/verify_migration.py</code> → PASS）</td></tr>
+      <tr><td>wiki 链接修复</td><td><b>已完成</b></td><td>3,667 条 PDF 链接全部可解析，0 失效</td></tr>
+      <tr><td>docs 内容填充</td><td>试点完成</td><td>83 篇：4,997 组中英并排 · 3,025 callout</td></tr>
+      <tr><td>docs 公式排版</td><td><b>已完成</b></td><td>KaTeX 0.19.1 本地化到 <code>web/vendor/katex/</code>；78,943 条公式全部可编译（<code>test/check_katex.py</code>）</td></tr>
+      <tr><td>docs 索引体系</td><td><b>已完成</b></td><td>首页 / 领域地图 / 总目录 / 按主题 / 按文献 / 按编号 / 定理索引 / 站内搜索，与 wiki 同构</td></tr>
+      <tr><td>graphics-math 迁移</td><td><b>已完成</b></td><td>43 篇迁入 docs/notes/1xxx（系列 B），<code>prereq</code> 78 条依赖边进领域地图</td></tr>
+      <tr><td>统一搜索</td><td><b>已接入</b></td><td>wiki + docs 两份索引合并为 <code>web/search-index.js</code>，门户内即时过滤</td></tr>
+      <tr><td>_pipeline 清理</td><td><b>已完成</b></td><td>5,292 文件 1.2 GB 已移入 <code>test/pipeline/</code></td></tr>
+    </tbody>
+  </table>
+
+</main>
+
+<footer>
+  Paper 知识库 · 结构依照 <code>AGENTS.md</code> ｜ 样式参照 Wikipedia 与 cppreference
+</footer>
+
+<script src="web/search-index.js"></script>
+<script src="web/search.js"></script>
+
+</body>
+</html>

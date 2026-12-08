@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 首页</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 000 · 索引</p><h1>首页 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-0">序与导航</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#start-here">开始读 / Start here</a></li><li><a href="#measures">卷一 · 测度 / Measures</a></li><li><a href="#integration">卷二 · 积分 / Integration</a></li><li><a href="#differentiation">卷三 · 微分 / Differentiation</a></li><li><a href="#product-measures">卷四 · 乘积测度 / Product measures</a></li><li><a href="#radonnikodym">卷五 · 符号测度与 Radon–Nikodym</a></li><li><a href="#probability">卷六 · 概率 / Probability</a></li><li><a href="#applications">应用 / Applications（自写，中英对照）</a></li><li><a href="#reference">参考 / Reference</a></li><li><a href="#vault-companion-vault">相关 vault / Companion vault</a></li></ol></div><div class="callout abstract"><p class="thm-head">这是什么 / What this is</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A complete bilingual (English–Chinese) translation of Axler&rsquo;s <em>Measure, Integration &amp; Real Analysis</em>, covering outer measure through Radon–Nikodym and probability measures, with every definition, theorem and proof given in the original English followed by a full Chinese translation. All formulas are native LaTeX; numbering follows the book.</p></div><div class="bi-zh" lang="zh-CN"><p>Axler《Measure, Integration &amp; Real Analysis》的完整<strong>中英对照</strong>译本：从外测度一路讲到 Radon–Nikodym 与概率测度，每条定义、定理、证明都先给英文原文、再给完整中文翻译。公式全部原生 LaTeX，编号沿用原书。</p></div></div>
+</div>
+<div class="callout info"><p class="thm-head">规模 / Scope</p>
+<div class="bi"><div class="bi-en" lang="en"><p>22 body notes (Ch.2–5, 9, 12) + 5 application notes + 4 reference notes, all bilingual.</p></div><div class="bi-zh" lang="zh-CN"><p>22 篇正文（第 2–5、9、12 章）+ 5 篇应用 + 4 篇参考，全部中英对照。</p></div></div>
+</div>
+<h2 id="start-here">开始读 / Start here</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>Entry</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="010-阅读路线.html">010 阅读路线</a></td>
+<td>Study route</td>
+<td>4 周 / 8 周 / 3 天三套读法</td>
+</tr>
+<tr>
+<td><a href="020-符号与约定.html">020 符号与约定</a></td>
+<td>Notation</td>
+<td>记号、术语、编号规则</td>
+</tr>
+<tr>
+<td><a href="803-定理速查.html">803 定理速查</a></td>
+<td>Theorem index</td>
+<td>按主题查定理</td>
+</tr>
+<tr>
+<td><a href="804-术语表.html">804 术语表</a></td>
+<td>Glossary</td>
+<td>中英对照术语</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measures">卷一 · 测度 / Measures</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原书</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="101-外测度.html">101 外测度</a></td>
+<td>§2A</td>
+<td>用区间覆盖定义&rdquo;大小&rdquo;，代价是不可加</td>
+</tr>
+<tr>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a></td>
+<td>§2B</td>
+<td>放弃&rdquo;所有子集可测&rdquo;，换取可数运算封闭</td>
+</tr>
+<tr>
+<td><a href="103-测度.html">103 测度</a></td>
+<td>§2C</td>
+<td>三条公理与连续性</td>
+</tr>
+<tr>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a></td>
+<td>§2D</td>
+<td>Borel 集上可加；Cantor 集测度为 0</td>
+</tr>
+<tr>
+<td><a href="105-收敛模式.html">105 收敛模式</a></td>
+<td>§2E</td>
+<td>逐点、一致、几乎一致、依测度</td>
+</tr>
+</tbody>
+</table>
+<h2 id="integration">卷二 · 积分 / Integration</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原书</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="201-非负函数积分.html">201 非负函数积分</a></td>
+<td>§3A</td>
+<td>简单函数上确界定义积分</td>
+</tr>
+<tr>
+<td><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a></td>
+<td>§3A</td>
+<td>MCT、Fatou、线性性</td>
+</tr>
+<tr>
+<td><a href="203-控制收敛定理.html">203 控制收敛定理</a></td>
+<td>§3B</td>
+<td>交换极限与积分的主工具</td>
+</tr>
+<tr>
+<td><a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a></td>
+<td>§3B</td>
+<td>Riemann 可积 ⇔ 不连续点零测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="differentiation">卷三 · 微分 / Differentiation</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原书</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a></td>
+<td>§4A</td>
+<td>局部平均的定量控制</td>
+</tr>
+<tr>
+<td><a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a></td>
+<td>§4B</td>
+<td>几乎每个点都是平均收敛点</td>
+</tr>
+<tr>
+<td><a href="303-密度点与不定积分.html">303 密度点与不定积分</a></td>
+<td>§4B</td>
+<td>密度、原函数、绝对连续</td>
+</tr>
+</tbody>
+</table>
+<h2 id="product-measures">卷四 · 乘积测度 / Product measures</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原书</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></td>
+<td>§5A</td>
+<td>乘积 σ-代数怎么生成</td>
+</tr>
+<tr>
+<td><a href="402-乘积测度.html">402 乘积测度</a></td>
+<td>§5A</td>
+<td>存在性与唯一性</td>
+</tr>
+<tr>
+<td><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a></td>
+<td>§5B</td>
+<td>换序的两把钥匙</td>
+</tr>
+<tr>
+<td><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a></td>
+<td>§5C</td>
+<td>体积、球体积公式、混合偏导</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radonnikodym">卷五 · 符号测度与 Radon–Nikodym</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原书</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="501-全变差.html">501 全变差</a></td>
+<td>§9A</td>
+<td>符号测度的&rdquo;绝对值&rdquo;</td>
+</tr>
+<tr>
+<td><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a></td>
+<td>§9B</td>
+<td>正负部分离</td>
+</tr>
+<tr>
+<td><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a></td>
+<td>§9B</td>
+<td>密度存在的严格理由</td>
+</tr>
+</tbody>
+</table>
+<h2 id="probability">卷六 · 概率 / Probability</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原书</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="601-概率空间与独立性.html">601 概率空间与独立性</a></td>
+<td>§12</td>
+<td>概率 = 总测度为 1</td>
+</tr>
+<tr>
+<td><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a></td>
+<td>§12</td>
+<td>期望 = 积分；弱大数定律</td>
+</tr>
+</tbody>
+</table>
+<h2 id="applications">应用 / Applications（自写，中英对照）</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="701-期望就是积分.html">701 期望就是积分</a></td>
+<td>把 Monte Carlo 估计量写成 $\int f\,d\mu$</td>
+</tr>
+<tr>
+<td><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a></td>
+<td>RN 导数、权重 $p/q$、MIS</td>
+</tr>
+<tr>
+<td><a href="703-立体角与半球测度.html">703 立体角与半球测度</a></td>
+<td>半球测度、$\cos\theta$ 的来历</td>
+</tr>
+<tr>
+<td><a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a></td>
+<td>$L^2$ 内积、SH 基、最小二乘</td>
+</tr>
+<tr>
+<td><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a></td>
+<td>一张总映射图</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reference">参考 / Reference</h2>
+<ul>
+<li><a href="801-Folland-对照.html">801 Folland 对照</a> —— 想深挖时的第二本书</li>
+<li><a href="802-Capinski-与-Bartle-对照.html">802 Capinski 与 Bartle 对照</a> —— 概率味 / 速成路线</li>
+<li><a href="803-定理速查.html">803 定理速查</a> —— 定理名 → 笔记</li>
+<li><a href="804-术语表.html">804 术语表</a> —— 中英术语</li>
+</ul>
+<h2 id="vault-companion-vault">相关 vault / Companion vault</h2>
+<ul>
+<li><code>vaults\graphics-math</code> —— 图形学数学基础中英对照总库（分析、线代、概率与 MC、信号、几何、优化、渲染数学）。本库的 §40 与其 401–403 互为摘要/详版。</li>
+</ul>
+<pre><code class="language-mermaid">graph TD
+  A[101 外测度] --&gt; B[102 σ-代数与可测函数]
+  B --&gt; C[103 测度]
+  C --&gt; D[104 Lebesgue 测度]
+  D --&gt; E[105 收敛模式]
+  E --&gt; F[201 非负函数积分]
+  F --&gt; G[202 单调收敛定理与实值积分]
+  G --&gt; H[203 控制收敛定理]
+  H --&gt; I[204 Riemann 积分与 Lebesgue 积分]
+  H --&gt; J[301 极大函数与 Vitali 覆盖]
+  J --&gt; K[302 Lebesgue 微分定理]
+  K --&gt; L[303 密度点与不定积分]
+  H --&gt; M[401 乘积 σ-代数与单调类定理]
+  M --&gt; N[402 乘积测度]
+  N --&gt; O[403 Tonelli 与 Fubini]
+  O --&gt; P[404 R^n 上的 Lebesgue 积分]
+  O --&gt; Q[501 全变差]
+  Q --&gt; R[502 Hahn 与 Jordan 分解]
+  R --&gt; S[503 Radon–Nikodym 定理]
+  E --&gt; T[601 概率空间与独立性]
+  T --&gt; U[602 分布、密度与大数定律]
+  S --&gt; V[702 重要性采样与测度变换]
+  U --&gt; W[701 期望就是积分]
+  P --&gt; X[703 立体角与半球测度]
+</code></pre><div class="note-foot"><div class="pager"><span><span class="muted">已是首篇</span></span><span><a href="010-阅读路线.html">010 阅读路线 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="010-阅读路线.html">010</a><a class="chip" href="020-符号与约定.html">020</a><a class="chip" href="101-外测度.html">101</a><a class="chip" href="102-σ-代数与可测函数.html">102</a><a class="chip" href="103-测度.html">103</a><a class="chip" href="104-Lebesgue-测度.html">104</a><a class="chip" href="105-收敛模式.html">105</a><a class="chip" href="201-非负函数积分.html">201</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

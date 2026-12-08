@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例笔记：方言与渲染链</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 示例笔记：方言与渲染链</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 999 · 示例</p><h1>渲染链的冒烟测试 <span class="badge wip">demo</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#overview">总论 / 符号与约定</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Rudin, PMA (3rd), Ch.11</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-9">示例</a></div></div><p>本篇专测<strong>新写笔记</strong>用到的功能：自动编号、交叉引用、文献引用、公式编号、中英并排。
+迁移来的笔记用的是另一套（<code>head=</code> 显式头，不自动编号）。</p>
+<div class="definition" id="def:pushforward"><p class="thm-head">定义 1（推前测度）</p>
+<p>设 $(\Omega,\mathcal F,\mathbf{Prob})$ 是概率空间，$X:\Omega\to\mathbb R$ 可测。定义</p>
+$$
+\mu_X(A):=\mathbf{Prob}\big(X^{-1}(A)\big),\qquad A\in\mathcal B(\mathbb R).
+$$
+</div>
+<div class="equation" id="eq:change-of-var"><span class="eqno">(1)</span>
+$$
+\int_{\mathbb R} g(x)\,\mathrm d\mu_X(x)=\int_{\Omega} g\big(X(\omega)\big)\,\mathrm d\mathbf{Prob}(\omega).
+$$
+</div>
+<p>由 <a class="ref" href="#def:pushforward">定义 1</a> 与 <a class="ref" href="#eq:change-of-var">(1)</a> 得到：</p>
+<div class="theorem" id="thm:transfer"><p class="thm-head">定理 1（测度搬运的换元公式）</p>
+<p>设 $g$ 非负可测或 $\mu_X$ 可积，则 <a class="ref" href="#eq:change-of-var">(1)</a> 两端相等。参见 <span class="cite">[Rudin, PMA]</span>。</p>
+</div>
+<div class="proof"><p class="thm-head">证明</p>
+<p>先对指示函数验证，再用单调类推到一般 $g$。</p>
+</div>
+<h2 id="_2">中英并排</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $(\Omega,\mathcal F,\mathbf{Prob})$ be a probability space and $X:\Omega\to\mathbb R$ measurable. The law of $X$ is the pushforward measure $\mu_X=\mathbf{Prob}\circ X^{-1}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal F,\mathbf{Prob})$ 是概率空间，$X:\Omega\to\mathbb R$ 可测。$X$ 的<strong>分布</strong>就是推前测度 $\mu_X=\mathbf{Prob}\circ X^{-1}$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Many different worlds can give the same law: the law forgets $\omega$ entirely.</p></div><div class="bi-zh" lang="zh-CN"><p>许多不同的&rdquo;世界&rdquo;可以给出同一个分布：分布把 $\omega$ 整个丢掉了。</p></div></div>
+<h2 id="_3">表格</h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+<th>定义域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbf{Prob}$</td>
+<td>世界层的概率</td>
+<td>$\mathcal F$</td>
+</tr>
+<tr>
+<td>$\mu_X$</td>
+<td>观测层的分布</td>
+<td>$\mathcal B(\mathbb R)$</td>
+</tr>
+</tbody>
+</table><div class="note-foot"><div class="pager"><span><a href="804-术语表.html">← 804 术语表</a></span><span><a href="1000-首页.html">1000 首页 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1000-首页.html">1000</a><a class="chip" href="1001-使用说明.html">1001</a><a class="chip" href="1010-学习路线.html">1010</a><a class="chip" href="1020-符号与约定.html">1020</a><a class="chip" href="1030-数学地图.html">1030</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

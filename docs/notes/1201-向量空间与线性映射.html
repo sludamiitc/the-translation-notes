@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>向量空间与线性映射</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 向量空间与线性映射</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1201 · 线性代数</p><h1>向量空间与线性映射 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#linear-algebra">线性代数 / 泛函分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Linear Algebra Done Right (4th ed.), Ch.1–3</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-12">线性代数</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#1a-math117-math118-math119-and-math120">1A $\mathbb{R}^n$ 与 $\mathbb{C}^n$ / $\mathbb{R}^n$ and $\mathbb{C}^n$</a></li><li><a href="#1b-definition-of-a-vector-space">1B 向量空间的定义 / Definition of a Vector Space</a></li><li><a href="#1c-subspaces">1C 子空间 / Subspaces</a></li><li><a href="#1d-sums-and-direct-sums">1D 子空间的和与直和 / Sums and Direct Sums</a></li><li><a href="#2a-span-and-linear-independence">2A 张成 / Span and Linear Independence</a></li><li><a href="#2b-bases-and-dimension">2B 基与维数 / Bases and Dimension</a></li><li><a href="#3a-linear-maps">3A 线性映射 / Linear Maps</a></li><li><a href="#3b-null-spaces-and-ranges">3B 零空间与值域 / Null Spaces and Ranges</a></li><li><a href="#3c-matrices">3C 矩阵与矩阵运算 / Matrices</a></li><li><a href="#3d-invertibility-and-isomorphism">3D 可逆性与同构 / Invertibility and Isomorphism</a></li><li><a href="#3e-change-of-basis">3E 基变换 / Change of Basis</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#exercises">习题 / Exercises</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This note follows Axler&rsquo;s <em>Linear Algebra Done Right</em> (4th ed.) through Chapters 1–3: the axioms of a vector space over $\mathbb{F}=\mathbb{R}$ or $\mathbb{C}$, subspaces and direct sums, span, linear independence, bases and dimension, and finally linear maps together with their matrices, null spaces, ranges, invertibility, duality, and the change-of-basis formula.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇沿 Axler《Linear Algebra Done Right》（第 4 版）走完第 1–3 章：$\mathbb{F}=\mathbb{R}$ 或 $\mathbb{C}$ 上的向量空间公理、子空间与直和、张成、线性无关、基与维数，最后是线性映射及其矩阵、零空间、值域、可逆性、对偶与基变换公式。</p></div></div>
+</div>
+<div class="callout abstract"><p class="thm-head">为什么图形学要读它 / Why graphics needs it</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every transform in a renderer — model, view, projection, tangent-space frames, normal matrices — is a linear map plus a translation, and every one of them is <em>represented</em> by a matrix relative to a chosen basis. Without the change-of-basis formula (3.84) you cannot explain why normals transform by $(M^{-1})^{\mathsf T}$; without the dimension formula (3.22) you cannot tell when a linear system has a unique solution.</p></div><div class="bi-zh" lang="zh-CN"><p>渲染器里的每个变换——模型、视图、投影、切线空间标架、法线矩阵——都是线性映射加平移，而每一个都相对于某个选定的基被<strong>表示</strong>成矩阵。没有基变换公式（3.84），你无法解释为什么法线要用 $(M^{-1})^{\mathsf T}$ 变换；没有维数公式（3.22），你判断不出线性系统何时唯一可解。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">记号约定 / Notation in this note</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Vectors are bold: $\mathbf{v},\mathbf{u},\mathbf{w}\in V$; scalars are Greek or lowercase Latin: $\lambda,a,b\in\mathbb{F}$. Lists are written $(v_1,\dots,v_m)$ with parentheses and <em>without</em> bold, following Axler. $\mathbb{F}$ always denotes $\mathbb{R}$ or $\mathbb{C}$.</p></div><div class="bi-zh" lang="zh-CN"><p>向量用粗体 $\mathbf{v},\mathbf{u},\mathbf{w}\in V$；标量用希腊字母或小写拉丁字母 $\lambda,a,b\in\mathbb{F}$。列表按 Axler 的写法用圆括号 $(v_1,\dots,v_m)$，且不加粗。$\mathbb{F}$ 始终表示 $\mathbb{R}$ 或 $\mathbb{C}$。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>You need only sets, functions, and the arithmetic of $\mathbb{R}$ and $\mathbb{C}$: field axioms, absolute value, and the fact that a nonzero real quadratic has complex roots when its discriminant is negative. The one analytic ingredient that shows up later is completeness of $\mathbb{R}$ (see <a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>), used when we say a real polynomial of odd degree has a real root.</p></div><div class="bi-zh" lang="zh-CN"><p>只需要集合、映射以及 $\mathbb{R}$ 与 $\mathbb{C}$ 的算术：域公理、绝对值，以及&rdquo;判别式为负的实二次式在复数域中有根&rdquo;。后面唯一用到的分析事实是 $\mathbb{R}$ 的完备性（见 <a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>），用于说明奇次实多项式必有实根。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Nothing about inner products, norms, or angles is used; those enter in <a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>. This note is deliberately &ldquo;coordinate-free&rdquo; until §3E, where matrices appear as <em>representations</em> of maps.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇不使用内积、范数或角度；那些内容在 <a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>。直到 §3E 之前，本篇刻意保持&rdquo;无坐标&rdquo;的表述，那里矩阵才作为映射的<strong>表示</strong>出现。</p></div></div>
+<h2 id="1a-math117-math118-math119-and-math120">1A $\mathbb{R}^n$ 与 $\mathbb{C}^n$ / $\mathbb{R}^n$ and $\mathbb{C}^n$</h2>
+<div class="callout definition"><p class="thm-head">Definition 1.1（复数 / Complex numbers）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A complex number is an ordered pair $(a,b)$ of real numbers, written $a+bi$, where $i^2=-1$. Addition and multiplication are defined by
+$$(a+bi)+(c+di)=(a+c)+(b+d)i,\qquad (a+bi)(c+di)=(ac-bd)+(ad+bc)i .$$</p></div><div class="bi-zh" lang="zh-CN"><p>复数是一对有序实数 $(a,b)$，记作 $a+bi$，其中 $i^2=-1$。加法与乘法定义为
+$$(a+bi)+(c+di)=(a+c)+(b+d)i,\qquad (a+bi)(c+di)=(ac-bd)+(ad+bc)i .$$</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">Notation 1.6（标量域 / The field $\mathbb{F}$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Throughout this book, $\mathbb{F}$ stands for either $\mathbb{R}$ or $\mathbb{C}$. The symbol $\mathbb{F}$ is used because $\mathbb{R}$ and $\mathbb{C}$ are the only fields that we will deal with.</p></div><div class="bi-zh" lang="zh-CN"><p>全书用 $\mathbb{F}$ 表示 $\mathbb{R}$ 或 $\mathbb{C}$。用 $\mathbb{F}$ 这个符号，是因为我们只处理这两个域。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 1.8（列表与长度 / List, length）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $n$ is a nonnegative integer. A <strong>list</strong> of length $n$ is an ordered collection of $n$ objects, separated by commas and enclosed in parentheses: $(v_1,\dots,v_n)$. Two lists of the same length are equal if and only if they have equal entries in each position.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $n$ 是非负整数。长度为 $n$ 的<strong>列表</strong>是 $n$ 个对象的有序集合，用逗号分隔并用圆括号括起：$(v_1,\dots,v_n)$。两个同长度列表相等，当且仅当每个位置上的分量都相等。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">列表 vs 集合 / Lists versus sets</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The lists $(3,5)$ and $(5,3)$ are not equal, but the sets $\{3,5\}$ and $\{5,3\}$ are equal. The list $(3,5,5)$ has length $3$, but the set $\{3,5,5\}=\{3,5\}$ has only two elements. Lists record position and multiplicity; sets do not.</p></div><div class="bi-zh" lang="zh-CN"><p>列表 $(3,5)$ 与 $(5,3)$ 不相等，但集合 $\{3,5\}$ 与 $\{5,3\}$ 相等。列表 $(3,5,5)$ 的长度是 $3$，而集合 $\{3,5,5\}=\{3,5\}$ 只有两个元素。列表记录位置与重数，集合不记录。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 1.11（$\mathbb{F}^n$ 与坐标 / $\mathbb{F}^n$, coordinates）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\mathbb{F}^n$ is the set of all lists of length $n$ of elements of $\mathbb{F}$:
+$$\mathbb{F}^n=\{(x_1,\dots,x_n):x_j\in\mathbb{F}\ \text{for}\ j=1,\dots,n\}.$$
+For $x\in\mathbb{F}^n$ and $j\in\{1,\dots,n\}$, we let $x_j$ denote the $j$th <strong>coordinate</strong> of $x$.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{F}^n$ 是 $\mathbb{F}$ 中元素构成的所有长度为 $n$ 的列表的集合：
+$$\mathbb{F}^n=\{(x_1,\dots,x_n):x_j\in\mathbb{F},\ j=1,\dots,n\}.$$
+对 $x\in\mathbb{F}^n$ 与 $j\in\{1,\dots,n\}$，用 $x_j$ 表示 $x$ 的第 $j$ 个<strong>坐标</strong>。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 1.13 / 1.18（$\mathbb{F}^n$ 上的加法与数乘 / Addition and scalar multiplication in $\mathbb{F}^n$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Addition in $\mathbb{F}^n$ is defined by adding corresponding coordinates:
+$$(x_1,\dots,x_n)+(y_1,\dots,y_n)=(x_1+y_1,\dots,x_n+y_n).$$
+The product of a number $\lambda$ and a vector $x\in\mathbb{F}^n$ is computed by multiplying each coordinate by $\lambda$:
+$$\lambda(x_1,\dots,x_n)=(\lambda x_1,\dots,\lambda x_n).$$</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{F}^n$ 中的加法定义为对应坐标相加：
+$$(x_1,\dots,x_n)+(y_1,\dots,y_n)=(x_1+y_1,\dots,x_n+y_n).$$
+数 $\lambda$ 与向量 $x\in\mathbb{F}^n$ 的乘积，是逐个坐标乘以 $\lambda$：
+$$\lambda(x_1,\dots,x_n)=(\lambda x_1,\dots,\lambda x_n).$$</p></div></div>
+</div>
+<h2 id="1b-definition-of-a-vector-space">1B 向量空间的定义 / Definition of a Vector Space</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The motivation for the definition of a vector space comes from properties of addition and scalar multiplication in $\mathbb{F}^n$: addition is commutative, associative, and has an identity; every element has an additive inverse; scalar multiplication is associative; multiplication by the scalar $1$ acts as expected; and addition and scalar multiplication are connected by distributive properties. We will define a vector space to be a set $V$ with an addition and a scalar multiplication on $V$ that satisfy exactly these properties.</p></div><div class="bi-zh" lang="zh-CN"><p>向量空间定义的动机来自 $\mathbb{F}^n$ 中加法与数乘的性质：加法交换、结合且有单位元；每个元素有加法逆元；数乘结合；乘以标量 $1$ 不改变元素；加法与数乘由分配律联系。于是我们把向量空间定义为：集合 $V$ 连同其上的加法与数乘，且满足上述全部性质。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 1.19（加法与数乘 / Addition, scalar multiplication）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An <strong>addition</strong> on a set $V$ is a function that assigns an element $u+v\in V$ to each pair of elements $u,v\in V$. A <strong>scalar multiplication</strong> on a set $V$ is a function that assigns an element $\lambda v\in V$ to each $\lambda\in\mathbb{F}$ and each $v\in V$.</p></div><div class="bi-zh" lang="zh-CN"><p>集合 $V$ 上的<strong>加法</strong>是一个映射，把每一对元素 $u,v\in V$ 对应到元素 $u+v\in V$。集合 $V$ 上的<strong>数乘</strong>是一个映射，把每个 $\lambda\in\mathbb{F}$ 与每个 $v\in V$ 对应到元素 $\lambda v\in V$。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 1.20（向量空间 / Vector space）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>vector space</strong> is a set $V$ along with an addition on $V$ and a scalar multiplication on $V$ such that the following properties hold.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>向量空间</strong>是一个集合 $V$，配以 $V$ 上的加法与数乘，使得以下性质成立。</p></div></div>
+<ul>
+<li><em>commutativity</em>: $u+v=v+u$ for all $u,v\in V$;</li>
+<li><em>associativity</em>: $(u+v)+w=u+(v+w)$ and $(ab)v=a(bv)$ for all $u,v,w\in V$ and all $a,b\in\mathbb{F}$;</li>
+<li><em>additive identity</em>: there exists an element $0\in V$ such that $v+0=v$ for all $v\in V$;</li>
+<li><em>additive inverse</em>: for every $v\in V$ there exists $w\in V$ such that $v+w=0$;</li>
+<li><em>multiplicative identity</em>: $1v=v$ for all $v\in V$;</li>
+<li>
+<p><em>distributive properties</em>: $a(u+v)=au+av$ and $(a+b)v=av+bv$ for all $a,b\in\mathbb{F}$ and all $u,v\in V$.</p>
+</li>
+<li>
+<p><em>交换性</em>：对一切 $u,v\in V$ 有 $u+v=v+u$；</p>
+</li>
+<li><em>结合性</em>：对一切 $u,v,w\in V$ 与 $a,b\in\mathbb{F}$ 有 $(u+v)+w=u+(v+w)$ 与 $(ab)v=a(bv)$；</li>
+<li><em>加法单位元</em>：存在元素 $0\in V$，使对一切 $v\in V$ 有 $v+0=v$；</li>
+<li><em>加法逆元</em>：对每个 $v\in V$，存在 $w\in V$ 使 $v+w=0$；</li>
+<li><em>乘法单位元</em>：对一切 $v\in V$ 有 $1v=v$；</li>
+<li><em>分配律</em>：对一切 $a,b\in\mathbb{F}$ 与 $u,v\in V$ 有 $a(u+v)=au+av$ 与 $(a+b)v=av+bv$。</li>
+</ul>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 1.21 / 1.22（向量、点；实与复向量空间 / Vector, point; real and complex vector spaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Elements of a vector space are called <strong>vectors</strong> or <strong>points</strong> (Definition 1.21). A vector space over $\mathbb{R}$ is called a <strong>real vector space</strong>; a vector space over $\mathbb{C}$ is called a <strong>complex vector space</strong> (Definition 1.22). The scalar multiplication in a vector space depends on $\mathbb{F}$, so when precision is needed we say &ldquo;$V$ is a vector space over $\mathbb{F}$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>向量空间的元素称为<strong>向量</strong>或<strong>点</strong>（定义 1.21）。$\mathbb{R}$ 上的向量空间称为<strong>实向量空间</strong>；$\mathbb{C}$ 上的向量空间称为<strong>复向量空间</strong>（定义 1.22）。向量空间中的数乘依赖于 $\mathbb{F}$，因此需要精确时会说&rdquo;$V$ 是 $\mathbb{F}$ 上的向量空间&rdquo;。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">Examples 1.23–1.25（$\mathbb{F}^{\infty}$、$\mathbb{F}^{S}$、$\mathbb{F}^{\infty}$ 是向量空间 / Sequence spaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$\mathbb{F}^{\infty}$ is the set of all sequences of elements of $\mathbb{F}$. If $S$ is a set, then $\mathbb{F}^{S}$ denotes the set of functions from $S$ to $\mathbb{F}$. If $S$ is nonempty, then $\mathbb{F}^{S}$ — with addition and scalar multiplication defined pointwise — is a vector space. Taking $S=\mathbb{Z}_{+}$ recovers $\mathbb{F}^{\infty}$.</p></div><div class="bi-zh" lang="zh-CN"><p>$\mathbb{F}^{\infty}$ 是 $\mathbb{F}$ 中元素构成的所有序列的集合。若 $S$ 是集合，则 $\mathbb{F}^{S}$ 表示从 $S$ 到 $\mathbb{F}$ 的函数全体。若 $S$ 非空，则 $\mathbb{F}^{S}$ 在逐点定义的加法与数乘下是向量空间。取 $S=\mathbb{Z}_{+}$ 就得到 $\mathbb{F}^{\infty}$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.26（加法单位元唯一 / Unique additive identity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A vector space has a unique additive identity.</p></div><div class="bi-zh" lang="zh-CN"><p>向量空间的加法单位元唯一。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $0$ and $0'$ are both additive identities for $V$. Then
+$$0'=0'+0=0+0'=0,$$
+where the first equality holds because $0$ is an additive identity, the second by commutativity of addition, and the third because $0'$ is an additive identity. Thus $0'=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $0$ 与 $0'$ 都是 $V$ 的加法单位元。则
+$$0'=0'+0=0+0'=0,$$
+第一个等号因为 $0$ 是加法单位元，第二个等号因为加法交换，第三个等号因为 $0'$ 是加法单位元。故 $0'=0$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.27（加法逆元唯一 / Unique additive inverse）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every element in a vector space has a unique additive inverse.</p></div><div class="bi-zh" lang="zh-CN"><p>向量空间中的每个元素都有唯一的加法逆元。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V$ is a vector space and $v\in V$. Suppose $w$ and $w'$ are additive inverses of $v$. Then
+$$w=w+0=w+(v+w')=(w+v)+w'=0+w'=w'.$$
+The first equality uses the additive identity, the second uses $v+w'=0$, the third associativity, the fourth $w+v=0$, and the last the additive identity again.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V$ 是向量空间，$v\in V$，且 $w,w'$ 都是 $v$ 的加法逆元。则
+$$w=w+0=w+(v+w')=(w+v)+w'=0+w'=w'.$$
+第一个等号用加法单位元，第二个用 $v+w'=0$，第三个用结合性，第四个用 $w+v=0$，最后一个再用加法单位元。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.30（$0$ 乘向量 / The number $0$ times a vector）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$0v=0$ for every $v\in V$.</p></div><div class="bi-zh" lang="zh-CN"><p>对每个 $v\in V$ 有 $0v=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $v\in V$,
+$$0v=(0+0)v=0v+0v,$$
+where the first equality uses the field identity $0+0=0$ and the second the distributive property. Adding the additive inverse of $0v$ to both sides gives $0=0v$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $v\in V$，
+$$0v=(0+0)v=0v+0v,$$
+第一个等号用域恒等式 $0+0=0$，第二个用分配律。两边加上 $0v$ 的加法逆元，得 $0=0v$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.31 / 1.32（$a0=0$ 与 $(-1)v=-v$ / Number times the zero vector; $-1$ times a vector）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$a0=0$ for every $a\in\mathbb{F}$, and $(-1)v=-v$ for every $v\in V$. Here $-v$ denotes the additive inverse of $v$.</p></div><div class="bi-zh" lang="zh-CN"><p>对每个 $a\in\mathbb{F}$ 有 $a0=0$；对每个 $v\in V$ 有 $(-1)v=-v$。这里 $-v$ 表示 $v$ 的加法逆元。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For the first, $a0=a(0+0)=a0+a0$, so subtracting $a0$ gives $0=a0$. For the second,
+$$0=0v=\big((-1)+1\big)v=(-1)v+1v=(-1)v+v,$$
+so $(-1)v$ is an additive inverse of $v$; by uniqueness of additive inverses (1.27), $(-1)v=-v$.</p></div><div class="bi-zh" lang="zh-CN"><p>前者：$a0=a(0+0)=a0+a0$，两边减去 $a0$ 得 $0=a0$。后者：
+$$0=0v=\big((-1)+1\big)v=(-1)v+1v=(-1)v+v,$$
+故 $(-1)v$ 是 $v$ 的加法逆元；由逆元唯一性（1.27）得 $(-1)v=-v$。$\blacksquare$</p></div></div>
+</div>
+<h2 id="1c-subspaces">1C 子空间 / Subspaces</h2>
+<div class="callout definition"><p class="thm-head">Definition 1.33（子空间 / Subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A subset $U$ of $V$ is called a <strong>subspace</strong> of $V$ if $U$ is a vector space with the same additive identity, addition, and scalar multiplication as on $V$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $U$ 在与 $V$ 相同的加法单位元、加法与数乘之下构成向量空间，则称 $V$ 的子集 $U$ 为 $V$ 的<strong>子空间</strong>。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.34（子空间判据 / Conditions for a subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A subset $U$ of $V$ is a subspace of $V$ if and only if $U$ satisfies the following three conditions: (a) the additive identity $0\in U$; (b) $u,w\in U$ implies $u+w\in U$ (closed under addition); (c) $a\in\mathbb{F}$ and $u\in U$ implies $au\in U$ (closed under scalar multiplication).</p></div><div class="bi-zh" lang="zh-CN"><p>$V$ 的子集 $U$ 是 $V$ 的子空间，当且仅当 $U$ 满足以下三条： (a) 加法单位元 $0\in U$； (b) 若 $u,w\in U$ 则 $u+w\in U$（对加法封闭）； (c) 若 $a\in\mathbb{F}$ 且 $u\in U$ 则 $au\in U$（对数乘封闭）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>($\Leftarrow$) Assume (a)–(c). Addition and scalar multiplication on $V$ restrict to operations on $U$ by (b) and (c). Commutativity, associativity, and the distributive properties hold in $U$ because they hold in $V$ (they are identities between elements, and every element involved lies in $U$). The additive identity lies in $U$ by (a). Finally, if $u\in U$ then $-u=(-1)u\in U$ by (c) and 1.32, so every element of $U$ has an additive inverse in $U$. Hence $U$ is a vector space. ($\Rightarrow$) If $U$ is a subspace, then $U$ contains an additive identity, which must equal the identity $0$ of $V$ by uniqueness (1.26); and $U$ is closed under its inherited operations by definition of &ldquo;vector space with the same operations&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>($\Leftarrow$) 设 (a)–(c) 成立。由 (b)、(c)，$V$ 的加法与数乘限制在 $U$ 上仍是 $U$ 的运算。交换性、结合性与分配律在 $U$ 中成立，因为它们在 $V$ 中成立（这些都是元素之间的恒等式，而涉及的元素全在 $U$ 内）。由 (a)，加法单位元在 $U$ 中。最后，若 $u\in U$，则由 (c) 与 1.32 得 $-u=(-1)u\in U$，故 $U$ 中每个元素在 $U$ 内有加法逆元。因此 $U$ 是向量空间。 ($\Rightarrow$) 若 $U$ 是子空间，则 $U$ 含有加法单位元；由唯一性（1.26），它必等于 $V$ 的单位元 $0$；而&rdquo;在相同运算下构成向量空间&rdquo;按定义就保证了 $U$ 对继承来的运算封闭。$\blacksquare$</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 1.35（子空间的例子 / Some subspaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) If $b\in\mathbb{F}$, then $\{(x_1,x_2,x_3,x_4)\in\mathbb{F}^4:x_3=5x_4+b\}$ is a subspace of $\mathbb{F}^4$ if and only if $b=0$ (the set is empty otherwise, or fails to contain $0$). (b) The set of continuous real-valued functions on $[0,1]$ is a subspace of $\mathbb{R}^{[0,1]}$. (c) The set of differentiable real-valued functions on $\mathbb{R}$ is a subspace of $\mathbb{R}^{\mathbb{R}}$. (d) The set of polynomials $p\in\mathcal{P}(\mathbb{R})$ with $p(3)=0$ is a subspace of $\mathcal{P}(\mathbb{R})$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 若 $b\in\mathbb{F}$，则 $\{(x_1,x_2,x_3,x_4)\in\mathbb{F}^4:x_3=5x_4+b\}$ 是 $\mathbb{F}^4$ 的子空间当且仅当 $b=0$（否则该集合为空，或不含 $0$）。 (b) $[0,1]$ 上连续实值函数的全体是 $\mathbb{R}^{[0,1]}$ 的子空间。 (c) $\mathbb{R}$ 上可微实值函数的全体是 $\mathbb{R}^{\mathbb{R}}$ 的子空间。 (d) 满足 $p(3)=0$ 的多项式 $p\in\mathcal{P}(\mathbb{R})$ 的全体是 $\mathcal{P}(\mathbb{R})$ 的子空间。</p></div></div>
+</div>
+<h2 id="1d-sums-and-direct-sums">1D 子空间的和与直和 / Sums and Direct Sums</h2>
+<div class="callout definition"><p class="thm-head">Definition 1.36（子空间的和 / Sum of subspaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V_1,\dots,V_m$ are subspaces of $V$. The <strong>sum</strong> $V_1+\cdots+V_m$ is the set of all sums
+$$V_1+\cdots+V_m=\{v_1+\cdots+v_m:v_j\in V_j\ \text{for}\ j=1,\dots,m\}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V_1,\dots,V_m$ 是 $V$ 的子空间。<strong>和</strong> $V_1+\cdots+V_m$ 定义为所有形如下的和构成的集合：
+$$V_1+\cdots+V_m=\{v_1+\cdots+v_m:v_j\in V_j,\ j=1,\dots,m\}.$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.40（和是最小的包含子空间 / Sum is the smallest containing subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V_1,\dots,V_m$ are subspaces of $V$. Then $V_1+\cdots+V_m$ is the smallest subspace of $V$ containing $V_1,\dots,V_m$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V_1,\dots,V_m$ 是 $V$ 的子空间。则 $V_1+\cdots+V_m$ 是 $V$ 中包含 $V_1,\dots,V_m$ 的最小子空间。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><em>$V_1+\cdots+V_m$ is a subspace.</em> It contains $0$ (take every $v_j=0$). It is closed under addition: if $v_1+\cdots+v_m$ and $w_1+\cdots+w_m$ are two of its elements with $v_j,w_j\in V_j$, then
+$$(v_1+\cdots+v_m)+(w_1+\cdots+w_m)=(v_1+w_1)+\cdots+(v_m+w_m),$$
+and $v_j+w_j\in V_j$ because $V_j$ is a subspace. It is closed under scalar multiplication: $\lambda(v_1+\cdots+v_m)=\lambda v_1+\cdots+\lambda v_m$ with $\lambda v_j\in V_j$. So by 1.34 it is a subspace.
+<em>It is the smallest.</em> Let $W$ be any subspace of $V$ containing all $V_j$. Since $W$ is closed under addition, any sum $v_1+\cdots+v_m$ with $v_j\in V_j\subseteq W$ lies in $W$. Hence $V_1+\cdots+V_m\subseteq W$.</p></div><div class="bi-zh" lang="zh-CN"><p><em>它是子空间。</em> 它含 $0$（取所有 $v_j=0$）。对加法封闭：若 $v_1+\cdots+v_m$ 与 $w_1+\cdots+w_m$ 是其两个元素，$v_j,w_j\in V_j$，则
+$$(v_1+\cdots+v_m)+(w_1+\cdots+w_m)=(v_1+w_1)+\cdots+(v_m+w_m),$$
+而 $v_j+w_j\in V_j$（因 $V_j$ 是子空间）。对数乘封闭：$\lambda(v_1+\cdots+v_m)=\lambda v_1+\cdots+\lambda v_m$，且 $\lambda v_j\in V_j$。故由 1.34 它是子空间。
+<em>它最小。</em> 设 $W$ 是 $V$ 中任一包含所有 $V_j$ 的子空间。因 $W$ 对加法封闭，任何 $v_j\in V_j\subseteq W$ 的和 $v_1+\cdots+v_m$ 都在 $W$ 中。故 $V_1+\cdots+V_m\subseteq W$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 1.41（直和 / Direct sum）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V_1,\dots,V_m$ are subspaces of $V$. The sum $V_1+\cdots+V_m$ is called a <strong>direct sum</strong> if each element of $V_1+\cdots+V_m$ can be written in only one way as a sum $v_1+\cdots+v_m$ with $v_j\in V_j$. In that case we write
+$$V_1\oplus\cdots\oplus V_m .$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V_1,\dots,V_m$ 是 $V$ 的子空间。若 $V_1+\cdots+V_m$ 中每个元素写成 $v_1+\cdots+v_m$（$v_j\in V_j$）的方式唯一，则称该和为<strong>直和</strong>，记作
+$$V_1\oplus\cdots\oplus V_m .$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 1.45（直和的判据 / Condition for a direct sum）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V_1,\dots,V_m$ are subspaces of $V$. Then $V_1+\cdots+V_m$ is a direct sum if and only if the only way to write $0$ as a sum $v_1+\cdots+v_m$ with $v_j\in V_j$ is by taking every $v_j=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V_1,\dots,V_m$ 是 $V$ 的子空间。则 $V_1+\cdots+V_m$ 是直和，当且仅当把 $0$ 写成 $v_1+\cdots+v_m$（$v_j\in V_j$）的唯一方式是每个 $v_j=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>($\Rightarrow$) If the sum is direct, then $0$ has a unique representation; since $0=0+\cdots+0$ is one such representation, it is the only one. ($\Leftarrow$) Suppose $0$ has only the trivial representation. If
+$$v_1+\cdots+v_m=w_1+\cdots+w_m$$
+with $v_j,w_j\in V_j$, then $(v_1-w_1)+\cdots+(v_m-w_m)=0$, and $v_j-w_j\in V_j$ because each $V_j$ is a subspace. By hypothesis $v_j-w_j=0$ for every $j$, i.e. $v_j=w_j$. So the representation is unique.</p></div><div class="bi-zh" lang="zh-CN"><p>($\Rightarrow$) 若和是直和，则 $0$ 的表示唯一；而 $0=0+\cdots+0$ 是一种表示，所以它是唯一的。 ($\Leftarrow$) 设 $0$ 只有平凡表示。若
+$$v_1+\cdots+v_m=w_1+\cdots+w_m$$
+且 $v_j,w_j\in V_j$，则 $(v_1-w_1)+\cdots+(v_m-w_m)=0$，而 $v_j-w_j\in V_j$（每个 $V_j$ 是子空间）。由假设 $v_j-w_j=0$ 对每个 $j$ 成立，即 $v_j=w_j$。故表示唯一。$\blacksquare$</p></div></div>
+</div>
+<div class="callout corollary"><p class="thm-head">Corollary 1.46（两个子空间的直和 / Direct sum of two subspaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $U$ and $W$ are subspaces of $V$. Then $U+W$ is a direct sum if and only if $U\cap W=\{0\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $U$ 与 $W$ 是 $V$ 的子空间。则 $U+W$ 是直和，当且仅当 $U\cap W=\{0\}$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>($\Rightarrow$) Suppose $U+W$ is a direct sum and $v\in U\cap W$. Then $0=v+(-v)$ with $v\in U$ and $-v\in W$, while also $0=0+0$. By uniqueness $v=0$, so $U\cap W=\{0\}$. ($\Leftarrow$) Suppose $U\cap W=\{0\}$ and $0=u+w$ with $u\in U$, $w\in W$. Then $u=-w\in W$, so $u\in U\cap W=\{0\}$, hence $u=0$ and $w=0$. By 1.45 the sum is direct.</p></div><div class="bi-zh" lang="zh-CN"><p>($\Rightarrow$) 设 $U+W$ 是直和且 $v\in U\cap W$。则 $0=v+(-v)$，其中 $v\in U$、$-v\in W$；同时 $0=0+0$。由唯一性得 $v=0$，故 $U\cap W=\{0\}$。 ($\Leftarrow$) 设 $U\cap W=\{0\}$ 且 $0=u+w$，$u\in U$、$w\in W$。则 $u=-w\in W$，故 $u\in U\cap W=\{0\}$，于是 $u=0$、$w=0$。由 1.45，该和是直和。$\blacksquare$</p></div></div>
+</div>
+<h2 id="2a-span-and-linear-independence">2A 张成 / Span and Linear Independence</h2>
+<div class="callout definition"><p class="thm-head">Definition 2.2（线性组合 / Linear combination）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>linear combination</strong> of a list $v_1,\dots,v_m$ of vectors in $V$ is a vector of the form
+$$a_1v_1+\cdots+a_mv_m,$$
+where $a_1,\dots,a_m\in\mathbb{F}$.</p></div><div class="bi-zh" lang="zh-CN"><p>向量列表 $v_1,\dots,v_m$（$v_j\in V$）的<strong>线性组合</strong>是形如
+$$a_1v_1+\cdots+a_mv_m$$
+的向量，其中 $a_1,\dots,a_m\in\mathbb{F}$。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 2.4（张成 / Span）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The set of all linear combinations of a list of vectors $v_1,\dots,v_m$ in $V$ is called the <strong>span</strong> of $v_1,\dots,v_m$, denoted $\operatorname{span}(v_1,\dots,v_m)$:
+$$\operatorname{span}(v_1,\dots,v_m)=\{a_1v_1+\cdots+a_mv_m:a_1,\dots,a_m\in\mathbb{F}\}. \tag{2.4}$$
+The span of the empty list is defined to be $\{0\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>列表 $v_1,\dots,v_m$ 的所有线性组合构成的集合称为 $v_1,\dots,v_m$ 的<strong>张成</strong>，记作 $\operatorname{span}(v_1,\dots,v_m)$；定义式同上（编号 2.4）。 空列表的张成定义为 $\{0\}$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.6（张成是最小的包含子空间 / Span is the smallest containing subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The span of a list of vectors in $V$ is the smallest subspace of $V$ containing all the vectors in the list.</p></div><div class="bi-zh" lang="zh-CN"><p>向量列表的张成是 $V$ 中包含列表中所有向量的最小子空间。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $U=\operatorname{span}(v_1,\dots,v_m)$. Then $0\in U$ (take all coefficients $0$), and $U$ is closed under addition and scalar multiplication because
+$$(a_1v_1+\cdots+a_mv_m)+(b_1v_1+\cdots+b_mv_m)=(a_1+b_1)v_1+\cdots+(a_m+b_m)v_m,$$
+$$\lambda(a_1v_1+\cdots+a_mv_m)=(\lambda a_1)v_1+\cdots+(\lambda a_m)v_m .$$
+So $U$ is a subspace by 1.34, and it contains each $v_j$ (take $a_j=1$, others $0$). If $W$ is any subspace containing all $v_j$, then $W$ contains every linear combination of them (closure under addition and scalar multiplication), so $U\subseteq W$.</p></div><div class="bi-zh" lang="zh-CN"><p>令 $U=\operatorname{span}(v_1,\dots,v_m)$。则 $0\in U$（系数全取 $0$），且 $U$ 对加法与数乘封闭，因为
+$$(a_1v_1+\cdots+a_mv_m)+(b_1v_1+\cdots+b_mv_m)=(a_1+b_1)v_1+\cdots+(a_m+b_m)v_m,$$
+$$\lambda(a_1v_1+\cdots+a_mv_m)=(\lambda a_1)v_1+\cdots+(\lambda a_m)v_m .$$
+故由 1.34，$U$ 是子空间，且它包含每个 $v_j$（取 $a_j=1$、其余为 $0$）。若 $W$ 是任一包含所有 $v_j$ 的子空间，则 $W$ 包含它们的所有线性组合（对加法与数乘封闭），故 $U\subseteq W$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 2.9 / 2.13（有限维与无限维 / Finite-dimensional and infinite-dimensional）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A vector space is called <strong>finite-dimensional</strong> if some list of vectors in it spans the space (Definition 2.9); it is called <strong>infinite-dimensional</strong> if it is not finite-dimensional (Definition 2.13). By definition, the empty list spans $\{0\}$, so $\{0\}$ is finite-dimensional.</p></div><div class="bi-zh" lang="zh-CN"><p>若向量空间中存在某个列表张成该空间，则称它是<strong>有限维的</strong>（定义 2.9）；若不是有限维的，则称它是<strong>无限维的</strong>（定义 2.13）。按定义，空列表张成 $\{0\}$，故 $\{0\}$ 是有限维的。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 2.10–2.12（多项式与 $\mathcal{P}_m(\mathbb{F})$ / Polynomials）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A function $p:\mathbb{F}\to\mathbb{F}$ is called a <strong>polynomial</strong> with coefficients in $\mathbb{F}$ if there exist $a_0,\dots,a_m\in\mathbb{F}$ such that
+$$p(z)=a_0+a_1z+\cdots+a_mz^m$$
+for all $z\in\mathbb{F}$. The <strong>degree</strong> of $p$ is the largest $m$ with $a_m\neq0$; the zero polynomial has degree $-\infty$. For $m$ a nonnegative integer, $\mathcal{P}_m(\mathbb{F})$ denotes the set of all polynomials with coefficients in $\mathbb{F}$ and degree at most $m$.</p></div><div class="bi-zh" lang="zh-CN"><p>若存在 $a_0,\dots,a_m\in\mathbb{F}$ 使对一切 $z\in\mathbb{F}$ 有
+$$p(z)=a_0+a_1z+\cdots+a_mz^m,$$
+则称函数 $p:\mathbb{F}\to\mathbb{F}$ 是系数在 $\mathbb{F}$ 中的<strong>多项式</strong>。$p$ 的<strong>次数</strong>是使 $a_m\neq0$ 的最大 $m$；零多项式的次数为 $-\infty$。对非负整数 $m$，$\mathcal{P}_m(\mathbb{F})$ 表示系数在 $\mathbb{F}$ 中、次数不超过 $m$ 的多项式全体。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 2.14（$\mathcal{P}(\mathbb{F})$ 是无限维的 / $\mathcal{P}(\mathbb{F})$ is infinite-dimensional）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider any list of elements of $\mathcal{P}(\mathbb{F})$. Let $m$ be the highest degree of any polynomial in the list. Then every polynomial in the span of the list has degree at most $m$, so $z^{m+1}$ is not in the span. Hence no list spans $\mathcal{P}(\mathbb{F})$, which is therefore infinite-dimensional.</p></div><div class="bi-zh" lang="zh-CN"><p>任取 $\mathcal{P}(\mathbb{F})$ 中元素的一个列表。设 $m$ 是列表中多项式的最高次数。则列表中元素张成的每个多项式次数不超过 $m$，故 $z^{m+1}$ 不在该张成中。因此没有列表能张成 $\mathcal{P}(\mathbb{F})$，它是无限维的。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 2.15 / 2.17（线性无关与线性相关 / Linearly independent, linearly dependent）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A list $v_1,\dots,v_m$ of vectors in $V$ is called <strong>linearly independent</strong> if the equation
+$$a_1v_1+\cdots+a_mv_m=0$$
+with $a_1,\dots,a_m\in\mathbb{F}$ implies $a_1=\cdots=a_m=0$. A list is <strong>linearly dependent</strong> if it is not linearly independent. The empty list is declared linearly independent.</p></div><div class="bi-zh" lang="zh-CN"><p>若方程
+$$a_1v_1+\cdots+a_mv_m=0\quad(a_1,\dots,a_m\in\mathbb{F})$$
+只有 $a_1=\cdots=a_m=0$ 这一组解，则称 $V$ 中的列表 $v_1,\dots,v_m$ <strong>线性无关</strong>。不线性无关的列表称为<strong>线性相关</strong>。空列表约定为线性无关。</p></div></div>
+</div>
+<div class="callout lemma"><p class="thm-head">Lemma 2.19（线性相关引理 / Linear dependence lemma）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $v_1,\dots,v_m$ is a linearly dependent list in $V$. Then there exists $k\in\{1,\dots,m\}$ such that
+$$v_k\in\operatorname{span}(v_1,\dots,v_{k-1});$$
+moreover, if $k$ is the smallest index with this property, then $\operatorname{span}(v_1,\dots,v_{k-1},v_k,\dots,v_m)=\operatorname{span}(v_1,\dots,v_{k-1},v_{k+1},\dots,v_m)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $v_1,\dots,v_m$ 是 $V$ 中线性相关的列表。则存在 $k\in\{1,\dots,m\}$ 使
+$$v_k\in\operatorname{span}(v_1,\dots,v_{k-1});$$
+而且，若 $k$ 是具有该性质的最小指标，则 $\operatorname{span}(v_1,\dots,v_{k-1},v_k,\dots,v_m)=\operatorname{span}(v_1,\dots,v_{k-1},v_{k+1},\dots,v_m)$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because the list is linearly dependent, there are $a_1,\dots,a_m\in\mathbb{F}$, not all $0$, with $a_1v_1+\cdots+a_mv_m=0$. Let $k$ be the largest index with $a_k\neq0$. Then
+$$v_k=-\frac{a_1}{a_k}v_1-\cdots-\frac{a_{k-1}}{a_k}v_{k-1},$$
+so $v_k\in\operatorname{span}(v_1,\dots,v_{k-1})$. Now take $k$ smallest with this property. The span of the longer list contains the span of the shorter one, so only the reverse inclusion needs proof. If $u=a_1v_1+\cdots+a_mv_m$ lies in the span of the longer list, substitute the expression for $v_k$ above: it rewrites $u$ as a linear combination of $v_1,\dots,v_{k-1},v_{k+1},\dots,v_m$. Hence the two spans are equal.</p></div><div class="bi-zh" lang="zh-CN"><p>因为列表线性相关，存在不全为 $0$ 的 $a_1,\dots,a_m\in\mathbb{F}$ 使 $a_1v_1+\cdots+a_mv_m=0$。取使 $a_k\neq0$ 的最大指标 $k$，则
+$$v_k=-\frac{a_1}{a_k}v_1-\cdots-\frac{a_{k-1}}{a_k}v_{k-1},$$
+故 $v_k\in\operatorname{span}(v_1,\dots,v_{k-1})$。现取具有该性质的最小 $k$。长列表的张成包含短列表的张成，故只需证反向包含。若 $u=a_1v_1+\cdots+a_mv_m$ 属于长列表的张成，把上面的 $v_k$ 表达式代入，即把 $u$ 改写为 $v_1,\dots,v_{k-1},v_{k+1},\dots,v_m$ 的线性组合。故两个张成相等。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.22（无关列表不长于张成列表 / Length of a linearly independent list ≤ length of a spanning list）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In a finite-dimensional vector space, the length of every linearly independent list of vectors is less than or equal to the length of every spanning list of vectors.</p></div><div class="bi-zh" lang="zh-CN"><p>在有限维向量空间中，每个线性无关列表的长度都小于或等于每个张成列表的长度。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $u_1,\dots,u_m$ is linearly independent in $V$ and $w_1,\dots,w_n$ spans $V$; we show $m\le n$. The procedure below replaces, one at a time, a $w$ by a $u$.
+<strong>Step 1.</strong> The list $u_1,w_1,\dots,w_n$ is linearly dependent (it spans $V$ and $u_1$ is already in that span), so by 2.19 we may delete one $w$ so that the remaining list still spans $V$; $u_1$ stays, since deleting $u_1$ would leave a list of $w$&rsquo;s, which cannot produce $u_1$ unless $u_1$ is in the span of the $w$&rsquo;s that remain — and 2.19 gives deletion of a $w$ instead. The result is a spanning list of length $n$ containing $u_1$.
+<strong>Step $k$.</strong> Suppose we have a spanning list of length $n$ containing $u_1,\dots,u_{k-1}$. Insert $u_k$: the list $u_1,\dots,u_k,w$&rsquo;s is linearly dependent, and the $u$&rsquo;s are independent, so 2.19 lets us delete a $w$ and keep a spanning list of length $n$ containing $u_1,\dots,u_k$. After $m$ steps we obtain a spanning list of length $n$ containing all of $u_1,\dots,u_m$, so $n\ge m$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $u_1,\dots,u_m$ 在 $V$ 中线性无关，$w_1,\dots,w_n$ 张成 $V$；要证 $m\le n$。下面的过程每次用一个 $u$ 替换一个 $w$。
+<strong>第 1 步。</strong> 列表 $u_1,w_1,\dots,w_n$ 线性相关（它张成 $V$，而 $u_1$ 已在其中），故由 2.19 可删去某个 $w$ 且剩余列表仍张成 $V$；$u_1$ 被保留，因为删去 $u_1$ 只剩 $w$ 的列表，除非 $u_1$ 属于剩余 $w$ 的张成，否则无法张成 $V$——而 2.19 给出的正是删去一个 $w$ 的做法。结果得到长度 $n$、含 $u_1$ 的张成列表。
+<strong>第 $k$ 步。</strong> 设已有一个长度 $n$、含 $u_1,\dots,u_{k-1}$ 的张成列表。插入 $u_k$：列表 $u_1,\dots,u_k$ 与诸 $w$ 线性相关，而诸 $u$ 无关，故由 2.19 可删去一个 $w$，仍得长度 $n$、含 $u_1,\dots,u_k$ 的张成列表。 走完 $m$ 步，得到一个长度 $n$、含全部 $u_1,\dots,u_m$ 的张成列表，故 $n\ge m$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 2.23（$\mathbb{R}^3$ 中不存在长度为 4 的无关列表 / No list of length 4 is linearly independent in $\mathbb{R}^3$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The list $(1,0,0),(0,1,0),(0,0,1)$, which has length $3$, spans $\mathbb{R}^3$. By 2.22 no linearly independent list in $\mathbb{R}^3$ can have length greater than $3$. Hence, for example, the list
+$$(1,2,3),\ (4,5,8),\ (9,6,7),\ (0,0,1)$$
+of length $4$ must be linearly dependent — although proving that directly requires solving a system, which 2.22 avoids entirely.</p></div><div class="bi-zh" lang="zh-CN"><p>长度为 $3$ 的列表 $(1,0,0),(0,1,0),(0,0,1)$ 张成 $\mathbb{R}^3$。由 2.22，$\mathbb{R}^3$ 中任何线性无关列表的长度都不超过 $3$。因此例如长度为 $4$ 的列表
+$$(1,2,3),\ (4,5,8),\ (9,6,7),\ (0,0,1)$$
+必定线性相关——尽管直接证明需要解方程组，而 2.22 完全避开了计算。</p></div></div>
+</div>
+<h2 id="2b-bases-and-dimension">2B 基与维数 / Bases and Dimension</h2>
+<div class="callout definition"><p class="thm-head">Definition 2.26（基 / Basis）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>basis</strong> of $V$ is a list of vectors in $V$ that is linearly independent and spans $V$.</p></div><div class="bi-zh" lang="zh-CN"><p>$V$ 的<strong>基</strong>是 $V$ 中既线性无关又张成 $V$ 的向量列表。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.28（基的判据 / Criterion for a basis）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A list $v_1,\dots,v_n$ of vectors in $V$ is a basis of $V$ if and only if every $v\in V$ can be written in exactly one way in the form
+$$v=a_1v_1+\cdots+a_nv_n$$
+with $a_1,\dots,a_n\in\mathbb{F}$.</p></div><div class="bi-zh" lang="zh-CN"><p>$V$ 中的列表 $v_1,\dots,v_n$ 是 $V$ 的基，当且仅当每个 $v\in V$ 都能唯一地写成
+$$v=a_1v_1+\cdots+a_nv_n,\qquad a_1,\dots,a_n\in\mathbb{F}.$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.31（有限维空间有基 / Every finite-dimensional space has a basis）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every finite-dimensional vector space has a basis.</p></div><div class="bi-zh" lang="zh-CN"><p>每个有限维向量空间都有基。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>By definition, $V$ has a spanning list $w_1,\dots,w_n$. By 2.30 (every spanning list can be reduced to a basis by deleting vectors one at a time; each deletion is justified by 2.19, and the process stops when the list becomes linearly independent), this spanning list contains a basis.</p></div><div class="bi-zh" lang="zh-CN"><p>按定义，$V$ 有张成列表 $w_1,\dots,w_n$。由 2.30（每个张成列表都可逐个删向量化为基：每次删除都由 2.19 保证，直到列表线性无关为止），该张成列表包含一个基。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.32（无关列表可扩成基 / Every linearly independent list extends to a basis）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every linearly independent list of vectors in a finite-dimensional vector space can be extended to a basis of the vector space.</p></div><div class="bi-zh" lang="zh-CN"><p>有限维向量空间中每个线性无关列表都可扩充为该空间的一个基。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $u_1,\dots,u_m$ is linearly independent in $V$ and $w_1,\dots,w_n$ spans $V$. Consider the list
+$$u_1,\dots,u_m,w_1,\dots,w_n .$$
+It spans $V$. Apply 2.30 to reduce it to a basis, but never delete a $u$: deleting $u_k$ is unnecessary because the $u$&rsquo;s are linearly independent, so 2.19 always allows deleting a $w$ instead (as long as the list is dependent). The resulting basis contains $u_1,\dots,u_m$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $u_1,\dots,u_m$ 在 $V$ 中线性无关，$w_1,\dots,w_n$ 张成 $V$。考虑列表
+$$u_1,\dots,u_m,w_1,\dots,w_n .$$
+它张成 $V$。用 2.30 把它化为基，但绝不删去任何 $u$：删 $u_k$ 是不必要的，因为诸 $u$ 线性无关，故只要列表相关，2.19 总能让我们改删某个 $w$。所得基包含 $u_1,\dots,u_m$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.33（子空间是直和的一项 / Every subspace is part of a direct sum equal to $V$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then there is a subspace $W$ of $V$ such that $V=U\oplus W$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V$ 有限维，$U$ 是 $V$ 的子空间。则存在 $V$ 的子空间 $W$ 使 $V=U\oplus W$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because $V$ is finite-dimensional, so is $U$ (2.25), hence $U$ has a basis $u_1,\dots,u_m$ (2.31). This list is linearly independent in $V$, so by 2.32 it extends to a basis
+$$u_1,\dots,u_m,w_1,\dots,w_n$$
+of $V$. Let $W=\operatorname{span}(w_1,\dots,w_n)$. Then $V=U+W$ because the whole basis spans $V$. To see the sum is direct, suppose $0=u+w$ with $u\in U$, $w\in W$; write $u=a_1u_1+\cdots+a_mu_m$, $w=b_1w_1+\cdots+b_nw_n$. Then
+$$a_1u_1+\cdots+a_mu_m+b_1w_1+\cdots+b_nw_n=0,$$
+and linear independence of the basis forces all coefficients to be $0$, so $u=0$ and $w=0$. By 1.45, $V=U\oplus W$.</p></div><div class="bi-zh" lang="zh-CN"><p>因 $V$ 有限维，$U$ 也有限维（2.25），故 $U$ 有基 $u_1,\dots,u_m$（2.31）。该列表在 $V$ 中线性无关，由 2.32 可扩充为 $V$ 的基
+$$u_1,\dots,u_m,w_1,\dots,w_n .$$
+令 $W=\operatorname{span}(w_1,\dots,w_n)$。因整个基张成 $V$，故 $V=U+W$。为证是直和，设 $0=u+w$，$u\in U$、$w\in W$，写成 $u=a_1u_1+\cdots+a_mu_m$、$w=b_1w_1+\cdots+b_nw_n$，则
+$$a_1u_1+\cdots+a_mu_m+b_1w_1+\cdots+b_nw_n=0,$$
+由基的线性无关性所有系数为 $0$，故 $u=0$、$w=0$。由 1.45 得 $V=U\oplus W$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.34（基长与基无关 / Basis length does not depend on the basis）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Any two bases of a finite-dimensional vector space have the same length.</p></div><div class="bi-zh" lang="zh-CN"><p>有限维向量空间的任意两个基长度相同。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $v_1,\dots,v_m$ and $w_1,\dots,w_n$ are both bases of $V$. The first is linearly independent and the second spans $V$, so 2.22 gives $m\le n$. Interchanging the roles of the two lists gives $n\le m$. Hence $m=n$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $v_1,\dots,v_m$ 与 $w_1,\dots,w_n$ 都是 $V$ 的基。前者线性无关，后者张成 $V$，由 2.22 得 $m\le n$；交换两者的角色得 $n\le m$。故 $m=n$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 2.35（维数 / Dimension）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The <strong>dimension</strong> of a finite-dimensional vector space $V$, denoted $\dim V$, is the length of any basis of $V$. The dimension of the vector space $\{0\}$ is $0$, because the empty list is a basis of it.</p></div><div class="bi-zh" lang="zh-CN"><p>有限维向量空间 $V$ 的<strong>维数</strong>记作 $\dim V$，定义为 $V$ 的任一基的长度。向量空间 $\{0\}$ 的维数为 $0$，因为空列表是它的基。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.37 / 2.39（子空间的维数 / Dimension of a subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $V$ is finite-dimensional and $U$ is a subspace of $V$, then $\dim U\le\dim V$ (2.37). Moreover, if $\dim U=\dim V$ then $U=V$ (2.39).</p></div><div class="bi-zh" lang="zh-CN"><p>若 $V$ 有限维，$U$ 是 $V$ 的子空间，则 $\dim U\le\dim V$（2.37）。而且若 $\dim U=\dim V$，则 $U=V$（2.39）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.43（和的维数 / Dimension of a sum）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $V_1$ and $V_2$ are subspaces of a finite-dimensional vector space, then
+$$\dim(V_1+V_2)=\dim V_1+\dim V_2-\dim(V_1\cap V_2). \tag{2.43}$$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $V_1$ 与 $V_2$ 是有限维向量空间的子空间，则
+$$\dim(V_1+V_2)=\dim V_1+\dim V_2-\dim(V_1\cap V_2),$$
+即式 (2.43) 所述的等式（公式同上），证明见下。
+[!proof]- Proof</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $u_1,\dots,u_m$ be a basis of $V_1\cap V_2$ (it is a subspace of the finite-dimensional $V_1$). Extend it to a basis $u_1,\dots,u_m,v_1,\dots,v_j$ of $V_1$ and to a basis $u_1,\dots,u_m,w_1,\dots,w_k$ of $V_2$ (2.32). One checks that
+$$u_1,\dots,u_m,\ v_1,\dots,v_j,\ w_1,\dots,w_k$$
+is a basis of $V_1+V_2$: it spans, since every element of $V_1+V_2$ is a sum of an element of $V_1$ and one of $V_2$; and it is independent, since a relation $c_1w_1+\cdots+c_kw_k=-a_1v_1-\cdots-b_1u_1-\cdots$ exhibits an element of $V_1\cap V_2$, which must then be $0$, forcing all coefficients to vanish. Counting lengths gives
+$$\dim(V_1+V_2)=m+j+k=(m+j)+(m+k)-m=\dim V_1+\dim V_2-\dim(V_1\cap V_2).$$</p></div><div class="bi-zh" lang="zh-CN"><p>取 $u_1,\dots,u_m$ 为 $V_1\cap V_2$ 的基（它是有限维空间 $V_1$ 的子空间）。由 2.32 把它分别扩充为 $V_1$ 的基 $u_1,\dots,u_m,v_1,\dots,v_j$ 与 $V_2$ 的基 $u_1,\dots,u_m,w_1,\dots,w_k$。可验证
+$$u_1,\dots,u_m,\ v_1,\dots,v_j,\ w_1,\dots,w_k$$
+是 $V_1+V_2$ 的基：它张成 $V_1+V_2$（因为 $V_1+V_2$ 中每个元素都是 $V_1$ 与 $V_2$ 各一个元素之和）；它线性无关，因为关系式 $c_1w_1+\cdots+c_kw_k=-a_1v_1-\cdots-b_1u_1-\cdots$ 左端属于 $V_2$、右端属于 $V_1$，故该元素属于 $V_1\cap V_2$，必为 $0$，从而所有系数为 $0$。数长度得
+$$\dim(V_1+V_2)=m+j+k=(m+j)+(m+k)-m=\dim V_1+\dim V_2-\dim(V_1\cap V_2).$$
+$\blacksquare$</p></div></div>
+</div>
+<h2 id="3a-linear-maps">3A 线性映射 / Linear Maps</h2>
+<div class="callout definition"><p class="thm-head">Definition 3.1（线性映射 / Linear map）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A <strong>linear map</strong> from $V$ to $W$ is a function $T:V\to W$ with the following properties:
+<em>additivity</em>: $T(u+v)=Tu+Tv$ for all $u,v\in V$;
+<em>homogeneity</em>: $T(\lambda v)=\lambda(Tv)$ for all $\lambda\in\mathbb{F}$ and all $v\in V$.</p></div><div class="bi-zh" lang="zh-CN"><p>从 $V$ 到 $W$ 的<strong>线性映射</strong>是函数 $T:V\to W$，满足：
+<em>可加性</em>：对一切 $u,v\in V$ 有 $T(u+v)=Tu+Tv$；
+<em>齐性</em>：对一切 $\lambda\in\mathbb{F}$ 与 $v\in V$ 有 $T(\lambda v)=\lambda(Tv)$。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.2（$\mathcal{L}(V,W)$ 与 $\mathcal{L}(V)$ / Notation）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The set of all linear maps from $V$ to $W$ is denoted $\mathcal{L}(V,W)$. The set of all linear maps from $V$ to itself is denoted $\mathcal{L}(V)$; such a map is called an <strong>operator</strong> on $V$ (5.1).</p></div><div class="bi-zh" lang="zh-CN"><p>从 $V$ 到 $W$ 的所有线性映射的集合记作 $\mathcal{L}(V,W)$。从 $V$ 到自身的所有线性映射的集合记作 $\mathcal{L}(V)$；这样的映射称为 $V$ 上的<strong>算子</strong>（5.1）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.4（线性映射引理 / Linear map lemma）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $v_1,\dots,v_n$ is a basis of $V$ and $w_1,\dots,w_n\in W$. Then there exists a unique linear map $T:V\to W$ such that $Tv_j=w_j$ for each $j=1,\dots,n$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $v_1,\dots,v_n$ 是 $V$ 的基，$w_1,\dots,w_n\in W$。则存在唯一的线性映射 $T:V\to W$ 使 $Tv_j=w_j$ 对每个 $j=1,\dots,n$ 成立。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><em>Existence.</em> Every $v\in V$ has a unique representation $v=a_1v_1+\cdots+a_nv_n$ (2.28). Define $T$ by
+$$Tv=a_1w_1+\cdots+a_nw_n .$$
+This is well defined by uniqueness of the coefficients. For $u=b_1v_1+\cdots+b_nv_n$ and $\lambda\in\mathbb{F}$,
+$$T(u+v)=(a_1+b_1)w_1+\cdots+(a_n+b_n)w_n=Tu+Tv,\qquad T(\lambda v)=(\lambda a_1)w_1+\cdots+(\lambda a_n)w_n=\lambda Tv,$$
+so $T$ is linear; and $Tv_j=w_j$ because the coefficients of $v_j$ are $(0,\dots,0,1,0,\dots,0)$.
+<em>Uniqueness.</em> If $S$ is linear with $Sv_j=w_j$, then for $v=a_1v_1+\cdots+a_nv_n$,
+$$Sv=a_1Sv_1+\cdots+a_nSv_n=a_1w_1+\cdots+a_nw_n=Tv,$$
+so $S=T$.</p></div><div class="bi-zh" lang="zh-CN"><p><em>存在性。</em> 每个 $v\in V$ 有唯一表示 $v=a_1v_1+\cdots+a_nv_n$（2.28）。定义
+$$Tv=a_1w_1+\cdots+a_nw_n .$$
+由系数的唯一性，这一定义无歧义。对 $u=b_1v_1+\cdots+b_nv_n$ 与 $\lambda\in\mathbb{F}$，
+$$T(u+v)=(a_1+b_1)w_1+\cdots+(a_n+b_n)w_n=Tu+Tv,\qquad T(\lambda v)=(\lambda a_1)w_1+\cdots+(\lambda a_n)w_n=\lambda Tv,$$
+故 $T$ 线性；而 $Tv_j=w_j$，因为 $v_j$ 的系数是 $(0,\dots,0,1,0,\dots,0)$。
+<em>唯一性。</em> 若 $S$ 线性且 $Sv_j=w_j$，则对 $v=a_1v_1+\cdots+a_nv_n$，
+$$Sv=a_1Sv_1+\cdots+a_nSv_n=a_1w_1+\cdots+a_nw_n=Tv,$$
+故 $S=T$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.5 / 3.6（$\mathcal{L}(V,W)$ 上的运算 / Operations on $\mathcal{L}(V,W)$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $S,T\in\mathcal{L}(V,W)$ and $\lambda\in\mathbb{F}$, define $S+T$ and $\lambda T$ by
+$$(S+T)(v)=Sv+Tv,\qquad (\lambda T)(v)=\lambda(Tv).$$
+With these operations, $\mathcal{L}(V,W)$ is a vector space (3.6).</p></div><div class="bi-zh" lang="zh-CN"><p>对 $S,T\in\mathcal{L}(V,W)$ 与 $\lambda\in\mathbb{F}$，定义
+$$(S+T)(v)=Sv+Tv,\qquad (\lambda T)(v)=\lambda(Tv).$$
+在这些运算下，$\mathcal{L}(V,W)$ 是向量空间（3.6）。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.7（线性映射的乘积 / Product of linear maps）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $T\in\mathcal{L}(U,V)$ and $S\in\mathcal{L}(V,W)$, then the <strong>product</strong> $ST\in\mathcal{L}(U,W)$ is defined by
+$$(ST)(u)=S(Tu)\quad\text{for}\ u\in U .$$
+Products are associative and distributive, but in general $ST\neq TS$ (3.8, 3.9).</p></div><div class="bi-zh" lang="zh-CN"><p>若 $T\in\mathcal{L}(U,V)$、$S\in\mathcal{L}(V,W)$，则<strong>乘积</strong> $ST\in\mathcal{L}(U,W)$ 定义为
+$$(ST)(u)=S(Tu),\qquad u\in U .$$
+乘积满足结合律与分配律，但一般 $ST\neq TS$（3.8、3.9）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.10（线性映射把 $0$ 送到 $0$ / Linear maps take $0$ to $0$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T$ is a linear map from $V$ to $W$. Then $T(0)=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T$ 是从 $V$ 到 $W$ 的线性映射，则 $T(0)=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$T(0)=T(0+0)=T(0)+T(0)$. Adding the additive inverse of $T(0)$ to both sides gives $0=T(0)$.</p></div><div class="bi-zh" lang="zh-CN"><p>$T(0)=T(0+0)=T(0)+T(0)$。两边加上 $T(0)$ 的加法逆元，得 $0=T(0)$。$\blacksquare$</p></div></div>
+</div>
+<h2 id="3b-null-spaces-and-ranges">3B 零空间与值域 / Null Spaces and Ranges</h2>
+<div class="callout definition"><p class="thm-head">Definition 3.11（零空间 / Null space）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $T\in\mathcal{L}(V,W)$, the <strong>null space</strong> of $T$, denoted $\operatorname{null}T$, is the subset of $V$ consisting of those vectors that $T$ maps to $0$:
+$$\operatorname{null}T=\{v\in V:Tv=0\}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>对 $T\in\mathcal{L}(V,W)$，$T$ 的<strong>零空间</strong>记作 $\operatorname{null}T$，是 $V$ 中那些被 $T$ 映为 $0$ 的向量构成的子集：
+$$\operatorname{null}T=\{v\in V:Tv=0\}.$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.13（零空间是子空间 / The null space is a subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V,W)$. Then $\operatorname{null}T$ is a subspace of $V$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V,W)$，则 $\operatorname{null}T$ 是 $V$ 的子空间。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$T(0)=0$ by 3.10, so $0\in\operatorname{null}T$. If $u,v\in\operatorname{null}T$ and $\lambda\in\mathbb{F}$, then
+$$T(u+v)=Tu+Tv=0+0=0,\qquad T(\lambda v)=\lambda Tv=\lambda\cdot0=0,$$
+so $u+v,\lambda v\in\operatorname{null}T$. By 1.34, $\operatorname{null}T$ is a subspace.</p></div><div class="bi-zh" lang="zh-CN"><p>由 3.10，$T(0)=0$，故 $0\in\operatorname{null}T$。若 $u,v\in\operatorname{null}T$、$\lambda\in\mathbb{F}$，则
+$$T(u+v)=Tu+Tv=0+0=0,\qquad T(\lambda v)=\lambda Tv=\lambda\cdot0=0,$$
+故 $u+v,\lambda v\in\operatorname{null}T$。由 1.34，$\operatorname{null}T$ 是子空间。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.14 / 3.19（单射与满射 / Injective, surjective）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A function $T:V\to W$ is <strong>injective</strong> if $Tu=Tv$ implies $u=v$. It is <strong>surjective</strong> if its range equals $W$, i.e. for every $w\in W$ there exists $v\in V$ with $Tv=w$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $Tu=Tv$ 蕴含 $u=v$，则函数 $T:V\to W$ 是<strong>单射</strong>。若其值域等于 $W$，即对每个 $w\in W$ 存在 $v\in V$ 使 $Tv=w$，则它是<strong>满射</strong>。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.15（单射等价于零空间为 $\{0\}$ / Injectivity ⟺ null space equals $\{0\}$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $T\in\mathcal{L}(V,W)$. Then $T$ is injective if and only if $\operatorname{null}T=\{0\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V,W)$。则 $T$ 是单射当且仅当 $\operatorname{null}T=\{0\}$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>($\Rightarrow$) If $T$ is injective and $v\in\operatorname{null}T$, then $Tv=0=T(0)$, so $v=0$; hence $\operatorname{null}T=\{0\}$. ($\Leftarrow$) Suppose $\operatorname{null}T=\{0\}$ and $Tu=Tv$. Then $T(u-v)=Tu-Tv=0$, so $u-v\in\operatorname{null}T=\{0\}$, hence $u=v$; $T$ is injective.</p></div><div class="bi-zh" lang="zh-CN"><p>($\Rightarrow$) 若 $T$ 是单射且 $v\in\operatorname{null}T$，则 $Tv=0=T(0)$，故 $v=0$；因此 $\operatorname{null}T=\{0\}$。 ($\Leftarrow$) 设 $\operatorname{null}T=\{0\}$ 且 $Tu=Tv$。则 $T(u-v)=Tu-Tv=0$，故 $u-v\in\operatorname{null}T=\{0\}$，即 $u=v$；$T$ 是单射。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.16 / 3.18（值域 / Range）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $T\in\mathcal{L}(V,W)$, the <strong>range</strong> of $T$ is the subset of $W$ consisting of all vectors of the form $Tv$:
+$$\operatorname{range}T=\{Tv:v\in V\}.$$
+If $T\in\mathcal{L}(V,W)$, then $\operatorname{range}T$ is a subspace of $W$ (3.18): it contains $0=T(0)$, and it is closed under addition and scalar multiplication because $Tu+Tv=T(u+v)$ and $\lambda Tv=T(\lambda v)$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $T\in\mathcal{L}(V,W)$，$T$ 的<strong>值域</strong>是 $W$ 中所有形如 $Tv$ 的向量构成的子集：
+$$\operatorname{range}T=\{Tv:v\in V\}.$$
+若 $T\in\mathcal{L}(V,W)$，则 $\operatorname{range}T$ 是 $W$ 的子空间（3.18）：它含 $0=T(0)$，且由 $Tu+Tv=T(u+v)$ 与 $\lambda Tv=T(\lambda v)$ 对加法与数乘封闭。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.21（线性映射基本定理 / Fundamental theorem of linear maps）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V$ is finite-dimensional and $T\in\mathcal{L}(V,W)$. Then $\operatorname{range}T$ is finite-dimensional and
+$$\dim V=\dim\operatorname{null}T+\dim\operatorname{range}T . \tag{3.21}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V$ 有限维，$T\in\mathcal{L}(V,W)$。则 $\operatorname{range}T$ 有限维，且
+$$\dim V=\dim\operatorname{null}T+\dim\operatorname{range}T,$$
+即式 (3.21)（公式同上）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $u_1,\dots,u_m$ be a basis of $\operatorname{null}T$ and extend it (2.32) to a basis
+$$u_1,\dots,u_m,v_1,\dots,v_n$$
+of $V$, so $\dim V=m+n$. It suffices to show that $Tv_1,\dots,Tv_n$ is a basis of $\operatorname{range}T$, because then $\dim\operatorname{range}T=n$ and the formula follows.
+<em>They span.</em> Any element of $\operatorname{range}T$ is $Tv$ for some $v=a_1u_1+\cdots+a_mu_m+b_1v_1+\cdots+b_nv_n$. Since $Tu_j=0$,
+$$Tv=b_1Tv_1+\cdots+b_nTv_n .$$
+<em>They are independent.</em> If $c_1Tv_1+\cdots+c_nTv_n=0$, then $T(c_1v_1+\cdots+c_nv_n)=0$, so $c_1v_1+\cdots+c_nv_n\in\operatorname{null}T$, hence it equals $a_1u_1+\cdots+a_mu_m$ for some $a_j$. Thus
+$$c_1v_1+\cdots+c_nv_n-a_1u_1-\cdots-a_mu_m=0,$$
+and independence of the basis forces all $c_k=0$ (and all $a_j=0$).</p></div><div class="bi-zh" lang="zh-CN"><p>取 $u_1,\dots,u_m$ 为 $\operatorname{null}T$ 的基，并由 2.32 扩充为 $V$ 的基
+$$u_1,\dots,u_m,v_1,\dots,v_n,$$
+故 $\dim V=m+n$。只需证 $Tv_1,\dots,Tv_n$ 是 $\operatorname{range}T$ 的基，因为此时 $\dim\operatorname{range}T=n$，公式即得。
+<em>张成。</em> $\operatorname{range}T$ 中任一元素为 $Tv$，其中 $v=a_1u_1+\cdots+a_mu_m+b_1v_1+\cdots+b_nv_n$。由于 $Tu_j=0$，
+$$Tv=b_1Tv_1+\cdots+b_nTv_n .$$
+<em>线性无关。</em> 若 $c_1Tv_1+\cdots+c_nTv_n=0$，则 $T(c_1v_1+\cdots+c_nv_n)=0$，故 $c_1v_1+\cdots+c_nv_n\in\operatorname{null}T$，于是它等于某个 $a_1u_1+\cdots+a_mu_m$。因此
+$$c_1v_1+\cdots+c_nv_n-a_1u_1-\cdots-a_mu_m=0,$$
+由基的无关性得所有 $c_k=0$（且所有 $a_j=0$）。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.22（到低维空间的线性映射不是单射 / A linear map to a lower-dimensional space is not injective）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V$ and $W$ are finite-dimensional vector spaces such that $\dim V&gt;\dim W$. Then no linear map from $V$ to $W$ is injective.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V$ 与 $W$ 是有限维向量空间且 $\dim V&gt;\dim W$。则从 $V$ 到 $W$ 的任何线性映射都不是单射。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $T\in\mathcal{L}(V,W)$. By 3.21,
+$$\dim\operatorname{null}T=\dim V-\dim\operatorname{range}T\ge\dim V-\dim W&gt;0,$$
+where the inequality uses $\dim\operatorname{range}T\le\dim W$ (2.37 applied to the subspace $\operatorname{range}T\subseteq W$). Hence $\operatorname{null}T\neq\{0\}$, so by 3.15 $T$ is not injective.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V,W)$。由 3.21，
+$$\dim\operatorname{null}T=\dim V-\dim\operatorname{range}T\ge\dim V-\dim W&gt;0,$$
+其中不等号用了 $\dim\operatorname{range}T\le\dim W$（对子空间 $\operatorname{range}T\subseteq W$ 用 2.37）。故 $\operatorname{null}T\neq\{0\}$，由 3.15，$T$ 不是单射。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.24 / 3.26 / 3.28（到高维空间不是满射；线性方程组 / Higher dimension; linear systems）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\dim V&lt;\dim W$, no linear map from $V$ to $W$ is surjective (3.24): by 3.21, $\dim\operatorname{range}T\le\dim V&lt;\dim W$. Two corollaries about systems: a homogeneous system of linear equations with more variables than equations has a nonzero solution (3.26); an inhomogeneous system with more equations than variables has no solution for some choice of the constant vector (3.28).</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\dim V&lt;\dim W$，则从 $V$ 到 $W$ 的任何线性映射都不是满射（3.24）：由 3.21 得 $\dim\operatorname{range}T\le\dim V&lt;\dim W$。两个关于方程组的推论：变量个数多于方程个数的齐次线性方程组有非零解（3.26）；方程个数多于变量个数的非齐次线性方程组，对某些常数项取值无解（3.28）。</p></div></div>
+</div>
+<h2 id="3c-matrices">3C 矩阵与矩阵运算 / Matrices</h2>
+<div class="callout definition"><p class="thm-head">Definition 3.29 / 3.31（矩阵与线性映射的矩阵 / Matrices; matrix of a linear map）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An $m$-by-$n$ matrix $A$ with entries in $\mathbb{F}$ is a rectangular array with $m$ rows and $n$ columns; $A_{j,k}$ denotes the entry in row $j$, column $k$. If $T\in\mathcal{L}(V,W)$ and $v_1,\dots,v_n$ is a basis of $V$, the <strong>matrix of $T$</strong> with respect to this basis is the $(\dim W)$-by-$n$ matrix $\mathcal{M}(T)$ whose entries $A_{j,k}$ are defined by
+$$Tv_k=A_{1,k}w_1+\cdots+A_{m,k}w_m, \tag{3.31}$$
+where $w_1,\dots,w_m$ is a basis of $W$. Thus the $k$th column of $\mathcal{M}(T)$ consists of the coordinates of $Tv_k$.</p></div><div class="bi-zh" lang="zh-CN"><p>元素在 $\mathbb{F}$ 中的 $m$ 乘 $n$ 矩阵 $A$ 是 $m$ 行 $n$ 列的矩形阵列；$A_{j,k}$ 表示第 $j$ 行第 $k$ 列的元素。若 $T\in\mathcal{L}(V,W)$、$v_1,\dots,v_n$ 是 $V$ 的基，则 $T$ 关于这些基的<strong>矩阵</strong>是 $(\dim W)$ 乘 $n$ 的矩阵 $\mathcal{M}(T)$，其元素 $A_{j,k}$ 由
+$$Tv_k=A_{1,k}w_1+\cdots+A_{m,k}w_m$$
+定义，其中 $w_1,\dots,w_m$ 是 $W$ 的基。于是 $\mathcal{M}(T)$ 的第 $k$ 列由 $Tv_k$ 的坐标构成。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 3.32（$\mathbb{F}^2\to\mathbb{F}^3$ 的线性映射的矩阵 / A matrix in practice）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(\mathbb{F}^2,\mathbb{F}^3)$ is defined by $T(x,y)=(x+3y,\,2x+5y,\,7x+9y)$. With respect to the standard bases,
+$$\mathcal{M}(T)=\begin{pmatrix}1&amp;3\\ 2&amp;5\\ 7&amp;9\end{pmatrix}.$$\n\n<!-- 公式按上下文重建 --></p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(\mathbb{F}^2,\mathbb{F}^3)$ 定义为 $T(x,y)=(x+3y,\,2x+5y,\,7x+9y)$。关于标准基，
+$$\mathcal{M}(T)=\begin{pmatrix}1&amp;3\\ 2&amp;5\\ 7&amp;9\end{pmatrix}.$$\n\n<!-- 公式按上下文重建 --></p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.41 / Theorem 3.43（矩阵乘法 / Matrix multiplication）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $A$ is an $m$-by-$n$ matrix and $B$ is an $n$-by-$p$ matrix, the product $AB$ is the $m$-by-$p$ matrix whose entry in row $j$, column $k$ is
+$$(AB)_{j,k}=A_{j,1}B_{1,k}+\cdots+A_{j,n}B_{n,k}. \tag{3.41}$$
+Moreover $\mathcal{M}(ST)=\mathcal{M}(S)\mathcal{M}(T)$ whenever the products are defined — matrix multiplication is defined precisely so that this holds (3.43).</p></div><div class="bi-zh" lang="zh-CN"><p>若 $A$ 是 $m$ 乘 $n$ 矩阵、$B$ 是 $n$ 乘 $p$ 矩阵，则乘积 $AB$ 是 $m$ 乘 $p$ 矩阵，其第 $j$ 行第 $k$ 列元素为
+$$(AB)_{j,k}=A_{j,1}B_{1,k}+\cdots+A_{j,n}B_{n,k},$$
+即式 (3.41)（公式同上）。
+而且只要乘积有定义就有 $\mathcal{M}(ST)=\mathcal{M}(S)\mathcal{M}(T)$——矩阵乘法正是为了让这条成立而定义的（3.43）。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 3.52 / Theorem 3.57（列秩、行秩与秩 / Column rank, row rank, rank）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $A$ is an $m$-by-$n$ matrix with entries in $\mathbb{F}$. The <strong>column rank</strong> of $A$ is the dimension of the span of the columns of $A$ in $\mathbb{F}^{m,1}$; the <strong>row rank</strong> is the dimension of the span of the rows of $A$ in $\mathbb{F}^{1,n}$. Then the column rank of $A$ equals the row rank of $A$ (3.57). This common value is the <strong>rank</strong> of $A$ (3.58).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $A$ 是元素在 $\mathbb{F}$ 中的 $m$ 乘 $n$ 矩阵。$A$ 的<strong>列秩</strong>是 $A$ 的各列在 $\mathbb{F}^{m,1}$ 中所张成子空间的维数；<strong>行秩</strong>是 $A$ 的各行在 $\mathbb{F}^{1,n}$ 中所张成子空间的维数。则 $A$ 的列秩等于行秩（3.57）。这个共同值称为 $A$ 的<strong>秩</strong>（3.58）。</p></div></div>
+</div>
+<h2 id="3d-invertibility-and-isomorphism">3D 可逆性与同构 / Invertibility and Isomorphism</h2>
+<div class="callout definition"><p class="thm-head">Definition 3.59 / 3.63（可逆 / Invertible）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A linear map $T\in\mathcal{L}(V,W)$ is <strong>invertible</strong> if there exists a linear map $S\in\mathcal{L}(W,V)$ such that $ST=I_V$ and $TS=I_W$. An invertible linear map has a unique inverse (3.60), denoted $T^{-1}$. A linear map is invertible if and only if it is injective and surjective (3.63).</p></div><div class="bi-zh" lang="zh-CN"><p>若存在线性映射 $S\in\mathcal{L}(W,V)$ 使 $ST=I_V$ 且 $TS=I_W$，则称 $T\in\mathcal{L}(V,W)$ 是<strong>可逆的</strong>。可逆线性映射的逆唯一（3.60），记作 $T^{-1}$。线性映射可逆当且仅当它既是单射又是满射（3.63）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 3.65（维数相等时单射等价于满射 / Injectivity ⟺ surjectivity when $\dim V=\dim W&lt;\infty$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $V$ and $W$ are finite-dimensional vector spaces with $\dim V=\dim W$. Then a linear map $T:V\to W$ is injective if and only if it is surjective.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $V$ 与 $W$ 是有限维向量空间且 $\dim V=\dim W$。则线性映射 $T:V\to W$ 是单射当且仅当它是满射。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>By 3.21, $\dim V=\dim\operatorname{null}T+\dim\operatorname{range}T$. If $T$ is injective, then $\operatorname{null}T=\{0\}$ (3.15), so $\dim\operatorname{range}T=\dim V=\dim W$; a subspace of $W$ with the same dimension as $W$ equals $W$ (2.39), so $T$ is surjective. Conversely, if $T$ is surjective then $\dim\operatorname{range}T=\dim W=\dim V$, so $\dim\operatorname{null}T=0$, i.e. $\operatorname{null}T=\{0\}$, and $T$ is injective.</p></div><div class="bi-zh" lang="zh-CN"><p>由 3.21，$\dim V=\dim\operatorname{null}T+\dim\operatorname{range}T$。 若 $T$ 是单射，则 $\operatorname{null}T=\{0\}$（3.15），故 $\dim\operatorname{range}T=\dim V=\dim W$；$W$ 中与 $W$ 同维的子空间等于 $W$（2.39），故 $T$ 是满射。 反之，若 $T$ 是满射，则 $\dim\operatorname{range}T=\dim W=\dim V$，故 $\dim\operatorname{null}T=0$，即 $\operatorname{null}T=\{0\}$，$T$ 是单射。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Theorem 3.69 / 3.70（同构 / Isomorphism）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An <strong>isomorphism</strong> is an invertible linear map (3.69). Two vector spaces are <strong>isomorphic</strong> if there is an isomorphism from one to the other. Two finite-dimensional vector spaces over $\mathbb{F}$ are isomorphic if and only if they have the same dimension (3.70).</p></div><div class="bi-zh" lang="zh-CN"><p><strong>同构</strong>是可逆的线性映射（3.69）。若两个向量空间之间存在同构，则称它们<strong>同构</strong>。$\mathbb{F}$ 上两个有限维向量空间同构，当且仅当它们维数相同（3.70）。</p></div></div>
+</div>
+<h2 id="3e-change-of-basis">3E 基变换 / Change of Basis</h2>
+<div class="callout definition"><p class="thm-head">Definition 3.82 / Theorem 3.84（基变换公式 / Change-of-basis formula）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $u_1,\dots,u_n$ and $v_1,\dots,v_n$ are bases of $V$, and let $C=\mathcal{M}\big(I,(u_1,\dots,u_n),(v_1,\dots,v_n)\big)$ be the matrix of the identity operator, i.e. the matrix whose columns are the $u$-coordinates of the $v$&rsquo;s. Suppose $T\in\mathcal{L}(V)$, and put
+$$A=\mathcal{M}\big(T,(u_1,\dots,u_n)\big),\qquad B=\mathcal{M}\big(T,(v_1,\dots,v_n)\big).$$
+Then
+$$A=C^{-1}BC . \tag{3.84}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $u_1,\dots,u_n$ 与 $v_1,\dots,v_n$ 都是 $V$ 的基，令 $C=\mathcal{M}\big(I,(u_1,\dots,u_n),(v_1,\dots,v_n)\big)$ 为恒等算子的矩阵，即各列为诸 $v$ 的 $u$-坐标的矩阵。设 $T\in\mathcal{L}(V)$，记
+$$A=\mathcal{M}\big(T,(u_1,\dots,u_n)\big),\qquad B=\mathcal{M}\big(T,(v_1,\dots,v_n)\big).$$
+则
+$$A=C^{-1}BC,$$
+即式 (3.84)（公式同上）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $I$ for the identity operator on $V$. As operators, $T=I\,T\,I$, so by 3.43 (matrices of products multiply),
+$$A=\mathcal{M}\big(ITI,(u),(u)\big)=\mathcal{M}\big(I,(v),(u)\big)\,\mathcal{M}\big(T,(v),(v)\big)\,\mathcal{M}\big(I,(u),(v)\big)=C^{-1}BC,$$
+where we used 3.82 twice: $\mathcal{M}\big(I,(v),(u)\big)=C^{-1}$ (the matrix of $I$ from $u$-coordinates to $v$-coordinates is the inverse of the matrix from $v$ to $u$).</p></div><div class="bi-zh" lang="zh-CN"><p>记 $I$ 为 $V$ 上的恒等算子。作为算子有 $T=ITI$，故由 3.43（乘积的矩阵等于矩阵的乘积），
+$$A=\mathcal{M}\big(ITI,(u),(u)\big)=\mathcal{M}\big(I,(v),(u)\big)\,\mathcal{M}\big(T,(v),(v)\big)\,\mathcal{M}\big(I,(u),(v)\big)=C^{-1}BC,$$
+其中两次用到 3.82：$\mathcal{M}\big(I,(v),(u)\big)=C^{-1}$（从 $u$-坐标到 $v$-坐标的恒等矩阵是从 $v$ 到 $u$ 的矩阵之逆）。$\blacksquare$</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">商空间与对偶（选读 / Optional: quotients and duality）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Definition 3.99 introduces the quotient space $V/U$ (the set of translates $v+U$), with addition and scalar multiplication making it a vector space (3.103); Theorem 3.105 gives $\dim V/U=\dim V-\dim U$. Definition 3.108 calls a linear map $V\to\mathbb{F}$ a <strong>linear functional</strong>, and 3.110 calls $\mathcal{L}(V,\mathbb{F})$ the <strong>dual space</strong> $V'$, with $\dim V'=\dim V$ (3.111). A basis $v_1,\dots,v_n$ determines the <strong>dual basis</strong> $\varphi_1,\dots,\varphi_n$ with $\varphi_j(v_k)=\delta_{jk}$ (3.112); it is a basis of $V'$ (3.116). For $U\subseteq V$, the <strong>annihilator</strong> $U^{0}=\{\varphi\in V':\varphi(u)=0\ \text{for all}\ u\in U\}$ is a subspace of $V'$ (3.124) with $\dim U^{0}=\dim V-\dim U$ (3.125). Finally, the matrix of the dual map $T'$ is the transpose of the matrix of $T$ (3.132).</p></div><div class="bi-zh" lang="zh-CN"><p>定义 3.99 引入商空间 $V/U$（平移集 $v+U$ 的全体），其上加法与数乘使之成为向量空间（3.103）；定理 3.105 给出 $\dim V/U=\dim V-\dim U$。定义 3.108 把线性映射 $V\to\mathbb{F}$ 称为<strong>线性泛函</strong>，3.110 把 $\mathcal{L}(V,\mathbb{F})$ 称为<strong>对偶空间</strong> $V'$，且 $\dim V'=\dim V$（3.111）。基 $v_1,\dots,v_n$ 决定<strong>对偶基</strong> $\varphi_1,\dots,\varphi_n$，满足 $\varphi_j(v_k)=\delta_{jk}$（3.112）；它是 $V'$ 的基（3.116）。对 $U\subseteq V$，<strong>零化子</strong> $U^{0}=\{\varphi\in V':\varphi(u)=0,\ \forall u\in U\}$ 是 $V'$ 的子空间（3.124），且 $\dim U^{0}=\dim V-\dim U$（3.125）。最后，对偶映射 $T'$ 的矩阵是 $T$ 的矩阵的转置（3.132）。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">1. 基变换与切线空间 / Change of basis and tangent space</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A surface point carries three bases at once: object space, world space, and the tangent frame $(T,B,N)$. The matrix $C$ in 3.84 is exactly the &ldquo;basis change&rdquo; matrix between two of them, and the formula $A=C^{-1}BC$ says that the <em>operator</em> is basis-free while its <em>matrix</em> is not. When you transform a normal by $(M^{-1})^{\mathsf T}$ instead of $M$, you are computing $C^{-1}$ in disguise: normals live in the dual space, so they transform by the inverse-transpose, while tangents transform by $M$. This is why non-uniform scaling breaks lighting if you forget the transpose-inverse.</p></div><div class="bi-zh" lang="zh-CN"><p>一个曲面点同时带有三套基：物体空间、世界空间与切线标架 $(T,B,N)$。3.84 中的矩阵 $C$ 正是其中两套基之间的&rdquo;基变换&rdquo;矩阵，而公式 $A=C^{-1}BC$ 说的是：<strong>算子</strong>与基无关，<strong>矩阵</strong>却依赖于基。当你用法线的 $(M^{-1})^{\mathsf T}$ 而不是 $M$ 做变换时，你算的其实是伪装的 $C^{-1}$：法线住在对偶空间里，因此按逆转置变换；切向量按 $M$ 变换。这就是非均匀缩放时若忘掉逆转置就会破坏光照的原因。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">2. 矩阵表示与 GPU 变换 / Matrix representation and GPU transforms</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Definition 3.31 makes a matrix a <em>list of images of basis vectors</em>: column $k$ holds the coordinates of $Tv_k$. The whole convention war between row-major and column-major APIs is a dispute about whether you write $Tv$ as $A\mathbf{v}$ or as $\mathbf{v}A$ — that is, whether the matrix acts on the left or the right. Axler fixes the left action, so column $k$ of $\mathcal{M}(T)$ is $Tv_k$ and composition reads $\mathcal{M}(ST)=\mathcal{M}(S)\mathcal{M}(T)$, i.e. right-to-left. Read a GPU pipeline matrix chain in the same order: the rightmost matrix is applied first.</p></div><div class="bi-zh" lang="zh-CN"><p>定义 3.31 把矩阵定义为<strong>基向量像的列表</strong>：第 $k$ 列存放 $Tv_k$ 的坐标。row-major 与 column-major 两派 API 的整场争论，实质是把 $Tv$ 写成 $A\mathbf{v}$ 还是 $\mathbf{v}A$——即矩阵从左边还是右边作用。Axler 固定左作用，于是 $\mathcal{M}(T)$ 的第 $k$ 列是 $Tv_k$，复合读作 $\mathcal{M}(ST)=\mathcal{M}(S)\mathcal{M}(T)$，即从右往左。GPU 管线里的矩阵链也按同一顺序读：最右边的矩阵最先作用。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3. 维数公式与&quot;投影矩阵为什么不可逆&quot; / The dimension formula and singular projections</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem 3.22 says a linear map from a higher-dimensional space to a lower-dimensional one always has a nonzero null space, hence is never injective. A perspective projection from $\mathbb{R}^3$ to $\mathbb{R}^2$ (or a shadow projection onto a plane) is exactly such a map, so it cannot be inverted — the information along the kernel is destroyed. The fundamental theorem 3.21 quantifies the loss: $\dim\operatorname{null}T=\dim V-\dim\operatorname{rank}T$, and 3.65 adds that a square matrix is invertible exactly when its null space is trivial.</p></div><div class="bi-zh" lang="zh-CN"><p>定理 3.22 说：从高维空间到低维空间的线性映射必有非零零空间，因此绝不可能是单射。从 $\mathbb{R}^3$ 到 $\mathbb{R}^2$ 的透视投影（或到平面上的阴影投影）正是这种映射，故不可逆——沿核方向的信息被销毁。基本定理 3.21 把损失量化：$\dim\operatorname{null}T=\dim V-\dim\operatorname{rank}T$；3.65 补充说，方阵可逆的充要条件是其零空间为平凡空间。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">4. 直和与仿射变换 / Direct sums and affine transforms</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An affine transform is &ldquo;linear map plus translation&rdquo; — in homogeneous coordinates, $\begin{pmatrix}M&amp;\mathbf{t}\\ \mathbf{0}^{\mathsf T}&amp;1\end{pmatrix}$ acting on $(x,1)$. The clean way to say this without coordinates is 1.46: the translation part and the linear part act on complementary subspaces, and $V=U\oplus W$ with $U\cap W=\{0\}$ is precisely the statement that the decomposition is unique. Theorem 2.33 guarantees such a complement always exists in finite dimensions, which is why every subspace (a plane through the origin, a tangent plane) can be completed to a full basis.</p></div><div class="bi-zh" lang="zh-CN"><p>仿射变换是&rdquo;线性映射加平移&rdquo;——在齐次坐标下就是 $\begin{pmatrix}M&amp;\mathbf{t}\\ \mathbf{0}^{\mathsf T}&amp;1\end{pmatrix}$ 作用于 $(x,1)$。不用坐标的干净说法是 1.46：平移部分与线性部分作用在互补的子空间上，而 $V=U\oplus W$ 且 $U\cap W=\{0\}$ 正是&rdquo;分解唯一&rdquo;的表述。定理 2.33 保证有限维空间中这样的补空间总存在，这正是为什么每个子空间（过原点的平面、切平面）都能补成一个完整的基。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">5. 线性泛函与平面方程 / Linear functionals and plane equations</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A plane through the origin is the null space of a nonzero linear functional $\varphi(\mathbf{x})=\mathbf{n}\cdot\mathbf{x}$, and an affine plane $\mathbf{n}\cdot\mathbf{x}=d$ is a translate of it. The annihilator $U^{0}$ (3.121) is the set of all such functionals vanishing on $U$, with $\dim U^{0}=\dim V-\dim U$ (3.125) — the coordinate-free reason why &ldquo;a plane in 3D is described by one linear equation&rdquo;. See <a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a> for the curved version.</p></div><div class="bi-zh" lang="zh-CN"><p>过原点的平面是非零线性泛函 $\varphi(\mathbf{x})=\mathbf{n}\cdot\mathbf{x}$ 的零空间，而仿射平面 $\mathbf{n}\cdot\mathbf{x}=d$ 是它的一个平移。零化子 $U^{0}$（3.121）是在 $U$ 上取零的所有这类泛函的集合，且 $\dim U^{0}=\dim V-\dim U$（3.125）——这就是&rdquo;三维空间中的一个平面由一个线性方程描述&rdquo;的无坐标理由。弯曲版本见 <a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a>。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<p>::: {.callout .question head=&rdquo;自测 1：为什么 $U\cap W=\{0\}$ 就能保证分解唯一？&rdquo;} 用 1.45 与 1.46 的证明说明：若 $u_1+w_1=u_2+w_2$（$u_i\in U$、$w_i\in W$），为什么 $U\cap W=\{0\}$ 迫使 $u_1=u_2$、$w_1=w_2$？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>移项得 $u_1-u_2=w_2-w_1$。左端在 $U$ 中，右端在 $W$ 中，故该元素属于 $U\cap W=\{0\}$，于是 $u_1=u_2$、$w_1=w_2$。这正是 1.45（零的唯一表示）在两项情形下的具体化。</p>
+</div>
+<p>:::</p>
+<p>::: {.callout .question head=&rdquo;自测 2：$2\times2$ 矩阵的行列式与 3.22 的关系&rdquo;} 设 $A=\begin{pmatrix}1&amp;2\\ 2&amp;4\end{pmatrix}$。用 3.21 与 3.15 判断 $A$ 定义的线性映射是否单射，并说明 $\dim\operatorname{null}$ 是多少。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>第二列是第一列的 $2$ 倍，故 $\operatorname{rank}A=1$。由 3.21，$\dim\operatorname{null}T=2-1=1$。零空间非平凡，故 $T$ 不是单射（3.15）；由 3.65，它也不是满射，$A$ 不可逆。</p>
+</div>
+<p>:::</p>
+<div class="callout question"><p class="thm-head">自测 3：基变换的方向</p>
+<p>设 $C=\mathcal{M}(I,(u),(v))$ 是&rdquo;从 $v$-坐标到 $u$-坐标&rdquo;的矩阵。若 $u_1=(1,0)$、$u_2=(0,1)$、$v_1=(1,1)$、$v_2=(1,-1)$，求 $C$ 与 $C^{-1}$，并验证 $A=C^{-1}BC$ 中两者的角色没有搞反。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$v_1=u_1+u_2$、$v_2=u_1-u_2$，故 $C=\begin{pmatrix}1&amp;1\\ 1&amp;-1\end{pmatrix}$，且 $C^{-1}=\frac12\begin{pmatrix}1&amp;1\\ 1&amp;-1\end{pmatrix}=C/2$（$C^2=2I$）。若 $B$ 是 $T$ 在 $v$-基下的矩阵，则 $A=C^{-1}BC$ 给出 $T$ 在 $u$-基下的矩阵；代入 $C^{-1}=C/2$ 可验证 $A$ 与 $B$ 描述同一算子。方向判据：$C$ 的列必须是<strong>新基向量在旧基下的坐标</strong>，写反了就会得到 $CBC^{-1}$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：维数公式的图形学含义</p>
+<p>设 $T:\mathbb{R}^3\to\mathbb{R}^3$ 是沿方向 $\mathbf{d}\neq\mathbf{0}$ 的正交投影到平面 $\mathbf{d}^{\perp}$。求 $\dim\operatorname{null}T$ 与 $\dim\operatorname{range}T$，并解释为什么&rdquo;阴影贴图&rdquo;必须保留深度。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$\operatorname{null}T=\operatorname{span}(\mathbf{d})$（一维），$\operatorname{range}T=\mathbf{d}^{\perp}$（二维），$1+2=3$ 与 3.21 一致。投影丢掉沿 $\mathbf{d}$ 的信息，故从投影结果无法唯一恢复原三维点：同一像素对应整条射线，深度信息必须另存——这就是深度缓冲的必要性。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：对偶基的计算</p>
+<p>设 $V=\mathbb{R}^2$，基 $v_1=(2,1)$、$v_2=(1,1)$。求对偶基 $\varphi_1,\varphi_2$（写成 $\varphi_j(x,y)=a_jx+b_jy$）。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>要求 $\varphi_1(v_1)=1$、$\varphi_1(v_2)=0$：解 $2a+b=1$、$a+b=0$ 得 $a=1$、$b=-1$，故 $\varphi_1(x,y)=x-y$。同理解 $\varphi_2(v_1)=0$、$\varphi_2(v_2)=1$：$2a+b=0$、$a+b=1$ 得 $a=-1$、$b=2$，故 $\varphi_2(x,y)=-x+2y$。验证：$\varphi_2(v_1)=-2+2=0$、$\varphi_2(v_2)=-1+2=1$。</p>
+</div>
+</div>
+<h2 id="exercises">习题 / Exercises</h2>
+<div class="callout note"><p class="thm-head">习题处理</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Exercises of each section are not translated here; their numbers are listed in the source book under 1A, 1B, 1C, 1D, 2A, 2B, 2C, 3A–3F.</p></div><div class="bi-zh" lang="zh-CN"><p>各节习题不在本篇翻译；其编号见原书对应小节（1A、1B、1C、1D、2A、2B、2C、3A–3F）。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1202-特征值与对角化.html">1202 特征值与对角化</a> —— 继续：算子的特征值、极小多项式、特征多项式与 Jordan 形；本篇 3.84 的基变换是&rdquo;对角化&rdquo;的全部技术前提。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 在本篇的向量空间上再加内积，才能谈正交、投影与伴随；法线的逆转置变换在那里才有严格解释。</li>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a> —— $\mathcal{L}(V,W)$、$\mathcal{M}(T)$、$\operatorname{null}T$、$\operatorname{range}T$ 的全库统一记号。</li>
+<li><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a> —— 把&rdquo;每个点一个切空间&rdquo;做成光滑族；本篇的基变换是切空间坐标变换的线性模型。</li>
+<li><a href="1901-术语表.html">1901 术语表</a> —— subspace / direct sum / null space / rank 等术语的中英对照。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1108-数列与级数-Rudin-对照读.html">← 1108 数列与级数：Rudin §3.1–3.55 对照读</a></span><span><a href="1202-特征值与对角化.html">1202 特征值与对角化 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1202-特征值与对角化.html">1202</a><a class="chip" href="1203-内积空间与谱定理.html">1203</a><a class="chip" href="1204-QR-最小二乘与条件数.html">1204</a><a class="chip" href="1205-矩阵微积分.html">1205</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

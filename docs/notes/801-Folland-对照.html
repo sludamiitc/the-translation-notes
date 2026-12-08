@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folland 对照</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / Folland 对照</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 801 · 参考</p><h1>Folland 对照 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#reference">测度论 · 参考</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-8">参考与速查</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1-overview">1. 总览 / Overview</a></li><li><a href="#2-folland-axler-three-blocks-folland-has-and-the-axler-spine-does-not">2. Folland 有、Axler 主干没有的三块 / Three blocks Folland has and the Axler spine does not</a></li><li><a href="#3-how-to-read-it">3. 读法建议 / How to read it</a></li><li><a href="#4-axler-how-the-two-styles-differ">4. 与 Axler 的风格差异 / How the two styles differ</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">这一篇做什么 / What this note does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The main line of this library is Axler. When you want one level deeper on a topic, jump from this table to the corresponding section of Folland, <em>Real Analysis</em>, 2nd edition. The table is deliberately <strong>section-level</strong>: the two books number theorems differently, and forcing a bijection between the numbering schemes produces errors.</p></div><div class="bi-zh" lang="zh-CN"><p>本库主干是 Axler。想在某个主题上再深一层时，按这张表跳到 Folland《Real Analysis》第二版对应小节。表里只给<strong>章节级</strong>对应，不给定理编号——两书编号体系不同，硬套会错。</p></div></div>
+</div>
+<h2 id="1-overview">1. 总览 / Overview</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Left column: the English name Folland uses. Middle: the Chinese term used throughout this library. Right: where the topic lives in this library and in Folland.</p></div><div class="bi-zh" lang="zh-CN"><p>左列是 Folland 用的英文名，中列是本库全库统一的中文译名，右列是该主题在本库与 Folland 中的位置。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（本库 / Folland）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>σ-algebras, measures, outer measures</td>
+<td>σ-代数、测度、外测度</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>、<a href="103-测度.html">103 测度</a>、<a href="101-外测度.html">101 外测度</a> / §1.2 σ-algebras、§1.3 Measures、§1.4 Outer measures</td>
+</tr>
+<tr>
+<td>Borel measures on the real line</td>
+<td>$\mathbb{R}$ 上的 Borel 测度</td>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> / §1.5 Borel measures on the real line</td>
+</tr>
+<tr>
+<td>measurable functions</td>
+<td>可测函数</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a> / §2.1 Measurable functions</td>
+</tr>
+<tr>
+<td>integration</td>
+<td>积分</td>
+<td><a href="201-非负函数积分.html">201 非负函数积分</a>、<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a> / §2.2 Integration of nonnegative functions、§2.3 Integration of complex functions</td>
+</tr>
+<tr>
+<td>modes of convergence</td>
+<td>收敛模式</td>
+<td><a href="105-收敛模式.html">105 收敛模式</a> / §2.4 Modes of convergence</td>
+</tr>
+<tr>
+<td>product measures</td>
+<td>乘积测度</td>
+<td><a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>、<a href="402-乘积测度.html">402 乘积测度</a>、<a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a> / §2.5 Product measures</td>
+</tr>
+<tr>
+<td>the n-dimensional Lebesgue integral</td>
+<td>$\mathbb{R}^n$ 积分</td>
+<td><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a> / §2.6 The n-dimensional Lebesgue integral</td>
+</tr>
+<tr>
+<td>integration in polar coordinates</td>
+<td>极坐标</td>
+<td><a href="703-立体角与半球测度.html">703 立体角与半球测度</a> / §2.7 Integration in polar coordinates</td>
+</tr>
+<tr>
+<td>signed measures, Lebesgue–Radon–Nikodym</td>
+<td>符号测度、RN</td>
+<td><a href="501-全变差.html">501 全变差</a>、<a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>、<a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> / §3.1 Signed measures、§3.2 The Lebesgue–Radon–Nikodym theorem、§3.3 Complex measures</td>
+</tr>
+<tr>
+<td>differentiation on Euclidean space</td>
+<td>微分</td>
+<td><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a>、<a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>、<a href="303-密度点与不定积分.html">303 密度点与不定积分</a> / §3.4 Differentiation on Euclidean space、§3.5 Functions of bounded variation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-folland-axler-three-blocks-folland-has-and-the-axler-spine-does-not">2. Folland 有、Axler 主干没有的三块 / Three blocks Folland has and the Axler spine does not</h2>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>$L^p$ duality and interpolation</strong> (§6.1–6.5): Riesz representation, weak $L^p$, Marcinkiewicz interpolation. Useful for variance bounds and $L^p$ convergence rates in importance sampling.</li>
+<li><strong>Radon measures</strong> (§7): positive linear functionals on $C_c(X)$, the Riesz–Markov representation theorem, regularity. Almost unused in graphics, but excellent for the abstract &ldquo;a measure is a functional&rdquo; viewpoint.</li>
+<li><strong>Fourier analysis and distributions</strong> (§8–9): generalizes the spherical case of <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> to $\mathbb{R}^n$; distribution theory is the rigorous tool for delta light sources (point lights, Dirac masses in environment maps).</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>$L^p$ 对偶与插值</strong>（§6.1–6.5）：包括 Riesz 表示、弱 $L^p$、Marcinkiewicz 插值。做重要性采样的方差界、$L^p$ 收敛速率时有用。</li>
+<li><strong>Radon 测度</strong>（§7）：$C_c(X)$ 上的正线性泛函、Riesz–Markov 表示、正则性。图形学里几乎用不到，但做&rdquo;测度即泛函&rdquo;的抽象视角时很好用。</li>
+<li><strong>Fourier 分析与分布</strong>（§8–9）：把 <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> 的球面情形推广到 $\mathbb{R}^n$；分布理论是理解 delta 光源（点光源、环境贴图里的 Dirac）的严格工具。</li>
+</ol></div></div>
+<h2 id="3-how-to-read-it">3. 读法建议 / How to read it</h2>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><strong>First pass</strong>: only §1.2–1.4 and §2.1–2.5, alongside volumes I and II of this library. Watch in particular how Folland handles &ldquo;extended real numbers&rdquo; and &ldquo;$\sigma$-finiteness&rdquo;.</li>
+<li><strong>Second pass</strong>: §3.1–3.3, alongside <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>, comparing the two proof routes (the Hahn-decomposition route versus the $L^2$ route).</li>
+<li><strong>Reference use</strong>: the polar-coordinate formulas of §2.6–2.7 and the covering lemmas of §3.4 are the two places you will come back to most often when writing a renderer.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><strong>第一遍</strong>：只读 §1.2–1.4、§2.1–2.5，对照本库卷一、卷二，重点看 Folland 如何处理&rdquo;扩展实数&rdquo;和&rdquo;$\sigma$-有限&rdquo;。</li>
+<li><strong>第二遍</strong>：§3.1–3.3，对照 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>，看两种证明路线（Hahn 分解路线 vs $L^2$ 路线）。</li>
+<li><strong>查用</strong>：§2.6–2.7 的极坐标公式、§3.4 的覆盖引理，是写渲染器时最常回来查的两处。</li>
+</ul></div></div>
+<div class="callout warning"><p class="thm-head">记号差异 / Notational differences</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Folland mixes $\int f\,d\mu$ with $\int f(x)\,d\mu(x)$ and writes &ldquo;$\mu$-almost everywhere&rdquo; in full. He often denotes a σ-algebra by $\mathcal{M}$, which does <strong>not</strong> mean the same thing as Axler&rsquo;s family of Lebesgue measurable sets $\mathcal{M}$; do not conflate them.</p></div><div class="bi-zh" lang="zh-CN"><p>Folland 用 $\int f\,d\mu$ 与 $\int f(x)\,d\mu(x)$ 混用，且把&rdquo;$\mu$-a.e.&rdquo;写成 &ldquo;$\mu$-almost everywhere&rdquo;；他的 $\sigma$-代数常记作 $\mathcal{M}$，与 Axler 的 Lebesgue 可测集族 $\mathcal{M}$ 含义不同，别混。</p></div></div>
+</div>
+<h2 id="4-axler-how-the-two-styles-differ">4. 与 Axler 的风格差异 / How the two styles differ</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（Axler / Folland）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting point</td>
+<td>起点</td>
+<td>从 $\mathbb{R}$ 上的外测度讲起，动机充分 / 直接从抽象测度空间讲起</td>
+</tr>
+<tr>
+<td>density of proof</td>
+<td>证明密度</td>
+<td>几乎每步都给理由，适合自学 / 有时一步跨两级，适合第二遍</td>
+</tr>
+<tr>
+<td>probability</td>
+<td>概率</td>
+<td>第 12 章专门讲 / 第 10 章（LLN、CLT、Wiener 过程）</td>
+</tr>
+<tr>
+<td>exercises</td>
+<td>习题</td>
+<td>有答案提示，难度平滑 / 难度跨度大</td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="802-Capinski-与-Bartle-对照.html">802 Capinski 与 Bartle 对照</a></li>
+<li><a href="803-定理速查.html">803 定理速查</a></li>
+<li><a href="010-阅读路线.html">010 阅读路线</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="705-从测度论到路径追踪.html">← 705 从测度论到路径追踪</a></span><span><a href="802-Capinski-与-Bartle-对照.html">802 Capinski 与 Bartle 对照 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="802-Capinski-与-Bartle-对照.html">802</a><a class="chip" href="803-定理速查.html">803</a><a class="chip" href="804-术语表.html">804</a><a class="chip" href="1901-术语表.html">1901</a><a class="chip" href="1902-定理速查.html">1902</a><a class="chip" href="1903-书单与章节映射.html">1903</a><a class="chip" href="1904-符号-公式索引.html">1904</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

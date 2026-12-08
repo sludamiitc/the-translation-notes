@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乘积测度</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 乘积测度</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 402 · Axler 5A</p><h1>乘积测度 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#product-measure">测度论 · 乘积测度</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §5A, p.142–147</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-4">乘积测度</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#5a-8-finite-and-finite-measures">5A-8 有限测度与 σ-有限测度 / Finite and σ-finite measures</a></li><li><a href="#5a-9-the-core-lemma-the-measure-of-a-cross-section-is-measurable">5A-9 核心引理：截口测度是可测函数 / The core lemma: the measure of a cross section is measurable</a></li><li><a href="#5a-10-integration-notation-and-iterated-integrals">5A-10 积分记号与重积分 / Integration notation and iterated integrals</a></li><li><a href="#5a-11-the-definition-of-the-product-measure">5A-11 乘积测度的定义 / The definition of the product measure</a></li><li><a href="#5a-12-the-product-of-two-measures-is-a-measure">5A-12 乘积测度是测度 / The product of two measures is a measure</a></li><li><a href="#5a-13-uniqueness-values-on-rectangles-determine-the-measure">5A-13 唯一性：矩形上的值决定整个测度 / Uniqueness: values on rectangles determine the measure</a></li><li><a href="#5a-14-why-finiteness-cannot-be-deleted">5A-14 σ-有限条件为什么删不掉 / Why σ-finiteness cannot be deleted</a></li><li><a href="#5a-15-useful-properties-and-two-complete-worked-examples">5A-15 常用性质与两个完整算例 / Useful properties and two complete worked examples</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi bi-single"><p>Once the product σ-algebra $\mathcal{S}\otimes\mathcal{T}$ is available (see <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>), the next step is to install a measure on it. This note covers the second half of Axler §5A (p.142–147): <strong>σ-finiteness</strong> (5.18, 5.19); the core lemma that <strong>$x\mapsto\nu(E_x)$ is a measurable function</strong> (5.20), whose proof is the first place where the Monotone Class Theorem is really used; the notation for integrals and iterated integrals (5.21–5.24); the <strong>definition of the product measure</strong> $(\mu\times\nu)(E)=\int_X\int_Y\chi_E\,d\nu\,d\mu$ (5.25) and its value on rectangles (5.26); and the fact that <strong>$\mu\times\nu$ really is a measure</strong> (5.27).</p></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Finally we add the <strong>uniqueness</strong> that the source leaves as an exercise (a full proof of Exercise 5A.10), and answer a question that must be answered: <strong>why σ-finiteness cannot be deleted</strong> — the answer is not &ldquo;technical convenience&rdquo;; delete it and the object &ldquo;product measure&rdquo; is not even well defined (the same formula with the integration order swapped yields different numbers, see 5A-14 of this note).</p></div><div class="bi-zh" lang="zh-CN"><p>有了乘积 σ-代数 $\mathcal{S}\otimes\mathcal{T}$（见 <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>），下一步是在它上面装一个测度。本篇覆盖 Axler §5A 的后半段（p.142–147）：<strong>σ-有限性</strong>（5.18、5.19）；核心引理——<strong>截口测度 $x\mapsto\nu(E_x)$ 是可测函数</strong>（5.20），其证明第一次真正动用单调类定理；积分与重积分的记号约定（5.21–5.24）；<strong>乘积测度的定义</strong> $(\mu\times\nu)(E)=\int_X\int_Y\chi_E\,d\nu\,d\mu$（5.25）与它在矩形上的取值（5.26）；以及<strong>$\mu\times\nu$ 确实是测度</strong>（5.27）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"></div><div class="bi-zh" lang="zh-CN"><p>最后补上原文留作习题的<strong>唯一性</strong>（习题 5A.10 的完整证明），并回答一个必须回答的问题：<strong>σ-有限这个条件为什么删不掉</strong>——答案不是&rdquo;技术便利&rdquo;，而是删掉之后连&rdquo;乘积测度&rdquo;这个东西都不再 well-defined（同一个公式换积分顺序给出不同数值，见本篇 5A-13）。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<ul>
+<li>
+<p><strong>乘积 σ-代数与截口 / Product σ-algebras and cross sections</strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  $E_x=\{y:(x,y)\in E\}\in\mathcal{T}$ and $E^y\in\mathcal{S}$ (Theorem 5.6). Everything in this note rests on &ldquo;cross sections are measurable&rdquo;. See <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>.</p>
+<p><strong>ZH</strong>  $E_x=\{y:(x,y)\in E\}\in\mathcal{T}$、$E^y\in\mathcal{S}$（定理 5.6）。本篇全部内容都建立在&rdquo;截口可测&rdquo;之上。见 <a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong>单调类定理 / The Monotone Class Theorem</strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  (5.17) The proof of 5.20 in this note is the first place in the book where it is genuinely used. Recall the recipe: verify the property on some <strong>algebra</strong>, verify that the family of sets with the property is a monotone class, close by obtaining all of $\mathcal{S}\otimes\mathcal{T}$. See <span class="wl-missing" title="不在本 vault：401 乘积 σ-代数与单调类定理#5A-5 单调类定理">401 乘积 σ-代数与单调类定理#5A-5 单调类定理</span>.</p>
+<p><strong>ZH</strong>  （5.17）：本篇 5.20 的证明是它在全书<strong>第一次真正被使用</strong>的地方。回顾它的用法：先验证性质对某个<strong>代数</strong>成立，再验证&rdquo;具有性质的集合族&rdquo;是单调类，收口得整个 $\mathcal{S}\otimes\mathcal{T}$。见 <span class="wl-missing" title="不在本 vault：401 乘积 σ-代数与单调类定理#5A-5 单调类定理">401 乘积 σ-代数与单调类定理#5A-5 单调类定理</span>。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong>测度的连续性 / Continuity of measures</strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  For an increasing sequence $E_1\subseteq E_2\subseteq\cdots$ one has $\nu(\bigcup_k E_k)=\lim_k\nu(E_k)$ (2.59, i.e. continuity from below, equivalent to countable additivity); for a decreasing sequence one needs $\nu(E_1)&lt;\infty$ to get $\nu(\bigcap_k E_k)=\lim_k\nu(E_k)$ (2.60, continuity from above). <strong>The decreasing case of 5.20 and the interchange of limits in 5.27 both hinge on this finiteness</strong>, and that is why σ-finiteness enters. See <a href="103-测度.html">103 测度</a>.</p>
+<p><strong>ZH</strong>  递增列 $E_1\subseteq E_2\subseteq\cdots$ 有 $\nu(\bigcup_k E_k)=\lim_k\nu(E_k)$（原文 2.59，即从下连续，等价于可数可加性）；递减列需要 $\nu(E_1)&lt;\infty$ 才有 $\nu(\bigcap_k E_k)=\lim_k\nu(E_k)$（原文 2.60，即从上连续）。<strong>5.20 的递减情形、5.27 的极限交换都卡在这条有限性上</strong>，这也是 σ-有限性出场的原因。见 <a href="103-测度.html">103 测度</a>。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong>非负函数积分与 MCT / Integration of nonnegative functions and the MCT</strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  $\int\sum_k g_k=\sum_k\int g_k$ for nonnegative measurable $g_k$ (3.11). See <a href="201-非负函数积分.html">201 非负函数积分</a>, <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>.</p>
+<p><strong>ZH</strong>  $\int\sum_k g_k=\sum_k\int g_k$ 对非负可测 $g_k$ 成立（3.11）。见 <a href="201-非负函数积分.html">201 非负函数积分</a>、<a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong>指示函数的积分 / The integral of an indicator function</strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  $\int_X\chi_A\,d\mu=\mu(A)$. This is the bridge between the formula of 5.25 and the computation of 5.26.</p>
+<p><strong>ZH</strong>  $\int_X\chi_A\,d\mu=\mu(A)$。这是 5.25 的公式与 5.26 的计算之间的桥。</p>
+</blockquote>
+</blockquote>
+</li>
+</ul>
+<h2 id="5a-8-finite-and-finite-measures">5A-8 有限测度与 σ-有限测度 / Finite and σ-finite measures</h2>
+<div class="callout definition"><p class="thm-head">定义 5.18（有限测度；σ-有限测度 / finite measure; σ-finite measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mu$ is a measure on a measurable space $(X,\mathcal{S})$.</p></div><div class="bi-zh" lang="zh-CN"><p>可测空间 $(X,\mathcal{S})$ 上的测度 $\mu$：称为<strong>有限的（finite）</strong>，若 $\mu(X)&lt;\infty$；称为 <strong>σ-有限的（σ-finite）</strong>，若整个空间可以写成可数个有限测度集之并；更精确地，若存在 $\mathcal{S}$ 中的序列 $X_1,X_2,\dots$ 使上式成立。</p></div></div>
+<ul>
+<li>$\mu$ is called <strong>finite</strong> if $\mu(X)&lt;\infty$.</li>
+<li>$\mu$ is called <strong>σ-finite</strong> if the whole space can be written as the countable union of sets with finite measure.</li>
+<li>More precisely, $\mu$ is called σ-finite if there exists a sequence $X_1,X_2,\dots$ of sets in $\mathcal{S}$ such that
+  $$X=\bigcup_{k=1}^{\infty}X_k\qquad\text{and}\qquad \mu(X_k)&lt;\infty\ \text{for every}\ k\in\mathbb{Z}^+.$$</li>
+</ul>
+</div>
+<div class="callout example"><p class="thm-head">例 5.19（有限测度与 σ-有限测度 / Finite and σ-finite measures）</p>
+<div class="bi bi-single"></div>
+<ul>
+<li>Lebesgue measure on the interval $[0,1]$ is a <strong>finite</strong> measure: $\lambda([0,1])=1&lt;\infty$.</li>
+<li>Lebesgue measure on $\mathbb{R}$ is <strong>not</strong> finite ($\lambda(\mathbb{R})=\infty$) but <strong>is</strong> σ-finite: $\mathbb{R}=\bigcup_{k=1}^{\infty}[-k,k]$ and $\lambda([-k,k])=2k&lt;\infty$.</li>
+<li><strong>Counting measure</strong> on $\mathbb{R}$ is <strong>not</strong> σ-finite. Reason: a countable union of finite sets is countable, while $\mathbb{R}$ is uncountable; so no countable family of finite-measure sets (i.e. finite sets) can cover $\mathbb{R}$.</li>
+</ul>
+<div class="bi bi-single"></div>
+<ul>
+<li>区间 $[0,1]$ 上的 Lebesgue 测度是<strong>有限</strong>测度：$\lambda([0,1])=1&lt;\infty$。</li>
+<li>$\mathbb{R}$ 上的 Lebesgue 测度<strong>不是</strong>有限测度（$\lambda(\mathbb{R})=\infty$），但<strong>是</strong> σ-有限的：$\mathbb{R}=\bigcup_{k=1}^{\infty}[-k,k]$，每个 $\lambda([-k,k])=2k&lt;\infty$。</li>
+<li>$\mathbb{R}$ 上的<strong>计数测度（counting measure）不是</strong> σ-有限的。理由：可数个有限集之并是可数集，而 $\mathbb{R}$ 不可数；所以无论怎样用有限测度集（即有限集）去覆盖 $\mathbb{R}$，可数个也覆盖不完。</li>
+</ul>
+</div>
+<div class="callout warning"><p class="thm-head">计数测度是本章的&quot;压力测试器&quot; / Counting measure is the stress tester of this chapter</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Counting measure is $\mu(A)=\#A$ when $A$ is finite and $=\infty$ when $A$ is infinite. On $\mathbb{R}$ it is not σ-finite, yet it is the <strong>prototype of a discrete measure</strong>: point masses in probability, delta light sources in graphics, and impulses in signal processing are all, mathematically, counting measures (or variants). So the third item of Example 5.19 is no curiosity; it is the source of every counterexample in this chapter:</p></div><div class="bi-zh" lang="zh-CN"><p>计数测度 $\mu(A)=\#A$（$A$ 有限时），$=\infty$（$A$ 无限时）。它在 $\mathbb{R}$ 上不是 σ-有限的，而它恰恰是<strong>离散测度的原型</strong>：概率里的&rdquo;点质量&rdquo;、图形学里的&rdquo;delta 光源&rdquo;、信号里的&rdquo;冲激&rdquo;，数学上都是计数测度（或其变体）。所以例 5.19 的第三条不是猎奇，而是本章所有反例的源头：</p></div></div>
+<ul>
+<li>Example 5.30 (in <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>) uses <strong>counting measure $\times$ Lebesgue measure</strong> to break Tonelli&rsquo;s Theorem: the diagonal yields $1$ in one integration order and $0$ in the other.</li>
+<li>
+<p>Section 5A-14 of this note uses it to show that without σ-finiteness the &ldquo;product measure&rdquo; is not even unique.
+<strong>Memorize the model: counting measure $\times$ Lebesgue measure = point light $\times$ area light.</strong></p>
+</li>
+<li>
+<p>例 5.30（<a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>）用<strong>计数测度 $\times$ Lebesgue 测度</strong>造出 Tonelli 定理失效的例子，对角线在两种积分顺序下分别得到 $1$ 与 $0$。</p>
+</li>
+<li>本篇 5A-13 用它说明：不假设 σ-有限时，&rdquo;乘积测度&rdquo;这个对象本身就不唯一。
+<strong>记住这个模型：计数测度 $\times$ Lebesgue 测度 = 点光源 $\times$ 面光源。</strong></li>
+</ul>
+</div>
+<h2 id="5a-9-the-core-lemma-the-measure-of-a-cross-section-is-measurable">5A-9 核心引理：截口测度是可测函数 / The core lemma: the measure of a cross section is measurable</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This is the technically hardest step of the whole chapter, and the first real battle for the Monotone Class Theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>这是整章技术上最难的一步，也是单调类定理的第一次实战。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 5.20（截口的测度是可测函数 / The measure of a cross section is a measurable function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ are <strong>σ-finite</strong> measure spaces. If $E\in\mathcal{S}\otimes\mathcal{T}$, then (a) $x\mapsto\nu(E_x)$ is an $\mathcal{S}$-measurable function on $X$; (b) $y\mapsto\mu(E^y)$ is a $\mathcal{T}$-measurable function on $Y$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 与 $(Y,\mathcal{T},\nu)$ 是 <strong>σ-有限</strong>测度空间。若 $E\in\mathcal{S}\otimes\mathcal{T}$，则（a）$x\mapsto\nu(E_x)$ 是 $X$ 上的 $\mathcal{S}$-可测函数；（b）$y\mapsto\mu(E^y)$ 是 $Y$ 上的 $\mathcal{T}$-可测函数。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>First, why this is not vacuous. That $E_x\in\mathcal{T}$ is guaranteed by 5.6, so $\nu(E_x)$ is defined for every $x$ — <strong>but being defined is not being measurable.</strong> The passage from a subset of $X\times Y$ to &ldquo;the measure of its cross section&rdquo; is a highly discontinuous operation: perturb $E$ slightly and $\nu(E_x)$ can jump wildly at individual $x$. Proving measurability amounts to proving
+$$\{x\in X:\nu(E_x)&gt;c\}\in\mathcal{S}\quad\text{for every}\ c\in\mathbb{R},$$
+and there is no telling what that set on the left looks like — it is neither the projection of $E$ nor the result of any natural set operation. <strong>This is exactly where the standard two-step technique fails: there is no way to verify that &ldquo;the family of sets with that property is a σ-algebra&rdquo;.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>先说清这句话为什么不是废话。$E_x\in\mathcal{T}$ 由 5.6 保证，所以 $\nu(E_x)$ 对每个 $x$ 都有定义——<strong>但有定义不等于可测</strong>。从 $X\times Y$ 的一个子集到&rdquo;它的截口测度&rdquo;是一个高度不连续的操作：$E$ 稍微改一点，$\nu(E_x)$ 在个别 $x$ 上可以剧变。要证明它可测，等价于证上式对每个 $c\in\mathbb{R}$ 成立，而左边这个集合长什么样完全看不出来——它既不是 $E$ 的投影，也不是任何自然的集合运算结果。<strong>这就是标准两步法失效的地方：无法验证&rdquo;具有该性质的集合族是 σ-代数&rdquo;。</strong></p></div></div>
+<div class="callout proof"><p class="thm-head">证明（5.20 / Proof）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We prove (a); the proof of (b) is identical with $X\leftrightarrow Y$, $\mu\leftrightarrow\nu$ and subscripts swapped for superscripts. If $E\in\mathcal{S}\otimes\mathcal{T}$, then $E_x\in\mathcal{T}$ for every $x\in X$ (by 5.6), so $x\mapsto\nu(E_x)$ is well defined on $X$.
+<strong>First case: $\nu$ finite.</strong> Let $\mathcal{M}=\{E\in\mathcal{S}\otimes\mathcal{T}:x\mapsto\nu(E_x)\ \text{is an}\ \mathcal{S}\text{-measurable function on}\ X\}$; we must prove $\mathcal{M}=\mathcal{S}\otimes\mathcal{T}$.
+<em>(i)</em> If $A\in\mathcal{S}$ and $B\in\mathcal{T}$, then $\nu((A\times B)_x)=\nu(B)\mathbf{1}_A(x)$ for every $x$ (Example 5.5), so $x\mapsto\nu((A\times B)_x)$ equals the constant $\nu(B)$ times $\mathbf{1}_A$, which is $\mathcal{S}$-measurable. Hence $\mathcal{M}$ contains all measurable rectangles.
+<em>(ii)</em> Let $\mathcal{A}$ be the set of finite unions of measurable rectangles. If $E\in\mathcal{A}$, then by 5.13(b) $E$ is a disjoint union $E_1\cup\cdots\cup E_n$ of measurable rectangles, so $\nu(E_x)=\nu((E_1)_x)+\cdots+\nu((E_n)_x)$, because $\nu$ is a measure and $(E_1)_x,\dots,(E_n)_x$ are disjoint. By (i) each summand is $\mathcal{S}$-measurable, hence so is the finite sum: $E\in\mathcal{M}$, i.e. $\mathcal{A}\subseteq\mathcal{M}$.
+<em>(iii)</em> Suppose $E_1\subseteq E_2\subseteq\cdots$ is an increasing sequence in $\mathcal{M}$. For fixed $x$ the sets $(E_k)_x$ increase to $(\bigcup_k E_k)_x$, so by 2.59 $\nu((\bigcup_k E_k)_x)=\lim_k\nu((E_k)_x)$; a pointwise limit of $\mathcal{S}$-measurable functions is $\mathcal{S}$-measurable (2.48), so $\bigcup_k E_k\in\mathcal{M}$.
+<em>(iv)</em> Suppose $E_1\supseteq E_2\supseteq\cdots$ is a decreasing sequence in $\mathcal{M}$. Again $(E_k)_x$ decreases to $(\bigcap_k E_k)_x$, and by 2.60 — <strong>this is where finiteness of $\nu$ is used</strong> — $\nu((\bigcap_k E_k)_x)=\lim_k\nu((E_k)_x)$, which is again $\mathcal{S}$-measurable, so $\bigcap_k E_k\in\mathcal{M}$.
+<em>(v)</em> Thus $\mathcal{M}$ is a monotone class containing the algebra $\mathcal{A}$ (an algebra by 5.13(a)), so by the Monotone Class Theorem 5.17 it contains $\mathcal{S}\otimes\mathcal{T}$; with the trivial reverse inclusion, $\mathcal{M}=\mathcal{S}\otimes\mathcal{T}$. This proves (a) for finite $\nu$.
+<strong>Second case: $\nu$ σ-finite.</strong> Take $Y_1,Y_2,\dots$ in $\mathcal{T}$ with $\bigcup_k Y_k=Y$ and $\nu(Y_k)&lt;\infty$; replacing $Y_k$ by $Y_1\cup\cdots\cup Y_k$ we may assume the sequence is increasing. For $E\in\mathcal{S}\otimes\mathcal{T}$ and every $x$, the sets $(E\cap(X\times Y_k))_x=E_x\cap Y_k$ increase to $E_x$, so $\nu(E_x)=\lim_k\nu((E\cap(X\times Y_k))_x)$. Each function $x\mapsto\nu((E\cap(X\times Y_k))_x)$ is $\mathcal{S}$-measurable: apply the finite case to the restricted measure space $(Y_k,\mathcal{T}_k,\nu_k)$, where $\mathcal{T}_k=\{B\in\mathcal{T}:B\subseteq Y_k\}$ and $\nu_k=\nu|_{\mathcal{T}_k}$ (verify that $E\cap(X\times Y_k)\in\mathcal{S}\otimes\mathcal{T}_k$ by minimality, since $(A\times B)\cap(X\times Y_k)=A\times(B\cap Y_k)$). Hence $x\mapsto\nu(E_x)$ is a pointwise limit of $\mathcal{S}$-measurable functions, so it is $\mathcal{S}$-measurable. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>只证（a），（b）的论证完全相同（把 $X\leftrightarrow Y$、$\mu\leftrightarrow\nu$、下标 $\leftrightarrow$ 上标互换）。</p></div></div>
+<p>设 $E\in\mathcal{S}\otimes\mathcal{T}$。由 5.6，$E_x\in\mathcal{T}$ 对每个 $x\in X$，故 $x\mapsto\nu(E_x)$ 在 $X$ 上有定义。</p>
+<p><strong>第一段：先设 $\nu$ 是有限测度。</strong> 令 $\mathcal{M}$ 为满足&rdquo;$x\mapsto\nu(E_x)$ 是 $X$ 上的 $\mathcal{S}$-可测函数&rdquo;的 $E\in\mathcal{S}\otimes\mathcal{T}$ 之全体。目标：$\mathcal{M}=\mathcal{S}\otimes\mathcal{T}$。分四步。</p>
+<p><strong>（i）$\mathcal{M}$ 含全部可测矩形。</strong> 设 $A\in\mathcal{S}$、$B\in\mathcal{T}$。由例 5.5，$(A\times B)_x$ 当 $x\in A$ 时等于 $B$、当 $x\notin A$ 时等于 $\varnothing$。于是 $\nu((A\times B)_x)=\nu(B)\mathbf{1}_A(x)$。右端是&rdquo;$\mathcal{S}$-可测函数 $\mathbf{1}_A$ 乘常数 $\nu(B)$&rdquo;，故 $\mathcal{S}$-可测（常数有限，因为 $\nu$ 有限；即使是 $\infty$ 也没关系，$[0,\infty]$ 值可测函数的常数倍仍可测）。因此 $A\times B\in\mathcal{M}$。</p>
+<p><strong>（ii）$\mathcal{M}$ 含全体&rdquo;可测矩形的有限并&rdquo;，即含代数 $\mathcal{A}$。</strong> 设 $\mathcal{A}$ 是 $\mathcal{S}\otimes\mathcal{T}$ 中可测矩形的有限并构成的族（由 5.13(a) 它是代数）。设 $E\in\mathcal{A}$。由 5.13(b)，$E$ 可写成互不相交的可测矩形 $E_1,\dots,E_n$ 之并。对每个 $x$，$\nu(E_x)=\nu((E_1)_x)+\cdots+\nu((E_n)_x)$，末一步用的是：$\nu$ 是测度、且 $(E_1)_x,\dots,(E_n)_x$ <strong>两两不交</strong>。由（i），每个 $x\mapsto\nu((E_j)_x)$ 是 $\mathcal{S}$-可测函数，有限和仍可测（即使取值为 $\infty$，$[0,\infty]$ 值可测函数的和可测）。故 $x\mapsto\nu(E_x)$ 可测，$E\in\mathcal{M}$。于是 $\mathcal{A}\subseteq\mathcal{M}$。</p>
+<p><strong>（iii）$\mathcal{M}$ 对可数递增并封闭。</strong> 设 $E_1\subseteq E_2\subseteq\cdots$ 是 $\mathcal{M}$ 中的递增列。对固定 $x$，$(E_k)_x$ 是 $\mathcal{T}$ 中的递增列且 $\bigcup_k(E_k)_x=(\bigcup_k E_k)_x$。由测度的从下连续（原文 2.59），$\nu((\bigcup_k E_k)_x)=\lim_k\nu((E_k)_x)$。每个 $x\mapsto\nu((E_k)_x)$ 是 $\mathcal{S}$-可测的，而<strong>可测函数的逐点极限可测</strong>（原文 2.48），故 $x\mapsto\nu((\bigcup_k E_k)_x)$ 是 $\mathcal{S}$-可测函数。即 $\bigcup_k E_k\in\mathcal{M}$。</p>
+<p><strong>（iv）$\mathcal{M}$ 对可数递减交封闭。这里用到 $\nu$ 有限。</strong> 设 $E_1\supseteq E_2\supseteq\cdots$ 是 $\mathcal{M}$ 中的递减列。对固定 $x$，$(E_k)_x$ 是 $\mathcal{T}$ 中的递减列且 $\bigcap_k(E_k)_x=(\bigcap_k E_k)_x$。由测度的从上连续（原文 2.60），<strong>在 $\nu((E_1)_x)&lt;\infty$ 的前提下</strong>，$\nu((\bigcap_k E_k)_x)=\lim_k\nu((E_k)_x)$。而 $\nu((E_1)_x)\le\nu(Y)&lt;\infty$ 正是&rdquo;$\nu$ 有限&rdquo;这一假设！于是与（iii）同理，$\bigcap_k E_k\in\mathcal{M}$。</p>
+<p><strong>（v）收口。</strong> （iii）（iv）说明 $\mathcal{M}$ 是单调类；（ii）说明 $\mathcal{M}\supseteq\mathcal{A}$，而 $\mathcal{A}$ 是代数（5.13(a)）。由<strong>单调类定理 5.17</strong>，$\mathcal{M}$ 含包含 $\mathcal{A}$ 的最小 σ-代数，即含 $\mathcal{S}\otimes\mathcal{T}$。结合 $\mathcal{M}\subseteq\mathcal{S}\otimes\mathcal{T}$（定义），得 $\mathcal{M}=\mathcal{S}\otimes\mathcal{T}$。（a）在 $\nu$ 有限时证完。</p>
+<p><strong>第二段：一般情形，$\nu$ 是 σ-有限。</strong> 取 $\mathcal{T}$ 中的序列 $Y_1,Y_2,\dots$ 使 $\bigcup_k Y_k=Y$ 且 $\nu(Y_k)&lt;\infty$。<strong>先把它们改成递增的</strong>：用 $Y_1\cup\cdots\cup Y_k$ 替换 $Y_k$（并仍在 $\mathcal{T}$ 中，测度 $\le\sum_{j\le k}\nu(Y_j)&lt;\infty$），于是可设 $Y_1\subseteq Y_2\subseteq\cdots$、$\bigcup_k Y_k=Y$、$\nu(Y_k)&lt;\infty$。设 $E\in\mathcal{S}\otimes\mathcal{T}$。对每个 $x$，$(E\cap(X\times Y_k))_x=E_x\cap Y_k$ 递增地趋于 $E_x$，故由从下连续 $\nu(E_x)=\lim_k\nu((E\cap(X\times Y_k))_x)$。断言：每个 $x\mapsto\nu((E\cap(X\times Y_k))_x)$ 是 $\mathcal{S}$-可测的。理由是把第一段用在<strong>限制后的有限测度空间</strong>上：令 $\mathcal{T}_k=\{B\in\mathcal{T}:B\subseteq Y_k\}$、$\nu_k=\nu|_{\mathcal{T}_k}$。则 $(Y_k,\mathcal{T}_k,\nu_k)$ 是有限测度空间（$\nu_k(Y_k)=\nu(Y_k)&lt;\infty$），而 $E\cap(X\times Y_k)$ 属于 $\mathcal{S}\otimes\mathcal{T}_k$：验证——族 $\mathcal{E}_k=\{E\in\mathcal{S}\otimes\mathcal{T}:E\cap(X\times Y_k)\in\mathcal{S}\otimes\mathcal{T}_k\}$ 是 σ-代数（对补、可数并逐条验证，注意 $X\times Y_k\in\mathcal{S}\otimes\mathcal{T}_k$），且含全部可测矩形（因为 $(A\times B)\cap(X\times Y_k)=A\times(B\cap Y_k)\in\mathcal{S}\otimes\mathcal{T}_k$），故由最小性 $\mathcal{E}_k=\mathcal{S}\otimes\mathcal{T}$。于是可把第一段（$\nu$ 有限）用于 $E\cap(X\times Y_k)\in\mathcal{S}\otimes\mathcal{T}_k$，得 $x\mapsto\nu_k((E\cap(X\times Y_k))_x)=\nu((E\cap(X\times Y_k))_x)$ 是 $\mathcal{S}$-可测的。最后由该极限式，$x\mapsto\nu(E_x)$ 是一列 $\mathcal{S}$-可测函数的逐点极限，故 $\mathcal{S}$-可测。（a）证完。（b）同理。$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">5.20 的证明结构：一张地图 / A map of the proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>measurable rectangles $\subseteq$ finite disjoint unions (by 5.13(b)) $\subseteq$ $\mathcal{M}$ (a monotone class) $\overset{5.17}{\Longrightarrow}$ $\mathcal{S}\otimes\mathcal{T}$. The three gates and their keys: (i) Example 5.5 — a rectangle&rsquo;s cross section is a constant times $B$, hence measurable; (ii) 5.13(b) — disjointification is what allows &ldquo;the measure of a union&rdquo; to be split into &ldquo;a sum of measures&rdquo;, and <strong>this is the sole reason 5.13(b) exists</strong>: with only 5.13(a) (finite unions form an algebra), $\nu(E_x)$ could not be written as a finite sum; (iii) the two continuity properties plus the MCT, where (iv) is the only place where $\nu(Y)&lt;\infty$ enters, and σ-finiteness buys finiteness back through truncation plus a monotone limit.</p></div><div class="bi-zh" lang="zh-CN"><p>三个关卡各自的关键：$(i)$ 靠<strong>例 5.5</strong>：矩形截口是&rdquo;常数倍的 $B$&rdquo;，天然可测。$(ii)$ 靠 <strong>5.13(b)</strong>：不交化，才能把&rdquo;并的测度&rdquo;拆成&rdquo;测度之和&rdquo;。<strong>这一步是 5.13(b) 存在的唯一理由</strong>——如果只有 5.13(a)（有限并是代数），$\nu(E_x)$ 就写不成有限和。$(iii)(iv)$ 靠<strong>测度的两种连续性与 MCT</strong>，其中 $(iv)$ 是唯一用到 $\nu(Y)&lt;\infty$ 的地方；σ-有限通过&rdquo;截断 + 单调极限&rdquo;把有限性买回来。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">卡点诊断：为什么 5.20 不能直接套 5.6 的两步法 / Why the two-step technique of 5.6 fails here</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The target family in 5.6 is &ldquo;the $E$ whose cross sections land in $\mathcal{T}$&rdquo;, and its closure under complements and countable unions is a pointwise identity — visible at a glance. The target family in 5.20 is &ldquo;the $E$ for which $x\mapsto\nu(E_x)$ is measurable&rdquo;; it is <strong>not</strong> closed under complements ($\nu(Y\setminus E_x)=\nu(Y)-\nu(E_x)$ requires $\nu(Y)&lt;\infty$!) and <strong>not</strong> closed under finite unions either ($\nu(E_x\cup F_x)=\nu(E_x)+\nu(F_x)-\nu(E_x\cap F_x)$, and the subtraction is an $\infty-\infty$ minefield). <strong>So it is closed only under disjoint unions, hence can serve only as a monotone class, never as a σ-algebra.</strong> This is the concrete situation Axler announces at the start of 5A-5, and the immediate motivation for inventing the Monotone Class Theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>5.6 的目标族是&rdquo;截口落在 $\mathcal{T}$ 里的 $E$&rdquo;，它对补、可数并封闭是<strong>逐点等式</strong>（$(X\times Y\setminus E)_a=Y\setminus E_a$ 等），一眼可见。5.20 的目标族是&rdquo;$x\mapsto\nu(E_x)$ 可测&rdquo;，它对补<strong>不封闭</strong>（$\nu(Y\setminus E_x)=\nu(Y)-\nu(E_x)$ 需要 $\nu(Y)&lt;\infty$！），对<strong>有限并也不封闭</strong>（$\nu(E_x\cup F_x)=\nu(E_x)+\nu(F_x)-\nu(E_x\cap F_x)$，减法是 $\infty-\infty$ 的雷区）。<strong>所以它只能对&rdquo;不交并&rdquo;封闭，从而只能当单调类用，不能当 σ-代数用。</strong> 这就是 Axler 在 5A-5 开头预告的&rdquo;看不出办法验证它是 σ-代数&rdquo;的具体情形，也是单调类定理被发明出来的直接动机。</p></div></div>
+</div>
+<h2 id="5a-10-integration-notation-and-iterated-integrals">5A-10 积分记号与重积分 / Integration notation and iterated integrals</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Before defining the product measure, Axler pins down the two notations $\int g(x)\,d\mu(x)$ and $\int_X\int_Y f\,d\nu\,d\mu$. This looks like bookkeeping, but it fixes how every later formula must be read.</p></div><div class="bi-zh" lang="zh-CN"><p>在定义乘积测度之前，Axler 先把&rdquo;$\int g(x)\,d\mu(x)$&rdquo;和&rdquo;$\int_X\int_Y f\,d\nu\,d\mu$&rdquo;这两个记号钉死。这一段看似只是记号，实际上决定了后面所有公式的读法。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 5.21（积分记号 / integration notation）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $g:X\to[-\infty,\infty]$ is a function. The notation
+$$\int g(x)\,d\mu(x)$$
+means $\int g\,d\mu$, where $d\mu(x)$ indicates that <strong>variables other than $x$ should be treated as constants</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$g:X\to[-\infty,\infty]$ 是函数。记号 $\int g(x)\,d\mu(x)$ 表示 $\int g\,d\mu$，其中 $d\mu(x)$ 的作用是说明：<strong>除 $x$ 以外的变量一律视为常数。</strong></p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The use of the convention shows up immediately: when the integrand is $f(x,y)$ and the integration variable is written $d\nu(y)$, the variable $x$ is frozen as a parameter and the result is a function of $x$. Without the convention, one would have to guess from context what $\int f(x,y)\,d\nu(y)$ is integrating over.</p></div><div class="bi-zh" lang="zh-CN"><p>这个约定的用处立刻体现：当被积函数是 $f(x,y)$ 而积分变量写 $d\nu(y)$ 时，$x$ 被当作参数冻结，得到的是 $x$ 的函数。没有这个约定，$\int f(x,y)\,d\nu(y)$ 到底在积谁就得靠上下文猜。</p></div></div>
+<div class="callout example"><p class="thm-head">例 5.22（积分 / Integrals）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\lambda$ is Lebesgue measure on $[0,4]$, then
+$$\int_{[0,4]}(x^2+y)\,d\lambda(y)=4x^2+8$$
+(because $x$ is frozen and one integrates in $y$: $\int_0^4x^2\,dy+\int_0^4y\,dy=4x^2+8$), and
+$$\int_{[0,4]}(x^2+y)\,d\lambda(x)=\frac{64}{3}+4y$$
+(this time $y$ is frozen: $\int_0^4x^2\,dx=\frac{64}{3}$ and $\int_0^4y\,dx=4y$). $\square$ The two results are <strong>different functions of one variable</strong> — no contradiction, that is precisely what &ldquo;cross section&rdquo; means. Note that neither result is a number: integrating out $y$ against $d\nu(y)$ leaves a function of $x$, and conversely.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $[0,4]$ 上的 Lebesgue 测度。则上面两式成立。两次的结果是<strong>不同的一元函数</strong>——这不是矛盾，正是&rdquo;截面&rdquo;的意思。注意两个结果都不是数：在 $d\nu(y)$ 里积掉 $y$ 之后剩下 $x$ 的函数，反之亦然。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">定义 5.23（重积分 / iterated integrals）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ are measure spaces and $f:X\times Y\to\mathbb{R}$ is a function. Then
+$$\int_X\int_Y f(x,y)\,d\nu(y)\,d\mu(x)$$
+means
+$$\int_X\Big(\int_Y f(x,y)\,d\nu(y)\Big)\,d\mu(x).$$
+In other words, to compute it, first (temporarily) fix $x\in X$ and compute $\int_Y f(x,y)\,d\nu(y)$ [if this integral makes sense]; then compute the integral with respect to $\mu$ of the function $x\mapsto\int_Y f(x,y)\,d\nu(y)$ [if this integral makes sense].</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 与 $(Y,\mathcal{T},\nu)$ 是测度空间，$f:X\times Y\to\mathbb{R}$ 是函数。则该记号表示先对 $y$ 后对 $x$ 的嵌套积分。换句话：要算它，先（临时地）固定 $x\in X$ 算出 $\int_Y f(x,y)\,d\nu(y)$［若此积分有意义］，再对函数 $x\mapsto\int_Y f(x,y)\,d\nu(y)$ 关于 $\mu$ 积分［若此积分有意义］。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">&quot;若此积分有意义&quot;这六个字不能跳过 / The phrase &quot;if this integral makes sense&quot; cannot be skipped</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For the inner integral to &ldquo;make sense&rdquo;, $y\mapsto f(x,y)$ must be $\mathcal{T}$-measurable (Theorem 5.9 guarantees this: $f$ is $\mathcal{S}\otimes\mathcal{T}$-measurable, hence every cross section $f_x$ is $\mathcal{T}$-measurable), and one must avoid $\infty-\infty$ — for real-valued integrability that means $\int|f(x,y)|\,d\nu(y)&lt;\infty$. For the outer integral to &ldquo;make sense&rdquo;, $x\mapsto\int_Y f(x,y)\,d\nu(y)$ must be $\mathcal{S}$-measurable — and that is exactly what 5.28(a) and 5.32(a) prove in <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>. <strong>The two &ldquo;makes sense&rdquo; clauses correspond exactly to the two conclusions of the chapter&rsquo;s two main theorems</strong>, and that is no coincidence: the definition delegates legality to the theorems.</p></div><div class="bi-zh" lang="zh-CN"><p>内层积分要&rdquo;有意义&rdquo;，需要 $y\mapsto f(x,y)$ 是 $\mathcal{T}$-可测的（定理 5.9 保证：$f$ 是 $\mathcal{S}\otimes\mathcal{T}$-可测，则每个截口 $f_x$ 是 $\mathcal{T}$-可测）；而且要<strong>不出现 $\infty-\infty$</strong>——对实值可积的情形，需要 $\int|f(x,y)|\,d\nu(y)&lt;\infty$。外层积分要&rdquo;有意义&rdquo;，需要 $x\mapsto\int_Y f(x,y)\,d\nu(y)$ 是 $\mathcal{S}$-可测的——这正是 <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a> 里 5.28(a) 与 5.32(a) 要证的东西。<strong>两个&rdquo;有意义&rdquo;正好对应本章的两条主定理的两条结论</strong>，这不是巧合：定义把&rdquo;合法性&rdquo;留给定理去保证。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">例 5.24（重积分 / Iterated integrals）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\lambda$ is Lebesgue measure on $[0,4]$, then
+$$\int_{[0,4]}\int_{[0,4]}(x^2+y)\,d\lambda(y)\,d\lambda(x)=\int_{[0,4]}(4x^2+8)\,d\lambda(x)=\frac{352}{3},$$
+while
+$$\int_{[0,4]}\int_{[0,4]}(x^2+y)\,d\lambda(x)\,d\lambda(y)=\int_{[0,4]}\Big(\frac{64}{3}+4y\Big)\,d\lambda(y)=\frac{352}{3}.$$
+Check: $\int_0^4(4x^2+8)\,dx=\frac{256}{3}+32=\frac{352}{3}$ and $\int_0^4(\frac{64}{3}+4y)\,dy=\frac{256}{3}+32=\frac{352}{3}$. $\square$
+The source&rsquo;s remark: the two iterated integrals are equal even though the intermediate expressions (the two one-variable functions of Example 5.22) look nothing alike. <strong>The next section proves that this is not a coincidence</strong> — that is Tonelli&rsquo;s Theorem (5.28) and Fubini&rsquo;s Theorem (5.32).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是 $[0,4]$ 上的 Lebesgue 测度。则上面两式都等于 $\frac{352}{3}$。验算：$\int_0^4(4x^2+8)\,dx=\frac{4\cdot 64}{3}+32=\frac{256}{3}+\frac{96}{3}=\frac{352}{3}$；$\int_0^4(\frac{64}{3}+4y)\,dy=\frac{256}{3}+\frac{4\cdot 16}{2}=\frac{256}{3}+32=\frac{352}{3}$。$\square$
+原文的评注：这两个重积分相等，尽管中间步骤（例 5.22 的两个一元函数）看起来完全不像。<strong>下一节会证明这不是巧合</strong>——这就是 Tonelli 定理（5.28）与 Fubini 定理（5.32）。</p></div></div>
+</div>
+<h2 id="5a-11-the-definition-of-the-product-measure">5A-11 乘积测度的定义 / The definition of the product measure</h2>
+<div class="callout definition"><p class="thm-head">定义 5.25（两个测度的乘积；$\mu\times\nu$ / product of two measures）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ are <strong>σ-finite</strong> measure spaces. For $E\in\mathcal{S}\otimes\mathcal{T}$, define $(\mu\times\nu)(E)$ by
+$$(\mu\times\nu)(E)=\int_X\int_Y\chi_E(x,y)\,d\nu(y)\,d\mu(x).$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 与 $(Y,\mathcal{T},\nu)$ 是 <strong>σ-有限</strong>测度空间。对 $E\in\mathcal{S}\otimes\mathcal{T}$，用上面这个重积分定义 $(\mu\times\nu)(E)$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For this definition to &ldquo;make sense&rdquo; three legality checks are needed, and the source spells them out one by one:
+1. <strong>Inner level</strong>: $\int_Y\chi_E(x,y)\,d\nu(y)=\nu(E_x)$. This makes sense because $E_x\in\mathcal{T}$ (Theorem 5.6; or directly 5.9: the cross section of $\chi_E$ is $\chi_{E_x}$, so $x\mapsto\chi_E(x,\cdot)$ is measurable).
+2. <strong>Middle level</strong>: $x\mapsto\nu(E_x)$ is $\mathcal{S}$-measurable. That is exactly <strong>5.20(a)</strong>, and exactly why σ-finiteness is written into the definition.
+3. <strong>Outer level</strong>: the integral of an $\mathcal{S}$-measurable nonnegative function is defined (taking values in $[0,\infty]$). Nonnegativity comes from $\chi_E\ge0$, so the outer integral always makes sense (possibly $+\infty$).</p></div><div class="bi-zh" lang="zh-CN"><p>这个定义&rdquo;有意义&rdquo;需要三步合法性，原文逐一交代：
+1. <strong>内层</strong>：$\int_Y\chi_E(x,y)\,d\nu(y)=\nu(E_x)$。这有意义，因为 $E_x\in\mathcal{T}$（定理 5.6；或直接用 5.9：$\chi_E$ 的截口是 $\chi_{E_x}$，故 $x\mapsto\chi_E(x,\cdot)$ 可测）。
+2. <strong>中层</strong>：$x\mapsto\nu(E_x)$ 是 $\mathcal{S}$-可测的。这正是 <strong>5.20(a)</strong>，而这正是 σ-有限性被写进定义的原因。
+3. <strong>外层</strong>：$\mathcal{S}$-可测非负函数的积分有定义（取值于 $[0,\infty]$）。非负性来自 $\chi_E\ge0$，所以外层积分永远有意义（可能是 $+\infty$）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Consequently,</p></div><div class="bi-zh" lang="zh-CN"><p>于是</p></div></div>
+$$(\mu\times\nu)(E)=\int_X\nu(E_x)\,d\mu(x).\tag{5.25'}$$
+<div class="callout warning"><p class="thm-head">为什么定义里要写 σ-有限 / Why σ-finiteness sits inside the definition</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The source&rsquo;s remark: <strong>&ldquo;The restriction in the definition to σ-finite measures is not bothersome because the main results we seek are not valid without this hypothesis (see Example 5.30 in the next section).&rdquo;</strong>
+In other words, σ-finiteness is not there to make the definition prettier:</p></div><div class="bi-zh" lang="zh-CN"><p>原文的说明：<strong>&ldquo;把定义限制在 σ-有限测度上并不碍事，因为我们想要的主要结论在没有这个假设时都不成立（见下一节的例 5.30）。&rdquo;</strong> 换句话说，σ-有限不是为了&rdquo;让定义写得更漂亮&rdquo;，而是：没有 σ-有限，$x\mapsto\nu(E_x)$ 的<strong>可测性</strong>（5.20）证不出来，定义本身就可能是空的；更严重的是，没有 σ-有限，上面的公式与&rdquo;先对 $x$ 积分&rdquo;的版本会给出<strong>不同数值</strong>，于是&rdquo;乘积测度&rdquo;根本没有唯一含义。本篇 5A-13 给出完整讨论与反例。</p></div></div>
+<ul>
+<li>without it, the <strong>measurability</strong> of $x\mapsto\nu(E_x)$ (5.20) cannot be proved, so the definition may be empty;</li>
+<li>worse, without it the formula above and the version &ldquo;integrate in $x$ first&rdquo; give <strong>different numbers</strong>, so &ldquo;the product measure&rdquo; has no unique meaning at all. Section 5A-13 of this note gives the full discussion and the counterexample.</li>
+</ul>
+</div>
+<div class="callout example"><p class="thm-head">例 5.26（矩形的测度 / measure of a rectangle）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ are σ-finite measure spaces. If $A\in\mathcal{S}$ and $B\in\mathcal{T}$, then
+$$(\mu\times\nu)(A\times B)=\int_X\int_Y\chi_{A\times B}(x,y)\,d\nu(y)\,d\mu(x)=\int_X\nu(B)\chi_A(x)\,d\mu(x)=\mu(A)\nu(B).$$
+Thus the product measure of a measurable rectangle is the product of the measures of the corresponding sets. The second step uses Example 5.5 / Example 5.8(b): $(A\times B)_x=\mathbf{1}_A(x)B$, so $\nu((A\times B)_x)=\nu(B)\mathbf{1}_A(x)$; the third step is &ldquo;the integral of a constant times an indicator function $=\nu(B)\mu(A)$&rdquo;.
+<strong>Conclusion: the product measure of a measurable rectangle equals the product of the measures of the two sets.</strong> This is the &ldquo;boundary condition&rdquo; of the whole theory — the only equation we <strong>require</strong> the product measure to satisfy, and 5A-13 shows it <strong>determines</strong> $\mu\times\nu$ uniquely.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 与 $(Y,\mathcal{T},\nu)$ 是 σ-有限测度空间。若 $A\in\mathcal{S}$、$B\in\mathcal{T}$，则上式成立（三步）。第二步用的正是例 5.5 / 例 5.8(b)：$(A\times B)_x=\mathbf{1}_A(x)B$，故 $\nu((A\times B)_x)=\nu(B)\mathbf{1}_A(x)$；第三步是&rdquo;常数 $\nu(B)$ 乘指示函数的积分 $=\nu(B)\mu(A)$&rdquo;。<strong>结论：可测矩形的乘积测度等于对应两个集合测度之积。</strong> 这句话是整个乘积测度理论的&rdquo;边界条件&rdquo;——它是唯一一条我们<strong>要求</strong>乘积测度满足的等式，而 5A-13 证明它<strong>唯一决定</strong>了 $\mu\times\nu$。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">这个公式不能反过来用 / This formula does not run backwards</p>
+<div class="bi"><div class="bi-en" lang="en"><p>&rdquo;$(\mu\times\nu)(A\times B)=\mu(A)\nu(B)$&rdquo; holds <strong>only for rectangles</strong>. For a general union (say $A\times B\cup C\times D$) the product measure is <strong>not</strong> the sum of the products unless the pieces are disjoint; and for non-rectangular sets (triangles, discs) the product measure must be computed by integration — there is no &ldquo;product formula&rdquo; at all. The most common mistake in graphics sits right here: treating &ldquo;the product of the measures of a rectangular parameter domain&rdquo; as &ldquo;the solid angle of a spherical patch&rdquo;. For $[\theta_1,\theta_2]\times[\phi_1,\phi_2]$ the measure under $\lambda\times\lambda$ is $(\theta_2-\theta_1)(\phi_2-\phi_1)$, while its <strong>solid angle</strong> is $(\cos\theta_1-\cos\theta_2)(\phi_2-\phi_1)$ — the two differ by an integral of $\sin\theta$. See the graphics section of this note.</p></div><div class="bi-zh" lang="zh-CN"><p>&rdquo;$(\mu\times\nu)(A\times B)=\mu(A)\nu(B)$&rdquo;只对<strong>矩形</strong>成立。对一般的并（比如 $A\times B\cup C\times D$），乘积测度<strong>不等于</strong>各块测度之积的和，除非这些块不交；而对非矩形集合（如三角形、圆盘），乘积测度必须靠积分算，没有任何&rdquo;乘积公式&rdquo;。图形学里最常见的错误就在这里：把&rdquo;矩形参数域的测度之积&rdquo;当成&rdquo;球面片的立体角&rdquo;。$[\theta_1,\theta_2]\times[\phi_1,\phi_2]$ 在 $\lambda\times\lambda$ 下测度是 $(\theta_2-\theta_1)(\phi_2-\phi_1)$，而它的<strong>立体角</strong>是 $(\cos\theta_1-\cos\theta_2)(\phi_2-\phi_1)$——两者差一个 $\sin\theta$ 的积分。见本篇&rdquo;图形学视角&rdquo;。</p></div></div>
+</div>
+<h2 id="5a-12-the-product-of-two-measures-is-a-measure">5A-12 乘积测度是测度 / The product of two measures is a measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>So far $\mu\times\nu$ is merely a function from $\mathcal{S}\otimes\mathcal{T}$ to $[0,\infty]$. Now we show that it is a measure.</p></div><div class="bi-zh" lang="zh-CN"><p>到目前为止，$\mu\times\nu$ 只是一个从 $\mathcal{S}\otimes\mathcal{T}$ 到 $[0,\infty]$ 的函数。下面证明它是测度。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 5.27（两个测度之积是测度 / product of two measures is a measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ are σ-finite measure spaces. Then $\mu\times\nu$ is a measure on $(X\times Y,\mathcal{S}\otimes\mathcal{T})$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 与 $(Y,\mathcal{T},\nu)$ 是 σ-有限测度空间。则 $\mu\times\nu$ 是 $(X\times Y,\mathcal{S}\otimes\mathcal{T})$ 上的测度。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明（5.27 / Proof）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Clearly $(\mu\times\nu)(\varnothing)=0$. Suppose $E_1,E_2,\dots$ is a disjoint sequence of sets in $\mathcal{S}\otimes\mathcal{T}$. Then
+$$
+\begin{aligned}
+(\mu\times\nu)\Big(\bigcup_{k=1}^{\infty}E_k\Big)
+&amp;=\int_X\nu\Big(\Big(\bigcup_{k=1}^{\infty}E_k\Big)_x\Big)\,d\mu(x)
+=\int_X\nu\Big(\bigcup_{k=1}^{\infty}(E_k)_x\Big)\,d\mu(x)\\
+&amp;=\int_X\Big(\sum_{k=1}^{\infty}\nu\big((E_k)_x\big)\Big)\,d\mu(x)
+=\sum_{k=1}^{\infty}\int_X\nu\big((E_k)_x\big)\,d\mu(x)
+=\sum_{k=1}^{\infty}(\mu\times\nu)(E_k),
+\end{aligned}
+$$
+where the fourth equality follows from the Monotone Convergence Theorem (3.11; or see Exercise 10 in Section 3A). The equation shows that $\mu\times\nu$ satisfies the countable additivity condition required of a measure. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>显然 $(\mu\times\nu)(\varnothing)=\int_X\nu(\varnothing)\,d\mu=0$。设 $E_1,E_2,\dots$ 是 $\mathcal{S}\otimes\mathcal{T}$ 中的<strong>不交</strong>序列。按上式逐步计算，其中：</p></div></div>
+<ul>
+<li>第一行是定义 $(5.25')$；</li>
+<li>第二行用截口与并可交换（5.6 的证明里已验证：$(\bigcup_k E_k)_x=\bigcup_k(E_k)_x$）；</li>
+<li>第三行因为 $E_k$ 两两不交，故 $(E_k)_x$ 两两不交，$\nu$ 的可数可加性给出 $\nu(\bigcup_k(E_k)_x)=\sum_k\nu((E_k)_x)$（对每个固定 $x$）；</li>
+<li>第四行是<strong>单调收敛定理</strong>（原文 3.11；或见 3A 节习题 10）：被加项 $\nu((E_k)_x)\ge0$ 非负可测，故可与积分交换；</li>
+<li>第五行回到定义。</li>
+</ul>
+<p>上式说明 $\mu\times\nu$ 满足测度所需的可数可加性条件，故它是测度。$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">5.27 告诉我们乘积测度的&quot;可计算性&quot; / What 5.27 says about computability</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The only substantive tool in the proof is <strong>interchanging an integral with a sum of nonnegative terms</strong> (the MCT). This explains something: $\mu\times\nu$ is computable precisely because it is <strong>defined</strong> as a nonnegative double integral; once defined that way, countable additivity comes free from the MCT. Compare the other route: starting from a Carathéodory outer measure (set $(\mu\times\nu)^*(E)=\inf\{\sum_j\mu(A_j)\nu(B_j):E\subseteq\bigcup_j A_j\times B_j\}$, then take the measurable sets), one needs (i) to prove the outer measure is a measure, (ii) to prove every measurable rectangle is measurable, (iii) to prove the value on rectangles is $\mu(A)\nu(B)$ — far more work than 5.27. <strong>Axler&rsquo;s choice: use 5.20 and the Monotone Class Theorem to pave the &ldquo;integrate the cross-section measure&rdquo; road, then let 5.27 be a five-line computation.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>证明里唯一的实质性工具是<strong>非负项求和的积分交换</strong>（MCT）。这解释了一件事：$\mu\times\nu$ 之所以能算，是因为它被<strong>定义为</strong>一个非负二重积分；一旦定义成这样，&rdquo;可数可加&rdquo;就自动由 MCT 送给。对比另一条路线：若用 Carathéodory 外测度（先定义外测度，再取可测集），则需要证明外测度是测度、每个可测矩形可测、矩形上的值等于 $\mu(A)\nu(B)$——工作量远大于 5.27。<strong>Axler 的选择是：先用 5.20 和单调类定理把&rdquo;截口积分&rdquo;这条路铺平，再让 5.27 变成五行计算。</strong></p></div></div>
+</div>
+<h2 id="5a-13-uniqueness-values-on-rectangles-determine-the-measure">5A-13 唯一性：矩形上的值决定整个测度 / Uniqueness: values on rectangles determine the measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The source leaves this as Exercise 5A.10. It is the endpoint of the section and the reason the concept &ldquo;product measure&rdquo; can stand on its feet: <strong>if some other measure agrees with $\mu\times\nu$ on all measurable rectangles, then it must be $\mu\times\nu$.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>原文把这件事留作习题 5A.10。它是本节的终点，也是&rdquo;乘积测度&rdquo;这个概念能站住脚的理由：<strong>如果存在另一个测度在所有可测矩形上与 $\mu\times\nu$ 一致，那它必须就是 $\mu\times\nu$。</strong></p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 5.27′（乘积测度的唯一性；习题 5A.10 / uniqueness of the product measure)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ are σ-finite measure spaces. If $\omega$ is a measure on $\mathcal{S}\otimes\mathcal{T}$ such that
+$$\omega(A\times B)=\mu(A)\nu(B)\qquad\text{for all}\ A\in\mathcal{S},\ B\in\mathcal{T},$$
+then $\omega=\mu\times\nu$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 与 $(Y,\mathcal{T},\nu)$ 是 σ-有限测度空间。若 $\omega$ 是 $\mathcal{S}\otimes\mathcal{T}$ 上的测度，满足上式对一切 $A\in\mathcal{S}$、$B\in\mathcal{T}$ 成立，则 $\omega=\mu\times\nu$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明（5.27′ / Proof）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $\rho=\mu\times\nu$. By 5.26, $\rho(A\times B)=\mu(A)\nu(B)=\omega(A\times B)$, so $\omega$ and $\rho$ agree on <strong>all</strong> measurable rectangles; we must propagate the equality to $\mathcal{S}\otimes\mathcal{T}$.
+<strong>Step 1: equality on finite disjoint unions of rectangles.</strong> Let $\mathcal{A}$ be the family of finite unions of measurable rectangles. By 5.13(a) it is an algebra and by 5.13(b) each of its elements is a <strong>disjoint</strong> union $E=\bigsqcup_{j=1}^{n}R_j$ of measurable rectangles. Countable (here finite) additivity gives
+$$\omega(E)=\sum_{j=1}^{n}\omega(R_j)=\sum_{j=1}^{n}\mu(A_j)\nu(B_j)=\sum_{j=1}^{n}\rho(R_j)=\rho(E),$$
+where $R_j=A_j\times B_j$; so $\omega|_{\mathcal{A}}=\rho|_{\mathcal{A}}$.
+<strong>Step 2: assume $\mu,\nu$ finite.</strong> Let $\mathcal{M}=\{E\in\mathcal{S}\otimes\mathcal{T}:\omega(E)=\rho(E)\}$ and check it is a monotone class. Increasing: for $E_1\subseteq E_2\subseteq\cdots$ in $\mathcal{M}$, continuity from below (2.59, no finiteness needed) gives $\omega(\bigcup_k E_k)=\lim_k\omega(E_k)=\lim_k\rho(E_k)=\rho(\bigcup_k E_k)$. Decreasing: for $E_1\supseteq E_2\supseteq\cdots$ in $\mathcal{M}$, continuity from above (2.60) needs $\omega(E_1)&lt;\infty$, and indeed $\omega(E_1)\le\omega(X\times Y)=\mu(X)\nu(Y)&lt;\infty$ — <strong>this is where $\mu,\nu$ finite is used</strong> — so again the limits agree and $\bigcap_k E_k\in\mathcal{M}$. Since $\mathcal{A}\subseteq\mathcal{M}$ and $\mathcal{A}$ is an algebra, the Monotone Class Theorem 5.17 gives $\mathcal{S}\otimes\mathcal{T}\subseteq\mathcal{M}$, i.e. $\omega=\rho$.
+<strong>Step 3: general σ-finite case.</strong> Take increasing $X_1\subseteq X_2\subseteq\cdots$ in $\mathcal{S}$ with $\bigcup_j X_j=X$, $\mu(X_j)&lt;\infty$, and increasing $Y_1\subseteq Y_2\subseteq\cdots$ in $\mathcal{T}$ with $\bigcup_k Y_k=Y$, $\nu(Y_k)&lt;\infty$ (use Exercise 5A.8 to upgrade covers to increasing covers). Fix $j,k$ and put $\mathcal{S}_j=\{A\in\mathcal{S}:A\subseteq X_j\}$, $\mu_j=\mu|_{\mathcal{S}_j}$, $\mathcal{T}_k=\{B\in\mathcal{T}:B\subseteq Y_k\}$, $\nu_k=\nu|_{\mathcal{T}_k}$: these are <strong>finite</strong> measure spaces. For $E\in\mathcal{S}\otimes\mathcal{T}$ one has $E_{jk}:=E\cap(X_j\times Y_k)\in\mathcal{S}_j\otimes\mathcal{T}_k$ (same trace argument as in the second case of 5.20). Step 2 applied to the restricted spaces gives $\omega(E_{jk})=\rho(E_{jk})$. Letting $j,k\to\infty$ and using continuity from below, $\omega(E)=\lim_{j,k}\omega(E_{jk})=\lim_{j,k}\rho(E_{jk})=\rho(E)$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>记 $\rho=\mu\times\nu$。由 5.26，$\rho(A\times B)=\mu(A)\nu(B)=\omega(A\times B)$，故 $\omega$ 与 $\rho$ 在<strong>全体可测矩形</strong>上相等。要把等式从矩形扩张到 $\mathcal{S}\otimes\mathcal{T}$。</p></div></div>
+<p><strong>第一步：$\omega=\rho$ 在&rdquo;可测矩形的有限不交并&rdquo;上成立。</strong> 令 $\mathcal{A}$ 为可测矩形的有限并构成的族。由 5.13(a)，$\mathcal{A}$ 是代数；由 5.13(b)，$\mathcal{A}$ 中每个元素都能写成可测矩形 $R_1,\dots,R_n$ 的<strong>不交</strong>并。对这样的 $E=\bigsqcup_{j=1}^{n}R_j$，两个测度的有限可加性给出上面的链式等式（其中 $R_j=A_j\times B_j$），故 $\omega|_{\mathcal{A}}=\rho|_{\mathcal{A}}$。</p>
+<p><strong>第二步：先设 $\mu,\nu$ 都是有限测度。</strong> 令 $\mathcal{M}=\{E\in\mathcal{S}\otimes\mathcal{T}:\omega(E)=\rho(E)\}$。断言 $\mathcal{M}$ 是单调类。<strong>递增</strong>：设 $E_1\subseteq E_2\subseteq\cdots$ 在 $\mathcal{M}$ 中，由测度的从下连续（2.59，不需要有限性），两端极限相等，故 $\bigcup_k E_k\in\mathcal{M}$。<strong>递减</strong>：设 $E_1\supseteq E_2\supseteq\cdots$ 在 $\mathcal{M}$ 中，用从上连续（2.60）需要 $\omega(E_1)&lt;\infty$；而 $\omega(E_1)\le\omega(X\times Y)=\mu(X)\nu(Y)&lt;\infty$（<strong>这里用到 $\mu,\nu$ 有限</strong>；注意 $\omega(X\times Y)=\mu(X)\nu(Y)$ 由矩形上的等式给出）。于是两端极限相等，故 $\bigcap_k E_k\in\mathcal{M}$。又 $\mathcal{A}\subseteq\mathcal{M}$（第一步），而 $\mathcal{A}$ 是代数。由<strong>单调类定理 5.17</strong>，$\mathcal{M}$ 含 $\mathcal{S}\otimes\mathcal{T}$，即 $\omega=\rho$。</p>
+<p><strong>第三步：一般情形，$\mu,\nu$ σ-有限。</strong> 取 $\mathcal{S}$ 中的递增列 $X_1\subseteq X_2\subseteq\cdots$ 使 $\bigcup_j X_j=X$、$\mu(X_j)&lt;\infty$；取 $\mathcal{T}$ 中的递增列 $Y_1\subseteq Y_2\subseteq\cdots$ 使 $\bigcup_k Y_k=Y$、$\nu(Y_k)&lt;\infty$（用习题 5A.8 把覆盖改成递增覆盖）。固定 $j,k$，令 $\mathcal{S}_j=\{A\in\mathcal{S}:A\subseteq X_j\}$、$\mu_j=\mu|_{\mathcal{S}_j}$，$\mathcal{T}_k=\{B\in\mathcal{T}:B\subseteq Y_k\}$、$\nu_k=\nu|_{\mathcal{T}_k}$。这是<strong>有限</strong>测度空间。对 $E\in\mathcal{S}\otimes\mathcal{T}$，$E_{jk}:=E\cap(X_j\times Y_k)\in\mathcal{S}_j\otimes\mathcal{T}_k$（理由同 5.20 第二段的迹论证：那个族是含全部可测矩形的 σ-代数）。把第二步用于限制后的空间，得 $\omega(E_{jk})=\rho(E_{jk})$。现在让 $j,k\to\infty$：$E_{jk}$ 随 $j,k$ 递增地趋于 $E$，由从下连续得 $\omega(E)=\lim_{j,k}\omega(E_{jk})=\lim_{j,k}\rho(E_{jk})=\rho(E)$。故 $\omega=\rho$ 在 $\mathcal{S}\otimes\mathcal{T}$ 上处处成立。$\blacksquare$</p>
+</div>
+<div class="callout tip"><p class="thm-head">另一条路线：Dynkin（π-λ）版 / The other route: Dynkin</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If you would rather not prove &ldquo;finite unions of measurable rectangles form an algebra&rdquo;, use <span class="wl-missing" title="不在本 vault：401 乘积 σ-代数与单调类定理#5A-6 补充：π-系与 Dynkin 定理">Corollary 补-4</span> instead: when $\mu(X)\nu(Y)&lt;\infty$, both $\omega$ and $\rho$ are measures of finite total mass that agree on the π-system of all measurable rectangles, hence agree on $\sigma(\text{rectangles})=\mathcal{S}\otimes\mathcal{T}$. In the σ-finite case, truncate as before.
+<strong>Comparison</strong>: the monotone-class version does not need finite total mass (but needs disjointification first); the Dynkin version needs finite total mass (but only a π-system as starting point). <strong>That is exactly why 401 places the two side by side.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>若不想先证&rdquo;可测矩形的有限并是代数&rdquo;，可以改用 <span class="wl-missing" title="不在本 vault：401 乘积 σ-代数与单调类定理#5A-6 补充：π-系与 Dynkin 定理">推论 补-4</span>：在 $\mu(X)\nu(Y)&lt;\infty$ 时，$\omega$ 与 $\rho$ 都是总质量有限、且在 π-系（可测矩形全体）上相等的测度，故在 $\sigma(\text{矩形})=\mathcal{S}\otimes\mathcal{T}$ 上相等。σ-有限时同样用截断。<strong>两条路线的对比</strong>：单调类版不需要总质量有限（但需要先做不交化）；Dynkin 版需要总质量有限（但起点只需 π-系）。<strong>这也是 401 那节把两者并列讲的理由。</strong></p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">唯一性不是&quot;显然&quot;的 / Uniqueness is not obvious</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A common wrong argument: &ldquo;$\mathcal{S}\otimes\mathcal{T}$ is generated by rectangles, two measures agree on the generators, so they agree on the whole σ-algebra.&rdquo; <strong>That is false</strong> unless σ-finiteness (or at least finite total mass) is added. Counterexample (same source as Example 5.30): $X=Y=[0,1]$, $\mu=\nu=$ counting measure (not σ-finite). The condition &ldquo;$\omega(A\times B)=\mu(A)\nu(B)$&rdquo; then holds for <strong>two</strong> different measures:
+$$\omega_{\text{vert}}(E)=\int_{[0,1]}\lambda(E^y)\,d\mu(y),\qquad \omega_{\text{horiz}}(E)=\int_{[0,1]}\mu(E_x)\,d\lambda(x),$$
+both giving $\mu(A)\lambda(B)$ on every rectangle, yet on the diagonal $D$ they give $\omega_{\text{vert}}(D)=1$ and $\omega_{\text{horiz}}(D)=0$. <strong>So σ-finiteness is not decoration.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>一个常见的错误推理是：&rdquo;$\mathcal{S}\otimes\mathcal{T}$ 由矩形生成，两个测度在生成元上相等，所以在整个 σ-代数上相等。&rdquo;<strong>这句话是假的</strong>，除非加上 σ-有限（或至少总质量有限）之类的条件。反例（与例 5.30 同源）：$X=Y=[0,1]$，$\mu=\nu=$ 计数测度（非 σ-有限）。在矩形上&rdquo;$\omega(A\times B)=\mu(A)\nu(B)$&rdquo;这个条件对<strong>两个</strong>不同的测度都成立（即上面两式），二者在矩形上都给 $\mu(A)\lambda(B)$，但对角线 $D$ 给 $\omega_{\text{vert}}(D)=1$、$\omega_{\text{horiz}}(D)=0$。<strong>所以 σ-有限不是装饰。</strong></p></div></div>
+</div>
+<h2 id="5a-14-why-finiteness-cannot-be-deleted">5A-14 σ-有限条件为什么删不掉 / Why σ-finiteness cannot be deleted</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This section spells the &ldquo;why&rdquo; out. σ-finiteness appears three times in this chapter, playing a different role each time, but the root is the same.</p></div><div class="bi-zh" lang="zh-CN"><p>这一小节把&rdquo;为什么&rdquo;讲透。σ-有限在本章出现三次，每次的作用不同，但根子是同一个。</p></div></div>
+<div class="callout note"><p class="thm-head">σ-有限的三处出场，三种角色 / Three appearances, three roles</p>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>The proof of 5.20 (measurability)</strong>: the decreasing-intersection step uses &ldquo;$\nu((E_1)_x)\le\nu(Y)&lt;\infty$&rdquo;. σ-finiteness buys finiteness back by truncating to $Y_k$ and passing to the limit with continuity from below. If $\nu$ is not even σ-finite, that step cannot be repaired and $x\mapsto\nu(E_x)$ may fail to be measurable.</li>
+<li><strong>The definition of 5.25 (well-definedness)</strong>: the definition uses the order &ldquo;first $y$, then $x$&rdquo;. If the other order gave a different number, the definition would be arbitrary. σ-finiteness guarantees that the two orders agree (this is exactly the content of Tonelli 5.28, see <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>).</li>
+<li><strong>Uniqueness 5.27′</strong>: the decreasing step needs $\omega(X\times Y)&lt;\infty$ or truncation; σ-finiteness supplies the truncation.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>5.20 的证明（可测性）</strong>：递减交那一步用&rdquo;$\nu((E_1)_x)\le\nu(Y)&lt;\infty$&rdquo;。σ-有限通过&rdquo;截断成 $Y_k$ + 从下连续取极限&rdquo;把有限性买回来。若 $\nu$ 连 σ-有限都不是，这一步无法补救，$x\mapsto\nu(E_x)$ 可能根本不可测。</li>
+<li><strong>5.25 的定义（良定义性）</strong>：定义用的是&rdquo;先 $y$ 后 $x$&rdquo;的积分顺序。若换顺序会得到不同数值，定义就是任意的。σ-有限保证两种顺序一致（这正是 Tonelli 5.28 的内容，见 <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>）。</li>
+<li><strong>5.27′ 的唯一性</strong>：递减交那一步需要 $\omega(X\times Y)&lt;\infty$ 或截断。σ-有限提供截断。</li>
+</ol></div></div>
+</div>
+<div class="callout example"><p class="thm-head">例 5.30 提前看（σ-有限失效的三种后果）/ Example 5.30 in advance: three failures at once</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\mathcal{B}$ be the σ-algebra of Borel subsets of $[0,1]$, $\lambda$ Lebesgue measure on $([0,1],\mathcal{B})$, and $\mu$ <strong>counting measure</strong> on $([0,1],\mathcal{B})$. Let $D=\{(x,x):x\in[0,1]\}$ be the diagonal. Then
+$$\int_{[0,1]}\int_{[0,1]}\chi_D(x,y)\,d\mu(y)\,d\lambda(x)=\int_{[0,1]}1\,d\lambda=1,$$
+because for each fixed $x$ one has $D_x=\{x\}$ and counting measure gives $\mu(\{x\})=1$; whereas
+$$\int_{[0,1]}\int_{[0,1]}\chi_D(x,y)\,d\lambda(x)\,d\mu(y)=\int_{[0,1]}0\,d\mu=0,$$
+because for each fixed $y$ one has $D^y=\{y\}$ and Lebesgue measure gives $\lambda(\{y\})=0$.
+<strong>One nonnegative measurable function $\chi_D\ge0$, two iterated integrals, one giving $1$ and the other $0$.</strong> (Full discussion in <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>.)
+Three things break simultaneously:</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathcal{B}$ 是 $[0,1]$ 的 Borel σ-代数，$\lambda$ 是 $([0,1],\mathcal{B})$ 上的 Lebesgue 测度，$\mu$ 是 $([0,1],\mathcal{B})$ 上的<strong>计数测度</strong>。令 $D=\{(x,x):x\in[0,1]\}$ 为对角线。则上面两式分别给出 $1$ 与 $0$，理由分别是 $D_x=\{x\}$、$\mu(\{x\})=1$ 与 $D^y=\{y\}$、$\lambda(\{y\})=0$。<strong>同一个非负可测函数 $\chi_D\ge0$，两个重积分一个是 $1$ 一个是 $0$。</strong>（完整讨论见 <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>。）
+这三件事同时崩了：</p></div></div>
+<ul>
+<li><strong>Tonelli fails</strong>: $\chi_D\ge0$ yet switching the order changes the value ($1\to0$). Note that the other two hypotheses of Tonelli (measurable, nonnegative) hold; <strong>the only missing one is σ-finiteness</strong>.</li>
+<li><strong>The product measure is ill defined</strong>: the formula above gives $\omega(D)=1$ while &ldquo;first $x$, then $y$&rdquo; gives $0$. Which one is $\mu\times\nu$?</li>
+<li>
+<p><strong>Uniqueness fails</strong>: two measures agree on every rectangle (both give $\mu(A)\lambda(B)$ on $A\times B$) yet part ways on the diagonal.</p>
+</li>
+<li>
+<p><strong>Tonelli 失效</strong>：$\chi_D\ge0$ 却换序变号（$1\to0$）。注意 Tonelli 的另外两个假设（$\mathcal{S}\otimes\mathcal{T}$-可测、非负）都满足，<strong>唯一缺的就是 σ-有限</strong>。</p>
+</li>
+<li><strong>乘积测度不良定义</strong>：$(5.25')$ 的公式给出 $\omega(D)=1$，而&rdquo;先 $x$ 后 $y$&rdquo;的版本给出 $0$。$\mu\times\nu$ 到底是哪个？</li>
+<li><strong>唯一性失效</strong>：两个测度在所有矩形上都等于 $\mu(A)\lambda(B)$（对 $A\times B$：竖版给 $\mu(A)\lambda(B)$，横版也给 $\mu(A)\lambda(B)$），却在对角线上分道扬镳。</li>
+</ul>
+</div>
+<div class="callout warning"><p class="thm-head">工程含义：不要把&quot;点测度&quot;塞进乘积测度机器 / Engineering moral: do not feed point measures into the product-measure machine</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The failure of counting measure $\times$ Lebesgue corresponds, in rendering, to a very concrete object: a <strong>delta light source</strong> (point light, directional light, a single-pixel highlight inside an environment map). Its energy is concentrated on a low-dimensional set (a point, a direction), so describing it with a measure &ldquo;along the light&rsquo;s area&rdquo; is counting type (not σ-finite), while describing it &ldquo;along the sphere of directions&rdquo; is Lebesgue type. The two descriptions give different &ldquo;total energy&rdquo; — this is not a defect of the mathematics but <strong>a wrong choice of coordinate system for the physical model</strong>: the energy of a genuine delta light must be written as an integral against the <strong>solid angle measure</strong> (σ-finite, see <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>), not as &ldquo;counting measure on a point set times area measure&rdquo;. The corresponding symptom in practice: light sampling and BSDF sampling give different estimates for the same delta light, and the two cannot be merged with MIS weights — the strategies must be separated (specular handled on its own). <strong>The $1$ versus $0$ of 5.30 is the mathematical prototype of that symptom.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>计数测度 $\times$ Lebesgue 的失效，在渲染里对应一个非常具体的对象：<strong>delta 光源</strong>（点光源、方向光、环境贴图里的单像素高光）。它的能量集中在低维集合（一个点、一条方向）上，用&rdquo;沿光源面积&rdquo;的测度去描述就是计数型（不 σ-有限），用&rdquo;沿方向球面&rdquo;的测度去描述是 Lebesgue 型。两种描述给出不同的&rdquo;总能量&rdquo;——这不是数学的毛病，而是<strong>物理模型选错了坐标系</strong>：真正的 delta 光源能量必须写成对<strong>立体角测度</strong>（σ-有限，见 <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>）的积分，而不能写成&rdquo;对一个点集的计数测度 $\times$ 面积测度&rdquo;。实践中的对应症状就是：光源采样（light sampling）与 BSDF 采样（BRDF sampling）对同一个 delta 光源给出不同的估计值，且二者无法用 MIS 权重合并——必须按策略分离（specular 单独处理）。<strong>5.30 的 $1$ vs $0$ 就是这个症状的数学原型。</strong></p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">那么非 σ-有限时有没有&quot;乘积测度&quot; / Is there no product measure without σ-finiteness?</p>
+<div class="bi"><div class="bi-en" lang="en"><p>There is one, but not a single one — a whole family (&ldquo;product measure&rdquo; without σ-finiteness can only mean <em>some</em> measure satisfying the rectangle condition, and it is no longer unique). Working at that level of generality forces the <strong>Carathéodory outer measure</strong> construction and acceptance of the fact that &ldquo;values on rectangles do not determine the measure&rdquo;, and both Tonelli and Fubini must be restated.
+<strong>Axler&rsquo;s trade-off is sensible</strong>: σ-finiteness covers every case the rest of the book actually needs (Lebesgue measure, probability measures, counting measure on $\mathbb{Z}^+$, Lebesgue measure on $[0,\infty]$), and the only price is excluding the pathological case &ldquo;counting measure on $\mathbb{R}$&rdquo;. <strong>Almost every measure space you will ever meet is σ-finite</strong>; the only thing to watch for is delta-type objects.</p></div><div class="bi-zh" lang="zh-CN"><p>有，但不是一个，而是一族（&rdquo;乘积测度&rdquo;在没有 σ-有限时只能定义为某个满足矩形条件的测度，且不再唯一）。要在那种一般性下工作，必须改用 <strong>Carathéodory 外测度</strong>构造并接受&rdquo;矩形上的值不决定测度&rdquo;这一事实，同时 Tonelli/Fubini 全部需要重述。<strong>Axler 的取舍是明智的</strong>：σ-有限覆盖了本书之后所有真正要用的场景（Lebesgue 测度、概率测度、计数测度在 $\mathbb{Z}^+$ 上、$[0,\infty]$ 上的 Lebesgue 测度），代价只是把&rdquo;计数测度在 $\mathbb{R}$ 上&rdquo;这一个病态情形排除在外。<strong>你以后遇到的每一个测度空间几乎都是 σ-有限的</strong>，唯一要警惕的就是 delta 型对象。</p></div></div>
+</div>
+<h2 id="5a-15-useful-properties-and-two-complete-worked-examples">5A-15 常用性质与两个完整算例 / Useful properties and two complete worked examples</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This section collects the conclusions of 5.25–5.27′ into a checklist ready for use, and gives two examples computed from scratch (not in the source; supplied by the translator, but using only theorems already proved here).</p></div><div class="bi-zh" lang="zh-CN"><p>这一节把 5.25–5.27′ 的结论整理成可直接使用的清单，并给出两个从头算到尾的例子（原文没有这两例，是译者补的练习，但只用到本节已证的定理）。</p></div></div>
+<div class="callout note"><p class="thm-head">性质清单（全部由 5.25–5.27′ 推出）/ Checklist of properties</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $(X,\mathcal{S},\mu)$ and $(Y,\mathcal{T},\nu)$ be σ-finite measure spaces and $\rho=\mu\times\nu$. Then:
+1. <strong>Total mass</strong>: $\rho(X\times Y)=\mu(X)\nu(Y)$ (with the convention $0\cdot\infty=0$); take $A=X$, $B=Y$ in 5.26.
+2. <strong>Monotonicity</strong>: $E\subseteq F\Rightarrow\rho(E)\le\rho(F)$, since $\nu(E_x)\le\nu(F_x)$ pointwise and integration is order preserving.
+3. <strong>Vanishing</strong>: if $\mu(A)=0$ then $\rho(A\times Y)=0$ (even if $\nu(Y)=\infty$); more generally $\rho(E)=0$ whenever $E\subseteq A\times Y$ with $\mu(A)=0$. <strong>This is the rigorous form of &ldquo;a $\mu$-null set times anything is still null&rdquo;</strong>, and the transport tool for almost-everywhere arguments in product spaces.
+4. <strong>σ-finiteness</strong>: $\rho$ is σ-finite (Exercise 5A.9).
+5. <strong>Compatibility with restriction</strong>: for $A\in\mathcal{S}$, $B\in\mathcal{T}$, $\rho$ restricted to $A\times B$ equals $(\mu|_{\mathcal{S}_A})\times(\nu|_{\mathcal{T}_B})$, where $\mathcal{S}_A$, $\mathcal{T}_B$ are the trace σ-algebras. This is used tacitly again and again in the σ-finite truncations of 5.20 and 5.27′.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$、$(Y,\mathcal{T},\nu)$ 是 σ-有限测度空间，$\rho=\mu\times\nu$。则：
+1. <strong>总质量</strong>：$\rho(X\times Y)=\mu(X)\nu(Y)$（约定 $0\cdot\infty=0$）。由 5.26 取 $A=X$、$B=Y$。
+2. <strong>单调性</strong>：$E\subseteq F\Rightarrow\rho(E)\le\rho(F)$。因为 $\nu(E_x)\le\nu(F_x)$ 逐点成立，积分保序。
+3. <strong>零化</strong>：若 $\mu(A)=0$，则 $\rho(A\times Y)=0$（即便 $\nu(Y)=\infty$）；更一般地 $\rho(E)=0$ 只要 $E\subseteq A\times Y$ 且 $\mu(A)=0$。<strong>这条是&rdquo;$\mu$-零集 $\times$ 任何东西仍是零集&rdquo;的严格版本</strong>，也是&rdquo;几乎处处&rdquo;论证在乘积空间里的搬运工具。
+4. <strong>σ-有限性</strong>：$\rho$ 是 σ-有限的（习题 5A.9）。
+5. <strong>与限制相容</strong>：若 $A\in\mathcal{S}$、$B\in\mathcal{T}$，则 $\rho|_{(A\times B)}=(\mu|_{\mathcal{S}_A})\times(\nu|_{\mathcal{T}_B})$，其中 $\mathcal{S}_A$、$\mathcal{T}_B$ 是迹 σ-代数。这条在 5.20 与 5.27′ 的 σ-有限截断里被反复默认使用。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">性质 4（σ-有限性，习题 5A.9）的完整证明 / Proof of property 4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X_1,X_2,\dots$ in $\mathcal{S}$ and $Y_1,Y_2,\dots$ in $\mathcal{T}$ with $X=\bigcup_j X_j$, $\mu(X_j)&lt;\infty$ and $Y=\bigcup_k Y_k$, $\nu(Y_k)&lt;\infty$. Then $\{X_j\times Y_k:j,k\in\mathbb{Z}^+\}$ is a countable family covering $X\times Y$, and by 5.26 $(\mu\times\nu)(X_j\times Y_k)=\mu(X_j)\nu(Y_k)&lt;\infty$. Enumerate the double index into one sequence (e.g. order by $j+k$, ties by $j$) to get the required countable cover. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>取 $\mathcal{S}$ 中的 $X_1,X_2,\dots$ 与 $\mathcal{T}$ 中的 $Y_1,Y_2,\dots$ 使 $X=\bigcup_j X_j$、$\mu(X_j)&lt;\infty$、$Y=\bigcup_k Y_k$、$\nu(Y_k)&lt;\infty$。则 $\{X_j\times Y_k:j,k\in\mathbb{Z}^+\}$ 是可数族，覆盖 $X\times Y$，且由 5.26 $(\mu\times\nu)(X_j\times Y_k)=\mu(X_j)\nu(Y_k)&lt;\infty$。把双下标枚举成单列（例如按 $j+k$ 排序，同和者按 $j$ 排序）即得所需可数覆盖。$\blacksquare$</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">算例 A（圆盘面积，从截口算起）/ Worked example A: the area of a disc</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $E=\{(x,y)\in\mathbb{R}^2:x^2+y^2&lt;1\}$. It is open, hence $E\in\mathcal{B}\otimes\mathcal{B}$. For $x\in(-1,1)$,
+$$E_x=\{y:|y|&lt;\sqrt{1-x^2}\}=\big(-\sqrt{1-x^2},\ \sqrt{1-x^2}\big),$$
+so $\lambda(E_x)=2\sqrt{1-x^2}$, while $E_x=\varnothing$ for $|x|\ge1$. By 5.20(a), $x\mapsto2\sqrt{1-x^2}$ is measurable (it is continuous), so
+$$(\lambda\times\lambda)(E)=\int_{-1}^{1}2\sqrt{1-x^2}\,dx .$$
+Substitute $x=\sin t$: the integral becomes $\int_{-\pi/2}^{\pi/2}2\cos^2 t\,dt=2\cdot\frac{\pi}{2}=\pi$. Hence the unit disc has area $\pi$. $\square$
+<strong>Why this computation matters</strong>: every calculus textbook presents &ldquo;the area of a disc $=\pi$&rdquo; as a formula, yet here it is <strong>a computed value of the product measure</strong> — take a cross section, then integrate, exactly Definition 5.25. The same procedure with $E^y$ gives $\int_{-1}^1 2\sqrt{1-y^2}\,dy=\pi$; the two directions agree, which is already an instance of Tonelli.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E=\{(x,y)\in\mathbb{R}^2:x^2+y^2&lt;1\}$。$E$ 是开集，故 $E\in\mathcal{B}\otimes\mathcal{B}$。对每个 $x\in(-1,1)$，$E_x$ 是长度 $2\sqrt{1-x^2}$ 的开区间，故 $\lambda(E_x)=2\sqrt{1-x^2}$；当 $|x|\ge1$ 时 $E_x=\varnothing$。由 5.20(a)，$x\mapsto2\sqrt{1-x^2}$ 可测（连续），于是得到上式。换元 $x=\sin t$，得积分值 $\pi$。所以单位圆盘的面积是 $\pi$。$\square$
+<strong>这个计算的意义</strong>：整本微积分教材把&rdquo;圆面积 $=\pi$&rdquo;当作公式，而这里它是<strong>乘积测度的一个计算结果</strong>——先取截口、再积分，正是定义 5.25。同法换成 $E^y$ 得到 $\int_{-1}^1 2\sqrt{1-y^2}\,dy=\pi$，两个方向一致，这已经是 Tonelli 的一个实例。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">算例 B（加权的乘积测度）/ Worked example B: a weighted product measure</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\mu=\lambda$ be Lebesgue measure on $[0,1]$, let $\nu=2\lambda$ (i.e. $\nu(B)=2\lambda(B)$), and let $E=\{0&lt;y&lt;x&lt;1\}$. Find $(\mu\times\nu)(E)$. Cross sections: for $x\in(0,1)$, $E_x=(0,x)$, so $\nu(E_x)=2\lambda((0,x))=2x$; for $x\in\{0,1\}$, $E_x=\varnothing$. Hence $(\mu\times\nu)(E)=\int_0^1 2x\,dx=1$. Check in the other direction: for $y\in(0,1)$, $E^y=(y,1)$ and $\mu(E^y)=1-y$, so $\int_0^1(1-y)\cdot 2\,d\lambda(y)=2\cdot\frac12=1$. The two agree. Note that here $(\mu\times\nu)(E)=1$ while $(\lambda\times\lambda)(E)=\frac12$ — <strong>the product measure scales the weight of one factor by two overall</strong>, consistent with $\nu=2\lambda$. $\square$ If one wrongly argued &ldquo;$\mu\times\nu$ equals $\mu(A)\nu(B)$ on rectangles, hence $\frac12\cdot\frac12$ on $E$&rdquo;, the answer would be $\frac14$, off by a factor of four. <strong>That is why 5.26 only applies to rectangles.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu=\lambda$ 是 $[0,1]$ 上的 Lebesgue 测度，$\nu=2\lambda$（即 $\nu(B)=2\lambda(B)$），$E=\{0&lt;y&lt;x&lt;1\}$。求 $(\mu\times\nu)(E)$。截口：对 $x\in(0,1)$，$E_x=(0,x)$，故 $\nu(E_x)=2\lambda((0,x))=2x$；对 $x\in\{0,1\}$，$E_x=\varnothing$。于是 $(\mu\times\nu)(E)=\int_0^1 2x\,dx=1$。换方向校验：对 $y\in(0,1)$，$E^y=(y,1)$，$\mu(E^y)=1-y$，故 $\int_0^1(1-y)\cdot 2\,d\lambda(y)=2\cdot\frac12=1$。两者一致。注意这里 $(\mu\times\nu)(E)=1$ 而 $(\lambda\times\lambda)(E)=\frac12$——<strong>乘积测度把其中一个因子的权重整体放大了一倍</strong>，这与 $\nu=2\lambda$ 相符。$\square$ 若错误地写成&rdquo;$\mu\times\nu$ 在矩形上 $=\mu(A)\nu(B)$ 所以 $E$ 上 $=\frac12\cdot\frac12$&rdquo;，就会得到 $\frac14$，与正确答案差 4 倍。<strong>这就是 5.26 只能用于矩形的原因。</strong></p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">半球上的面积测度就是一个乘积测度乘上一个 Jacobian / The hemisphere's area measure is a product measure times a Jacobian</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write the hemisphere as the parameter domain $H^2=\{(\theta,\phi):0\le\theta\le\pi/2,\ 0\le\phi&lt;2\pi\}$; the solid angle measure $\sigma$ is defined by $\sigma(A)=\iint_A\sin\theta\,d\theta\,d\phi$ for Borel $A\subseteq H^2$. <strong>Two different measures now appear and must be kept apart:</strong></p></div><div class="bi-zh" lang="zh-CN"><p>把半球写成参数域 $H^2$（$0\le\theta\le\pi/2$、$0\le\phi&lt;2\pi$），则立体角测度（solid angle measure）$\sigma$ 定义为对 Borel 的 $A\subseteq H^2$ 积分 $\sin\theta$。<strong>这里出现了两个不同的测度，必须分清：</strong></p></div></div>
+<ul>
+<li>$\lambda\times\lambda$: the <strong>product measure</strong> on the parameter domain. By 5.26, $(\lambda\times\lambda)\big([\theta_1,\theta_2]\times[\phi_1,\phi_2]\big)=(\theta_2-\theta_1)(\phi_2-\phi_1)$, and the whole parameter domain has measure $\frac{\pi}{2}\cdot2\pi=\pi^2$.</li>
+<li>
+<p>$\sigma$: the genuine solid angle. The solid angle of the same &ldquo;rectangle&rdquo; is $\sigma\big([\theta_1,\theta_2]\times[\phi_1,\phi_2]\big)=(\cos\theta_1-\cos\theta_2)(\phi_2-\phi_1)$, and the whole hemisphere is $2\pi$.
+The relation between them is a <strong>density relation</strong>:
+$$\frac{d\sigma}{d(\lambda\times\lambda)}(\theta,\phi)=\sin\theta,\qquad \sigma(A)=\int_A\sin\theta\,d(\lambda\times\lambda).$$
+<strong>So the statement &ldquo;the measure of a rectangle is the product of measures&rdquo; (5.26) is about $\lambda\times\lambda$, not about $\sigma$.</strong> Reading the rectangle value of $(\lambda\times\lambda)$ directly as &ldquo;the area of a spherical patch&rdquo; is the most easily overlooked error here: a &ldquo;ring&rdquo; like $[\pi/4,\pi/4+\Delta]\times[0,2\pi]$ has $(\lambda\times\lambda)$-measure $\Delta\cdot2\pi$ but solid angle $2\pi(\cos\frac{\pi}{4}-\cos(\frac{\pi}{4}+\Delta))\approx\sqrt{2}\pi\Delta$ — off by the factor $\sin\theta$. Strictly speaking $\sigma$ is an <strong>absolutely continuous deformation</strong> of the product measure: $\sigma\ll\lambda\times\lambda$ with Radon–Nikodym derivative $\sin\theta$. <strong>That derivative exists precisely because both measures are σ-finite</strong> — the machinery of 5A-8 through 5A-14 at work. See <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>, <a href="703-立体角与半球测度.html">703 立体角与半球测度</a>.</p>
+</li>
+<li>
+<p>$\lambda\times\lambda$：参数域上的<strong>乘积测度</strong>。由 5.26，矩形值是 $(\theta_2-\theta_1)(\phi_2-\phi_1)$；整块参数域的测度是 $\frac{\pi}{2}\cdot2\pi=\pi^2$。</p>
+</li>
+<li>$\sigma$：真正的立体角。同一个&rdquo;矩形&rdquo;的立体角是 $(\cos\theta_1-\cos\theta_2)(\phi_2-\phi_1)$；整块半球是 $2\pi$。 二者的关系是<strong>密度关系</strong>：$\dfrac{d\sigma}{d(\lambda\times\lambda)}=\sin\theta$，即上式右端。<strong>所以&rdquo;矩形测度 = 测度之积&rdquo;（5.26）这句话说的是 $\lambda\times\lambda$，不是 $\sigma$。</strong> 把 $(\lambda\times\lambda)$ 的矩形值直接当成&rdquo;球面片面积&rdquo;是最容易被忽视的错误：$[\pi/4,\pi/4+\Delta]\times[0,2\pi]$ 这种&rdquo;环带&rdquo;，其 $\lambda\times\lambda$ 测度是 $\Delta\cdot2\pi$，而立体角是 $2\pi(\cos\frac{\pi}{4}-\cos(\frac{\pi}{4}+\Delta))\approx2\pi\sin\frac{\pi}{4}\Delta=\sqrt{2}\pi\Delta$，差了 $\sin\theta$ 这个因子。严格说，$\sigma$ 是乘积测度 $\lambda\times\lambda$ 的<strong>绝对连续</strong>变形：$\sigma\ll\lambda\times\lambda$，Radon–Nikodym 导数就是 $\sin\theta$。<strong>这个导数存在，正是因为两个测度都 σ-有限</strong>——这正是本篇 5A-8 至 5A-14 那套机器在起作用。见 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>、<a href="703-立体角与半球测度.html">703 立体角与半球测度</a>。</li>
+</ul>
+</div>
+<div class="callout tip"><p class="thm-head">采样密度 = Radon–Nikodym 导数；&quot;warping 函数&quot;就是换测度 / Sampling density is a Radon–Nikodym derivative</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every sampler in rendering code does the same thing: push the uniform measure on the unit square, $(\lambda\times\lambda)|_{[0,1)^2}$, forward onto the hemisphere. For cosine-weighted hemisphere sampling, $\theta=\arccos\sqrt{1-u_1}$, $\phi=2\pi u_2$, the resulting density (with respect to $\sigma$) is $\cos\theta/\pi$. That &ldquo;$\cos\theta/\pi$&rdquo; is not a normalization guessed by feel; it is the <strong>Radon–Nikodym derivative of the pushed-forward measure</strong>:
+$$\mu_{\cos}(A)=\int_A\frac{\cos\theta}{\pi}\,d\sigma=\int_A\frac{\cos\theta\sin\theta}{\pi}\,d(\lambda\times\lambda).$$
+Converted to a density with respect to the parameter domain this is $\frac{\cos\theta\sin\theta}{\pi}$, and $\int_0^{\pi/2}\int_0^{2\pi}\frac{\cos\theta\sin\theta}{\pi}\,d\phi\,d\theta=1$, consistent with $\int_{H^2}\frac{\cos\theta}{\pi}\,d\sigma=1$.
+<strong>The rigour this note supplies is this:</strong> those two equalities hold because of (i) existence and uniqueness of the product measure (5.25, 5.27′); (ii) the ability to switch the order of iterated integrals (Tonelli, next note); (iii) existence of a density with respect to a reference measure (Radon–Nikodym). <strong>Remove any one and the word &ldquo;pdf&rdquo; has no mathematical content.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>渲染代码里的每一个采样器都在做同一件事：把单位方上的均匀测度 $(\lambda\times\lambda)|_{[0,1)^2}$ 推前到半球上。例如余弦加权半球采样 $\theta=\arccos\sqrt{1-u_1}$、$\phi=2\pi u_2$，得到的密度（关于 $\sigma$）是 $\dfrac{\cos\theta}{\pi}$。这个&rdquo;$\cos\theta/\pi$&rdquo;不是凭感觉凑的归一化常数，而是<strong>推前测度的 Radon–Nikodym 导数</strong>（上式）。换算成对参数域的密度就是 $\frac{\cos\theta\sin\theta}{\pi}$，而它对参数域的积分等于 $1$，与它对 $\sigma$ 的积分等于 $1$ 一致。<strong>本篇提供的严格性在于：</strong> 这两个等式之所以成立，靠的是 (i) 乘积测度存在且唯一（5.25、5.27′）；(ii) 重积分可以换序（Tonelli，下一个笔记）；(iii) 密度相对于参考测度存在（Radon–Nikodym）。<strong>缺一条，&rdquo;pdf&rdquo;这个词就没有数学内容。</strong></p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">分层采样在 $(\theta,\phi)$ 上均匀 $\ne$ 在立体角上均匀 / Uniform in $(\theta,\phi)$ is not uniform in solid angle</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This is a direct engineering consequence of 5.26. Cut $[0,\pi/2]\times[0,2\pi)$ into $N_\theta\times N_\phi$ cells of equal area (in the $\lambda\times\lambda$ sense); each cell has $(\lambda\times\lambda)$-measure $\frac{\pi^2}{N_\theta N_\phi}$ — that is the product structure of 5.26. <strong>But the solid angle of each cell is $\frac{2\pi}{N_\phi}\big(\cos\theta_j-\cos\theta_{j+1}\big)$, which varies with $\theta$.</strong> Consequence: if you treat those $N$ cells as $N$ strata of equal probability and give each sample weight $1/N$, you are estimating <strong>the integral with respect to $\lambda\times\lambda$</strong>, not the one with respect to $\sigma$ — unless you multiply the weight by $\sin\theta$. This is the rigorous explanation of &ldquo;a uniform grid in (θ,φ) biases the energy&rdquo;, and the reason every &ldquo;uniform on the sphere&rdquo; sampler must be written as &ldquo;uniform with respect to $\sigma$&rdquo; (density $1/2\pi$) rather than &ldquo;uniform in $\theta$ plus uniform in $\phi$&rdquo; (density $1/\pi^2$ with respect to $\lambda\times\lambda$). A criterion worth memorizing: <strong>uniform in the parameter domain $\Rightarrow$ uniform with respect to $\lambda\times\lambda$; uniform in solid angle $\Rightarrow$ uniform with respect to $\sigma$; the two differ by $\sin\theta$.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>这是 5.26 的直接工程后果。把 $[0,\pi/2]\times[0,2\pi)$ 切成 $N_\theta\times N_\phi$ 个等面积（在 $\lambda\times\lambda$ 意义下）的格子，每个格子的 $(\lambda\times\lambda)$-测度都是 $\frac{\pi^2}{N_\theta N_\phi}$——这是 5.26 的乘积结构。<strong>但每格的立体角是 $\frac{2\pi}{N_\phi}\big(\cos\theta_j-\cos\theta_{j+1}\big)$，随 $\theta$ 变化。</strong> 后果：若你把这 $N$ 个格子当成&rdquo;等概率&rdquo;的 $N$ 个分层、每个样本赋权重 $1/N$，估计的是<strong>关于 $\lambda\times\lambda$ 的积分</strong>，不是关于 $\sigma$ 的积分——除非你在权重里再乘 $\sin\theta$。这就是&rdquo;在 (θ,φ) 上做均匀网格导致能量偏差&rdquo;的严格解释，也是所有&rdquo;球面均匀采样&rdquo;必须写成&rdquo;关于 $\sigma$ 均匀&rdquo;（密度 $1/2\pi$）而不能写成&rdquo;$\theta$ 均匀 + $\phi$ 均匀&rdquo;（密度 $1/\pi^2$ 关于 $\lambda\times\lambda$）的原因。一个可以背下来的判据：<strong>参数域均匀 $\Rightarrow$ 关于 $\lambda\times\lambda$ 均匀；立体角均匀 $\Rightarrow$ 关于 $\sigma$ 均匀；两者相差 $\sin\theta$。</strong></p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">σ-有限失效 = delta 光源；两种采样策略给出不同答案 / σ-finiteness failing means delta lights</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Section 5A-14 already noted that the pathology of counting measure $\times$ Lebesgue (diagonal gives $1$ vs $0$) is the model of a point light. Translated into rendering language:</p></div><div class="bi-zh" lang="zh-CN"><p>本篇 5A-14 已经指出：计数测度 $\times$ Lebesgue 的病态（对角线得 $1$ vs $0$）就是&rdquo;点光源&rdquo;的模型。把它翻译成渲染语言：环境里放一个<strong>点光源</strong>，它的能量集中在立体角的一个单点 $\omega_L$ 上，即在 $\sigma$ 下是<strong>零测集</strong>却携带非零能量。用&rdquo;方向测度&rdquo;$\sigma$ 描述它：<strong>不存在密度</strong>（若存在，$\int_{\{\omega_L\}}p\,d\sigma=0\ne$ 能量）——Radon–Nikodym 失效。用&rdquo;计数测度&rdquo;描述它，就落进 5.30 的陷阱：换个积分顺序，&rdquo;总能量&rdquo;从 $1$ 变成 $0$。物理上就是：<strong>光源采样能看见它，BSDF 采样看见它的概率为零</strong>，两条路径的估计量不相等，且没有任何 MIS 权重能把它们统一（因为二者关于 $\sigma$ 都不可积）。<strong>正确做法</strong>是把它当成&rdquo;关于 $\sigma$ 的 Dirac 测度&rdquo;，从积分里解析地析出（&rdquo;specular 分支单独处理&rdquo;），而不是塞进乘积测度机器。这与数学上的处理完全一致：<strong>不 σ-有限的对象不进 Tonelli/Fubini，只在能显式求值时出现。</strong> 反过来说，<strong>面光源（area light）</strong> 是 σ-有限的（它的能量关于面积测度有密度），所以面光源可以用&rdquo;面积测度 $\times$ 方向测度&rdquo;的乘积测度严格处理，两种采样策略（按面积采、按方向采）的期望相等——<strong>这个相等就是 Fubini 定理</strong>，见 <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>。</p></div></div>
+<ul>
+<li>Put a <strong>point light</strong> in the environment. Its energy is concentrated at a single direction $\omega_L$, i.e. it is a <strong>null set</strong> under $\sigma$ that nevertheless carries nonzero energy.</li>
+<li>Describe it with the &ldquo;direction measure&rdquo; $\sigma$: <strong>no density exists</strong> (if one did, $\int_{\{\omega_L\}}p\,d\sigma=0\ne$ the energy) — Radon–Nikodym fails.</li>
+<li>Describe it with counting measure and you fall into the trap of 5.30: change the integration order and &ldquo;total energy&rdquo; jumps from $1$ to $0$. Physically: <strong>light sampling sees it, BSDF sampling sees it with probability zero</strong>, the two estimators differ, and no MIS weight can unify them (both are non-integrable with respect to $\sigma$).</li>
+<li><strong>The right thing</strong> is to treat it as a Dirac measure with respect to $\sigma$, extracted analytically from the integral (&ldquo;handle the specular branch separately&rdquo;), rather than feeding it into the product-measure machine. This matches the mathematics exactly: <strong>objects that are not σ-finite do not enter Tonelli/Fubini, they appear only where they can be evaluated explicitly.</strong> Conversely, an <strong>area light</strong> is σ-finite (its energy has a density with respect to area measure), so it can be handled rigorously by the product measure &ldquo;area measure $\times$ direction measure&rdquo;, and the two sampling strategies (by area, by direction) have equal expectation — <strong>that equality is Fubini&rsquo;s Theorem</strong>, see <a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>.</li>
+</ul>
+</div>
+<div class="callout tip"><p class="thm-head">唯一性（5.27′）= 离散化表格无歧义 / Uniqueness means tabulated data is unambiguous</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Renderers often store measured BRDF/BTDF data as a table of rectangular bins in $(\theta,\phi)$. Each bin $[\theta_i,\theta_{i+1}]\times[\phi_j,\phi_{j+1}]$ carries an average value $c_{ij}$, which defines
+$$\nu=\sum_{i,j}c_{ij}\,(\lambda\times\lambda)|_{\text{bin}_{ij}} .$$
+Theorem 5.27′ says: <strong>as long as this measure is σ-finite, its values on rectangles determine its values on all of $\mathcal{B}\otimes\mathcal{B}$.</strong> So the discretization &ldquo;rectangular bins plus constant values&rdquo; is unambiguous — there is no other measure that gives the same numbers on every bin yet differs on some non-rectangular set.
+The practical value: you may safely integrate tabulated data over an arbitrarily shaped region (a circular aperture, a polygonal solid angle); the result depends only on the bin values and not on how the region is decomposed into bins. <strong>Without uniqueness, any lookup-table-based integration would be arbitrary.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>实际渲染器常把测得的 BRDF/BTDF 存成 $(\theta,\phi)$ 上的矩形分箱表格。每个箱子 $[\theta_i,\theta_{i+1}]\times[\phi_j,\phi_{j+1}]$ 上给一个平均值 $c_{ij}$，于是定义了上面的测度 $\nu$。定理 5.27′ 说：<strong>只要这个测度是 σ-有限的，它在矩形上的取值唯一决定它在整个 $\mathcal{B}\otimes\mathcal{B}$ 上的取值。</strong> 所以&rdquo;矩形分箱 + 常值&rdquo;这个离散化没有任何歧义——不存在另一个测度在所有箱子上给出同样的数却在某个非矩形集合上不同。这条保证的实际价值：你可以放心地在任意形状的区域（圆形光圈、任意多边形立体角）上积分一个分箱数据，结果只取决于箱子上的值，与&rdquo;如何把该区域分解成箱子&rdquo;无关。<strong>没有唯一性，任何基于查表的积分都是任意的。</strong></p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1（两种顺序算三角形）/ A triangle by two orders</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $E=\{(x,y)\in[0,1]^2:x+y&lt;1\}$ and let $\lambda$ be Lebesgue measure. Compute $(\lambda\times\lambda)(E)$ using the two orders of Definition 5.25.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $E=\{(x,y)\in[0,1]^2:x+y&lt;1\}$，$\lambda$ 为 Lebesgue 测度。用定义 5.25 的两种顺序计算 $(\lambda\times\lambda)(E)$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Vertical cut: $E_x=(0,1-x)$, so $\lambda(E_x)=1-x$ and $(\lambda\times\lambda)(E)=\int_0^1(1-x)\,dx=\frac12$. Horizontal cut: $E^y=(0,1-y)$, so $\int_0^1(1-y)\,dy=\frac12$. Both agree, as Tonelli predicts (nonnegative integrand, σ-finite measures). The intermediate functions $1-x$ and $1-y$ agree only by the symmetry of this triangle; for $E=\{0&lt;y&lt;x&lt;1\}$ the intermediate functions are $x$ and $1-y$, different in shape yet both integrating to $1/2$.</p></div><div class="bi-zh" lang="zh-CN"><p>竖切：$E_x=(0,1-x)$，$\lambda(E_x)=1-x$，故 $(\lambda\times\lambda)(E)=\int_0^1(1-x)\,dx=\frac12$。横切：$E^y=(0,1-y)$，$\lambda(E^y)=1-y$，故 $\int_0^1(1-y)\,dy=\frac12$。两者相等，符合 Tonelli（被积函数非负、测度 σ-有限）。注意中间函数 $1-x$ 与 $1-y$ 形状相同只是巧合（对称的三角形）；若取 $E=\{0&lt;y&lt;x&lt;1\}$，中间函数是 $x$ 与 $1-y$，形状不同而积分都是 $1/2$。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2（对称性）/ Symmetry</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\mu,\nu$ be σ-finite. Prove that $(\mu\times\nu)(E)=\int_Y\mu(E^y)\,d\nu(y)$, i.e. Definition 5.25 may be read with the order reversed.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu,\nu$ σ-有限。证明 $(\mu\times\nu)(E)=\int_Y\mu(E^y)\,d\nu(y)$，即定义 5.25 可以换成先对 $x$ 积分。</p></div></div>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Both $x\mapsto\nu(E_x)$ and $y\mapsto\mu(E^y)$ are measurable (5.20). Both integrals equal the double integral $\int_{X\times Y}\chi_E\,d(\mu\times\nu)$ — this needs Tonelli 5.28 (or Fubini 5.32, $\chi_E$ being integrable). For nonnegative $\chi_E$, Tonelli gives the equality of the two iterated integrals and of the double integral, and the inner integrals are exactly $\nu(E_x)$ and $\mu(E^y)$. <strong>Hence $\mu\times\nu=\nu\times\mu$ under the natural identification $X\times Y\cong Y\times X$.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>$x\mapsto\nu(E_x)$ 可测（5.20(a)），$y\mapsto\mu(E^y)$ 可测（5.20(b)）。两个积分都等于二重积分 $\int_{X\times Y}\chi_E\,d(\mu\times\nu)$——这需要 Tonelli 定理 5.28（或 Fubini 5.32，$\chi_E$ 可积）。对非负的 $\chi_E$，Tonelli 直接给出三重等式，内层积分分别是 $\nu(E_x)$ 与 $\mu(E^y)$，故结论成立。<strong>这说明 $\mu\times\nu=\nu\times\mu$ 在自然等同 $X\times Y\cong Y\times X$ 下成立。</strong></p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3（有限性卡在哪里）/ Where finiteness bites</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the proof of 5.20, step (iv) uses $\nu(Y)&lt;\infty$. Give a concrete example showing that without σ-finiteness $x\mapsto\nu(E_x)$ can fail to be measurable.</p></div><div class="bi-zh" lang="zh-CN"><p>在 5.20 的证明中，(iv) 用了 $\nu(Y)&lt;\infty$。举一个具体例子说明：若去掉 σ-有限假设，$x\mapsto\nu(E_x)$ 可以不可测。</p></div></div>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $X=Y=[0,1]$, $\mathcal{S}=\mathcal{T}=\mathcal{B}$, $\nu=$ counting measure, $E=$ the diagonal (a Borel set, hence in $\mathcal{B}\otimes\mathcal{B}$). Then $E_x=\{x\}$ and $\nu(E_x)=1$ for all $x$ — a constant, perfectly measurable; no problem visible. Switching to a nonmeasurable set: take $N\subseteq[0,1]$ nonmeasurable and $E=N\times[0,1]$; then $E\notin\mathcal{B}\otimes\mathcal{B}$, so the hypothesis already fails. A genuine nonmeasurable example needs a more devious $\nu$. <strong>The essential answer is that the structure of the proof of 5.20 breaks at (iv), not that some particular counterexample exists: the gap between $\lim_k\nu((E_k)_x)$ and $\nu((\bigcap_k E_k)_x)$ is proportional to &ldquo;the mass forgotten&rdquo;, and if $\nu(Y)=\infty$ that mass is unbounded. Example 5.30 is the clinical picture of this break (the diagonal yields $1$ in one order).</strong></p></div><div class="bi-zh" lang="zh-CN"><p>取 $X=Y=[0,1]$，$\mathcal{S}=\mathcal{T}=\mathcal{B}$，$\nu=$ 计数测度。取 $E=\{(x,y):x=y\}$（对角线，Borel 集，故 $E\in\mathcal{B}\otimes\mathcal{B}$）。则 $E_x=\{x\}$，$\nu(E_x)=1$ 对一切 $x$ —— 这个函数可测（常函数），看不出问题。换上不可测集：取 $N\subseteq[0,1]$ 为 Lebesgue 不可测集，$E=N\times[0,1]$。则 $E\notin\mathcal{B}\otimes\mathcal{B}$，前提就不满足。真正的不可测例子要把 $\nu$ 换成更刁钻的测度。<strong>更本质的回答是：5.20 的证明结构在 (iv) 处断裂，而不是&rdquo;某个具体反例&rdquo;——递减列的测度极限 $\lim_k\nu((E_k)_x)$ 与 $\nu((\bigcap_k E_k)_x)$ 之间的差可以正比于&rdquo;忘记的那部分质量&rdquo;，若 $\nu(Y)=\infty$，这部分质量无界，极限可以任意偏。例 5.30 就是这个断裂的具体临床表现（对角线在一种顺序下得到 $1$）。</strong></p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4（乘积测度可以是零或无穷）/ The product measure can be zero or infinite</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\mu$ be a measure on $(X,\mathcal{S})$ with $\mu(X)=0$ and let $\nu$ be a σ-finite measure on $(Y,\mathcal{T})$. Prove that $\mu\times\nu\equiv0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu$ 是 $(X,\mathcal{S})$ 上的测度且 $\mu(X)=0$，$\nu$ 是 $(Y,\mathcal{T})$ 上的 σ-有限测度。证明 $\mu\times\nu\equiv0$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $E\in\mathcal{S}\otimes\mathcal{T}$ we have $\nu(E_x)\le\nu(Y)\le\infty$, so $\int_X\nu(E_x)\,d\mu\le\infty\cdot\mu(X)=0$ (in the extended sense: approximate by simple functions; the set where $\nu(E_x)=\infty$ is $\mu$-null because $\mu(X)=0$). Hence $(\mu\times\nu)(E)=0$. Informal version: <strong>zero measure $\times$ anything $=$ zero measure</strong>, consistent with &ldquo;rectangle measure $=\mu(A)\nu(B)=0$&rdquo;, and uniqueness (5.27′) upgrades this to the whole σ-algebra.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $E\in\mathcal{S}\otimes\mathcal{T}$，$\nu(E_x)\le\nu(Y)\le\infty$，故 $\int_X\nu(E_x)\,d\mu\le\infty\cdot\mu(X)=0$（在扩展实数意义下：$\nu(E_x)$ 有限时直接得 $\int\nu(E_x)d\mu\le\sup\nu(E_x)\cdot\mu(X)$，用简单函数逼近；$\nu(E_x)=\infty$ 的 $x$ 集若 $\mu$-正测则积分 $\infty$，但 $\mu(X)=0$ 意味着任何子集 $\mu$-测度 $0$）。故 $(\mu\times\nu)(E)=0$。通俗版：<strong>空测度 $\times$ 任何东西 $=$ 空测度</strong>，这与&rdquo;矩形测度 $=\mu(A)\nu(B)=0$&rdquo;一致，再由唯一性（5.27′）得全局为零。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5（参数域 vs 立体角，数值题）/ Parameter domain versus solid angle, numerically</p>
+<div class="bi"><div class="bi-en" lang="en"><p>On the hemisphere parameter domain take the ring $A=[\pi/6,\pi/2]\times[0,2\pi)$. Compute $(\lambda\times\lambda)(A)$ and $\sigma(A)$, and find the average of the density of $\sigma$ with respect to $\lambda\times\lambda$ over $A$.</p></div><div class="bi-zh" lang="zh-CN"><p>在半球参数域上取环带 $A=[\pi/6,\pi/2]\times[0,2\pi)$。分别计算 $(\lambda\times\lambda)(A)$ 与 $\sigma(A)$，并求 $\sigma$ 关于 $\lambda\times\lambda$ 的密度在 $A$ 上的平均值。</p></div></div>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$(\lambda\times\lambda)(A)=(\frac{\pi}{2}-\frac{\pi}{6})\cdot2\pi=\frac{\pi}{3}\cdot2\pi=\frac{2\pi^2}{3}$; $\sigma(A)=2\pi(\cos\frac{\pi}{6}-\cos\frac{\pi}{2})=2\pi\cdot\frac{\sqrt3}{2}=\sqrt3\,\pi$. The average density is $\dfrac{\sigma(A)}{(\lambda\times\lambda)(A)}=\dfrac{\sqrt3\pi}{2\pi^2/3}=\dfrac{3\sqrt3}{2\pi}\approx0.827$. Check: the average of $\sin\theta$ over $[\pi/6,\pi/2]$ is $\frac{1}{\pi/3}\int_{\pi/6}^{\pi/2}\sin\theta\,d\theta=\frac{3}{\pi}\cdot\frac{\sqrt3}{2}=\frac{3\sqrt3}{2\pi}$, agreeing. <strong>Key point: for the same &ldquo;rectangle&rdquo; the product measure gives $\frac{2\pi^2}{3}$ and the solid angle gives $\sqrt3\pi$; using the former as an area overestimates by $\frac{2\pi}{3\sqrt3}\approx1.21$.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>$(\lambda\times\lambda)(A)=(\frac{\pi}{2}-\frac{\pi}{6})\cdot2\pi=\frac{\pi}{3}\cdot2\pi=\frac{2\pi^2}{3}$。$\sigma(A)=2\pi(\cos\frac{\pi}{6}-\cos\frac{\pi}{2})=2\pi\cdot\frac{\sqrt3}{2}=\sqrt3\,\pi$。平均密度 $=\dfrac{\sigma(A)}{(\lambda\times\lambda)(A)}=\dfrac{\sqrt3\pi}{2\pi^2/3}=\dfrac{3\sqrt3}{2\pi}\approx0.827$。校验：$\sin\theta$ 在 $[\pi/6,\pi/2]$ 上的平均是 $\frac{1}{\pi/3}\int_{\pi/6}^{\pi/2}\sin\theta\,d\theta=\frac{3}{\pi}\cdot\frac{\sqrt3}{2}=\frac{3\sqrt3}{2\pi}$，一致。<strong>要点：同一个&rdquo;矩形&rdquo;，乘积测度给 $\frac{2\pi^2}{3}$，立体角给 $\sqrt3\pi$；把前者当面积用会高估 $\frac{2\pi}{3\sqrt3}\approx1.21$ 倍。</strong></p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6（唯一性用在哪）/ Where uniqueness is used</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\omega$ be a measure on $\mathcal{B}\otimes\mathcal{B}$ with $\omega([a,b]\times[c,d])=(b-a)(d-c)$ for all $0\le a&lt;b\le1$, $0\le c&lt;d\le1$. Prove that $\omega$ equals $\lambda\times\lambda$ restricted to $[0,1]^2$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\omega$ 是 $\mathcal{B}\otimes\mathcal{B}$ 上的测度，满足 $\omega([a,b]\times[c,d])=(b-a)(d-c)$ 对一切 $0\le a&lt;b\le1$、$0\le c&lt;d\le1$。证明 $\omega=\lambda\times\lambda$ 限制在 $[0,1]^2$ 上。</p></div></div>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The value on half-open rectangles $[a,b)\times[c,d)$ follows by a limit (continuity from below/above; the total mass is finite). Those half-open rectangles form a π-system generating $\mathcal{B}|_{[0,1]}\otimes\mathcal{B}|_{[0,1]}$, and $\omega([0,1]^2)=1&lt;\infty$. Uniqueness (5.27′, or Corollary 补-4 of 401) gives $\omega=\lambda\times\lambda$.
+<strong>Beware of the closed-interval version</strong>: $\omega(\{a\}\times[c,d])$ need not be $0$, so strictly one should either use half-open rectangles or state the hypothesis for all closed rectangles and then pass to the limit.</p></div><div class="bi-zh" lang="zh-CN"><p>半开矩形 $[a,b)\times[c,d)$ 的值可由极限得到（从下连续/从上连续，测度有限）。这些半开矩形构成 π-系且生成 $\mathcal{B}|_{[0,1]}\otimes\mathcal{B}|_{[0,1]}$，而 $\omega([0,1]^2)=1&lt;\infty$。由唯一性（5.27′，或 401 的推论 补-4）得 $\omega=\lambda\times\lambda$。<strong>注意&rdquo;$[a,b]$ 闭区间&rdquo;版本要小心端点</strong>：$\omega(\{a\}\times[c,d])$ 未必为 $0$，所以严格写应用半开矩形，或用&rdquo;闭矩形值 $=(b-a)(d-c)$ 对一切闭矩形&rdquo;再取极限。</p></div></div>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li>
+<p><strong><a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  Every conclusion here rests on $\mathcal{S}\otimes\mathcal{T}$, on measurability of cross sections (5.6) and on the Monotone Class Theorem (5.17); the proof of 5.20 is the first battle of 5.17.</p>
+<p><strong>ZH</strong>  本篇全部结论都建立在 $\mathcal{S}\otimes\mathcal{T}$、截口可测（5.6）与单调类定理（5.17）之上；5.20 的证明是 5.17 的第一次实战。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  This note only defines $\mu\times\nu$ and proves it is a measure; whether a double integral can be written as an iterated integral, and whether the order can be switched, is the topic of the next note. Example 5.30 of 5A-14 here is expanded there in full.</p>
+<p><strong>ZH</strong>  本篇只定义了 $\mu\times\nu$ 并证明它是测度；&rdquo;二重积分能否换成重积分、能否换序&rdquo;是下一篇的主题。本篇 5A-14 的例 5.30 在那里被完整展开。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong><a href="103-测度.html">103 测度</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  Finiteness, σ-finiteness and continuity from below/above (2.59, 2.60) all live there; the decreasing step of 5.20 and the increasing step of 5.27′ depend on them respectively.</p>
+<p><strong>ZH</strong>  有限性、σ-有限性、从下/从上连续（2.59、2.60）都在那里；5.20 的递减一步与 5.27′ 的递增一步分别依赖它们。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  The rigorous justification of &ldquo;the density of $\sigma$ with respect to $\lambda\times\lambda$ is $\sin\theta$&rdquo;: absolute continuity plus σ-finiteness yields a density.</p>
+<p><strong>ZH</strong>  本篇&rdquo;$\sigma$ 关于 $\lambda\times\lambda$ 的密度是 $\sin\theta$&rdquo;这句话的严格依据：绝对连续 + σ-有限 $\Rightarrow$ 密度存在。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong><a href="703-立体角与半球测度.html">703 立体角与半球测度</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  The full engineering version of the hemisphere measure as a product measure plus a Jacobian; the graphics section of this note is its mathematical draft.</p>
+<p><strong>ZH</strong>  半球测度作为乘积测度加 Jacobian 的完整工程版本，本篇&rdquo;图形学视角&rdquo;是它的数学底稿。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  A sampling density is a Radon–Nikodym derivative; changing the warping function is changing the measure, and its legality is guaranteed jointly by this note (existence and uniqueness of the product measure) and the next (switching the order).</p>
+<p><strong>ZH</strong>  采样密度就是 Radon–Nikodym 导数；换 warping 函数就是换测度，其合法性由本篇（乘积测度存在唯一）+ 下一篇（换序）共同保证。</p>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p><strong><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a></strong></p>
+<blockquote>
+<blockquote>
+<p><strong>EN</strong>  $\lambda_n=\lambda\times\cdots\times\lambda$ ($n$ times) is a direct corollary of this note; every computation of $n$-dimensional volume starts there.</p>
+<p><strong>ZH</strong>  $\lambda_n=\lambda\times\cdots\times\lambda$（$n$ 重）是本篇结论的直接推论；$n$ 维体积的一切计算都从这里出发。</p>
+</blockquote>
+</blockquote>
+</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="401-乘积-σ-代数与单调类定理.html">← 401 乘积 σ-代数与单调类定理</a></span><span><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="401-乘积-σ-代数与单调类定理.html">401</a><a class="chip" href="403-Tonelli-与-Fubini.html">403</a><a class="chip" href="404-R^n-上的-Lebesgue-积分.html">404</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

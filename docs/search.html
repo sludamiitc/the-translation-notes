@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docs / 站内搜索</title>
+<link rel="stylesheet" href="../web/style.css">
+<link rel="stylesheet" href="../web/vendor/katex/katex.min.css">
+<script src="../web/vendor/katex/katex.min.js"></script>
+<script src="../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 搜索</h1>
+    <nav><a href="../docs/index.html">首页</a><a href="../docs/map.html">地图</a><a href="../docs/catalogue.html">目录</a><a href="../docs/topics/index.html">主题</a><a href="../docs/sources/index.html">文献</a><a href="../docs/theorems/index.html">定理</a><a href="../docs/search.html">搜索</a><a href="../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="page-head"><p class="kicker">docs · 索引</p><h1>站内搜索</h1><p class="lede">只搜 docs 的 85 篇笔记（标题、主题、引用文献、编号）。全站（论文 / 书籍 / 幻灯片 / 学位论文 / 笔记）搜索在<a href='../index.html'>门户首页</a>。</p></div>
+<div class="searchbox">
+  <input id="q" type="search" placeholder="输标题、主题或编号，例如：Radon / 立体角 / 703" autocomplete="off" spellcheck="false">
+</div>
+<p id="search-hint" class="search-hint">85 条索引 · 按 <kbd>/</kbd> 聚焦，<kbd>Esc</kbd> 清空</p>
+<div id="results"></div>
+
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+<script src="search-data.js"></script>
+<script src="../web/search.js"></script>
+</body>
+</html>

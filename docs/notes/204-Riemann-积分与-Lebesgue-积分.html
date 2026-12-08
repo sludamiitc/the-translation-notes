@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann 积分与 Lebesgue 积分</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / Riemann 积分与 Lebesgue 积分</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 204 · Axler 3B</p><h1>Riemann 积分与 Lebesgue 积分 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#integration">测度论 · 积分</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, §3B, PDF p.112–119（书页 93–100）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-2">积分</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 读前准备 / Prerequisites</a></li><li><a href="#3b-9-riemann-riemann-integrable-continuous-almost-everywhere334">3B-9 Riemann 可积与几乎处处连续 / Riemann Integrable ⟺ Continuous Almost Everywhere（3.34）</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#334-three-immediate-corollaries">3.34 的三个直接推论（译者补充）/ Three immediate corollaries</a></li><li><a href="#3b-10-redefining-the-notation-339">3B-10 记号重置 / Redefining the Notation（定义 3.39）</a></li><li><a href="#3b-11-how-the-two-integrals-really-differ">3B-11 对比：两个积分到底差在哪里 / How the Two Integrals Really Differ</a></li><li><a href="#3b-12-math473-math474-the-math475-norm-and-math476-340">3B-12 $L^{1}$ 范数与 $L^{1}(\mu)$ / The $L^{1}$ Norm and $L^{1}(\mu)$（定义 3.40）</a></li><li><a href="#3b-13-341-342-343-examples-341-342-and-the-properties-343">3B-13 例 3.41、例 3.42 与范数性质 3.43 / Examples 3.41, 3.42 and the Properties 3.43</a></li><li><a href="#3b-14-approximation-by-simple-functions344">3B-14 用简单函数逼近 / Approximation by Simple Functions（3.44）</a></li><li><a href="#3b-15-math663-math664-step-functions-approximation345347">3B-15 $L^{1}(\mathbb{R})$、阶梯函数与阶梯逼近 / $L^{1}(\mathbb{R})$, Step Functions, Approximation（3.45–3.47）</a></li><li><a href="#3b-16-approximation-by-continuous-functions348">3B-16 用连续函数逼近 / Approximation by Continuous Functions（3.48）</a></li><li><a href="#3b-17-exercises-of-3b-relevant-here">3B-17 本节相关习题索引 / Exercises of §3B Relevant Here</a></li><li><a href="#why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The second half of §3B uses the machinery already built to answer an old question: <strong>which functions are Riemann integrable?</strong> The answer is purely measure-theoretic: a bounded $f$ on $[a,b]$ is Riemann integrable <strong>iff</strong> its set of discontinuities is a null set (Theorem 3.34). Moreover, whenever $f$ is integrable the two integrals agree, so from then on $\int_a^b f$ denotes the Lebesgue integral (Definition 3.39). The skeleton of the proof is &ldquo;sandwich $f$ between step functions&rdquo;: split $[a,b]$ into $2^{n}$ equal parts and use the infimum/supremum on each part to build $g_n\le f\le h_n$; the $g_n$ increase and the $h_n$ decrease, and their limits $f^{L},f^{U}$ are the &ldquo;local lower/upper limits&rdquo;; the lower and upper Riemann sums are exactly the integrals of $g_n,h_n$, so the Bounded Convergence Theorem gives $L(f)=\int f^{L}$ and $U(f)=\int f^{U}$ in the limit. Integrability then becomes $\int(f^{U}-f^{L})=0$, i.e. $f^{U}=f^{L}$ almost everywhere — which is &ldquo;continuous almost everywhere&rdquo;. After that come four approximation theorems: functions in $L^{1}$ can be approximated in $L^{1}$-norm by <strong>simple functions</strong> (3.44), <strong>step functions</strong> (3.47), and <strong>continuous functions with bounded support</strong> (3.48). Theorem 3.48 is a key ingredient in the proof of the Lebesgue Differentiation Theorem of §4B.</p></div><div class="bi-zh" lang="zh-CN"><p>§3B 的后半段用前面搭好的机器回答一个老问题：<strong>哪些函数 Riemann 可积？</strong> 答案是纯测度的：$[a,b]$ 上的有界函数 $f$ Riemann 可积 $\iff$ $f$ 的不连续点集是零测集（定理 3.34）。而且只要可积，两个积分值相等，于是 $\int_a^b f$ 从此改指 Lebesgue 积分（定义 3.39）。 证明的骨架是&rdquo;用阶梯函数夹住 $f$&rdquo;：把 $[a,b]$ 作 $2^n$ 等分，取每段的下确界/上确界造出 $g_n\le f\le h_n$；$g_n$ 单调上升、$h_n$ 单调下降，它们的极限 $f^{L},f^{U}$ 就是&rdquo;局部下极限/上极限&rdquo;；上下 Riemann 和正好是 $g_n,h_n$ 的积分，用有界收敛定理取极限即得 $L(f)=\int f^{L}$、$U(f)=\int f^{U}$。可积性于是变成 $\int(f^{U}-f^{L})=0$，即 $f^{U}=f^{L}$ 几乎处处——这就是&rdquo;几乎处处连续&rdquo;。 之后是四个逼近定理：$L^{1}$ 中的函数可被<strong>简单函数</strong>（3.44）、<strong>阶梯函数</strong>（3.47）、<strong>连续紧支撑函数</strong>（3.48）在 $L^{1}$ 范数下任意逼近。3.48 是 §4B 的 Lebesgue 微分定理证明的关键零件。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 读前准备 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Before reading, be sure of the following.</p></div><div class="bi-zh" lang="zh-CN"><p>读这一篇之前，先确认下面这些东西。</p></div></div>
+<ul>
+<li><strong>EN</strong>  <strong>Upper and lower Riemann sums, and Riemann integrability</strong>: a partition $P$ of $[a,b]$, the sums $L(f,P,[a,b])$, $U(f,P,[a,b])$, and &ldquo;$f$ is Riemann integrable $\iff$ $\sup_P L=\inf_P U$&rdquo;. This is calculus material; this note uses it directly.
+  <strong>ZH</strong>  <strong>上下 Riemann 和与 Riemann 可积的定义</strong>：$[a,b]$ 的划分 $P$、$L(f,P,[a,b])$、$U(f,P,[a,b])$、以及&rdquo;$f$ Riemann 可积 $\iff$ $\sup_P L=\inf_P U$&rdquo;。这套东西是微积分课的内容，本篇直接使用。</li>
+<li><strong>EN</strong>  <strong>The Bounded Convergence Theorem (3.26)</strong> (<a href="203-控制收敛定理.html">203 控制收敛定理</a>): this note uses it twice — once inside the proof of 3.34 to pass to the limit with $g_n,h_n$, and once implicitly in the approximation arguments of 3.47/3.48. Its two hypotheses hold automatically on $[a,b]$: $\lambda([a,b])&lt;\infty$ and the functions are bounded.
+  <strong>ZH</strong>  <strong>有界收敛定理（3.26）</strong>（<a href="203-控制收敛定理.html">203 控制收敛定理</a>）：本篇两次用它——一次在 3.34 的证明里对 $g_n,h_n$ 取极限，一次在 3.47/3.48 的逼近论证中隐含使用。注意它的两个前提在 $[a,b]$ 上自动满足：$\lambda([a,b])&lt;\infty$，且被积函数有界。</li>
+<li><strong>EN</strong>  <strong>Properties of the integral of nonnegative functions</strong> (<a href="201-非负函数积分.html">201 非负函数积分</a>): the fact &ldquo;$\int\varphi\,d\mu=0$ with $\varphi\ge0$ $\Rightarrow$ $\varphi=0$ a.e.&rdquo; is the entire basis of the last step of 3.34.
+  <strong>ZH</strong>  <strong>非负函数积分的性质</strong>（<a href="201-非负函数积分.html">201 非负函数积分</a>）：&rdquo;$\int \varphi\,d\mu=0$ 且 $\varphi\ge0$ $\Rightarrow$ $\varphi=0$ a.e.&rdquo; 这条事实是 3.34 最后一步的全部依据。</li>
+<li><strong>EN</strong>  <strong>Simple functions and step functions</strong>: a simple function is a finite linear combination of characteristic functions of sets; a step function is a finite linear combination of characteristic functions of intervals (Definition 3.46). The only difference is &ldquo;sets&rdquo; versus &ldquo;intervals&rdquo;.
+  <strong>ZH</strong>  <strong>简单函数与阶梯函数</strong>：简单函数是有限个指示函数的线性组合；阶梯函数是区间指示函数的线性组合（定义 3.46）。两者的差别只在&rdquo;集合&rdquo;与&rdquo;区间&rdquo;。</li>
+<li><strong>EN</strong>  <strong>The $L^{1}$ norm</strong> (Definition 3.40 of this note): $\|f\|_1=\int|f|\,d\mu$. It is the common language of the last four sections.
+  <strong>ZH</strong>  <strong>$L^{1}$ 范数</strong>（本篇定义 3.40）：$\|f\|_1=\int|f|\,d\mu$。它是后四节的共同语言。</li>
+<li><strong>EN</strong>  <strong>Approximation properties of Borel sets</strong> (<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>, 2.71(e) in Axler): for every Borel set $A$ and every $\varepsilon&gt;0$ there is an open set $G\supseteq A$ with $|G\setminus A|&lt;\varepsilon$. The proof of 3.47 rests entirely on this.
+  <strong>ZH</strong>  <strong>Borel 集的逼近性质</strong>（<a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>，原文 2.71(e)）：任何 Borel 集 $A$ 与任意 $\varepsilon&gt;0$，存在开集 $G\supseteq A$ 使 $|G\setminus A|&lt;\varepsilon$。3.47 的证明完全建立在这条上。</li>
+</ul>
+<div class="callout warning"><p class="thm-head">两个&quot;积分&quot;必须始终分清 / Never confuse the two integrals</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Before 3.34 the symbol $\int_a^b f$ means the <strong>Riemann</strong> integral (partitions, upper and lower sums); after 3.39 it means the <strong>Lebesgue</strong> integral (integration against $\lambda$). The whole content of 3.34 is that the two agree <strong>numerically</strong> whenever $f$ is Riemann integrable, which is why 3.39 may redirect the notation without creating ambiguity. Do not reverse the logical order while reading: <strong>first equality, then renaming.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>$\int_a^b f$ 在 3.34 之前指 <strong>Riemann 积分</strong>（划分、上下和），在 3.39 之后指 <strong>Lebesgue 积分</strong>（对 $\lambda$ 积分）。3.34 的全部内容就是证明这两者在&rdquo;$f$ Riemann 可积&rdquo;的场合<strong>数值相等</strong>，所以 3.39 才敢把记号改指 Lebesgue 积分而不产生歧义。读的时候不要把这个逻辑顺序倒过来：<strong>先有相等，才有改名。</strong></p></div></div>
+</div>
+<h2 id="3b-9-riemann-riemann-integrable-continuous-almost-everywhere334">3B-9 Riemann 可积与几乎处处连续 / Riemann Integrable ⟺ Continuous Almost Everywhere（3.34）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We can now use the tools we have developed to characterize the Riemann integrable functions. In the theorem below, the left side of the last equation denotes the Riemann integral.</p></div><div class="bi-zh" lang="zh-CN"><p>现在可以用已经造好的工具刻画 Riemann 可积函数了。在下面的定理里，最后一个等式的左端指的是 Riemann 积分。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.34（Riemann 可积 $\iff$ 连续几乎处处 / Riemann integrable $\iff$ continuous almost everywhere）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $a&lt;b$ and $f:[a,b]\to\mathbb{R}$ is a bounded function. Then $f$ is Riemann integrable if and only if
+$$
+\big|\{x\in[a,b]: f\ \text{is not continuous at}\ x\}\big|=0.
+$$
+Furthermore, if $f$ is Riemann integrable and $\lambda$ denotes Lebesgue measure on $\mathbb{R}$, then $f$ is Lebesgue measurable and
+$$
+\int_a^b f=\int_{[a,b]} f\,d\lambda.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $a&lt;b$，$f:[a,b]\to\mathbb{R}$ 是有界函数。则 $f$ Riemann 可积当且仅当 $f$ 在 $x$ 处不连续的点 $x$ 构成的集合是零测集，即上式左边的集合测度为 $0$。进一步，若 $f$ Riemann 可积，且 $\lambda$ 表示 $\mathbb{R}$ 上的 Lebesgue 测度，则 $f$ 是 Lebesgue 可测的，并且 Riemann 积分与 Lebesgue 积分相等（见上式第二式）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>It is worth reading the theorem&rsquo;s &ldquo;shape&rdquo; first: it exchanges an <strong>analytic</strong> property (feasibility of approximation by partitions) for a <strong>measure-theoretic</strong> one (the size of the bad set). After the exchange, deciding integrability no longer requires constructing partitions, only estimating the set of discontinuities.</p></div><div class="bi-zh" lang="zh-CN"><p>这个定理值得先读懂它的&rdquo;形状&rdquo;：它把一个<strong>分析</strong>性质（用划分逼近的可行性）换成一个<strong>测度</strong>性质（坏点集的大小）。换过之后，判断可积性不再需要构造划分，只需要估计不连续点集。</p></div></div>
+<div class="callout proof"><p class="thm-head">证明（完整）/ Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 1: build the two sequences of step functions that sandwich $f$.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一步：造出夹住 $f$ 的两列阶梯函数。</strong></p></div></div>
+<p>Suppose $n\in\mathbb{Z}^{+}$. Consider the partition $P_n$ that divides $[a,b]$ into $2^{n}$ subintervals of equal size. Let $I_1,\dots,I_{2^{n}}$ be the corresponding closed subintervals, each of length $(b-a)/2^{n}$. Let
+$$
+g_n=\sum_{j=1}^{2^{n}}\Big(\inf_{I_j}f\Big)\chi_{I_j},
+\qquad
+h_n=\sum_{j=1}^{2^{n}}\Big(\sup_{I_j}f\Big)\chi_{I_j}.
+\tag{3.35}
+$$
+The lower and upper Riemann sums of $f$ for the partition $P_n$ are then given by integrals. Specifically,
+$$
+L(f,P_n,[a,b])=\int_{[a,b]}g_n\,d\lambda,
+\qquad
+U(f,P_n,[a,b])=\int_{[a,b]}h_n\,d\lambda,
+\tag{3.36}
+$$
+where $\lambda$ is Lebesgue measure on $\mathbb{R}$.</p>
+<p>设 $n\in\mathbb{Z}^{+}$。考虑把 $[a,b]$ 分成 $2^{n}$ 个等长子区间的划分 $P_n$。记对应的闭子区间为 $I_1,\dots,I_{2^{n}}$，每个长度为 $(b-a)/2^{n}$。令 $g_n,h_n$ 如上式 $(3.35)$：每段取 $f$ 的下确界（对上式中的 $g_n$）与上确界（对 $h_n$），乘以该段的指示函数再求和。于是 $f$ 关于划分 $P_n$ 的下、上 Riemann 和可以用积分写出来，即上式 $(3.36)$，其中 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续）/ Proof, continued</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 2: fix the technical problem at the shared endpoints.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第二步：处理端点重叠的技术问题。</strong></p></div></div>
+<p>The definitions of $g_n$ and $h_n$ given in 3.35 are actually just a first draft. A slight problem arises at each point that is in two of the intervals $I_1,\dots,I_{2^{n}}$ (in other words, at endpoints of these intervals other than $a$ and $b$). At each of these points, change the value of $g_n$ to be the infimum of $f$ over the union of the two intervals that contain the point, and change the value of $h_n$ to be the supremum of $f$ over the union of the two intervals that contain the point. This change modifies $g_n$ and $h_n$ on only a finite number of points. Thus the integrals in 3.36 are not affected. This change is needed in order to make 3.38 true (otherwise the two sets in 3.38 might differ by at most countably many points, which would not really change the proof but which would not be as aesthetically pleasing).</p>
+<p>3.35 只是定义的第一稿，有一个小毛病：每个同时落在两个区间 $I_1,\dots,I_{2^{n}}$ 里的点（也就是除 $a,b$ 之外的那些端点）会被重复计入。原文的处理是：在每一个这样的点上，把 $g_n$ 的值改成&rdquo;包含该点的两个区间之并上 $f$ 的下确界&rdquo;，把 $h_n$ 的值改成&rdquo;包含该点的两个区间之并上 $f$ 的上确界&rdquo;。这个修改只改动有限多个点，因此 3.36 中的积分不受影响；而它之所以必要，是为了让 3.38 成立（否则 3.38 两边的集合可能相差至多可数多个点，证明本质不变，但写法不好看）。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续）/ Proof, continued</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 3: monotonicity and the limit functions.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第三步：单调性与极限函数。</strong></p></div></div>
+<p>Clearly $g_1\le g_2\le\cdots$ is an increasing sequence of functions and $h_1\ge h_2\ge\cdots$ is a decreasing sequence of functions on $[a,b]$. Define functions $f^{L}:[a,b]\to\mathbb{R}$ and $f^{U}:[a,b]\to\mathbb{R}$ by
+$$
+f^{L}(x)=\lim_{n\to\infty}g_n(x),
+\qquad
+f^{U}(x)=\lim_{n\to\infty}h_n(x).
+$$
+Both limits exist everywhere (a bounded monotone sequence converges, boundedness coming from the boundedness of $f$), and
+$$
+f^{L}(x)\le f(x)\le f^{U}(x)\qquad(x\in[a,b]).
+$$</p>
+<p>显然 $g_1\le g_2\le\cdots$ 是 $[a,b]$ 上的递增函数列，$h_1\ge h_2\ge\cdots$ 是递减函数列（细分只会让每段上的下确界变大、上确界变小）。定义 $f^{L},f^{U}$ 如上式。这两个极限处处存在（有界单调数列必收敛；有界性来自 $f$ 有界），且恒有 $f^{L}\le f\le f^{U}$。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续）/ Proof, continued</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 4: take the limit in 3.36.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第四步：对 3.36 取极限。</strong></p></div></div>
+<p>Taking the limit as $n\to\infty$ of both equations in 3.36 and using the Bounded Convergence Theorem (3.26) along with Exercise 7 in Section 1A, we see that $f^{L}$ and $f^{U}$ are Lebesgue measurable functions and
+$$
+L(f,[a,b])=\int_{[a,b]}f^{L}\,d\lambda,
+\qquad
+U(f,[a,b])=\int_{[a,b]}f^{U}\,d\lambda,
+\tag{3.37}
+$$
+where $\lambda$ is Lebesgue measure on $\mathbb{R}$. (Here $L(f,[a,b])=\sup_n L(f,P_n,[a,b])$ and $U(f,[a,b])=\inf_n U(f,P_n,[a,b])$ are the lower and upper Riemann integrals.)</p>
+<p>在 3.36 的两式中令 $n\to\infty$，并使用有界收敛定理（3.26）——这里 $\lambda([a,b])&lt;\infty$，且 $|g_n|,|h_n|\le\sup_{[a,b]}|f|&lt;\infty$，前提全部满足——再配合 §1A 习题 7（原文用它确认极限函数的可测性），得到 $f^{L}$ 与 $f^{U}$ 都是 Lebesgue 可测函数，且上式 $(3.37)$ 成立；其中 $L(f,[a,b])=\sup_n L(f,P_n,[a,b])$、$U(f,[a,b])=\inf_n U(f,P_n,[a,b])$ 分别是下、上 Riemann 积分。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续）/ Proof, continued</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 5: translate integrability into an integral condition.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第五步：把可积性翻译成积分条件。</strong></p></div></div>
+<p>Now 3.37 implies that $f$ is Riemann integrable if and only if
+$$
+\int_{[a,b]}\big(f^{U}-f^{L}\big)\,d\lambda=0.
+$$
+Because $f^{L}(x)\le f(x)\le f^{U}(x)$ for all $x\in[a,b]$, the integrand $f^{U}-f^{L}\ge0$, so the equation above holds if and only if
+$$
+\big|\{x\in[a,b]: f^{U}(x)\ne f^{L}(x)\}\big|=0.
+$$
+(A nonnegative function has integral zero if and only if it vanishes almost everywhere; see <a href="201-非负函数积分.html">201 非负函数积分</a>.)</p>
+<p>由 3.37，$f$ Riemann 可积（即 $L(f,[a,b])=U(f,[a,b])$）当且仅当 $f^{U}-f^{L}$ 在 $[a,b]$ 上的积分为 $0$。因为 $f^{L}(x)\le f(x)\le f^{U}(x)$ 对一切 $x\in[a,b]$ 成立，被积函数 $f^{U}-f^{L}\ge0$，故上式成立当且仅当 $\{x\in[a,b]:f^{U}(x)\ne f^{L}(x)\}$ 是零测集。（非负函数的积分为零 $\iff$ 该函数几乎处处为零，见 <a href="201-非负函数积分.html">201 非负函数积分</a>。）</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续）/ Proof, continued</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 6: recognize $f^{U}\ne f^{L}$ as &ldquo;discontinuity&rdquo;.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第六步：把 $f^{U}\ne f^{L}$ 认成&rdquo;不连续&rdquo;。</strong></p></div></div>
+<p>The remaining details of the proof can be completed by noting that
+$$
+\{x\in[a,b]: f^{U}(x)\ne f^{L}(x)\}=\{x\in[a,b]: f\ \text{is not continuous at}\ x\}.
+\tag{3.38}
+$$
+Intuition: $f^{U}(x)$ is the limit of the local suprema of $f$ near $x$ as the interval shrinks, i.e. $\limsup_{y\to x}f(y)$; $f^{L}(x)$ corresponds to $\liminf_{y\to x}f(y)$. And $f$ is continuous at $x$ $\iff$ $\liminf_{y\to x}f(y)=\limsup_{y\to x}f(y)=f(x)$. Hence &ldquo;$f^{U}(x)\ne f^{L}(x)$&rdquo; and &ldquo;$f$ is discontinuous at $x$&rdquo; are the same thing. (A rigorous verification of 3.38 is Exercise 3B.8; at the endpoints $a,b$ one reads one-sided limits, and replacing $[a,b]$ by a function on $\mathbb{R}$ changes no measure-theoretic conclusion.)</p>
+<p>Thus the first half is proved: $f$ is Riemann integrable $\iff$ its set of discontinuities is a null set.</p>
+<p>剩下的细节由上面的等式 $(3.38)$ 完成。直观理由：$f^{U}(x)$ 是&rdquo;$f$ 在 $x$ 附近的局部上确界&rdquo;随区间收缩的极限，正是 $\limsup_{y\to x}f(y)$；$f^{L}(x)$ 对应 $\liminf_{y\to x}f(y)$。而 $f$ 在 $x$ 处连续 $\iff$ $\liminf_{y\to x}f(y)=\limsup_{y\to x}f(y)=f(x)$。所以&rdquo;$f^{U}(x)\ne f^{L}(x)$&rdquo;与&rdquo;$f$ 在 $x$ 处不连续&rdquo;是同一件事。（3.38 的严格验证见习题 3B.8；端点 $a,b$ 处按单侧极限理解，把 $[a,b]$ 换成 $\mathbb{R}$ 上的函数不改变任何测度结论。）</p>
+<p>至此前半部分证完：$f$ Riemann 可积 $\iff$ 不连续点集是零测集。</p>
+</div>
+<div class="callout proof"><p class="thm-head">证明（续完：定理的第二句）/ Proof, concluded</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 7: the two extra conclusions when $f$ is integrable.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第七步：可积时的两个额外结论。</strong></p></div></div>
+<p>Suppose $f$ is Riemann integrable. Then $f^{L}=f^{U}$ a.e., and at the points where $f^{L}=f^{U}$ we also have $f^{L}\le f\le f^{U}$, hence $f=f^{L}$ a.e. Since $f^{L}$ is a limit of step functions and hence Lebesgue measurable, $f$ agrees a.e. with a Lebesgue measurable function, so $f$ is Lebesgue measurable. Changing values on a null set does not change any integral, so
+$$
+\int_{[a,b]}f\,d\lambda=\int_{[a,b]}f^{L}\,d\lambda=L(f,[a,b])=\int_a^b f,
+$$
+the last equality being the definition of integrability. (Axler states this second sentence of 3.34 without proof; the argument above is the standard one.)</p>
+<p>设 $f$ Riemann 可积。则 $f^{L}=f^{U}$ a.e.，而在 $f^{L}=f^{U}$ 的点上又有 $f^{L}\le f\le f^{U}$，故 $f=f^{L}$ a.e.。由于 $f^{L}$ 是阶梯函数列的极限、从而是 Lebesgue 可测的，$f$ 与一个 Lebesgue 可测函数 a.e. 相等，故 $f$ 是 Lebesgue 可测的。再由&rdquo;零测集上的改值不改变积分&rdquo;得上面那串等式，最后一个等号是可积性的定义。证毕。 $\blacksquare$</p>
+</div>
+<h3 id="334-three-immediate-corollaries">3.34 的三个直接推论（译者补充）/ Three immediate corollaries</h3>
+<div class="callout note"><p class="thm-head">这三条不是原文的编号结论 / These are not numbered results of Axler</p>
+<div class="bi"><div class="bi-en" lang="en"><p>They are the immediate uses of 3.34, recorded here because later chapters take them for granted again and again.</p></div><div class="bi-zh" lang="zh-CN"><p>它们是 3.34 的即时效用，写在这里是因为后续章节会反复默认使用。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>Monotone functions are Riemann integrable.</strong> Let $f:[a,b]\to\mathbb{R}$ be monotone. A monotone function can only have jump discontinuities, and each jump corresponds to a nonempty open interval $(f(x-),f(x+))$; these intervals are pairwise disjoint, so there are at most countably many jumps (pick one rational in each interval to inject them into $\mathbb{Q}$). Hence the set of discontinuities is at most countable, of measure $0$, and 3.34 gives Riemann integrability.</li>
+<li><strong>Countably many discontinuities $\Rightarrow$ integrable.</strong> The previous argument generalizes at once: a bounded function is integrable as soon as its set of discontinuities is countable (or, more generally, of measure zero). The classical example is the Riemann function $R(x)=1/q$ at a reduced fraction $x=p/q$ and $R(x)=0$ at irrational $x$; it is continuous at every irrational point and discontinuous at every rational one, so its discontinuity set is $\mathbb{Q}\cap[0,1]$ (null), whence it is Riemann integrable with integral $0$.</li>
+<li><strong>The Cantor function shows that the Fundamental Theorem of Calculus can fail.</strong> The Cantor function $f:[0,1]\to[0,1]$ is continuous and monotone with $f(0)=0$, $f(1)=1$, yet $f'=0$ almost everywhere (all of its growth happens on the null Cantor set). By 3.34, $f$ is Riemann integrable; however $\int_0^1 f'(x)\,dx=0\ne1=f(1)-f(0)$. So &ldquo;the integral of $f'$ recovers $f$&rdquo; <strong>cannot</strong> be guaranteed by continuity or monotonicity of $f$ alone. The right hypothesis is <strong>absolute continuity</strong>, the subject of <a href="501-全变差.html">501 全变差</a> and <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>: the Cantor function corresponds to a measure singular with respect to Lebesgue measure, whose &ldquo;density&rdquo; does not exist. This corollary is the watershed between Chapters 4 and 5, worth planting here.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>单调函数 Riemann 可积。</strong> 设 $f:[a,b]\to\mathbb{R}$ 单调。单调函数的不连续点只能是跳跃点，而每个跳跃点对应一个非空的开区间 $(f(x-),f(x+))$，这些区间两两不交，故跳跃点至多可数（每个区间里取一个有理数即可单射到 $\mathbb{Q}$）。于是不连续点集至多可数、测度为 $0$，由 3.34 得 $f$ Riemann 可积。</li>
+<li><strong>不连续点可数 $\Rightarrow$ 可积。</strong> 上一条的推理可以直接推广：只要不连续点集可数（或更一般地，测度为零），有界函数就可积。经典例子是 Riemann 函数 $R(x)=1/q$（$x=p/q$ 为既约分数）、$R(x)=0$（$x$ 为无理数），它在每个无理点连续、在每个有理点不连续，不连续点集是 $\mathbb{Q}\cap[0,1]$（零测），故 Riemann 可积，且积分为 $0$。</li>
+<li><strong>Cantor 函数说明微积分基本定理会失效。</strong> Cantor 函数 $f:[0,1]\to[0,1]$ 连续、单调、$f(0)=0$、$f(1)=1$，但 $f'=0$ 几乎处处（它的增长全部发生在零测的 Cantor 集上）。由 3.34，$f$ Riemann 可积；然而 $\int_0^1 f'(x)\,dx=0\ne1=f(1)-f(0)$。所以&rdquo;$f'$ 的积分还原 $f$&rdquo;这件事<strong>不能</strong>只靠&rdquo;$f$ 连续&rdquo;或&rdquo;$f$ 单调&rdquo;保证。正确的条件叫<strong>绝对连续</strong>，那是 <a href="501-全变差.html">501 全变差</a> 与 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> 的主题：Cantor 函数对应一个关于 Lebesgue 测度奇异的测度，它的&rdquo;密度&rdquo;不存在。这条推论是第 4、5 章的分水岭，值得在这里先埋下伏笔。</li>
+</ol></div></div>
+<div class="callout warning"><p class="thm-head">3.34 与 Darboux 判据是同一件事 / 3.34 and the Darboux criterion are one statement</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The Riemann integrability criterion from calculus is &ldquo;for every $\varepsilon&gt;0$ there is a partition $P$ with $U(f,P)-L(f,P)&lt;\varepsilon$&rdquo;. By 3.36–3.37,
+$$
+U(f,P_n)-L(f,P_n)=\int_{[a,b]}(h_n-g_n)\,d\lambda,
+$$
+and $h_n-g_n$ decreases monotonically to $f^{U}-f^{L}$, so &ldquo;some sequence of partitions has upper-lower gap tending to $0$&rdquo; $\iff$ &ldquo;$\int(f^{U}-f^{L})=0$&rdquo; $\iff$ &ldquo;the discontinuity set is null&rdquo;. <strong>The Darboux criterion is the &ldquo;partition language&rdquo; version of 3.34, and 3.34 is its &ldquo;measure language&rdquo; version</strong>; the two are translated into each other by taking the limit in 3.37.</p></div><div class="bi-zh" lang="zh-CN"><p>微积分课上的 Riemann 可积判据是&rdquo;对每个 $\varepsilon&gt;0$ 存在划分 $P$ 使 $U(f,P)-L(f,P)&lt;\varepsilon$&rdquo;。由 3.36–3.37，上面那个等式成立，而 $h_n-g_n$ 单调下降到 $f^{U}-f^{L}$，故&rdquo;存在一列划分使上下和之差趋于 $0$&rdquo;$\iff$&rdquo;$\int(f^{U}-f^{L})=0$&rdquo;$\iff$&rdquo;不连续点集零测&rdquo;。<strong>Darboux 判据是 3.34 的&rdquo;划分语言&rdquo;版本，3.34 是它的&rdquo;测度语言&rdquo;版本</strong>；两者通过 3.37 的取极限互相翻译。</p></div></div>
+</div>
+<h2 id="3b-10-redefining-the-notation-339">3B-10 记号重置 / Redefining the Notation（定义 3.39）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We previously defined the notation $\int_a^b f$ to mean the Riemann integral of $f$. Because the Riemann integral and the Lebesgue integral agree for Riemann integrable functions (see 3.34), we now redefine $\int_a^b f$ to denote the Lebesgue integral.</p></div><div class="bi-zh" lang="zh-CN"><p>我们此前用记号 $\int_a^b f$ 表示 $f$ 的 <strong>Riemann</strong> 积分。由于对 Riemann 可积函数而言 Riemann 积分与 Lebesgue 积分相等（3.34），原文从此<strong>重新定义</strong> $\int_a^b f$ 为 Lebesgue 积分。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 3.39（$\int_a^b f$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $-\infty\le a&lt;b\le\infty$ and $f:(a,b)\to\mathbb{R}$ is Lebesgue measurable. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $-\infty\le a&lt;b\le\infty$，$f:(a,b)\to\mathbb{R}$ 是 Lebesgue 可测函数。则</p></div></div>
+<ul>
+<li>$\int_a^b f$ and $\int_a^b f(x)\,dx$ mean $\int_{(a,b)}f\,d\lambda$, where $\lambda$ is Lebesgue measure on $\mathbb{R}$;</li>
+<li>
+<p>$\int_b^a f$ is defined to be $-\int_a^b f$.</p>
+</li>
+<li>
+<p>$\int_a^b f$ 与 $\int_a^b f(x)\,dx$ 都表示 $\int_{(a,b)}f\,d\lambda$，其中 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度；</p>
+</li>
+<li>$\int_b^a f$ 定义为 $-\int_a^b f$。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The definition in the second bullet point is made so that equations such as
+$$
+\int_a^b f=\int_a^c f+\int_c^b f
+$$
+remain valid even if, for example, $a&lt;b&lt;c$.</p></div><div class="bi-zh" lang="zh-CN"><p>第二条的存在理由只有一个：让上面这个等式在 $a&lt;b&lt;c$ 之类的任意排列下仍然成立。若不定义&rdquo;反向积分&rdquo;，这句话就得对六种大小顺序分别叙述。</p></div></div>
+<div class="callout warning"><p class="thm-head">新记号下&quot;积分存在&quot;的含义变强了 / Under the new notation &quot;the integral exists&quot; is stronger</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the framework of 3.39, &ldquo;$\int_a^b f$ exists&rdquo; means that <strong>both</strong> $\int_{(a,b)}f^{+}\,d\lambda$ and $\int_{(a,b)}f^{-}\,d\lambda$ are finite (otherwise $f\notin L^{1}$ and the integral is undefined). This is not the same as &ldquo;the improper integral converges&rdquo; in the Riemann sense: a Riemann improper integral allows $\int_a^b|f|=\infty$ while $\int_a^b f$ converges (conditional convergence). The standard example is $f(x)=\sin x/x$: Exercise 3B.14(c) asks you to show that $\int_{(0,\infty)}f\,d\lambda$ <strong>is not defined</strong>, while $\lim_{t\to\infty}\int_{(0,t)}f\,d\lambda$ exists in $\mathbb{R}$. <strong>The Lebesgue integral is not a &ldquo;better improper integral&rdquo;; it is another integral that only recognizes absolute integrability.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>在 3.39 的框架里，$\int_a^b f$ 存在意味着 $\int_{(a,b)}f^{+}\,d\lambda$ 与 $\int_{(a,b)}f^{-}\,d\lambda$ <strong>都有限</strong>（否则 $f\notin L^{1}$，积分没有定义）。这与 Riemann 意义下的&rdquo;反常积分收敛&rdquo;不是一回事：Riemann 反常积分允许 $\int_a^b|f|=\infty$ 而 $\int_a^b f$ 收敛（条件收敛）。最典型的例子是 $f(x)=\sin x/x$：习题 3B.14(c) 要求证明 $\int_{(0,\infty)}f\,d\lambda$ <strong>没有定义</strong>，而 $\lim_{t\to\infty}\int_{(0,t)}f\,d\lambda$ 在 $\mathbb{R}$ 中存在。<strong>Lebesgue 积分不是&rdquo;更好的反常积分&rdquo;，它是另一套只认绝对可积的积分。</strong></p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">各种区间上的统一写法 / A unified notation on all intervals</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take $f(x)=1/(1+x^{2})$; then $\int_{-\infty}^{\infty}f\,d\lambda=\pi$ (Exercise 3B.14(b)). By 3.39 this says $\int_{\mathbb{R}}f\,d\lambda=\pi$; and $\int_{0}^{\infty}f\,d\lambda=\pi/2$, $\int_{-\infty}^{0}f\,d\lambda=\pi/2$, the two parts adding up to $\pi$ — that is what &ldquo;additivity in any order&rdquo; looks like. Replace $f$ by $\sin x/x$ and the notation $\int_{0}^{\infty}$ is <strong>undefined</strong> under 3.39; only $\lim_{t\to\infty}\int_{0}^{t}$ exists, the difference being exactly the absolute integrability of the previous paragraph.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $f(x)=1/(1+x^{2})$，则 $\int_{-\infty}^{\infty}f\,d\lambda=\pi$（习题 3B.14(b)）。按 3.39，这句话等价于 $\int_{\mathbb{R}}f\,d\lambda=\pi$；而 $\int_{0}^{\infty}f\,d\lambda=\pi/2$、$\int_{-\infty}^{0}f\,d\lambda=\pi/2$，且两部分之和恰为 $\pi$——这就是&rdquo;可加性在任意顺序下都成立&rdquo;的样子。若换成 $f(x)=\sin x/x$，$\int_{0}^{\infty}$ 这个记号在 3.39 下<strong>没有定义</strong>，只有 $\lim_{t\to\infty}\int_{0}^{t}$ 存在；两者的区别正是上一段说的绝对可积性。</p></div></div>
+</div>
+<h2 id="3b-11-how-the-two-integrals-really-differ">3B-11 对比：两个积分到底差在哪里 / How the Two Integrals Really Differ</h2>
+<div class="callout note"><p class="thm-head">本节不是原文内容 / This section is the translator's comparison</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Axler passes from 3.34 straight to the $L^{1}$ spaces without a separate comparison. The table below collects the whole chain &ldquo;theorem + idea of proof&rdquo; into one place, for use together with <a href="803-定理速查.html">803 定理速查</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>Axler 在 3.34 之后直接进入 $L^{1}$ 空间，没有单独作对比。这里补一张对照，把&rdquo;定理 + 证明思路&rdquo;的整条链条收拢，便于和 <a href="803-定理速查.html">803 定理速查</a> 配合使用。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The two integrals partition differently; that is the root of every other difference.</strong></p>
+<ul>
+<li><strong>Riemann</strong>: partition the <strong>domain</strong> $[a,b]$ into $2^{n}$ pieces, take the infimum/supremum of $f$ on each piece, and build step functions $g_n\le f\le h_n$ (3.35). This requires $f$ bounded (otherwise inf/sup make no sense) and the domain bounded (otherwise &ldquo;equal pieces&rdquo; makes no sense). The gap $\int(h_n-g_n)$ measures &ldquo;the oscillation of $f$ inside each piece&rdquo;, so integrability is equivalent to &ldquo;the total length of the pieces with large oscillation tends to zero&rdquo;.</li>
+<li><strong>Lebesgue</strong>: partition the <strong>range</strong> into small intervals, take preimages $E_j=f^{-1}\big([t_{j-1},t_j)\big)$, and approximate by $\sum t_{j-1}\lambda(E_j)$. Neither boundedness of $f$ nor finite measure of the domain is required; all that is required is that each $E_j$ be measurable, i.e. that $f$ be measurable.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p><strong>分块方式不同，这是全部差异的根源。</strong></p>
+<ul>
+<li><strong>Riemann</strong>：把<strong>定义域</strong> $[a,b]$ 切成 $2^{n}$ 段，在每段上取 $f$ 的下确界/上确界，造出阶梯函数 $g_n\le f\le h_n$（3.35）。要求 $f$ 有界（否则 inf/sup 无意义）、要求定义域有界（否则&rdquo;等分&rdquo;无意义）。上下和之差 $\int(h_n-g_n)$ 衡量的是&rdquo;$f$ 在每段内的振幅&rdquo;，所以可积性等价于&rdquo;振幅大的段总长度趋于零&rdquo;。</li>
+<li><strong>Lebesgue</strong>：把<strong>值域</strong>切成小区间，取原像 $E_j=f^{-1}\big([t_{j-1},t_j)\big)$，用 $\sum t_{j-1}\lambda(E_j)$ 逼近。不要求 $f$ 有界，也不要求定义域测度有限；只要求每个 $E_j$ 可测，即 $f$ 可测。</li>
+</ul></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The whole chain of Theorem 3.34 compresses into four lines:</strong>
+$$
+\underbrace{L(f)=U(f)}_{\text{Riemann integrable}}
+\iff
+\underbrace{\int(f^{U}-f^{L})=0}_{(3.37)\ \text{limit taken}}
+\iff
+\underbrace{f^{U}=f^{L}\ \text{a.e.}}_{f^{U}-f^{L}\ge0}
+\iff
+\underbrace{\big|\{f\ \text{discontinuous}\}\big|=0}_{(3.38)}.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>定理 3.34 的完整链条可以压成四行：</strong> 见上式——从&rdquo;上下和相等&rdquo;经&rdquo;取极限后 $f^{U}-f^{L}$ 的积分为零&rdquo;，经&rdquo;$f^{U}=f^{L}$ 几乎处处&rdquo;（用非负性），到&rdquo;不连续点集是零测集&rdquo;（用 3.38）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Lebesgue is strictly stronger, and its price and weaknesses are equally clear:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Riemann integral</th>
+<th>Lebesgue integral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partitioned</td>
+<td>domain</td>
+<td>range</td>
+</tr>
+<tr>
+<td>Requires</td>
+<td>$f$ bounded, interval bounded</td>
+<td>$f$ measurable</td>
+</tr>
+<tr>
+<td>$\mathbf{1}_{\mathbb{Q}\cap[0,1]}$</td>
+<td>not integrable (discontinuity set has measure $1$)</td>
+<td>integrable, integral $0$</td>
+</tr>
+<tr>
+<td>Interchanging limits</td>
+<td>needs uniform convergence</td>
+<td>MCT / DCT (<a href="203-控制收敛定理.html">203 控制收敛定理</a>)</td>
+</tr>
+<tr>
+<td>Conditionally convergent improper integrals</td>
+<td>handled (e.g. $\sin x/x$)</td>
+<td>not recognized, $\int|f|&lt;\infty$ required</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>the $L^{1}$ space is incomplete</td>
+<td>$L^{1}$ is complete (<a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is why the Lebesgue integral is indispensable in analysis: the Riemann integrable functions are incomplete under $\|\cdot\|_1$, while $L^{1}(\lambda)$ is complete. The price is that conditionally convergent improper integrals ($\sin x/x$, $\sum(-1)^{k}/k$ type) must be handled separately, which also explains why Definition 3.39 is written so strictly.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>Lebesgue 严格更强，代价与弱点也明确：</strong> 见上表——分块对象从定义域变成值域；要求从&rdquo;$f$ 有界、区间有界&rdquo;降到&rdquo;$f$ 可测&rdquo;；Dirichlet 函数从不可积变为可积且积分为 $0$；交换极限从&rdquo;需一致收敛&rdquo;变为 MCT/DCT；条件收敛的反常积分 Riemann 能处理而 Lebesgue 不认；完备性上 $L^{1}$ 完备而 Riemann 可积函数全体不完备。 最后一行是 Lebesgue 积分在分析中不可替代的原因：Riemann 可积函数全体在 $\|\cdot\|_1$ 下不完备，而 $L^{1}(\lambda)$ 完备。代价是条件收敛的反常积分（$\sin x/x$、$\sum(-1)^{k}/k$ 型）必须另行处理，这也解释了为什么 3.39 的定义要写得这么&rdquo;苛刻&rdquo;。</p></div></div>
+<div class="callout warning"><p class="thm-head">一个附带后果：$L^{1}$ 不区分 a.e. 相等的函数 / A side effect: $L^{1}$ does not distinguish a.e. equal functions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Since $\int|f-g|=0$ only implies $f=g$ a.e., the statement &ldquo;$f$ and $g$ are the same element of $L^{1}$&rdquo; is itself blurred: $\mathbf{1}_{\mathbb{Q}}$ and $0$ are indistinguishable in $L^{1}$. This is not a defect but a design choice: <strong>the elements of $L^{1}(\mu)$ should be read as &ldquo;equivalence classes of a.e. equal functions&rdquo;</strong>, and the definition in 3.40 (which speaks of functions) is only a convenience. Chapter 6, when it defines genuine normed spaces, makes this explicit (by quotienting out the zero-norm subspace). For rendering: two images that differ only on a null set are the same image in the $L^{1}$ sense — and a null set can contain all the edges (see the graphics view below).</p></div><div class="bi-zh" lang="zh-CN"><p>既然 $\int|f-g|=0$ 只推出 $f=g$ a.e.，那么&rdquo;$f$ 与 $g$ 是 $L^{1}$ 中同一个元素&rdquo;这件事本身就模糊了：$\mathbf{1}_{\mathbb{Q}}$ 与 $0$ 在 $L^{1}$ 里不可区分。这不是缺陷，而是设计：<strong>$L^{1}(\mu)$ 的元素应当理解为&rdquo;a.e. 相等的等价类&rdquo;</strong>，而 3.40 的写法（按函数定义）只是方便。第 6 章定义真正的范数空间时会把这一点显式化（商掉零范数子空间）。对渲染的含义：两幅&rdquo;只在零测集上不同&rdquo;的图像在 $L^{1}$ 意义下是同一幅——而零测集恰恰可能包含所有边缘（见下面的图形学视角）。</p></div></div>
+</div>
+<h2 id="3b-12-math473-math474-the-math475-norm-and-math476-340">3B-12 $L^{1}$ 范数与 $L^{1}(\mu)$ / The $L^{1}$ Norm and $L^{1}(\mu)$（定义 3.40）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>In the next definition, the notation $\|f\|_1$ should be $\|f\|_{1,\mu}$ because it depends upon the measure $\mu$ as well as upon $f$. However, $\mu$ is usually clear from the context. In some books you may see the notation $L^{1}(X,\mathcal{S},\mu)$ instead of $L^{1}(\mu)$.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条定义里，记号 $\|f\|_1$ 严格说来应写成 $\|f\|_{1,\mu}$，因为它同时依赖 $f$ 与 $\mu$；但 $\mu$ 通常由上下文确定。有些书用 $L^{1}(X,\mathcal{S},\mu)$ 代替 $L^{1}(\mu)$。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义 3.40（$\|f\|_1$；$L^{1}(\mu)$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space. If $f:X\to[-\infty,\infty]$ is $\mathcal{S}$-measurable, then the $L^{1}$-norm of $f$ is denoted by $\|f\|_1$ and is defined by
+$$
+\|f\|_1=\int|f|\,d\mu .
+$$
+The Lebesgue space $L^{1}(\mu)$ is defined by
+$$
+L^{1}(\mu)=\big\{f:\ f\ \text{is an}\ \mathcal{S}\text{-measurable function from}\ X\ \text{to}\ \mathbb{R}\ \text{and}\ \|f\|_1&lt;\infty\big\}.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间。若 $f:X\to[-\infty,\infty]$ 是 $\mathcal{S}$-可测的，则 $f$ 的 <strong>$L^{1}$-范数</strong>记作 $\|f\|_1$，定义为 $|f|$ 关于 $\mu$ 的积分（见上式）。<strong>Lebesgue 空间</strong> $L^{1}(\mu)$ 定义为：$X\to\mathbb{R}$ 的 $\mathcal{S}$-可测函数中满足 $\|f\|_1&lt;\infty$ 者全体（见上式第二式）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The terminology and notation used above are convenient even though $\|\cdot\|_1$ might not be a genuine norm (to be defined in Chapter 6).</p></div><div class="bi-zh" lang="zh-CN"><p>上面用的术语与记号仍然方便，尽管 $\|\cdot\|_1$ <strong>可能不是真正的范数</strong>（范数要到第 6 章才定义）。</p></div></div>
+<div class="callout warning"><p class="thm-head">两个记号上的细节 / Two notational fine points</p>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li>Axler reminds us that strictly one should write $\|f\|_{1,\mu}$, since it depends on both $f$ and $\mu$; but $\mu$ is usually determined by the context. Some books write $L^{1}(X,\mathcal{S},\mu)$ for $L^{1}(\mu)$.</li>
+<li>$\|\cdot\|_1$ <strong>may fail to be a genuine norm</strong> (norms are defined only in Chapter 6), because $\|f\|_1=0$ implies only $f=0$ a.e., not $f\equiv0$. The terminology and notation remain convenient, so we keep them. A genuine norm appears only after quotienting by the equivalence classes of a.e. equal functions, which is exactly the difference between $L^{1}$ and $\mathcal{L}^{1}$; this vault writes $L^{1}$ as Axler does and says so explicitly whenever the distinction matters.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>原文提醒：严格说来应写 $\|f\|_{1,\mu}$，因为它同时依赖 $f$ 与 $\mu$；但 $\mu$ 通常由上下文确定。有些书用 $L^{1}(X,\mathcal{S},\mu)$ 代替 $L^{1}(\mu)$。</li>
+<li>$\|\cdot\|_1$ <strong>可能不是真正的范数</strong>（范数要到第 6 章才定义），因为 $\|f\|_1=0$ 只蕴含 $f=0$ a.e.，不蕴含 $f\equiv0$。术语与记号仍然方便，所以照用。真正的范数要在&rdquo;模去 a.e. 相等的等价类&rdquo;上才成立，这正是 $L^{1}$ 与 $\mathcal{L}^{1}$ 的区别；本库按原文统一写 $L^{1}$，遇到需要区分时明确说明。</li>
+</ol></div></div>
+</div>
+<h2 id="3b-13-341-342-343-examples-341-342-and-the-properties-343">3B-13 例 3.41、例 3.42 与范数性质 3.43 / Examples 3.41, 3.42 and the Properties 3.43</h2>
+<div class="callout example"><p class="thm-head">例 3.41（只取有限多个值的 $L^{1}(\mu)$ 函数 / $L^{1}(\mu)$ functions that take on only finitely many values）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $E_1,\dots,E_n$ are disjoint subsets of $X$. Suppose $a_1,\dots,a_n$ are distinct nonzero real numbers. Then
+$$
+a_1\chi_{E_1}+\cdots+a_n\chi_{E_n}\in L^{1}(\mu)
+$$
+if and only if $E_k\in\mathcal{S}$ and $\mu(E_k)&lt;\infty$ for all $k\in\{1,\dots,n\}$. Furthermore,
+$$
+\|a_1\chi_{E_1}+\cdots+a_n\chi_{E_n}\|_1=|a_1|\mu(E_1)+\cdots+|a_n|\mu(E_n).
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$E_1,\dots,E_n$ 是 $X$ 的互不相交子集，$a_1,\dots,a_n$ 是互不相同的非零实数。则该线性组合属于 $L^{1}(\mu)$ 当且仅当 $E_k\in\mathcal{S}$ 且 $\mu(E_k)&lt;\infty$ 对一切 $k\in\{1,\dots,n\}$ 成立。进一步，其 $L^{1}$ 范数等于各系数绝对值乘对应测度之和（见上式第二式）。 证明思路：$E_k$ 互不相交且 $a_k\ne0$，故 $\big|\sum_k a_k\mathbf{1}_{E_k}\big|=\sum_k|a_k|\mathbf{1}_{E_k}$（每个点至多落在一个 $E_k$ 里）；再由&rdquo;常数乘指示函数的积分 $=c\,\mu(E)$&rdquo;与非负函数积分的可加性即得。（原文把这一验证留作习题 3B.9。）</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">例 3.42（$\ell^{1}$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\mu$ is counting measure on $\mathbb{Z}^{+}$ and $x=x_1,x_2,\dots$ is a sequence of real numbers (thought of as a function on $\mathbb{Z}^{+}$), then $\|x\|_1=\sum_{k=1}^{\infty}|x_k|$. In this case, $L^{1}(\mu)$ is often denoted by $\ell^{1}$ (pronounced little-el-one). In other words, $\ell^{1}$ is the set of all sequences $x_1,x_2,\dots$ of real numbers such that $\sum_{k=1}^{\infty}|x_k|&lt;\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\mu$ 是 $\mathbb{Z}^{+}$ 上的计数测度，$x=x_1,x_2,\dots$ 是实数列（看作 $\mathbb{Z}^{+}$ 上的函数），则 $\|x\|_1=\sum_{k=1}^{\infty}|x_k|$。此时 $L^{1}(\mu)$ 常记作 $\ell^{1}$（读作&rdquo;小写 L 一&rdquo;）。换言之，$\ell^{1}$ 就是全体满足 $\sum_{k=1}^{\infty}|x_k|&lt;\infty$ 的实数列。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">3.43（$L^{1}$-范数的性质 / properties of the $L^{1}$-norm）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(X,\mathcal{S},\mu)$ is a measure space and $f,g\in L^{1}(\mu)$. Then</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(X,\mathcal{S},\mu)$ 是测度空间，$f,g\in L^{1}(\mu)$。则</p></div></div>
+<ul>
+<li>$\|f\|_1\ge0$;</li>
+<li>$\|f\|_1=0$ if and only if $f(x)=0$ for almost every $x\in X$;</li>
+<li>$\|cf\|_1=|c|\|f\|_1$ for all $c\in\mathbb{R}$;</li>
+<li>
+<p>$\|f+g\|_1\le\|f\|_1+\|g\|_1$.</p>
+</li>
+<li>
+<p>$\|f\|_1\ge0$；</p>
+</li>
+<li>$\|f\|_1=0$ 当且仅当 $f(x)=0$ 对几乎每个 $x\in X$ 成立；</li>
+<li>$\|cf\|_1=|c|\,\|f\|_1$ 对一切 $c\in\mathbb{R}$ 成立；</li>
+<li>$\|f+g\|_1\le\|f\|_1+\|g\|_1$。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Axler says that &ldquo;the easy proof of the following result is left to the reader&rdquo;. All four items are direct translations of properties of the integral of nonnegative functions: nonnegativity comes from $|f|\ge0$; the second item uses &ldquo;a nonnegative function has integral zero iff it vanishes a.e.&rdquo;; homogeneity comes from pulling out constants; the triangle inequality from $|f+g|\le|f|+|g|$ plus monotonicity. <strong>Note the fourth item in particular: it is the conveyor belt of every approximation argument below</strong> — the proofs of 3.44, 3.47 and 3.48 all have the shape &ldquo;split the error into two terms, each smaller than $\varepsilon/2$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>原文说&rdquo;这个结果的简单证明留给读者&rdquo;。四条都只是非负函数积分性质的直接翻译：非负性来自被积函数 $|f|\ge0$；第二条用&rdquo;非负函数积分为零 $\iff$ 几乎处处为零&rdquo;；齐次性用常数提取；三角不等式用 $|f+g|\le|f|+|g|$ 加单调性。<strong>值得注意的是第四条：它是后面所有逼近论证的&rdquo;传送带&rdquo;</strong>——3.44、3.47、3.48 的证明结构都是&rdquo;把误差拆成两项，各自小于 $\varepsilon/2$&rdquo;。</p></div></div>
+<h2 id="3b-14-approximation-by-simple-functions344">3B-14 用简单函数逼近 / Approximation by Simple Functions（3.44）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result states that every function in $L^{1}(\mu)$ can be approximated in $L^{1}$-norm by measurable functions that take on only finitely many values.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条定理说：$L^{1}(\mu)$ 里每个函数都能在 $L^{1}$ 范数下被&rdquo;只取有限多个值&rdquo;的可测函数逼近。</p></div></div>
+<div class="callout theorem"><p class="thm-head">3.44（简单函数逼近 / approximation by simple functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mu$ is a measure and $f\in L^{1}(\mu)$. Then for every $\varepsilon&gt;0$, there exists a simple function $g\in L^{1}(\mu)$ such that
+$$
+\|f-g\|_1&lt;\varepsilon .
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mu$ 是测度，$f\in L^{1}(\mu)$。则对每个 $\varepsilon&gt;0$，存在简单函数 $g\in L^{1}(\mu)$ 使得 $\|f-g\|_1&lt;\varepsilon$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\varepsilon&gt;0$. Then there exist simple functions $g_1,g_2\in L^{1}(\mu)$ such that $0\le g_1\le f^{+}$ and $0\le g_2\le f^{-}$ and
+$$
+\int (f^{+}-g_1)\,d\mu&lt;\frac{\varepsilon}{2},
+\qquad
+\int (f^{-}-g_2)\,d\mu&lt;\frac{\varepsilon}{2},
+$$
+where we have used 3.9 to provide the existence of $g_1,g_2$ with these properties. Let $g=g_1-g_2$. Then $g$ is a simple function in $L^{1}(\mu)$ and
+$$
+\begin{aligned}
+\|f-g\|_1
+&amp;=\big\|(f^{+}-g_1)-(f^{-}-g_2)\big\|_1\\
+&amp;=\int (f^{+}-g_1)\,d\mu+\int (f^{-}-g_2)\,d\mu\\
+&amp;&lt;\varepsilon,
+\end{aligned}
+$$
+as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\varepsilon&gt;0$。由 3.9，存在简单函数 $g_1,g_2\in L^{1}(\mu)$ 使得 $0\le g_1\le f^{+}$、$0\le g_2\le f^{-}$，且两个积分分别小于 $\varepsilon/2$（见上式）。令 $g=g_1-g_2$。则 $g$ 是 $L^{1}(\mu)$ 中的简单函数，且上面那串等式成立，从而 $\|f-g\|_1&lt;\varepsilon$。 $\blacksquare$</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">中间那个等号需要解释 / The middle equality needs an explanation</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In general one only has $\big|(f^{+}-g_1)-(f^{-}-g_2)\big|\le(f^{+}-g_1)+(f^{-}-g_2)$, with equality not automatic. Here equality holds because the two nonnegative terms <strong>cannot both be positive</strong>: if $f^{+}(x)&gt;0$ then $f^{-}(x)=0$, so $0\le g_2\le f^{-}$ forces $g_2(x)=0$, hence $f^{-}(x)-g_2(x)=0$ and the absolute value of the difference is just $f^{+}(x)-g_1(x)$; the case $f^{-}(x)&gt;0$ is symmetric; if $f^{+}(x)=f^{-}(x)=0$ then $g_1(x)=g_2(x)=0$ and both terms vanish. Integrating the pointwise identity gives the equality.</p></div><div class="bi-zh" lang="zh-CN"><p>一般地只有 $\big|(f^{+}-g_1)-(f^{-}-g_2)\big|\le(f^{+}-g_1)+(f^{-}-g_2)$，等号未必成立。这里之所以取等，是因为两个非负项<strong>不可能同时为正</strong>：若 $f^{+}(x)&gt;0$ 则 $f^{-}(x)=0$，由 $0\le g_2\le f^{-}$ 得 $g_2(x)=0$，于是 $f^{-}(x)-g_2(x)=0$，此时差的绝对值就是 $f^{+}(x)-g_1(x)$；对称地处理 $f^{-}(x)&gt;0$ 的情形；若 $f^{+}(x)=f^{-}(x)=0$，则 $g_1(x)=g_2(x)=0$，两项皆零。逐点验证后积分即得等号。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The substance of this theorem is: <strong>the functions in $L^{1}$ that &ldquo;take only finitely many values with supports of finite measure&rdquo; are dense</strong>. It is the first rung of the ladder leading to the two approximation theorems below (step functions, continuous functions), and 3.9 (a nonnegative measurable function is a supremum of simple functions) is the entire source of its content.</p></div><div class="bi-zh" lang="zh-CN"><p>这条定理的实质是：<strong>$L^{1}$ 里&rdquo;只取有限多个值且支撑有限测度&rdquo;的函数是稠密的</strong>。它是后面两条逼近定理（阶梯、连续）的第一级台阶，而 3.9（非负可测函数是简单函数的上确界）则是它的全部内容来源。</p></div></div>
+<h2 id="3b-15-math663-math664-step-functions-approximation345347">3B-15 $L^{1}(\mathbb{R})$、阶梯函数与阶梯逼近 / $L^{1}(\mathbb{R})$, Step Functions, Approximation（3.45–3.47）</h2>
+<div class="callout definition"><p class="thm-head">定义 3.45（$L^{1}(\mathbb{R})$；$\|f\|_1$）</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>The notation $L^{1}(\mathbb{R})$ denotes $L^{1}(\lambda)$, where $\lambda$ is Lebesgue measure on either the Borel subsets of $\mathbb{R}$ or the Lebesgue measurable subsets of $\mathbb{R}$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>记号 $L^{1}(\mathbb{R})$ 表示 $L^{1}(\lambda)$，其中 $\lambda$ 是 $\mathbb{R}$ 的 Borel 子集上或 $\mathbb{R}$ 的 Lebesgue 可测子集上的 Lebesgue 测度。</li>
+</ul></div></div>
+<ul>
+<li>
+<p>When working with $L^{1}(\mathbb{R})$, the notation $\|f\|_1$ denotes the integral of the absolute value of $f$ with respect to Lebesgue measure on $\mathbb{R}$.</p>
+</li>
+<li>
+<p>处理 $L^{1}(\mathbb{R})$ 时，$\|f\|_1$ 表示 $|f|$ 关于 $\mathbb{R}$ 上 Lebesgue 测度的积分。</p>
+</li>
+</ul>
+</div>
+<div class="callout definition"><p class="thm-head">定义 3.46（阶梯函数 / step function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A step function is a function $g:\mathbb{R}\to\mathbb{R}$ of the form
+$$
+g=a_1\chi_{I_1}+\cdots+a_n\chi_{I_n},
+$$
+where $I_1,\dots,I_n$ are intervals of $\mathbb{R}$ and $a_1,\dots,a_n$ are nonzero real numbers.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>阶梯函数</strong>是指形如上式所示、由 $\mathbb{R}$ 的区间指示函数线性组合而成的函数 $g:\mathbb{R}\to\mathbb{R}$，其中 $I_1,\dots,I_n$ 是 $\mathbb{R}$ 的区间，$a_1,\dots,a_n$ 是非零实数。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Three remarks from the original text:</p>
+<ol>
+<li>Suppose $g$ is a step function of the form above and the intervals $I_1,\dots,I_n$ are <strong>disjoint</strong>. Then $\|g\|_1=|a_1||I_1|+\cdots+|a_n||I_n|$. In particular, $g\in L^{1}(\mathbb{R})$ if and only if all the intervals $I_1,\dots,I_n$ are bounded.</li>
+<li>Even though the coefficients $a_1,\dots,a_n$ in the definition of a step function are required to be nonzero, the function $0$ that is identically $0$ on $\mathbb{R}$ is a step function: take $n=1$, $a_1=1$ and $I_1=\varnothing$.</li>
+<li>The intervals in the definition of a step function can be open, closed, or half-open. We will be using step functions in integrals, where the inclusion or exclusion of the endpoints of the intervals does not matter (the set of endpoints is finite, hence null).</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><p>原文的三条附注：</p>
+<ol>
+<li>设 $g$ 是上述形状的阶梯函数且区间 $I_1,\dots,I_n$ <strong>互不相交</strong>，则 $\|g\|_1=|a_1|\,|I_1|+\cdots+|a_n|\,|I_n|$。特别地，$g\in L^{1}(\mathbb{R})$ 当且仅当所有区间 $I_1,\dots,I_n$ <strong>都有界</strong>。</li>
+<li>定义中要求系数 $a_1,\dots,a_n$ 非零，但恒等于 $0$ 的函数仍是阶梯函数：取 $n=1$、$a_1=1$、$I_1=\varnothing$ 即可。</li>
+<li>定义中的区间可以是开区间、闭区间或半开半闭区间。我们将用阶梯函数做积分，此时端点是否包含无关紧要（端点集是有限集，测度为零）。</li>
+</ol></div></div>
+<div class="callout theorem"><p class="thm-head">3.47（阶梯函数逼近 / approximation by step functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f\in L^{1}(\mathbb{R})$. Then for every $\varepsilon&gt;0$, there exists a step function $g\in L^{1}(\mathbb{R})$ such that
+$$
+\|f-g\|_1&lt;\varepsilon .
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f\in L^{1}(\mathbb{R})$。则对每个 $\varepsilon&gt;0$，存在阶梯函数 $g\in L^{1}(\mathbb{R})$ 使得 $\|f-g\|_1&lt;\varepsilon$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Step 1: enlarge each $A_k$ to an open set.</strong></p></div><div class="bi-zh" lang="zh-CN"><p><strong>第一步：把每个 $A_k$ 换成包含它的开集。</strong> 设 $\varepsilon&gt;0$。由 3.44，存在 $\mathbb{R}$ 的 Borel（或 Lebesgue）可测子集 $A_1,\dots,A_n$ 与非零实数 $a_1,\dots,a_n$，使得 $|A_k|&lt;\infty$ 对一切 $k\in\{1,\dots,n\}$ 成立，且 $f$ 与该线性组合的 $L^{1}$ 距离小于 $\varepsilon/2$。对每个 $k\in\{1,\dots,n\}$，存在 $\mathbb{R}$ 的开子集 $G_k\supseteq A_k$，其 Lebesgue 测度可以任意接近 $|A_k|$（由 2.71(e)）。具体地，取 $G_k$ 使 $|G_k\setminus A_k|&lt;\frac{\varepsilon}{8n|a_k|}$，从而（因 $|A_k|&lt;\infty$ 且 $A_k\subseteq G_k$）$|G_k|&lt;\infty$。
+<strong>第二步：把每个 $G_k$ 换成一个有限个有界开区间之并。</strong> $\mathbb{R}$ 的每个开子集（包括每个 $G_k$）都是可数个互不相交开区间之并。于是对每个 $k$，存在集合 $E_k$，它是 $G_k$ 内有限个<strong>有界开区间</strong>之并，且其 Lebesgue 测度可以任意接近 $|G_k|$；取 $E_k$ 使 $|G_k\setminus E_k|&lt;\dfrac{\varepsilon}{8n|a_k|}$。因此对每个 $k$，存在有限个有界区间之并 $E_k$ 使上面的对称差估计成立；换句话说，$\|\mathbf{1}_{A_k}-\mathbf{1}_{E_k}\|_1&lt;\frac{\varepsilon}{2|a_k|n}$。（第一个不等号用了 $E_k\subseteq G_k$：此时 $E_k\setminus A_k\subseteq G_k\setminus A_k$，且 $A_k\setminus E_k=(A_k\cap G_k)\setminus E_k\subseteq G_k\setminus E_k$；左边的和正是对称差的测度，也就是 $\|\mathbf{1}_{A_k}-\mathbf{1}_{E_k}\|_1$。）
+<strong>第三步：三角不等式收尾。</strong> 现在上面那三行估计成立，即 $\|f-\sum_k a_k\mathbf{1}_{E_k}\|_1&lt;\varepsilon$。每个 $E_k$ 都是有限个有界区间之并，故 $\sum_{k=1}^{n}a_k\mathbf{1}_{E_k}$ 是阶梯函数，上式即完成证明。 $\blacksquare$</p></div></div>
+<p>Suppose $\varepsilon&gt;0$. By 3.44, there exist Borel (or Lebesgue) measurable subsets $A_1,\dots,A_n$ of $\mathbb{R}$ and nonzero numbers $a_1,\dots,a_n$ such that $|A_k|&lt;\infty$ for all $k\in\{1,\dots,n\}$ and
+$$
+\Big\|f-\sum_{k=1}^{n}a_k\chi_{A_k}\Big\|_1&lt;\frac{\varepsilon}{2}.
+$$
+For each $k$ there is an open subset $G_k$ of $\mathbb{R}$ that contains $A_k$ and whose Lebesgue measure is as close as we want to $|A_k|$ [by part (e) of 2.71]. Concretely, take $G_k$ with $|G_k\setminus A_k|&lt;\frac{\varepsilon}{8n|a_k|}$, so that $|G_k|&lt;\infty$ (since $|A_k|&lt;\infty$ and $A_k\subseteq G_k$).</p>
+<p><strong>Step 2: replace each $G_k$ by a finite union of bounded open intervals.</strong></p>
+<p>Each open subset of $\mathbb{R}$, including each $G_k$, is a countable union of disjoint open intervals. Thus for each $k$ there is a set $E_k$, a finite union of bounded open intervals contained in $G_k$, whose Lebesgue measure is as close as we want to $|G_k|$; take $E_k$ with $|G_k\setminus E_k|&lt;\frac{\varepsilon}{8n|a_k|}$. Hence for each $k$ there is a finite union $E_k$ of bounded intervals such that
+$$
+|E_k\setminus A_k|+|A_k\setminus E_k|\le|G_k\setminus A_k|+|G_k\setminus E_k|&lt;\frac{\varepsilon}{2|a_k|n};
+$$
+in other words,
+$$
+\big\|\chi_{A_k}-\chi_{E_k}\big\|_1&lt;\frac{\varepsilon}{2|a_k|n}.
+$$</p>
+<p><strong>Step 3: finish with the triangle inequality.</strong></p>
+<p>Now
+$$
+\begin{aligned}
+\Big\|f-\sum_{k=1}^{n}a_k\chi_{E_k}\Big\|_1
+&amp;\le\Big\|f-\sum_{k=1}^{n}a_k\chi_{A_k}\Big\|_1+\Big\|\sum_{k=1}^{n}a_k\chi_{A_k}-\sum_{k=1}^{n}a_k\chi_{E_k}\Big\|_1\\
+&amp;&lt;\frac{\varepsilon}{2}+\sum_{k=1}^{n}|a_k|\,\big\|\chi_{A_k}-\chi_{E_k}\big\|_1\\
+&amp;&lt;\varepsilon .
+\end{aligned}
+$$
+Each $E_k$ is a finite union of bounded intervals. Thus the inequality above completes the proof because $\sum_{k=1}^{n}a_k\chi_{E_k}$ is a step function.</p>
+</div>
+<div class="callout warning"><p class="thm-head">这一步为什么必须&quot;先开集、再有界区间&quot; / Why &quot;open set first, bounded intervals second&quot;</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The two technical points solve two different problems:
+1. <strong>Open set</strong>: $|G_k\setminus A_k|$ can be made arbitrarily small (outer regularity, 2.71(e)). Jumping directly from $A_k$ to a union of intervals generally fails — $A_k$ could be a Cantor-type set with empty interior.
+2. <strong>Bounded</strong>: $G_k$ is a countable union of open intervals; taking the first $N$ of them gives a finite union, and because $|G_k|&lt;\infty$ the tail measure tends to $0$ as $N\to\infty$. If $|A_k|=\infty$ the second step collapses — which is exactly why 3.44 must produce $L^{1}$ simple functions (every level set of finite measure).</p></div><div class="bi-zh" lang="zh-CN"><p>两个技术点各解决一个问题：
+1. <strong>开集</strong>：$|G_k\setminus A_k|$ 可以任意小（外正则性，2.71(e)）。若直接从 $A_k$ 跳到区间并，一般做不到——$A_k$ 可能是 Cantor 集这类&rdquo;没有内部&rdquo;的集合。
+2. <strong>有界</strong>：$G_k$ 是可数个开区间之并，取前 $N$ 个就得到有限并；因为 $|G_k|&lt;\infty$，尾巴的测度随 $N\to\infty$ 趋于 $0$。若 $|A_k|=\infty$，第二步就失效——这正是 3.44 要用 $L^{1}$ 简单函数（每个水平集的测度有限）的原因。</p></div></div>
+</div>
+<h2 id="3b-16-approximation-by-continuous-functions348">3B-16 用连续函数逼近 / Approximation by Continuous Functions（3.48）</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Luzin&rsquo;s Theorem (2.91 and 2.93) gives a spectacular way to approximate a Borel measurable function by a continuous function. However, the following approximation theorem is usually more useful than Luzin&rsquo;s Theorem. For example, the next result plays a major role in the proof of the Lebesgue Differentiation Theorem (4.10).</p></div><div class="bi-zh" lang="zh-CN"><p>Luzin 定理（2.91、2.93）给出了&rdquo;用连续函数逼近 Borel 可测函数&rdquo;的惊人方式，但<strong>下面这条逼近定理通常比 Luzin 定理更有用</strong>。例如，下一条结果在 Lebesgue 微分定理（4.10）的证明中扮演主要角色。</p></div></div>
+<div class="callout theorem"><p class="thm-head">3.48（连续函数逼近 / approximation by continuous functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f\in L^{1}(\mathbb{R})$. Then for every $\varepsilon&gt;0$, there exists a continuous function $g:\mathbb{R}\to\mathbb{R}$ such that
+$$
+\|f-g\|_1&lt;\varepsilon
+$$
+and $\{x\in\mathbb{R}:g(x)\ne0\}$ is a bounded set.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f\in L^{1}(\mathbb{R})$。则对每个 $\varepsilon&gt;0$，存在连续函数 $g:\mathbb{R}\to\mathbb{R}$ 使得 $\|f-g\|_1&lt;\varepsilon$，且 $\{x\in\mathbb{R}:g(x)\ne0\}$ 是有界集。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For every $a_1,\dots,a_n,b_1,\dots,b_n,c_1,\dots,c_n\in\mathbb{R}$ and $g_1,\dots,g_n\in L^{1}(\mathbb{R})$, we have
+$$
+\begin{aligned}
+\Big\|f-\sum_{k=1}^{n}a_kg_k\Big\|_1
+&amp;\le\Big\|f-\sum_{k=1}^{n}a_k\chi_{[b_k,c_k]}\Big\|_1+\Big\|\sum_{k=1}^{n}a_k\big(\chi_{[b_k,c_k]}-g_k\big)\Big\|_1\\
+&amp;\le\Big\|f-\sum_{k=1}^{n}a_k\chi_{[b_k,c_k]}\Big\|_1+\sum_{k=1}^{n}|a_k|\,\big\|\chi_{[b_k,c_k]}-g_k\big\|_1,
+\end{aligned}
+$$
+where the inequalities above follow from 3.43.</p></div><div class="bi-zh" lang="zh-CN"><p>对任意 $a_1,\dots,a_n,b_1,\dots,b_n,c_1,\dots,c_n\in\mathbb{R}$ 与 $g_1,\dots,g_n\in L^{1}(\mathbb{R})$，由 3.43 有上面那两行估计。 由 3.47，可以选取 $a_1,\dots,a_n,b_1,\dots,b_n,c_1,\dots,c_n\in\mathbb{R}$ 使第一项任意小（阶梯函数的每个区间都可写成 $[b_k,c_k]$ 形式，必要时把开区间端点&rdquo;补上&rdquo;，只差一个零测集）。 第二项可以这样压小：对每个 $k$，构造一个&rdquo;梯形&rdquo;连续函数 $g_k$——在 $[b_k,c_k]$ 上恒等于 $1$，在 $[b_k-\delta,b_k]$ 上从 $0$ 线性升到 $1$，在 $[c_k,c_k+\delta]$ 上从 $1$ 线性降到 $0$，在这两段之外恒等于 $0$（$\delta&gt;0$ 可任取小）。则 $0\le g_k\le1$，且 $\mathbf{1}_{[b_k,c_k]}$ 与 $g_k$ 只在两条&rdquo;斜坡带&rdquo;上不同，每条带的面积为 $\delta/2$，故 $\|\mathbf{1}_{[b_k,c_k]}-g_k\|_1\le\delta$。于是存在连续函数 $g_1,\dots,g_n\in L^{1}(\mathbb{R})$，使 $\sum_{k=1}^{n}|a_k|\,\|\mathbf{1}_{[b_k,c_k]}-g_k\|_1$ 任意小。 最后取 $g=\sum_{k=1}^{n}a_kg_k$。有限个连续函数之和连续；每个 $g_k$ 在 $[b_k-\delta,c_k+\delta]$ 之外为零，故 $\{g\ne0\}$ 有界；且 $\|f-g\|_1&lt;\varepsilon$。证毕。 $\blacksquare$</p></div></div>
+<p>By 3.47, we can choose $a_1,\dots,a_n,b_1,\dots,b_n,c_1,\dots,c_n\in\mathbb{R}$ to make $\big\|f-\sum_{k=1}^{n}a_k\chi_{[b_k,c_k]}\big\|_1$ as small as we wish (every interval of a step function can be written as $[b_k,c_k]$, adding endpoints if necessary, which changes only a null set).</p>
+<p>The second term is handled as follows: for each $k$, build a &ldquo;trapezoid&rdquo; continuous function $g_k$ — equal to $1$ on $[b_k,c_k]$, rising linearly from $0$ to $1$ on $[b_k-\delta,b_k]$, falling linearly from $1$ to $0$ on $[c_k,c_k+\delta]$, and equal to $0$ outside these two strips ($\delta&gt;0$ arbitrarily small). Then $0\le g_k\le1$, and $\chi_{[b_k,c_k]}$ and $g_k$ differ only on the two ramps, each of area $\delta/2$, so $\|\chi_{[b_k,c_k]}-g_k\|_1\le\delta$. Hence there exist continuous $g_1,\dots,g_n\in L^{1}(\mathbb{R})$ making $\sum_{k=1}^{n}|a_k|\,\|\chi_{[b_k,c_k]}-g_k\|_1$ as small as we wish. Now take $g=\sum_{k=1}^{n}a_kg_k$.</p>
+</div>
+<div class="callout tip"><p class="thm-head">3.48 的地位 / Why 3.48 matters</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Axler&rsquo;s point: Luzin&rsquo;s Theorem (2.91, 2.93) offers a striking way to approximate a Borel measurable function by a continuous one, but <strong>the approximation theorem below is usually more useful than Luzin&rsquo;s Theorem</strong>. The reason: Luzin&rsquo;s continuous function is close to the original function only after removing a small-measure set (uniformly close on the remainder), whereas 3.48 gives <strong>global $L^{1}$ closeness</strong>, and the approximating function has bounded support. That global closeness is exactly what limit arguments in $L^{1}$ need. It plays a major role in the proof of the Lebesgue Differentiation Theorem (4.10) in §4B: there one needs the $L^{1}$ distance between $f$ and some continuous $h_k$ to be arbitrarily small (<a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a> will use 4.8 and 4.11).</p></div><div class="bi-zh" lang="zh-CN"><p>原文特别指出：Luzin 定理给出了&rdquo;用连续函数逼近 Borel 可测函数&rdquo;的惊人方式，但<strong>下面这条逼近定理通常比 Luzin 定理更有用</strong>。理由是：Luzin 的连续函数只在&rdquo;去掉小测度集之后&rdquo;与原函数接近（一致接近），而 3.48 给的是<strong>整体 $L^{1}$ 接近</strong>，并且逼近函数有紧支撑。这种&rdquo;整体接近&rdquo;正是 $L^{1}$ 里做极限论证所需要的。它在 §4B 的 Lebesgue 微分定理（4.10）证明中扮演主要角色：那里需要 $f$ 与某个连续函数 $h_k$ 的 $L^{1}$ 距离任意小（<a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a> 会用到 4.8 与 4.11）。</p></div></div>
+</div>
+<h2 id="3b-17-exercises-of-3b-relevant-here">3B-17 本节相关习题索引 / Exercises of §3B Relevant Here</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>All 16 exercises of §3B are translated in full in <span class="wl-missing" title="不在本 vault：203 控制收敛定理#3B-8 习题（§3B）/ Exercises 3B">203 的 3B-8 节</span>. Here we pick out the four that touch this note directly and give a one-sentence hint for each.</p></div><div class="bi-zh" lang="zh-CN"><p>§3B 的全部 16 道习题已完整译在 <span class="wl-missing" title="不在本 vault：203 控制收敛定理#3B-8 习题（§3B）/ Exercises 3B">203 控制收敛定理#3B-8 习题（§3B）/ Exercises 3B</span>，此处只挑出与本篇直接相关的几道并给出一句话提示：</p></div></div>
+<div class="callout question"><p class="thm-head">习题 3B.8（验证 3.38 / Verify 3.38）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Verify the assertion in 3.38, i.e.
+$$
+\{x\in[a,b]:f^{U}(x)\ne f^{L}(x)\}=\{x\in[a,b]:f\ \text{is not continuous at}\ x\}.
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>严格证明 $\{x\in[a,b]:f^{U}(x)\ne f^{L}(x)\}=\{x\in[a,b]:f\ \text{在}\ x\ \text{处不连续}\}$。</p>
+<blockquote>
+<p>[!success]- 提示 / Hint</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $x$ be an interior point. For each $n$, $x$ lies in one (or two) of the $I_j$, and $\inf_{I_j}f$, $\sup_{I_j}f$ give the infimum and supremum of $f$ on an interval of length $(b-a)/2^{n}$. Hence $f^{L}(x)=\lim_n\inf\{f(y):|y-x|\le(b-a)/2^{n}\}$ (use the double-interval version at endpoints), i.e. $\liminf_{y\to x}f(y)$; likewise $f^{U}(x)=\limsup_{y\to x}f(y)$. Continuity is equivalent to $\liminf=\limsup=f(x)$, so $f^{U}(x)\ne f^{L}(x)$ is equivalent to discontinuity. At the endpoints $a,b$ use one-sided limits; nothing changes.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $x$ 是内点。对每个 $n$，$x$ 落在某个（或两个）$I_j$ 中，$\inf_{I_j}f$ 与 $\sup_{I_j}f$ 分别给出 $f$ 在长度 $(b-a)/2^{n}$ 的区间上的下、上确界。于是 $f^{L}(x)=\lim_{n}\inf\{f(y):|y-x|\le (b-a)/2^{n}\}$（端点上用双区间版本），即 $\liminf_{y\to x}f(y)$；同法 $f^{U}(x)=\limsup_{y\to x}f(y)$。连续性等价于 $\liminf=\limsup=f(x)$，故 $f^{U}(x)\ne f^{L}(x)$ 等价于不连续。端点 $a,b$ 用单侧极限，结论不变。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.14（三个具体积分 / Three concrete integrals）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\lambda$ denote Lebesgue measure on $\mathbb{R}$. (a) Let $f(x)=1/\sqrt{x}$; prove that $\int_{[0,1]}f\,d\lambda=2$. (b) Let $f(x)=1/(1+x^{2})$; prove that $\int_{\mathbb{R}}f\,d\lambda=\pi$. (c) Let $f(x)=(\sin x)/x$; show that the integral $\int_{(0,\infty)}f\,d\lambda$ is not defined but $\lim_{t\to\infty}\int_{(0,t)}f\,d\lambda$ exists in $\mathbb{R}$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) $\int_{[0,1]}\frac{1}{\sqrt{x}}\,d\lambda=2$；(b) $\int_{\mathbb{R}}\frac{1}{1+x^{2}}\,d\lambda=\pi$；(c) $f(x)=\frac{\sin x}{x}$ 满足 $\int_{(0,\infty)}f\,d\lambda$ 无定义，但 $\lim_{t\to\infty}\int_{(0,t)}f\,d\lambda$ 在 $\mathbb{R}$ 中存在。</p>
+<blockquote>
+<p>[!success]- 提示 / Hint</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For (a)(b) use the Monotone Convergence Theorem: first compute the elementary integral of the truncation $\frac{1}{\sqrt{x}}\mathbf{1}_{[1/n,1]}$, then pass to the limit. For (c) the key point is $\int_{(0,\infty)}|f|\,d\lambda=\infty$ (since $\sum_k\int_{[k\pi,(k+1)\pi]}\frac{|\sin x|}{x}\,dx\ge\sum_k\frac{2}{(k+1)\pi}=\infty$), so by 3.39 the integral is undefined; yet the partial integrals $\int_0^t\frac{\sin x}{x}dx$ converge to $\pi/2$ (the Dirichlet integral), showing that &ldquo;an improper integral converges&rdquo; and &ldquo;the function is Lebesgue integrable&rdquo; are two different things.</p></div><div class="bi-zh" lang="zh-CN"><p>(a)(b) 用单调收敛定理：先对截断函数 $\frac{1}{\sqrt{x}}\mathbf{1}_{[1/n,1]}$ 算初等积分再取极限。(c) 的关键是 $\int_{(0,\infty)}|f|\,d\lambda=\infty$（$\sum_k\int_{[k\pi,(k+1)\pi]}\frac{|\sin x|}{x}\,dx\ge\sum_k\frac{2}{(k+1)\pi}=\infty$），故按 3.39 积分没有定义；而部分积分 $\int_0^t\frac{\sin x}{x}dx$ 有极限 $\pi/2$（Dirichlet 积分），说明&rdquo;反常积分收敛&rdquo;与&rdquo;Lebesgue 可积&rdquo;是两件事。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.15（开集的指示函数 / Indicator of an open set）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Prove or give a counterexample: If $G$ is an open subset of $(0,1)$, then $\chi_G$ is Riemann integrable on $[0,1]$.</p></div><div class="bi-zh" lang="zh-CN"><p>证明或给出反例：若 $G$ 是 $(0,1)$ 的开子集，则 $\mathbf{1}_G$ 在 $[0,1]$ 上 Riemann 可积。</p>
+<blockquote>
+<p>[!success]- 提示 / Hint</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The statement is true. $G$ is a union of at most countably many pairwise disjoint open intervals, and the discontinuity set of $\chi_G$ is exactly the set of endpoints of those intervals (plus possibly $0,1$), a countable set of measure $0$; 3.34 then gives Riemann integrability. Note that the key is the <strong>structure theorem for open sets</strong>, not &ldquo;the boundary of $G$ is small&rdquo; — the Cantor set is closed of measure zero, yet $\chi_C$ has discontinuity set $C$ (null), so it is also Riemann integrable; for a &ldquo;fat Cantor set&rdquo; (positive measure) the indicator is not integrable.</p></div><div class="bi-zh" lang="zh-CN"><p>命题为真。$G$ 是至多可数个互不相交开区间之并，$\mathbf{1}_G$ 的不连续点集恰是这些区间的端点全体（加上可能的 $0,1$），是可数集，测度为 $0$；由 3.34 即得 Riemann 可积。注意这里的关键是<strong>开集的结构定理</strong>，而不是&rdquo;$G$ 的边界很小&rdquo;——Cantor 集是闭的、测度为零，但 $\mathbf{1}_{C}$ 的不连续点集是 $C$ 本身（零测），同样 Riemann 可积；而&rdquo;胖 Cantor 集&rdquo;（正测度）的指示函数就不可积。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">习题 3B.16（平移与伸缩的 $L^{1}$ 连续性 / Continuity of translation and dilation in $L^{1}$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f\in L^{1}(\mathbb{R})$. (a) For $t\in\mathbb{R}$, define $f_t:\mathbb{R}\to\mathbb{R}$ by $f_t(x)=f(x-t)$. Prove that $\lim_{t\to0}\|f-f_t\|_1=0$. (b) For $t&gt;0$, define $f_t:\mathbb{R}\to\mathbb{R}$ by $f_t(x)=f(tx)$. Prove that $\lim_{t\to1}\|f-f_t\|_1=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f\in L^{1}(\mathbb{R})$。(a) $f_t(x)=f(x-t)$，证明 $\lim_{t\to0}\|f-f_t\|_1=0$。(b) $f_t(x)=f(tx)$（$t&gt;0$），证明 $\lim_{t\to1}\|f-f_t\|_1=0$。</p>
+<blockquote>
+<p>[!success]- 提示 / Hint</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In both parts first replace $f$ by a continuous compactly supported $g$ via 3.48 ($\|f-g\|_1&lt;\varepsilon/3$), then estimate $\|g-g_t\|_1$ directly from &ldquo;uniformly continuous plus compact support&rdquo;; for (b) one must also cope with the dilation factor $1/t$, which is controlled by a constant near $t=1$. This &ldquo;replace by a continuous function via 3.48 first&rdquo; trick is structurally identical to the proof of 4.10 in §4B.</p></div><div class="bi-zh" lang="zh-CN"><p>两步都先用 3.48 把 $f$ 换成连续紧支撑的 $g$（$\|f-g\|_1&lt;\varepsilon/3$），再对 $g$ 用&rdquo;一致连续 $+$ 紧支撑&rdquo;直接估计 $\|g-g_t\|_1$；(b) 还要额外处理伸缩带来的因子 $1/t$，在 $t\to1$ 的邻域内它被常数控制。这套&rdquo;先用 3.48 换连续函数&rdquo;的手法与 4B 的 4.10 证明完全同构。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学视角 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">两种分块 = 两种采样策略 / Two partitions = two sampling strategies</p>
+<div class="bi"><div class="bi-en" lang="en"><p>3.34 and the $L^{1}$ approximations that follow each have an exact counterpart in rendering.</p></div><div class="bi-zh" lang="zh-CN"><p>3.34 与后面的 $L^{1}$ 逼近，在渲染里各有一个精确对应物。</p></div></div>
+<p><strong>Riemann partitioning is &ldquo;uniform sampling over the domain&rdquo;.</strong> Splitting $[a,b]$ into $2^{n}$ pieces and taking inf/sup on each is, in essence, &ldquo;fixed-step rectangle quadrature&rdquo;: the uniform pixel grid on screen, the uniform jitter of a pixel&rsquo;s area in a path tracer, and fixed-frame-rate sampling of the time axis are all instances of this structure. Its error is controlled by &ldquo;the oscillation of $f$ inside each piece&rdquo;, so <strong>the error is largest where $f$ varies fast (geometric edges, high-frequency textures)</strong> — which is exactly what adaptive sampling is for: refine the pieces with large oscillation, i.e. locally refine $P_n$.</p>
+<p><strong>Lebesgue partitioning is &ldquo;layered sampling over the range&rdquo;.</strong> The sum $\sum_j t_{j-1}\lambda\big(f^{-1}([t_{j-1},t_j))\big)$ looks only at &ldquo;the total area of the pixels whose brightness falls in a given interval&rdquo;. Stratified sampling, brightness-bucketed importance sampling, histogram equalization, and quantile statistics in tone mapping all have this shape: <strong>first ask &ldquo;how much measure of the domain takes this value&rdquo;, then multiply by the value.</strong> Its advantage is that it does not care where $f$ varies fast — measurability suffices. This also explains why Monte Carlo integration has no trouble with discontinuous integrands, while Riemann sums get stuck on the edges.</p>
+<p><strong>Riemann 分块是&rdquo;按定义域均匀采样&rdquo;</strong>。把 $[a,b]$ 等分成 $2^{n}$ 段、每段取 inf/sup，本质上是&rdquo;固定步长的矩形求积&rdquo;：屏幕上的均匀像素网格、路径追踪里对像素面积的均匀抖动、对时间轴的固定帧率采样，都是这个结构的实例。它的误差由&rdquo;每段内 $f$ 的振幅&rdquo;控制，所以<strong>在 $f$ 变化剧烈的地方（几何边缘、高频纹理）误差最大</strong>——这正是自适应细分（adaptive sampling）要解决的：在振幅大的段里再切分，等于局部加密 $P_n$。</p>
+<p><strong>Lebesgue 分块是&rdquo;按值域分层采样&rdquo;</strong>。$\sum_j t_{j-1}\lambda\big(f^{-1}([t_{j-1},t_j))\big)$ 只看&rdquo;亮度落在某个区间的像素总面积&rdquo;。分层采样（stratified sampling）、按亮度分桶的重要性采样、直方图均衡、以及色调映射里的分位数统计，都是这个结构：<strong>先问&rdquo;有多少测度的点取这个值&rdquo;，再乘上值</strong>。它的好处是不在乎 $f$ 在哪里剧烈变化——只要可测就行。这也解释了为什么蒙特卡洛积分对不连续的被积函数毫无困难，而 Riemann 和会卡在边缘上。</p>
+</div>
+<div class="callout warning"><p class="thm-head">&quot;零测集&quot;在视觉上恰恰最重要 / The null set is visually the most important set</p>
+<div class="bi"><div class="bi-en" lang="en"><p>3.34 says: the discontinuity set being null $\Rightarrow$ Riemann integrable. In rendering, all geometric edges, silhouettes, and visibility discontinuities are <strong>null sets</strong> (finitely many curves, of area $0$). Hence:</p></div><div class="bi-zh" lang="zh-CN"><p>3.34 说：不连续点集是零测集 $\Rightarrow$ Riemann 可积。渲染里所有几何边缘、轮廓、遮挡边界（visibility discontinuity）都是<strong>零测集</strong>（有限条曲线，面积为 $0$）。于是：</p></div></div>
+<ul>
+<li>All theorems that hold &ldquo;almost everywhere&rdquo; (differentiation theorems, interchange of area and integral, $L^{1}$ approximation) hold in rendering, and edges do not break them;</li>
+<li>Yet the most visually jarring artifacts live exactly on those null sets: aliasing, edge leakage, and stair-stepping all happen on null sets, while <strong>integral-type error metrics ($L^{1}$, MSE) are completely insensitive to null sets</strong>.</li>
+</ul>
+<p>This is an important warning from measure theory to rendering engineering: <strong>&ldquo;almost everywhere&rdquo; guarantees correctness in the measure-theoretic sense, not in the perceptual sense</strong>. When $L^{1}$ error is used to measure image quality, edges contribute nothing, so an image with tiny $L^{1}$ error can look terrible; conversely, edge-preserving filters (bilateral, guided filter) add structural priors outside the measure.</p>
+<ul>
+<li>所有&rdquo;几乎处处&rdquo;成立的定理（微分定理、面积分换序、$L^{1}$ 逼近）在渲染里都成立，边缘不会破坏它们；</li>
+<li>但视觉上最刺眼的恰恰是这些零测集：锯齿、边缘泄漏、走样全部发生在零测集上，而<strong>积分型误差度量（L¹、MSE）对零测集完全不敏感</strong>。</li>
+</ul>
+<p>这是测度论给渲染工程的一条重要警告：<strong>&ldquo;几乎处处&rdquo;保证的是测度意义下的正确，不是感知意义下的正确</strong>。用 $L^{1}$ 误差衡量图像质量时，边缘贡献为零，所以 $L^{1}$ 很小的图可以看起来很差；反之，专门保边的滤波器（bilateral、guided filter）是在测度之外另加结构先验。</p>
+</div>
+<div class="callout tip"><p class="thm-head">三条逼近定理 = 三级&quot;可表示函数&quot;的稠密性 / Three approximation theorems = three levels of density</p>
+<div class="bi"><div class="bi-en" lang="en"><p>| Theorem | Approximating class | Rendering counterpart |</p></div><div class="bi-zh" lang="zh-CN"><p>三条定理的证明结构完全一致：<strong>用上一级的稠密性 + 三角不等式</strong>。这给出一个实用的推论：任何&rdquo;对 $L^{1}$ 连续&rdquo;的线性泛函（例如&rdquo;在某区域上积分&rdquo;这个操作），只要在连续函数上算对了，就在整个 $L^{1}$ 上算对了。渲染里把 BRDF 换成可解析积分的近似、把环境光换成低阶球谐（<a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>），都是在这条稠密性上做文章。（表格见上面的 EN 块：3.44 对应简单函数、3.47 对应阶梯函数、3.48 对应连续紧支撑函数；三者的证明都是&rdquo;上一级稠密性 + 三角不等式&rdquo;。）</p></div></div>
+<p>|&mdash;|&mdash;|&mdash;|
+| 3.44 | simple functions (finitely many values, finite-measure supports) | stratified constant approximation, voxel/brick representations, piecewise constant ambient light |
+| 3.47 | step functions (linear combinations of interval indicators) | 1D piecewise constant reconstruction, nearest-neighbour texture sampling, histograms |
+| 3.48 | continuous functions with bounded support | bilinear/trilinear interpolation, mipmap reconstruction kernels, Gaussian filtering |</p>
+<p>The proofs of the three theorems are structurally identical: <strong>use the density of the previous level plus the triangle inequality</strong>. This yields a practical corollary: any linear functional continuous with respect to $L^{1}$ (for instance &ldquo;integrate over a region&rdquo;) is correct on all of $L^{1}$ as soon as it is correct on continuous functions. Replacing a BRDF by an analytically integrable approximation, or replacing ambient light by low-order spherical harmonics (<a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a>), exploits exactly this density.</p>
+</div>
+<div class="callout tip"><p class="thm-head">$L^{1}$ 完备性的工程含义 / What completeness of $L^{1}$ means in practice</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$L^{1}(\lambda)$ is complete (proved in Chapter 6), while the Riemann integrable functions are incomplete under $\|\cdot\|_1$. The engineering difference is concrete: if the image sequence produced by a progressive renderer — or the sequence of estimators that use a different sample count every frame — is Cauchy in $L^{1}$, then it has an $L^{1}$ limit, and <strong>that limit is a legitimate integrable function</strong>, not &ldquo;some ideal image that does not exist&rdquo;. That is why progressive rendering may safely &ldquo;take the limit frame&rdquo; without worrying that the target does not exist. With Riemann integrals only, this guarantee disappears: the $L^{1}$ limit of a sequence of step functions may be a Riemann non-integrable function (for instance some approximation of $\mathbf{1}_{\mathbb{Q}}$).</p></div><div class="bi-zh" lang="zh-CN"><p>$L^{1}(\lambda)$ 完备（第 6 章会证），而 Riemann 可积函数全体在 $\|\cdot\|_1$ 下不完备。工程上的差别很具体：渐进式渲染产生的图像序列、以及&rdquo;每帧用不同采样数&rdquo;的估计量序列，如果在 $L^{1}$ 中 Cauchy，就一定有 $L^{1}$ 极限——<strong>极限本身是一个合法的可积函数</strong>，而不是&rdquo;某个不存在的理想图像&rdquo;。这就是为什么渐进式渲染可以放心地&rdquo;取极限帧&rdquo;而不担心目标不存在。若只用 Riemann 积分，这个保证没有了：一列阶梯函数的 $L^{1}$ 极限可能是一个 Riemann 不可积的函数（例如 $\mathbf{1}_{\mathbb{Q}}$ 的某种逼近）。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：用 3.34 判断 Dirichlet 函数 $\mathbf{1}_{\mathbb{Q}\cap[0,1]}$ 的 Riemann 可积性。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Use 3.34 to decide whether the Dirichlet function $\mathbf{1}_{\mathbb{Q}\cap[0,1]}$ is Riemann integrable.</p></div><div class="bi-zh" lang="zh-CN"><p>它在每一点都不连续：任意 $x$ 的任意邻域内既有有理数（函数值 $1$）又有无理数（函数值 $0$），故不连续点集是整个 $[0,1]$，测度为 $1\ne0$。由 3.34，它不 Riemann 可积。但它 Lebesgue 可积，且 $\int_{[0,1]}\mathbf{1}_{\mathbb{Q}}\,d\lambda=\lambda(\mathbb{Q}\cap[0,1])=0$。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This exercise displays both directions of 3.34 at once: a discontinuity set of positive measure $\Rightarrow$ not integrable; and the Lebesgue integral is insensitive to null sets (the rationals are null, so the function equals $0$ almost everywhere).</p></div><div class="bi-zh" lang="zh-CN"><p>这道题同时展示了 3.34 的两个方向：不连续点集非零测 $\Rightarrow$ 不可积；以及 Lebesgue 积分对零测集不敏感（有理数集测度为零，函数&rdquo;几乎处处&rdquo;等于 $0$）。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：3.34 的证明中，$g_n$ 为什么必须递增、$h_n$ 为什么必须递减？如果改用非等分划理会怎样？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the proof of 3.34, why must $g_n$ increase and $h_n$ decrease? What if non-nested partitions were used?</p></div><div class="bi-zh" lang="zh-CN"><p>因为 $P_{n+1}$ 是 $P_n$ 的细分：细分后每段变小，$f$ 在更小集合上的下确界只会变大、上确界只会变小，故 $g_n\le g_{n+1}$、$h_n\ge h_{n+1}$。单调性保证 $f^{L}=\lim g_n$ 存在（有界单调），并且可以用有界收敛定理取极限得到 3.37。若改用任意划分（非嵌套），$g_n$ 不单调，$\lim g_n$ 可能不存在，3.37 就无从谈起——不过可以改用 $\sup_n$ 与 $\inf_n$，结论仍然对，只是证明要多一层。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The key is &ldquo;nested refinement $\Rightarrow$ monotonicity&rdquo;. Axler chooses the $2^{n}$ equal subdivision precisely to guarantee nesting: $P_{n+1}$ bisects every piece of $P_n$.</p></div><div class="bi-zh" lang="zh-CN"><p>关键是&rdquo;嵌套细分 $\Rightarrow$ 单调&rdquo;。原文选 $2^{n}$ 等分正是为了保证嵌套：$P_{n+1}$ 把 $P_n$ 的每段再二分。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：$f\in L^{1}(\mathbb{R})$ 是否蕴含 $f$ 有界？举例说明。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Does $f\in L^{1}(\mathbb{R})$ imply that $f$ is bounded? Give an example.</p></div><div class="bi-zh" lang="zh-CN"><p>不蕴含。取 $f(x)=x^{-1/2}\mathbf{1}_{(0,1)}(x)$，则 $\int|f|\,d\lambda=2&lt;\infty$，但 $f$ 在 $0$ 附近无界。$L^{1}$ 控制的是&rdquo;积分大小&rdquo;，不是&rdquo;逐点大小&rdquo;；控制逐点大小是 $L^{\infty}$ 的事。这也解释了 3.44–3.48 的逼近为什么都在 $L^{1}$ 范数下进行，而不是一致范数下：一致逼近对无界函数根本不可能。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Conversely, boundedness does not imply $L^{1}$ (the constant $1$ on $\mathbb{R}$ is bounded but not integrable). The two conditions are independent, which is exactly why the DCT needs &ldquo;$|f_k|\le g$ <strong>and</strong> $\int g&lt;\infty$&rdquo; simultaneously.</p></div><div class="bi-zh" lang="zh-CN"><p>反过来，有界也不蕴含 $L^{1}$（常数 $1$ 于 $\mathbb{R}$ 上有界但不可积）。两个条件互相独立，这正是 DCT 需要&rdquo;$|f_k|\le g$ <strong>且</strong> $\int g&lt;\infty$&rdquo;两条并用的原因。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：3.47 的证明中，为什么必须有 $|A_k|&lt;\infty$？如果某个 $|A_k|=\infty$ 会怎样？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the proof of 3.47, why is $|A_k|&lt;\infty$ indispensable? What happens if some $|A_k|=\infty$?</p></div><div class="bi-zh" lang="zh-CN"><p>第二步要取开集 $G_k\supseteq A_k$ 并让 $|G_k\setminus A_k|$ 任意小，然后取 $G_k$ 的&rdquo;有限个有界开区间&rdquo;部分 $E_k$ 使 $|G_k\setminus E_k|$ 任意小。若 $|A_k|=\infty$，则 $|G_k|=\infty$，而有限个有界区间的并总有大界，其测度有限，故 $|G_k\setminus E_k|=\infty$，无论怎么取都无法变小。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This is also why 3.44 can only deliver &ldquo;$L^{1}$ simple functions&rdquo; (every $E_k$ of finite measure). If level sets of infinite measure were allowed, the level of &ldquo;simple functions&rdquo; would already lie outside $L^{1}$.</p></div><div class="bi-zh" lang="zh-CN"><p>这也正是 3.44 只能给出&rdquo;$L^{1}$ 简单函数&rdquo;（每个 $E_k$ 测度有限）的原因。若允许无限测度的水平集，&rdquo;简单函数&rdquo;这一级就已经不在 $L^{1}$ 里了。</p></div></div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：为什么 3.48 要求 $\{g\ne0\}$ 有界？这个条件在 §4B 里有什么用？</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Why does 3.48 require $\{g\ne0\}$ to be bounded? What is this condition used for in §4B?</p></div><div class="bi-zh" lang="zh-CN"><p>有界支撑保证 $g$ 在每个有界区间外恒为零，从而&rdquo;局部平均&rdquo; $\frac{1}{2t}\int_{b-t}^{b+t}|g-g(b)|$ 在 $|b|$ 很大时自动很小（因为 $g$ 与 $g(b)$ 都是 $0$），使得 4.10 的估计只需要在紧集上做。同时 $g$ 连续 $+$ 紧支撑 $\Rightarrow$ $g$ 一致连续，这给出 $\sup_{|x-b|\le t}|g(x)-g(b)|\to0$ 的<strong>统一</strong>速率（与 $b$ 无关）。</p>
+<blockquote>
+<p>[!success]- 答案 / Answer</p>
+</blockquote></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $g$ were merely in $L^{1}$ and not continuous, the pointwise estimate of 4.10 type would have to be treated separately for each $b$, so no &ldquo;almost everywhere&rdquo; conclusion could be reached. The value of 3.48 is that it replaces an arbitrary $L^{1}$ function by one &ldquo;good enough for pointwise estimates&rdquo;, with the error paid by $\|f-g\|_1$, and then the maximal inequality (4.8) converts the $L^{1}$ error into &ldquo;the bad set has small measure&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $g$ 只在 $L^{1}$ 里而不连续，4.10 型的逐点估计对每个 $b$ 都要单独处理，无法得到&rdquo;几乎处处&rdquo;的结论。3.48 的价值就是把任意 $L^{1}$ 函数换成一个&rdquo;好到可以做逐点估计&rdquo;的函数，误差用 $\|f-g\|_1$ 付账，再由极大不等式（4.8）把 $L^{1}$ 误差转成&rdquo;坏点集的测度小&rdquo;。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Seven neighbours of this note; the first and the fourth carry most of the logical weight.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇有七个邻居，其中第一与第四条承担了主要的逻辑重量。</p></div></div>
+<ul>
+<li><strong>EN</strong>  <a href="203-控制收敛定理.html">203 控制收敛定理</a> — the Bounded Convergence Theorem (3.26) is what takes the limit in the proof of 3.34; 3.28 and 3.29 also come from that note.
+  <strong>ZH</strong>  <a href="203-控制收敛定理.html">203 控制收敛定理</a> —— 本篇证明 3.34 时对 $g_n,h_n$ 取极限用的就是有界收敛定理（3.26）；3.28、3.29 也来自那一篇。</li>
+<li><strong>EN</strong>  <a href="201-非负函数积分.html">201 非负函数积分</a> — &ldquo;a nonnegative function has integral zero iff it vanishes a.e.&rdquo; is the sole basis of the last step of 3.34; 3.9 is the starting point of 3.44.
+  <strong>ZH</strong>  <a href="201-非负函数积分.html">201 非负函数积分</a> —— &ldquo;非负函数积分为零 $\iff$ 几乎处处为零&rdquo;是 3.34 最后一步的唯一依据；3.9 是 3.44 的起点。</li>
+<li><strong>EN</strong>  <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a> — the splitting $f=f^{+}-f^{-}$ and the linearity of $L^{1}$; the analysis of the equality in 3.44 relies entirely on this splitting.
+  <strong>ZH</strong>  <a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a> —— $f=f^{+}-f^{-}$ 的拆分与 $L^{1}$ 的线性性；3.44 的等号分析全靠这套拆分。</li>
+<li><strong>EN</strong>  <a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a> — the direct use of 3.48: the proof of 4.10 (Lebesgue Differentiation Theorem) needs &ldquo;every $L^{1}$ function can be approximated in $L^{1}$ by a continuous compactly supported function&rdquo; (4.11 in Axler).
+  <strong>ZH</strong>  <a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a> —— 3.48 的直接用途：4.10（Lebesgue 微分定理）的证明需要&rdquo;任意 $L^{1}$ 函数可被连续紧支撑函数 $L^{1}$ 逼近&rdquo;这条（原文 4.11）。</li>
+<li><strong>EN</strong>  <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> — 3.47 uses outer regularity (2.71(e): open sets approximate Borel sets from outside) and &ldquo;every open set is a countable union of disjoint open intervals&rdquo;.
+  <strong>ZH</strong>  <a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a> —— 3.47 用到的外正则性（2.71(e)：开集从外逼近 Borel 集）与&rdquo;开集是可数个不交开区间之并&rdquo;。</li>
+<li><strong>EN</strong>  <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> — completeness and density arguments for $L^{1}$ and $L^{2}$ are structurally identical; convergence of spherical harmonic truncation uses the same &ldquo;density + triangle inequality&rdquo; pattern.
+  <strong>ZH</strong>  <a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a> —— $L^{1}$ 与 $L^{2}$ 的完备性、稠密性论证同构；球谐截断的收敛性用的是同一套&rdquo;稠密 $+$ 三角不等式&rdquo;结构。</li>
+<li><strong>EN</strong>  <a href="803-定理速查.html">803 定理速查</a> — a one-page lookup for 3.34 and 3.39–3.48.
+  <strong>ZH</strong>  <a href="803-定理速查.html">803 定理速查</a> —— 3.34、3.39–3.48 的一页速查。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="203-控制收敛定理.html">← 203 控制收敛定理</a></span><span><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="201-非负函数积分.html">201</a><a class="chip" href="202-单调收敛定理与实值积分.html">202</a><a class="chip" href="203-控制收敛定理.html">203</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

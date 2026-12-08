@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定理速查</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 定理速查</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 803 · 参考</p><h1>定理速查 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#reference">测度论 · 参考</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-8">参考与速查</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#measures-and-measurability">一、测度与可测性 / Measures and measurability</a></li><li><a href="#integration-and-convergence">二、积分与收敛 / Integration and convergence</a></li><li><a href="#differentiation">三、微分 / Differentiation</a></li><li><a href="#product-measures">四、乘积测度 / Product measures</a></li><li><a href="#rn-signed-measures-and-radonnikodym">五、符号测度与 RN / Signed measures and Radon–Nikodym</a></li><li><a href="#probability">六、概率 / Probability</a></li><li><a href="#results-on-the-application-side">七、应用侧结论 / Results on the application side</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">怎么用 / How to use this note</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Look up by topic: what the theorem is called, which note it lives in, and what it is good for. The theorem numbers of the textbooks appear in the body of the individual notes; this table deliberately omits them so that the Axler and Folland numbering schemes are not conflated. For the dependency order between results, see the diagram on <a href="000-首页.html">000 首页</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>按主题查&rdquo;这条定理叫什么、在哪一篇、能干什么&rdquo;。原书编号见各笔记正文（本表不重复编号，避免与 Axler/Folland 的编号体系混淆）。想看依赖顺序，去 <a href="000-首页.html">000 首页</a> 的图。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The three columns are: the standard English name (what a paper will call it), the fixed Chinese rendering used across this library, and a third column that bundles &ldquo;where it lives&rdquo; with &ldquo;what it is for&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>三列分别是：标准英文名（论文里会用的叫法）、本库统一的中文译名、以及把&rdquo;在哪一篇&rdquo;和&rdquo;能干什么&rdquo;合在一起的说明列。</p></div></div>
+<h2 id="measures-and-measurability">一、测度与可测性 / Measures and measurability</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>This block collects the machinery that decides which sets and which functions are admissible at all. Nothing here integrates anything yet: these are closure properties, and they are exactly what makes the rest of the subject well posed. If a later argument &ldquo;obviously&rdquo; takes a countable union or a pointwise limit, the justification is somewhere in this table.</p></div><div class="bi-zh" lang="zh-CN"><p>这一块决定&rdquo;哪些集合、哪些函数是可用的&rdquo;。这里还没有积分：全是封闭性，而正是这些封闭性让后面整个理论写得下去。后面凡是&rdquo;显然&rdquo;取了可数并或逐点极限的地方，依据都在这张表里。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在 / 用途）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>monotonicity, countable subadditivity</td>
+<td>外测度的单调性与可数次可加性</td>
+<td><a href="101-外测度.html">101 外测度</a>；所有覆盖论证的起点</td>
+</tr>
+<tr>
+<td>outer measure of an interval</td>
+<td>区间外测度等于长度</td>
+<td><a href="101-外测度.html">101 外测度</a>；保证&rdquo;新大小&rdquo;兼容旧长度</td>
+</tr>
+<tr>
+<td>non-additivity of outer measure</td>
+<td>外测度不可加</td>
+<td><a href="101-外测度.html">101 外测度</a>；解释为何要限制可测集</td>
+</tr>
+<tr>
+<td>closure under countable intersections</td>
+<td>σ-代数对可数交封闭</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>；事件域的基本运算</td>
+</tr>
+<tr>
+<td>σ-algebra generated by a collection</td>
+<td>生成 σ-代数</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>；Borel 集的定义方式</td>
+</tr>
+<tr>
+<td>equivalent characterizations of measurability</td>
+<td>可测函数的等价刻画</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>；判断一个函数是否可测</td>
+</tr>
+<tr>
+<td>sums, products, limits of measurable functions</td>
+<td>可测函数的运算封闭性</td>
+<td><a href="102-σ-代数与可测函数.html">102 σ-代数与可测函数</a>；逐点极限仍可测</td>
+</tr>
+<tr>
+<td>continuity from below / above</td>
+<td>测度的连续性（下/上连续）</td>
+<td><a href="103-测度.html">103 测度</a>；极限与测度交换</td>
+</tr>
+<tr>
+<td>additivity on Borel sets</td>
+<td>Borel 集上外测度可加</td>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>；Lebesgue 测度存在性</td>
+</tr>
+<tr>
+<td>Carathéodory&rsquo;s criterion</td>
+<td>Carathéodory 判据</td>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>；判定集合可测</td>
+</tr>
+<tr>
+<td>measurable sets form a σ-algebra</td>
+<td>可测集构成 σ-代数</td>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>；可测集族的封闭性</td>
+</tr>
+<tr>
+<td>Cantor set: measure zero, cardinality $\mathfrak{c}$</td>
+<td>Cantor 集零测、势为连续统</td>
+<td><a href="104-Lebesgue-测度.html">104 Lebesgue 测度</a>；&rdquo;零测不等于可数&rdquo;</td>
+</tr>
+<tr>
+<td>Egorov&rsquo;s theorem</td>
+<td>Egorov 定理</td>
+<td><a href="105-收敛模式.html">105 收敛模式</a>；逐点收敛 ⇒ 几乎一致收敛</td>
+</tr>
+<tr>
+<td>Luzin&rsquo;s theorem</td>
+<td>Luzin 定理</td>
+<td><a href="105-收敛模式.html">105 收敛模式</a>；可测函数几乎连续</td>
+</tr>
+<tr>
+<td>approximation by simple functions</td>
+<td>简单函数逼近</td>
+<td><a href="105-收敛模式.html">105 收敛模式</a>；积分定义的基石</td>
+</tr>
+</tbody>
+</table>
+<h2 id="integration-and-convergence">二、积分与收敛 / Integration and convergence</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Two convergence theorems plus Fatou&rsquo;s lemma are the entire answer to the question &ldquo;when may a limit move inside an integral&rdquo;. Every convergence claim in a Monte Carlo estimator reduces to one of these three: monotone convergence when the summands are nonnegative, dominated convergence when an integrable majorant exists, Fatou when you only want a one-sided inequality.</p></div><div class="bi-zh" lang="zh-CN"><p>两个收敛定理加 Fatou 引理，完整回答了&rdquo;极限什么时候能搬进积分里&rdquo;。蒙特卡洛估计量的每一条收敛断言都归结为这三条之一：被加项非负时用单调收敛，有可积控制函数时用控制收敛，只要单边不等式时用 Fatou。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在 / 用途）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>integral of nonnegative functions</td>
+<td>非负函数积分（上确界定义）</td>
+<td><a href="201-非负函数积分.html">201 非负函数积分</a>；一切积分的定义</td>
+</tr>
+<tr>
+<td>Monotone Convergence Theorem</td>
+<td>单调收敛定理</td>
+<td><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>；非负单调极限可交换</td>
+</tr>
+<tr>
+<td>Fatou&rsquo;s lemma</td>
+<td>Fatou 引理</td>
+<td><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>；下极限不等式</td>
+</tr>
+<tr>
+<td>linearity, monotonicity</td>
+<td>积分的线性性与单调性</td>
+<td><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>；常规运算</td>
+</tr>
+<tr>
+<td>invariance under a.e. modification</td>
+<td>a.e. 修改不改变积分</td>
+<td><a href="202-单调收敛定理与实值积分.html">202 单调收敛定理与实值积分</a>；零测集可忽略</td>
+</tr>
+<tr>
+<td>Bounded Convergence Theorem</td>
+<td>有界收敛定理</td>
+<td><a href="203-控制收敛定理.html">203 控制收敛定理</a>；有限测度空间上的简化版 DCT</td>
+</tr>
+<tr>
+<td>Dominated Convergence Theorem</td>
+<td>控制收敛定理</td>
+<td><a href="203-控制收敛定理.html">203 控制收敛定理</a>；交换极限与积分的主力</td>
+</tr>
+<tr>
+<td>Lebesgue&rsquo;s criterion</td>
+<td>Riemann 可积 ⇔ 不连续点零测</td>
+<td><a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a>；两套积分的关系</td>
+</tr>
+<tr>
+<td>approximation by continuous / $C_c$ functions</td>
+<td>良好函数逼近</td>
+<td><a href="204-Riemann-积分与-Lebesgue-积分.html">204 Riemann 积分与 Lebesgue 积分</a>；稠密性论证</td>
+</tr>
+</tbody>
+</table>
+<h2 id="differentiation">三、微分 / Differentiation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Differentiation runs the integral backwards: it recovers the integrand from the indefinite integral. The engine is the maximal operator — the Vitali covering lemma bounds it, and that bound is what upgrades local averages to almost-everywhere convergence. Density points are the same statement read pointwise rather than as a theorem about functions.</p></div><div class="bi-zh" lang="zh-CN"><p>微分是把积分倒着走一遍：从不定积分把被积函数找回来。发动机是极大算子——Vitali 覆盖引理给出它的界，而这个界正是把&rdquo;局部平均&rdquo;升级成&rdquo;几乎处处收敛&rdquo;的那一步。密度点则是同一条陈述逐点地读，而不是作为函数层面的定理来读。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在 / 用途）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markov&rsquo;s inequality</td>
+<td>Markov 不等式</td>
+<td><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a>；分布尾界</td>
+</tr>
+<tr>
+<td>Vitali covering lemma</td>
+<td>Vitali 覆盖引理</td>
+<td><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a>；从覆盖中抽不交子族</td>
+</tr>
+<tr>
+<td>Hardy–Littlewood maximal inequality</td>
+<td>极大不等式</td>
+<td><a href="301-极大函数与-Vitali-覆盖.html">301 极大函数与 Vitali 覆盖</a>；控制局部平均</td>
+</tr>
+<tr>
+<td>Lebesgue differentiation theorem</td>
+<td>Lebesgue 微分定理</td>
+<td><a href="302-Lebesgue-微分定理.html">302 Lebesgue 微分定理</a>；几乎处处平均收敛</td>
+</tr>
+<tr>
+<td>density point</td>
+<td>密度点</td>
+<td><a href="303-密度点与不定积分.html">303 密度点与不定积分</a>；集合的局部结构</td>
+</tr>
+<tr>
+<td>differentiation of the indefinite integral</td>
+<td>不定积分可微、a.e. 导数等于被积函数</td>
+<td><a href="303-密度点与不定积分.html">303 密度点与不定积分</a>；微积分基本定理的 Lebesgue 版</td>
+</tr>
+</tbody>
+</table>
+<h2 id="product-measures">四、乘积测度 / Product measures</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Product measure is what turns &ldquo;sample two things independently&rdquo; into a mathematical statement. Tonelli and Fubini are one theorem with two hypotheses: nonnegativity buys you the interchange for free, integrability buys it in the absolutely convergent case. The section results (area under a graph, the volume of the unit ball) are the geometric payoffs.</p></div><div class="bi-zh" lang="zh-CN"><p>乘积测度把&rdquo;独立地抽两件事&rdquo;变成一句数学陈述。Tonelli 与 Fubini 是同一条定理的两个假设版本：非负性让换序免费，可积性则在绝对收敛的情形下给出换序。本节里的几何结论（图形下面积、单位球体积）就是它的红利。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在 / 用途）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>measurability of sections</td>
+<td>截口可测</td>
+<td><a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>；乘积 σ-代数的基本性质</td>
+</tr>
+<tr>
+<td>Monotone Class Theorem</td>
+<td>单调类定理</td>
+<td><a href="401-乘积-σ-代数与单调类定理.html">401 乘积 σ-代数与单调类定理</a>；从 π-系推到 σ-代数</td>
+</tr>
+<tr>
+<td>existence and uniqueness of product measure</td>
+<td>乘积测度存在唯一</td>
+<td><a href="402-乘积测度.html">402 乘积测度</a>；$\mu\times\nu$ 的构造</td>
+</tr>
+<tr>
+<td>Tonelli&rsquo;s theorem</td>
+<td>Tonelli 定理</td>
+<td><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>；非负函数可换序</td>
+</tr>
+<tr>
+<td>Fubini&rsquo;s theorem</td>
+<td>Fubini 定理</td>
+<td><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>；可积函数可换序</td>
+</tr>
+<tr>
+<td>area under the graph</td>
+<td>图形下面积</td>
+<td><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>；积分与测度的几何解释</td>
+</tr>
+<tr>
+<td>Lebesgue measure on $\mathbb{R}^n$</td>
+<td>$\mathbb{R}^n$ 上 Lebesgue 测度</td>
+<td><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>；多维体积</td>
+</tr>
+<tr>
+<td>volume of the unit ball</td>
+<td>单位球体积公式</td>
+<td><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>；$\pi^{n/2}/\Gamma(n/2+1)$</td>
+</tr>
+<tr>
+<td>equality of mixed partials</td>
+<td>混合偏导相等（Fubini 证明）</td>
+<td><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>；分析定理的测度论证明</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rn-signed-measures-and-radonnikodym">五、符号测度与 RN / Signed measures and Radon–Nikodym</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Signed measures exist so that a difference of measures is again a measure; that is what lets a weight such as $p-q$, or a difference of contributions, be handled by the same machinery. Radon–Nikodym is the existence theorem for densities, and a probability density function is nothing but an RN derivative. The chain rule in the last row is the reason weights compose multiplicatively across a change of variables.</p></div><div class="bi-zh" lang="zh-CN"><p>符号测度的用处是让&rdquo;测度之差&rdquo;仍然是测度；于是像 $p-q$ 这样的权重、或两个贡献之差，都能用同一套机器处理。Radon–Nikodym 是密度的存在性定理，而概率密度函数不过是 RN 导数。最后一行那个链式法则，正是权重在换元下可以连乘的原因。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在 / 用途）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>total variation is a measure</td>
+<td>全变差是测度</td>
+<td><a href="501-全变差.html">501 全变差</a>；符号测度的&rdquo;绝对值&rdquo;</td>
+</tr>
+<tr>
+<td>space of measures is Banach</td>
+<td>测度空间是 Banach 空间</td>
+<td><a href="501-全变差.html">501 全变差</a>；测度序列的收敛</td>
+</tr>
+<tr>
+<td>Hahn Decomposition Theorem</td>
+<td>Hahn 分解定理</td>
+<td><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>；正负集分离</td>
+</tr>
+<tr>
+<td>Jordan Decomposition Theorem</td>
+<td>Jordan 分解定理</td>
+<td><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>；$\mu=\mu^+-\mu^-$</td>
+</tr>
+<tr>
+<td>Lebesgue Decomposition Theorem</td>
+<td>Lebesgue 分解定理</td>
+<td><a href="502-Hahn-与-Jordan-分解.html">502 Hahn 与 Jordan 分解</a>；绝对连续 + 奇异</td>
+</tr>
+<tr>
+<td>Radon–Nikodym Theorem</td>
+<td>Radon–Nikodym 定理</td>
+<td><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>；密度存在性</td>
+</tr>
+<tr>
+<td>chain rule for RN derivatives</td>
+<td>RN 导数的链式法则</td>
+<td><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>；复合测度变换</td>
+</tr>
+<tr>
+<td>duality of $L^p$</td>
+<td>$L^p$ 的对偶</td>
+<td><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>；Riesz 表示</td>
+</tr>
+</tbody>
+</table>
+<h2 id="probability">六、概率 / Probability</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Probability is measure theory with $P(\Omega)=1$ plus one genuinely new notion: independence, which is a property of a <em>family of sets on a product space</em>, not of the measure alone. That is why this list is short — everything except independence is a translation, and the translation table is in <a href="601-概率空间与独立性.html">601 概率空间与独立性</a> §12-6.</p></div><div class="bi-zh" lang="zh-CN"><p>概率论是&rdquo;$P(\Omega)=1$ 的测度论&rdquo;再加上一个真正新的概念：独立性——注意它是<strong>乘积空间上一族集合</strong>的性质，不是测度本身的性质。所以这张表很短：除了独立性，其余全是翻译，而翻译对照表在 <a href="601-概率空间与独立性.html">601 概率空间与独立性</a> 的 §12-6。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在 / 用途）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>probability space</td>
+<td>概率空间</td>
+<td><a href="601-概率空间与独立性.html">601 概率空间与独立性</a>；$P(\Omega)=1$</td>
+</tr>
+<tr>
+<td>independent events / independent random variables</td>
+<td>独立事件 / 独立随机变量</td>
+<td><a href="601-概率空间与独立性.html">601 概率空间与独立性</a>；采样独立性</td>
+</tr>
+<tr>
+<td>conditional probability, Bayes&rsquo; theorem</td>
+<td>条件概率与 Bayes</td>
+<td><a href="601-概率空间与独立性.html">601 概率空间与独立性</a>；重要性采样的贝叶斯视角</td>
+</tr>
+<tr>
+<td>variance, standard deviation</td>
+<td>方差与标准差</td>
+<td><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>；估计量误差</td>
+</tr>
+<tr>
+<td>distribution and density functions</td>
+<td>分布函数与密度函数</td>
+<td><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>；密度的 RN 来源</td>
+</tr>
+<tr>
+<td>Weak Law of Large Numbers</td>
+<td>弱大数定律</td>
+<td><a href="602-分布、密度与大数定律.html">602 分布、密度与大数定律</a>；估计量依概率收敛</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results-on-the-application-side">七、应用侧结论 / Results on the application side</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>These are the statements a renderer actually leans on, listed without proof. Each row is a one-line summary of a note; if a row surprises you, the corresponding note is where the derivation is. The order is the order in which the ideas are used: unbiasedness first, then the weight, then the measure change, then the estimates that follow from $L^2$.</p></div><div class="bi-zh" lang="zh-CN"><p>这些是渲染器真正依赖的结论，不附证明。每行是一篇笔记的一句话摘要；哪一行看着意外，就去那篇看推导。顺序就是使用顺序：先无偏性，再权重，再测度变换，最后是靠 $L^2$ 得到的那批估计。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明（在）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unbiasedness = one integral identity</td>
+<td>无偏性 = 一个积分等式</td>
+<td><a href="701-期望就是积分.html">701 期望就是积分</a></td>
+</tr>
+<tr>
+<td>importance-sampling weight = RN derivative $p/q$</td>
+<td>重要性采样权重 = RN 导数 $p/q$</td>
+<td><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a></td>
+</tr>
+<tr>
+<td>MIS unbiasedness ⇔ weights sum to 1</td>
+<td>MIS 无偏性 ⇔ 权重之和为 1</td>
+<td><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a></td>
+</tr>
+<tr>
+<td>$\int_{H^2}\cos\theta\,d\sigma=\pi$</td>
+<td>半球投影立体角总测度</td>
+<td><a href="703-立体角与半球测度.html">703 立体角与半球测度</a></td>
+</tr>
+<tr>
+<td>area→solid-angle Jacobian $\cos\theta_y/r^2$</td>
+<td>面积→立体角的 Jacobian</td>
+<td><a href="703-立体角与半球测度.html">703 立体角与半球测度</a></td>
+</tr>
+<tr>
+<td>truncated SH expansion is the $L^2$-best approximation</td>
+<td>截断球谐展开是 $L^2$ 最佳逼近</td>
+<td><a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a></td>
+</tr>
+<tr>
+<td>convolution with a rotationally symmetric kernel = termwise product</td>
+<td>旋转对称核的卷积 = 频域逐项相乘</td>
+<td><a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影</a></td>
+</tr>
+<tr>
+<td>overall measure-theory → renderer map</td>
+<td>测度论 → 渲染器总映射</td>
+<td><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="000-首页.html">000 首页</a></li>
+<li><a href="804-术语表.html">804 术语表</a></li>
+<li><a href="801-Folland-对照.html">801 Folland 对照</a></li>
+</ul><div class="note-foot"><div class="pager"><span><a href="802-Capinski-与-Bartle-对照.html">← 802 Capinski 与 Bartle 对照</a></span><span><a href="804-术语表.html">804 术语表 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="801-Folland-对照.html">801</a><a class="chip" href="802-Capinski-与-Bartle-对照.html">802</a><a class="chip" href="804-术语表.html">804</a><a class="chip" href="1901-术语表.html">1901</a><a class="chip" href="1902-定理速查.html">1902</a><a class="chip" href="1903-书单与章节映射.html">1903</a><a class="chip" href="1904-符号-公式索引.html">1904</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

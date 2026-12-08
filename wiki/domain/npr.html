@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非真实感渲染与风格化 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>非真实感渲染与风格化</span></div>
+<p class="kicker">感知、交互与工程 · Non-Photorealistic Rendering</p>
+<h1>非真实感渲染与风格化</h1>
+<p class="lede">非真实感渲染研究如何用图形手段复现绘画、插图、卡通与版画等视觉语言，核心问题是在 3D 场景或图像上生成有意义的线条、色调与笔触，并保持时间一致性。它连接视觉感知、艺术史与渲染工程：既要解释人类画家为什么这样画，也要把这些规律写成可实时执行的算法。风格化动画、游戏美术、技术插图与移动端字体化 UI 是它的主要落地场景。</p>
+<p class="meta-line">43 篇论文 · 29 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>43</b><span>本领域论文（库内）</span></div><div class="fig"><b>29</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">图像处理与滤波</span><span class="chip">视觉感知与艺术史基础</span><span class="chip">渲染管线基础</span></div>
+<div class="callout quote">先读 Gooch 与 Strothotte 两本教材，建立线条、色调、笔触的分类体系，再用 McCloud 补上漫画语言的感知基础；随后把清单中的轮廓检测、hatching、toon shading 各实现成一个 shader。检验标准：能对同一个模型既做出看起来像手绘的线稿，又做出可控的风格化着色，并能说清每个参数对应哪一种绘画约定。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">8 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2001%20-%20Non-Photorealistic%20Rendering%20%28Book%29.pdf" target="_blank" rel="noopener">Non-Photorealistic Rendering</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2001</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Gooch 夫妇的 NPR 教材，系统给出轮廓线、色调渲染、笔触与风格化的分类与算法；作为入门主教材，先通读线条与着色体系几章。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2002%20-%20Non-Photorealistic%20Computer%20Graphics%20Modeling%2C%20Rendering%2C%20and%20Animation%20%28Book%29.pdf" target="_blank" rel="noopener">Non-Photorealistic Computer Graphics Modeling, Rendering, and Animation</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2002</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Strothotte &amp; Schlechtweg 的教材，更偏图像域与感知、艺术理论，与 Gooch 那本互补；读它来把风格拆解成可操作的视觉变量。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1994%20-%20Understanding%20Comics-%20The%20Invisible%20Art%20%28Book%29.pdf" target="_blank" rel="noopener">Understanding Comics- The Invisible Art</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1994</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">McCloud 的漫画理论经典，讲清简化、符号化与线条如何被读者理解；NPR 中几乎所有线条取舍都能在这里找到感知依据，务必先读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1999%20-%20Introduction%20to%203D%20Non-Photorealistic%20Rendering-%20Silhouettes%20and%20Outlines%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Introduction to 3D Non-Photorealistic Rendering- Silhouettes and Outlines</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>1999</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 教程，专门讲 3D 模型的轮廓与外部线，是清单里最直接的动手入口；边读边实现一个 silhouette 检测器。它也是本领域最好的入门综述。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1990%20-%20Comprehensible%20Rendering%20of%203-D%20Shapes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Comprehensible Rendering of 3-D Shapes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1990</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">较早把可理解性而非照片真实作为渲染目标的工作，用线画与简化表达 3D 形状；读它理解 NPR 的动机来自信息传达。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1996%20-%20Cartoon-Looking%20Rendering%20of%203D-Scenes%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Cartoon-Looking Rendering of 3D-Scenes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">卡通渲染的技术报告经典，给出色阶量化与轮廓线的早期完整方案；cel shading 的源头，读它是为了看清 toon 的极简假设。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20A%20Survey%20of%20Stroke-Based%20Rendering%20%28IEEE%29.pdf" target="_blank" rel="noopener">A Survey of Stroke-Based Rendering</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2003</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">笔触渲染综述，把 painterly rendering 的笔触放置、方向与分层策略归类；做水彩或油画风格前先读它建立方法地图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20A%20Developer%27s%20Guide%20to%20Silhouette%20Algorithms%20for%20Polygonal%20Models%20%28IEEE%29.pdf" target="_blank" rel="noopener">A Developer&#x27;s Guide to Silhouette Algorithms for Polygonal Models</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">多边形模型轮廓算法的开发者指南，比较 silhouette、crease、boundary 边的检测与代价；作为轮廓工程的工具书随手查阅。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1997%20-%20Real-Time%20Nonphotorealistic%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-Time Nonphotorealistic Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1997</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Markosian 等的实时 NPR 系统，用参考图与笔触模板在交互帧率下生成手绘感；读它理解风格由笔触模板决定的早期范式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20A%20Non-Photorealistic%20Lighting%20Model%20for%20Automatic%20Technical%20Illustration%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">A Non-Photorealistic Lighting Model for Automatic Technical Illustration</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Gooch 的冷暖色调光照模型，用色相偏移替代明暗来传达形状；这是 toon 与 technical illustration 着色的经典公式，要能手推。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2000%20-%20Illustrating%20Smooth%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Illustrating Smooth Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Hertzmann &amp; Zorin 把光滑曲面的插图表达形式化，讨论轮廓、脊线与色调的配合；从多边形走向光滑曲面，是线条理论的关键一步。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Real-Time%20Hatching%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Real-Time Hatching</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Praun 等的实时 hatching，用 tone 与纹理映射实现可缩放的排线；把笔触变成 GPU 纹理查表的转折点，重点看 tone 到纹理坐标的映射。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20Coherent%20Stylized%20Silhouettes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Coherent Stylized Silhouettes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Northrup &amp; Markosian 的连贯风格化轮廓，用屏幕空间搜索保持线条连续与风格一致；读它解决轮廓线抖动与断裂这一核心工程问题。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20Hardware-Determined%20Feature%20Edges%20%28ACM%29.pdf" target="_blank" rel="noopener">Hardware-Determined Feature Edges</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">把特征边检测放到 GPU 上，用几何与硬件技巧实时出线；与 2003 的 CPU 屏幕空间搜索对比，理解硬件路线的取舍与局限。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20Interactive%20Rendering%20of%20Suggestive%20Contours%20with%20Temporal%20Coherence%20%28ACM%29.pdf" target="_blank" rel="noopener">Interactive Rendering of Suggestive Contours with Temporal Coherence</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">把 suggestive contours 做到交互帧率并处理时间一致性，是感知线条走向实用的代表；重点看它如何用视点连续性与预计算减少闪烁。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20X-Toon-%20An%20Extended%20Toon%20Shader%20%28ACM%29.pdf" target="_blank" rel="noopener">X-Toon- An Extended Toon Shader</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">Barla 等把 toon 着色扩展成可编辑的色调映射与深度控制，让卡通着色可艺术指导；读它理解 toon shading 的参数化设计空间。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2006%20-%20Real-Time%20Pencil%20Rendering%20%28ACM%29.pdf" target="_blank" rel="noopener">Real-Time Pencil Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">实时铅笔素描渲染，用纹理与模糊模拟铅笔笔触与颗粒；这是材质化笔触的典型做法，注意它与 hatching 的分工与互补。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Illustrative%20Rendering%20in%20Team%20Fortress%202%20%28ACM%29.pdf" target="_blank" rel="noopener">Illustrative Rendering in Team Fortress 2</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">TF2 的插画式渲染工业总结，讲清 rim light、色阶与轮廓线如何在美术与引擎之间折中；最值得读的落地案例，注意其可维护性设计。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Line%20Drawings%20via%20Abstracted%20Shading%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Line Drawings via Abstracted Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Judd 等用抽象化着色提取线稿，把光照与线条生成统一起来；读它理解线条来自形状抽象而非仅仅几何边的思路。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Where%20Do%20People%20Draw%20Lines%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Where Do People Draw Lines</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Cole 等的人因研究，收集人类画线数据并分析线条与几何、光照的关系；做 NPR 评测与算法设计前必读，它定义了什么叫好线条。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2010%20-%20Non-Photorealistic%20Rendering%20and%20the%20Science%20of%20Art%20%28ACM%29.pdf" target="_blank" rel="noopener">Non-Photorealistic Rendering and the Science of Art</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2010</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">Hertzmann 的立场文章，讨论 NPR 与艺术科学的关系并提出可检验的研究议程；读它来形成选题判断与研究品味。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20State-of-the-Art%20Report%20on%20Temporal%20Coherence%20for%20Stylized%20Animations%20%28CGF%29.pdf" target="_blank" rel="noopener">State-of-the-Art Report on Temporal Coherence for Stylized Animations</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">风格化动画时间一致性的系统综述，把闪烁、线条抖动与笔触漂移的解法分类；做风格化动画前先读它，避免重复发明。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2011%20-%20XDoG-%20Advanced%20Image%20Stylization%20with%20eXtended%20Difference-of-Gaussians%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">XDoG- Advanced Image Stylization with eXtended Difference-of-Gaussians</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用扩展高斯差分做图像风格化，一条滤波器公式覆盖素描、卡通与水墨多种风格；图像域 NPR 的现代代表，重点看参数空间的语义。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20State%20of%20the%20%E2%80%99Art%27-%20A%20Taxonomy%20of%20Artistic%20Stylization%20Techniques%20for%20Images%20and%20Video%20%28IEEE%29.pdf" target="_blank" rel="noopener">State of the ’Art&#x27;- A Taxonomy of Artistic Stylization Techniques for Images and Video</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">艺术风格化技术的分类学综述，把图像与视频域的笔触、色调与抽象方法系统归类；拿它当 NPR 的全景地图与术语词典。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Computing%20Smooth%20Surface%20Contours%20with%20Accurate%20Topology%20%28ACM%29.pdf" target="_blank" rel="noopener">Computing Smooth Surface Contours with Accurate Topology</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">解决光滑曲面轮廓的拓扑正确性（自交、T 型结等），是线条几何的严谨化工作；读它理解轮廓计算中的数值与拓扑陷阱。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Art-Directed%20Watercolor%20Rendered%20Animation%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Art-Directed Watercolor Rendered Animation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把水彩的扩散、纸纹与干燥效果做到可艺术指导的动画管线；非刚性材质风格的代表，注意它的时间稳定性是怎么设计的。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20Recolorable%20Posterization%20of%20Volumetric%20Radiance%20Fields%20via%20Visibility%20%28EGSR%29.pdf" target="_blank" rel="noopener">Recolorable Posterization of Volumetric Radiance Fields via Visibility</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">对体积辐射场做可重上色的海报化，把风格化操作推进到新兴辐射场表示；读它判断风格化与神经表示交叉处的研究机会。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2022%20-%20Efficient%20Neural%20Style%20Transfer%20For%20Volumetric%20Simulations%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Efficient Neural Style Transfer For Volumetric Simulations</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把神经风格迁移高效地施加到体积仿真数据上，是风格化动画的近期代表；关注它如何避免逐帧独立迁移造成的闪烁。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20ConTesse%20Accurate%20Occluding%20Contours%20for%20Subdivision%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">ConTesse Accurate Occluding Contours for Subdivision Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">精确计算细分曲面的遮挡轮廓，把线画的几何基础做到可信；做高质量线稿渲染必读，注意它相较图像空间方法的精度优势与代价。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/15-non-photorealistic.html">
+  <span class="card-num">Category</span>
+  <h3>非真实感渲染</h3>
+  <p class="card-en">01-real-time-rendering/15-non-photorealistic</p>
+  <p class="card-desc">非真实感渲染、卡通/赛璐璐、素描与水彩风格、技术插图、风格化轮廓。</p>
+  <p class="card-meta"><span><b>43</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=npr">在论文库中检索本领域全部 43 篇论文</a></p>
+<div class="entry-nav"><a href="vr-ar.html"><span class="dir">上一领域</span>← 虚拟现实与增强现实</a><a href="color-perception.html" style="text-align:right"><span class="dir">下一领域</span>颜色科学与视觉感知 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

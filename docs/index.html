@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docs · 翻译与阐释</title>
+<link rel="stylesheet" href="../web/style.css">
+<link rel="stylesheet" href="../web/vendor/katex/katex.min.css">
+<script src="../web/vendor/katex/katex.min.js"></script>
+<script src="../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../docs/index.html" style="color:inherit;text-decoration:none">docs</a></h1>
+    <nav><a href="../docs/index.html">首页</a><a href="../docs/map.html">地图</a><a href="../docs/catalogue.html">目录</a><a href="../docs/topics/index.html">主题</a><a href="../docs/sources/index.html">文献</a><a href="../docs/theorems/index.html">定理</a><a href="../docs/search.html">搜索</a><a href="../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="page-head"><p class="kicker">docs · 翻译与阐释</p><h1>翻译与阐释笔记</h1><p class="lede">子系统 B：对原始内容做的翻译与阐释。索引全部由笔记 frontmatter 生成，不手写。</p></div>
+<p>与 wiki 的分工：<b>wiki 说「库里有什么」，docs 说「这段内容讲什么」</b>。
+每篇笔记中英<b>按段落左右并排</b>，公式本地排版（KaTeX，离线可用）。</p>
+
+<div class="cards">
+  <div class="card"><h3><a href="map.html">领域地图</a></h3>
+    <p class="meta">两个系列各自的读法主线 + 主题覆盖矩阵 + 依赖图。</p></div>
+  <div class="card"><h3><a href="catalogue.html">总目录</a></h3>
+    <p class="meta">按系列、章节段排的全量清单，带定理数 / 公式数 / 字数。</p></div>
+  <div class="card"><h3><a href="topics/index.html">按主题</a></h3>
+    <p class="meta">「测度论这块我写到哪了」——由 frontmatter 自动生成。</p></div>
+  <div class="card"><h3><a href="sources/index.html">按原文文献</a></h3>
+    <p class="meta">「Axler §2A 我做了哪些阐释」——wiki ↔ docs 的接缝。</p></div>
+  <div class="card"><h3><a href="theorems/index.html">定理 · 定义索引</a></h3>
+    <p class="meta">跨篇汇总 1277 条语义块，按类别分组，可深链。</p></div>
+  <div class="card"><h3><a href="notes/index.html">按编号</a></h3>
+    <p class="meta">编号是稳定标识，一经分配不再更改。</p></div>
+  <div class="card"><h3><a href="search.html">站内搜索</a></h3>
+    <p class="meta">只搜 docs；全站（论文 / 书籍 / 笔记）搜索在<a href="../index.html">门户</a>。</p></div>
+</div>
+
+<h2>章节段概览 <span class="badge">85 篇</span></h2>
+<h3>系列 B · 图形学数学基础 <span class="badge">51 篇</span></h3><p class="muted">1xxx 编号：分析 / 线代 / 概率 / 测度 / 信号 / 几何 / 优化 → 渲染数学 + 参考</p><table class=""><thead><tr><th class="">章节段</th><th class="">内容</th><th class="num">篇数</th><th class="num">定理定义</th><th class="num">公式</th><th class="">编号</th></tr></thead><tbody><tr><td class=""><a href="catalogue.html#part-10">索引</a></td><td class=""><span class="muted">首页、使用说明、学习路线、符号约定、数学地图</span></td><td class="num">5</td><td class="num">1</td><td class="num">1</td><td class=""><span class="muted">1000、1001、1010、1020、1030</span></td></tr><tr><td class=""><a href="catalogue.html#part-11">分析</a></td><td class=""><span class="muted">实数完备性、度量空间、连续性与一致收敛、多元微分与反函数定理</span></td><td class="num">8</td><td class="num">375</td><td class="num">1107</td><td class=""><span class="muted">1101、1102、1103、1104、1105、1106、1107、1108</span></td></tr><tr><td class=""><a href="catalogue.html#part-12">线性代数</a></td><td class=""><span class="muted">向量空间、特征值与对角化、内积与谱定理、QR 与条件数、矩阵微积分</span></td><td class="num">5</td><td class="num">205</td><td class="num">449</td><td class=""><span class="muted">1201、1202、1203、1204、1205</span></td></tr><tr><td class=""><a href="catalogue.html#part-13">概率与蒙特卡洛</a></td><td class=""><span class="muted">概率空间与随机变量、MC 基础、方差缩减、重要性采样</span></td><td class="num">4</td><td class="num">69</td><td class="num">357</td><td class=""><span class="muted">1301、1302、1303、1304</span></td></tr><tr><td class=""><a href="catalogue.html#part-14">测度论</a></td><td class=""><span class="muted">测度与可测函数、积分与收敛定理、乘积测度与 Radon–Nikodym</span></td><td class="num">3</td><td class="num">73</td><td class="num">71</td><td class=""><span class="muted">1401、1402、1403</span></td></tr><tr><td class=""><a href="catalogue.html#part-15">信号与频域</a></td><td class=""><span class="muted">傅里叶级数、傅里叶变换、采样定理、DFT 与 FFT</span></td><td class="num">4</td><td class="num">38</td><td class="num">287</td><td class=""><span class="muted">1501、1502、1503、1504</span></td></tr><tr><td class=""><a href="catalogue.html#part-16">几何</a></td><td class=""><span class="muted">曲线曲面、曲率、流形与切空间、微分形式、离散微分几何、计算拓扑</span></td><td class="num">6</td><td class="num">139</td><td class="num">301</td><td class=""><span class="muted">1601、1602、1603、1604、1605、1606</span></td></tr><tr><td class=""><a href="catalogue.html#part-17">优化与数值</a></td><td class=""><span class="muted">凸集与凸函数、无约束优化、数值积分与快速变换</span></td><td class="num">3</td><td class="num">62</td><td class="num">285</td><td class=""><span class="muted">1701、1702、1703</span></td></tr><tr><td class=""><a href="catalogue.html#part-18">渲染数学</a></td><td class=""><span class="muted">辐射度量、BRDF 与微表面、球面几何与球谐、采样估计、光传输</span></td><td class="num">8</td><td class="num">17</td><td class="num">185</td><td class=""><span class="muted">1801、1802、1803、1804、1805、1806、1807、1808</span></td></tr><tr><td class=""><a href="catalogue.html#part-19">参考</a></td><td class=""><span class="muted">术语表、定理速查、书单与章节映射、符号-公式索引</span></td><td class="num">5</td><td class="num">3</td><td class="num">29</td><td class=""><span class="muted">1901、1902、1903、1904、1905</span></td></tr></tbody></table>
+
+<h2>总量</h2>
+<p class="meta-line">448,839 个汉字 · 1277 条定理/定义 · 4165 个编号公式 ·
+4785 组中英并排 · 3 处交叉引用。</p>
+
+<h2>方言速查</h2>
+<pre><code>::: {.theorem #thm:rn title="Radon–Nikodym"}
+对任意非负可测函数 … 交叉引用写成 [@#thm:rn]。
+:::
+
+::: {.equation #eq:split}
+$$ \int f \approx F_0 G_0 + F_1 G_1 $$
+:::
+
+::: {.bi}
+English paragraph.
+===
+中文段落，与本段左右并排。
+:::
+
+文献引用写成 [@heitz2014]。</code></pre>
+<p class="meta-line">加一篇新笔记 = 在 <code>docs/notes/</code> 放一个带 frontmatter 的 <code>.md</code>，
+然后 <code>python test/build/build_docs.py</code>；索引全部自动重建。</p>
+
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

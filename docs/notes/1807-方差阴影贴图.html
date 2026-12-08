@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方差阴影贴图（I3D 2006）</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 方差阴影贴图（I3D 2006）</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1807 · 渲染数学</p><h1>方差阴影贴图（I3D 2006） <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#rendering">渲染 / 实时图形</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">W. Donnelly, A. Lauritzen. Variance Shadow Maps. Proc. ACM Symposium on Interactive 3D Graphics and Games (I3D), 2006（PDF 5 页，本库文件名为 SIGGRAPH 版）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-18">渲染数学</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#abstract">Abstract / 摘要</a></li><li><a href="#introduction">Introduction / 引言</a></li><li><a href="#related-work">Related Work / 相关工作</a></li><li><a href="#algorithm-overview">Algorithm Overview / 算法概览</a></li><li><a href="#planar-occluders-and-receivers">Planar Occluders and Receivers / 平面遮挡体与接收体</a></li><li><a href="#implementation">Implementation / 实现</a></li><li><a href="#results">Results / 结果</a></li><li><a href="#light-bleeding">Light Bleeding / 漏光</a></li><li><a href="#performance">Performance / 性能</a></li><li><a href="#numerical-stability">Numerical Stability / 数值稳定性</a></li><li><a href="#conclusions">Conclusions / 结论</a></li><li><a href="#acknowledgements">Acknowledgements / 致谢</a></li><li><a href="#references">References / 参考文献</a></li></ol></div><div class="callout abstract"><p class="thm-head">这篇论文做了什么 / What this paper does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Variance shadow maps replace the shadow map&rsquo;s single depth per texel with a two-moment summary of the depth distribution — the mean $E[z]$ and the second moment $E[z^2]$ — and apply Chebyshev&rsquo;s inequality to bound the probability that the fragment is occluded. The consequence is what matters: the comparison becomes an arithmetic expression in the stored moments, so the shadow map can be filtered, mipmapped and pre-filtered by ordinary texture hardware, which no depth comparison could do. The price is that Chebyshev gives only an upper bound on occlusion, so the estimate is biased and light bleeds where the depth distribution is broad and skewed.</p>
+<p><strong>Why it matters.</strong> This is the paper that opened the &ldquo;store a distribution instead of a depth&rdquo; line — exponential shadow maps, moment shadow maps and their descendants are variations on it — and it is the clearest single reference for the moment when soft-shadow filtering stops being a hack and becomes an approximation with a stated error.</p></div><div class="bi-zh" lang="zh-CN"><p>方差阴影贴图把阴影贴图每个纹素的&rdquo;单一深度&rdquo;换成深度分布的两个矩——均值 $E[z]$ 与二阶矩 $E[z^2]$——再用切比雪夫不等式给出&rdquo;该片元被遮挡&rdquo;的概率上界。真正的后果在这一步：比较变成了对存储矩的算术运算，于是阴影贴图可以用普通纹理硬件做滤波、mipmap 与预滤波，而任何&rdquo;比较深度&rdquo;的做法都做不到。代价是切比雪夫只给遮挡概率的上界，估计因此有偏，深度分布又宽又偏斜的地方会漏光。</p>
+<p><strong>为什么重要.</strong> 这篇论文开启了&rdquo;存分布而不是存深度&rdquo;这条线——指数阴影贴图、矩阴影贴图以及后来的众多变体都是它的变形——也是理解软阴影滤波&rdquo;从技巧变成带误差界的近似&rdquo;的关键单篇。</p></div></div>
+</div>
+<p><strong>页码对照 / Page map</strong></p>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>内容</th>
+<th>PDF 页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstract</td>
+<td>摘要</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>引言</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Related Work</td>
+<td>相关工作</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Algorithm Overview</td>
+<td>算法概览</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Planar Occluders and Receivers</td>
+<td>平面遮挡体与接收体</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>实现</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>结果（含图 3–5）</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Light Bleeding</td>
+<td>漏光</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>性能</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Numerical Stability</td>
+<td>数值稳定性</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Conclusions</td>
+<td>结论</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Acknowledgements</td>
+<td>致谢</td>
+<td>4</td>
+</tr>
+<tr>
+<td>References</td>
+<td>参考文献</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<div class="callout note"><p class="thm-head">题名与作者 / Title and authors</p>
+<div class="bi"><div class="bi-en" lang="en"><p>William Donnelly (e-mail: wdonnelly@math.uwaterloo.ca) and Andrew Lauritzen (e-mail: atlaurit@cgl.uwaterloo.ca). Computer Graphics Lab, School of Computer Science, University of Waterloo.</p></div><div class="bi-zh" lang="zh-CN"><p>William Donnelly（邮箱：wdonnelly@math.uwaterloo.ca）、Andrew Lauritzen（邮箱：atlaurit@cgl.uwaterloo.ca）。滑铁卢大学计算机科学学院，计算机图形学实验室。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">图 1 / Figure 1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 1: comparison of anisotropic filtering versus no anisotropic filtering. Top: a regular shadow map with bilinear percentage closer filtering. Bottom: a variance shadow map with mipmapping and 16x anisotropic filtering. Original figure on PDF page 1.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 1：各向异性滤波与不做各向异性滤波的对比。上：采用双线性百分比邻近滤波的普通阴影贴图。下：采用多级渐远纹理与 16 倍各向异性滤波的方差阴影贴图；原图见 PDF 第 1 页。）</p></div></div>
+</div>
+<h2 id="abstract">Abstract / 摘要</h2>
+<div class="callout note"><p class="thm-head">摘要 / Abstract</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Shadow maps are a widely used shadowing technique in real time graphics. One major drawback of their use is that they cannot be filtered in the same way as color textures, typically leading to severe aliasing. This paper introduces variance shadow maps, a new real time shadowing algorithm. Instead of storing a single depth value, we store the mean and mean squared of a distribution of depths, from which we can efficiently compute the variance over any filter region. Using the variance, we derive an upper bound on the fraction of a shaded fragment that is occluded. We show that this bound often provides a good approximation to the true occlusion, and can be used as an approximate value for rendering. Our algorithm is simple to implement on current graphics processors and solves the problem of shadow map aliasing with minimal additional storage and computation.</p></div><div class="bi-zh" lang="zh-CN"><p>阴影贴图是实时图形学中广泛使用的一种阴影技术。使用它的一个主要缺点在于，阴影贴图不能像颜色纹理那样被滤波，通常会导致严重的走样。本文提出方差阴影贴图，一种新的实时阴影算法。我们不再存储单个深度值，而是存储一个深度分布的均值与均方，由此可以高效地计算任意滤波区域上的方差。利用方差，我们导出被着色的片元中处于遮挡状态的比例的一个上界。我们表明，这一上界往往是真遮挡的良好近似，因而可以作为渲染时的近似值使用。我们的算法在当前图形处理器上易于实现，并且以极少的额外存储与计算解决了阴影贴图的走样问题。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">分类与关键词 / Categories and keywords</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>CR Categories:</strong> I.3.7 [Computer Graphics]: Three-Dimensional Graphics and Realism — Color, shading, shadowing, and texture.</p>
+<p><strong>Keywords:</strong> real-time rendering, shadow maps, shader programming, graphics hardware</p></div><div class="bi-zh" lang="zh-CN"><p><strong>CR 分类：</strong> I.3.7 [计算机图形学]：三维图形与真实感——颜色、着色、阴影与纹理。</p>
+<p><strong>关键词：</strong> 实时渲染、阴影贴图、着色器编程、图形硬件</p></div></div>
+</div>
+<h2 id="introduction">Introduction / 引言</h2>
+<div class="callout note"><p class="thm-head">引言 · 阴影贴图与阴影体 / Shadow maps and shadow volumes</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Shadow maps [Williams 1978] and shadow volumes [Crow 1977] are the two most common shadowing algorithms used in real time applications. Shadow maps have many advantages compared to shadow volumes; for example they are easy to implement, their cost is less sensitive to geometric complexity and they can be queried at arbitrary locations.</p></div><div class="bi-zh" lang="zh-CN"><p>阴影贴图 [Williams 1978] 与阴影体 [Crow 1977] 是实时应用中最常用的两种阴影算法。与阴影体相比，阴影贴图有许多优点：例如它们易于实现，代价对几何复杂度不那么敏感，而且可以在任意位置查询。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">引言 · 滤波失败与走样 / When filtering fails</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Unfortunately, like most textures, shadow maps suffer from aliasing if not filtered properly. Modern graphics hardware provides built-in methods to reduce texture aliasing on color textures: namely mipmapping and anisotropic filtering. These techniques are inapplicable to standard shadow maps, since they will simply interpolate the depths of neighboring pixels. Typically real time implementations use nearest-neighbor sampling of shadow maps, or take several samples and average the results. This method is expensive, causes aliasing and does not take full advantage of graphics hardware&rsquo;s aforementioned fast, built-in filtering capabilities.</p></div><div class="bi-zh" lang="zh-CN"><p>遗憾的是，与大多数纹理一样，阴影贴图若未被恰当滤波就会产生走样。现代图形硬件为颜色纹理提供了减少纹理走样的内建手段，即多级渐远纹理与各向异性滤波。这些技术无法用于标准阴影贴图，因为它们只会对相邻像素的深度做插值。实时实现通常对阴影贴图做最近邻采样，或者取若干次采样再对结果求平均。这种做法代价高、会引入走样，也没有充分利用前面提到的图形硬件快速的内建滤波能力。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">引言 · 用深度分布代替单个深度 / A depth distribution instead of a single depth</p>
+<div class="bi"><div class="bi-en" lang="en"><p>To address the problem of efficiently filtering shadow maps, we note that each texel of a standard shadow map can only represent the depth of a single point. Variance shadow maps improve on this scheme by representing a distribution of depths at each texel. To approximate such a distribution using a small amount of data, we store the first and second moments: the mean depth and mean squared depth. One major advantage of this representation is that we can approximate the average of two distributions by averaging the moments.</p></div><div class="bi-zh" lang="zh-CN"><p>为了解决高效滤波阴影贴图的问题，我们注意到标准阴影贴图的每个纹素只能表示单个点的深度。方差阴影贴图改进这一方案：在每个纹素上表示一个深度分布。为了用少量数据近似这样一个分布，我们存储一阶与二阶矩，即平均深度与深度的均方。这种表示的一个主要优点是：我们可以通过对矩求平均来近似两个分布的平均。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">引言 · 查询时用到矩 / Using the moments at query time</p>
+<div class="bi"><div class="bi-en" lang="en"><p>When querying the variance shadow map, we use the moments to compute a bound on the fraction of the distribution that is more distant than the surface being shaded. We show that this bound provides a good approximation for the amount of light reaching any given surface, and therefore can be used for rendering correctly anti-aliased shadows.</p></div><div class="bi-zh" lang="zh-CN"><p>在查询方差阴影贴图时，我们用这些矩计算一个界：分布中比正在着色的表面更远的那部分所占的比例。我们表明，这一上界为到达任一给定表面的光量给出了良好的近似，因而可用于渲染正确反走样的阴影。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">引言 · 矩可插值，故可滤波 / The moments interpolate, so they filter</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because the moments can be interpolated, we can make use of the wide range of filtering techniques that are available for color textures, effectively eliminating aliasing.</p>
+<ul>
+<li>Reduces aliasing on shadow maps by enabling the use of filtering techniques such as mipmapping and anisotropic filtering,</li>
+<li>Allows shadow maps to be pre-filtered for percentage closer filtering, and</li>
+<li>Can be implemented on current graphics hardware at a cost comparable to that of ordinary shadow maps.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p>由于矩可以插值，我们可以利用颜色纹理上已有的各种滤波技术，从而有效地消除走样。</p>
+<ul>
+<li>通过允许使用多级渐远纹理与各向异性滤波等滤波技术，减少阴影贴图上的走样；</li>
+<li>允许为百分比邻近滤波对阴影贴图做预滤波；</li>
+<li>可在当前图形硬件上实现，代价与普通阴影贴图相当。</li>
+</ul></div></div>
+</div>
+<h2 id="related-work">Related Work / 相关工作</h2>
+<div class="callout note"><p class="thm-head">相关工作 · Williams 与百分比邻近滤波 / Williams, and percentage closer filtering</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Williams introduced shadow maps [Williams 1978] as an efficient algorithm for computing shadows in general scenes. However, he points out that the usual filtering techniques for color textures cannot be applied to depth values.</p>
+<p>Percentage closer filtering [Reeves et al. 1987] provides a solution to the problem of shadow map aliasing. The key insight is that a correct filtering algorithm needs to filter the results of the depth comparisons, instead of filtering the depths. This is accomplished by randomly sampling the shadow map, so many samples are required to eliminate noise.</p></div><div class="bi-zh" lang="zh-CN"><p>Williams 提出阴影贴图 [Williams 1978]，作为一种在一般场景中计算阴影的高效算法。但他指出，颜色纹理常用的那些滤波技术不能用在深度值上。</p>
+<p>百分比邻近滤波（percentage closer filtering，PCF）[Reeves et al. 1987] 为阴影贴图的走样问题提供了一种解法。其关键洞见是：正确的滤波算法要对深度比较的结果做滤波，而不是对深度做滤波。这一点通过随机采样阴影贴图来实现，因此要消除噪声就需要很多次采样。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">相关工作 · 深度阴影贴图 / Deep shadow maps</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Deep shadow maps [Lokovic and Veach 2000] store a distribution of depths instead of a single depth at each pixel. As a result, percentage closer filtering can be done as a pre-process. Subsequently, each query requires a constant amount of work independent of the filter size. However, deep shadow maps are not particularly amenable to implementation on graphics hardware for two reasons: each pixel must encode a piecewise linear function using a large amount of data, and the procedure for averaging two distributions is non-trivial.</p></div><div class="bi-zh" lang="zh-CN"><p>深度阴影贴图（deep shadow maps）[Lokovic and Veach 2000] 在每个像素上存储一个深度分布，而不是单个深度。因此，百分比邻近滤波可以作为预处理完成；随后每次查询所需的工作量是常数，与滤波尺寸无关。然而，深度阴影贴图并不特别适合在图形硬件上实现，原因有二：每个像素必须用大量数据编码一个分段线性函数；对两个分布求平均的过程并不简单。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">相关工作 · 不透明度阴影贴图 / Opacity shadow maps</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Opacity shadow maps [Kim and Neumann 2001] encode a distribution of depths, but use a fixed amount of storage per pixel. Each pixel stores a function just as in deep shadow maps, but instead the function is constructed from its values at a fixed set of points. Thus the algorithm can take advantage of the speed of graphics hardware. The price to pay for this flexibility is extreme quantization of depths, so the technique is mostly suitable for rendering of dense volumetric objects such as hair and fur.</p></div><div class="bi-zh" lang="zh-CN"><p>不透明度阴影贴图（opacity shadow maps）[Kim and Neumann 2001] 编码一个深度分布，但每个像素使用固定大小的存储。与深度阴影贴图一样，每个像素存储一个函数，只不过这个函数是由它在固定的一组点上的值构造出来的。于是该算法可以利用图形硬件的速度。为这种灵活性付出的代价是深度的极度量化，因此这项技术主要适用于毛发、毛皮这类稠密体积物体的渲染。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">相关工作 · 改变投影 / Changing the projection</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An alternative approach to the problem of shadow map aliasing is to alter the shadow map projection. This avenue was pursued in adaptive shadow maps [Fernando et al. 2001], perspective shadow maps [Stamminger and Drettakis 2002], light space perspective shadow maps [Wimmer et al. 2004] and trapezoidal shadow maps [Martin and Tan 2004]. Because we make no assumptions about the shadow projection, these approaches are compatible with variance shadow maps; in fact, the two approaches are complementary.</p></div><div class="bi-zh" lang="zh-CN"><p>解决阴影贴图走样问题的另一条途径是改变阴影贴图的投影。自适应阴影贴图 [Fernando et al. 2001]、透视阴影贴图 [Stamminger and Drettakis 2002]、光空间透视阴影贴图 [Wimmer et al. 2004] 与梯形阴影贴图 [Martin and Tan 2004] 都走了这条路。由于我们对阴影投影不作任何假设，这些方法与方差阴影贴图是相容的；事实上，两类方法是互补的。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">相关工作 · 硬件支持 / Hardware support</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Some graphics hardware has native support for shadow maps, for example through the OpenGL &ldquo;GL ARB shadow&rdquo; extension. However, the extension does not specify behaviour with respect to interpolation or mipmapping. Some NVIDIA graphics processors support bilinear filtering [Everitt et al. 2000], but to our knowledge, no graphics hardware supports trilinear or anisotropic filtering on shadow maps.</p></div><div class="bi-zh" lang="zh-CN"><p>有些图形硬件对阴影贴图提供原生支持，例如通过 OpenGL 的“GL ARB shadow”扩展。但该扩展并未规定插值或多级渐远纹理方面的行为。某些 NVIDIA 图形处理器支持双线性滤波 [Everitt et al. 2000]，但据我们所知，尚无图形硬件支持对阴影贴图做三线性或各向异性滤波。</p></div></div>
+</div>
+<h2 id="algorithm-overview">Algorithm Overview / 算法概览</h2>
+<div class="callout note"><p class="thm-head">算法概览 · 从光源视角渲染 / Rendering from the light's point of view</p>
+<div class="bi"><div class="bi-en" lang="en"><p>As with conventional shadow mapping, we first render the scene from the light&rsquo;s point of view. For shadow mapping, we would render the depth as seen from the light; for variance shadow maps we render into a two-channel buffer, rendering both the depth and the square of the depth. Although in regular shadow mapping we would not want to use any type of anti-aliasing when rendering from the light&rsquo;s point of view, anti-aliasing will actually be of benefit when rendering variance shadow maps.</p></div><div class="bi-zh" lang="zh-CN"><p>与常规阴影贴图一样，我们首先从光源的视角渲染场景。对阴影贴图而言，我们渲染从光源看到的深度；对方差阴影贴图，我们渲染到一个双通道缓存中，同时写入深度与深度的平方。在常规阴影贴图中，从光源视角渲染时我们不会想用任何形式的反走样；而在渲染方差阴影贴图时，反走样实际上是有益的。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法概览 · 预滤波 / Pre-filtering the shadow map</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Once we have created the shadow map, we can do preprocessing on the texture to facilitate filtering. This can include generating mipmaps [Williams 1983] or computing summed area tables [Crow 1984]. To further reduce aliasing and soften shadow edges we can also blur the variance shadow map.</p></div><div class="bi-zh" lang="zh-CN"><p>阴影贴图建好之后，我们可以对这张纹理做预处理以便滤波。这包括生成多级渐远纹理 [Williams 1983]，或计算积分图（summed area tables）[Crow 1984]。为了进一步减少走样并柔化阴影边缘，我们还可以对方差阴影贴图做模糊。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法概览 · 两个矩 / The first two moments</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Since we have rendered depth and squared depth in the texture, the result of filtering our texture will be to recover the moments $M_1$ and $M_2$ over that filter region, defined as follows:</p>
+$$M_1 = E(x) = \int_{-\infty}^{\infty} x\,p(x)\,dx \qquad (1)$$
+$$M_2 = E(x^2) = \int_{-\infty}^{\infty} x^2\,p(x)\,dx \qquad (2)$$</div><div class="bi-zh" lang="zh-CN"><p>由于我们在纹理中渲染了深度与深度的平方，对纹理做滤波的结果就是恢复出该滤波区域上的矩 $M_1$ 与 $M_2$，它们定义如下：</p>
+$$M_1 = E(x) = \int_{-\infty}^{\infty} x\,p(x)\,dx \qquad (1)$$
+$$M_2 = E(x^2) = \int_{-\infty}^{\infty} x^2\,p(x)\,dx \qquad (2)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法概览 · 均值与方差 / Mean and variance</p>
+<div class="bi"><div class="bi-en" lang="en"><p>From these we compute the mean $\mu$ and variance $\sigma^2$:</p>
+$$\mu = E(x) = M_1 \qquad (3)$$
+$$\sigma^2 = E(x^2) - E(x)^2 = M_2 - M_1^2 \qquad (4)$$</div><div class="bi-zh" lang="zh-CN"><p>由它们我们计算均值 $\mu$ 与方差 $\sigma^2$：</p>
+$$\mu = E(x) = M_1 \qquad (3)$$
+$$\sigma^2 = E(x^2) - E(x)^2 = M_2 - M_1^2 \qquad (4)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法概览 · 方差是分布宽度的度量 / The variance measures the width</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The variance can be interpreted as a quantitative measure of the width of a distribution. As a result, it should place a bound on how much of the distribution can be concentrated far away from the mean. This bound is stated precisely in Chebyshev&rsquo;s inequality:</p></div><div class="bi-zh" lang="zh-CN"><p>方差可以解释为对分布宽度的定量度量。因此，它应当给出一个界：分布中有多少部分可以集中在远离均值的地方。切比雪夫不等式精确陈述了这一界：</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定理 1（切比雪夫不等式，单边形式）/ Theorem 1 (Chebychev's inequality, one-tailed version)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $x$ be a random variable drawn from a distribution with mean $\mu$ and variance $\sigma^2$. Then for $t &gt; \mu$ we have</p>
+$$P(x \ge t) \le p_{\max}(t) \equiv \frac{\sigma^2}{\sigma^2 + (t-\mu)^2} \qquad (5)$$</div><div class="bi-zh" lang="zh-CN"><p>设 $x$ 是从均值为 $\mu$、方差为 $\sigma^2$ 的分布中取出的随机变量。则对 $t &gt; \mu$ 有</p>
+$$P(x \ge t) \le p_{\max}(t) \equiv \frac{\sigma^2}{\sigma^2 + (t-\mu)^2} \qquad (5)$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法概览 · 这正是 PCF 要计算的量 / Exactly the quantity PCF needs</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The quantity $P(x \ge t)$ in equation 5 is exactly the quantity we wish to compute in order to perform percentage closer filtering, since it represents the fraction of pixels over a filter region that will fail the depth comparison with a fixed depth $t$.</p></div><div class="bi-zh" lang="zh-CN"><p>式 5 中的量 $P(x \ge t)$ 正是我们做百分比邻近滤波时想计算的那个量，因为它表示在一个滤波区域上，与固定深度 $t$ 做深度比较时会失败的那部分像素所占的比例。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法概览 · 只是一个上界 / Only an upper bound</p>
+<div class="bi"><div class="bi-en" lang="en"><p>However, equation 5 is only an upper bound; a priori there is no reason to assume it will allow us to compute the true value $P(x \ge t)$. It can, however, provide a good approximation, as we show in the following example.</p></div><div class="bi-zh" lang="zh-CN"><p>然而，式 5 只是一个上界；先验地，没有理由假定它能让我们算出真值 $P(x \ge t)$。不过，它可以给出良好的近似，下面的例子将说明这一点。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注：切比雪夫界为什么只是上界 / Why the bound is one-sided</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chebyshev&rsquo;s inequality speaks about every distribution with a given mean and variance, not about the one distribution inside the texel. Two moments fix a whole family of distributions, and the inequality reports the largest $P(x \ge t)$ any member of that family can reach. Equality needs a two-point distribution, which is exactly the planar occluder case: a fraction $1-p$ at depth $d_1$ and a fraction $p$ at depth $d_2$. A real filter footprint blends more than two depths, so the true value lies below $p_{\max}$, and $p_{\max}$ over-estimates the amount of light. The bias has one sign only — the error is always towards too much light, never too little. (The Light Bleeding section words the same quantity as a &ldquo;lower bound on the brightness&rdquo;; read against the derivation above, the direction is an upper bound on the lit fraction.) That is what makes the quantity usable as an approximation: the error is capped by the gap between the true depth distribution and the worst distribution with the same two moments, and in practice that gap is small.</p></div><div class="bi-zh" lang="zh-CN"><p>切比雪夫不等式说的是「给定均值与方差的一切分布」，而不是纹素里的那一个分布。两个矩确定了一整族分布，不等式报出的是这一族里 $P(x \ge t)$ 能取到的最大值。等号成立要求分布只有两个取值，而这正是「平面遮挡体与接收体」一节的两平面情形：占 $1-p$ 的部分在深度 $d_1$，占 $p$ 的部分在深度 $d_2$。真实的滤波覆盖范围混合的深度多于两个，于是真值落在 $p_{\max}$ 之下，$p_{\max}$ 高估了受光量。这个偏差只有一个方向：错总是错在偏亮，不会偏暗。（「漏光」一节把同一个量说成「亮度的下界」；对照上面的推导，实际方向是受光份额的上界。）近似之所以可用就在这里：误差被「真实深度分布」与「同均值同方差下最坏分布」之间的差距卡住，而实践中这个差距很小。</p></div></div>
+</div>
+<h2 id="planar-occluders-and-receivers">Planar Occluders and Receivers / 平面遮挡体与接收体</h2>
+<div class="callout note"><p class="thm-head">平面遮挡体与接收体 · 两平面情形 / The two-plane case</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider the case of a single planar occluder at depth $d_1$, casting a shadow onto a planar surface at depth $d_2$. Suppose we have a fixed filter, where $p$ is the percentage of the filter that is unoccluded. Then we have:</p>
+$$
+\begin{aligned}
+\mu &amp;= E(x) = p\,d_2 + (1-p)\,d_1 \\
+E(x^2) &amp;= p\,d_2^2 + (1-p)\,d_1^2 \\
+\sigma^2 &amp;= p\,d_2^2 + (1-p)\,d_1^2 - \left(p\,d_2 + (1-p)\,d_1\right)^2 = (p - p^2)(d_2 - d_1)^2
+\end{aligned}
+$$</div><div class="bi-zh" lang="zh-CN"><p>考虑一个位于深度 $d_1$ 的单个平面遮挡体，把阴影投射到位于深度 $d_2$ 的平面上。设我们有一个固定的滤波器，其中 $p$ 是滤波器中未被遮挡部分所占的百分比。于是有：</p>
+$$
+\begin{aligned}
+\mu &amp;= E(x) = p\,d_2 + (1-p)\,d_1 \\
+E(x^2) &amp;= p\,d_2^2 + (1-p)\,d_1^2 \\
+\sigma^2 &amp;= p\,d_2^2 + (1-p)\,d_1^2 - \left(p\,d_2 + (1-p)\,d_1\right)^2 = (p - p^2)(d_2 - d_1)^2
+\end{aligned}
+$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">平面遮挡体与接收体 · 代入切比雪夫界 / Substituting into the bound</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using these values, we can compute $p_{\max}$ according to equation 5:</p>
+$$
+\begin{aligned}
+p_{\max}(d_2) &amp;= \frac{\sigma^2}{\sigma^2 + (\mu - d_2)^2} \\
+&amp;= \frac{(p-p^2)(d_2-d_1)^2}{(p-p^2)(d_2-d_1)^2 + \left(p\,d_2 + (1-p)\,d_1 - d_2\right)^2} \\
+&amp;= \frac{(p-p^2)(d_2-d_1)^2}{(p-p^2)(d_2-d_1)^2 + (1-p)^2(d_2-d_1)^2} \\
+&amp;= \frac{p-p^2}{1-p} = p
+\end{aligned}
+$$</div><div class="bi-zh" lang="zh-CN"><p>用这些值，我们可以按式 5 计算 $p_{\max}$：</p>
+$$
+\begin{aligned}
+p_{\max}(d_2) &amp;= \frac{\sigma^2}{\sigma^2 + (\mu - d_2)^2} \\
+&amp;= \frac{(p-p^2)(d_2-d_1)^2}{(p-p^2)(d_2-d_1)^2 + \left(p\,d_2 + (1-p)\,d_1 - d_2\right)^2} \\
+&amp;= \frac{(p-p^2)(d_2-d_1)^2}{(p-p^2)(d_2-d_1)^2 + (1-p)^2(d_2-d_1)^2} \\
+&amp;= \frac{p-p^2}{1-p} = p
+\end{aligned}
+$$</div></div>
+</div>
+<div class="callout note"><p class="thm-head">平面遮挡体与接收体 · 等号成立 / Equality holds</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Thus in this simple situation, we see that Chebyshev&rsquo;s inequality is an equality, and gives the exact result of percentage closer filtering.</p></div><div class="bi-zh" lang="zh-CN"><p>于是在这个简单情形中我们看到，切比雪夫不等式取等号，给出的正是百分比邻近滤波的精确结果。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">平面遮挡体与接收体 · 为什么仍可作近似 / Why it is still usable as an approximation</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Although this is a very particular situation, it actually provides a reasonable approximation to a common situation in many real scenes. In the case of a single occluder and single receiver, we can take a small neighbourhood in which the depth of the occluder and receiver are approximately constant. In this case, equation 5 will not provide an exact value, but a close approximation. Thus we use $p_{\max}$ in rendering as an approximation to the true value $p$.</p></div><div class="bi-zh" lang="zh-CN"><p>尽管这是一个非常特殊的情形，它实际上为许多真实场景中常见的情形提供了合理的近似。在单个遮挡体与单个接收体的情形下，我们可以取一个小的邻域，使遮挡体与接收体的深度在该邻域内近似为常数。这时式 5 给出的不是精确值，而是接近的近似值。因此在渲染中我们用 $p_{\max}$ 作为真值 $p$ 的近似。</p></div></div>
+</div>
+<h2 id="implementation">Implementation / 实现</h2>
+<div class="callout note"><p class="thm-head">实现 · 硬件与 Sh / Hardware and Sh</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We implemented variance shadow maps on a GeForce 6800GT using Sh [McCool and Du Toit 2004] and OpenGL. Sh allows us to build the variance shadow mapping shader on top of existing light shaders, and automatically combine it with any of the surface shaders in the scene.</p></div><div class="bi-zh" lang="zh-CN"><p>我们在 GeForce 6800GT 上用 Sh [McCool and Du Toit 2004] 与 OpenGL 实现了方差阴影贴图。Sh 使我们能够在已有的光源着色器之上构建方差阴影贴图的着色器，并自动把它与场景中任意的表面着色器组合起来。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">实现 · 四个步骤 / The four steps</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The GeForce 6 series supports filtering of 16-bit per component floating point textures (fp16), so we use hardware mipmapping and anisotropic filtering. Our implementation is roughly as follows:</p>
+<ol>
+<li>Render to a four component fp16 framebuffer object from the light&rsquo;s point of view. In the fragment program, output the depth and squared depth of the current fragment to the framebuffer. We scale the depths to be in the range $[0,1]$ to avoid overflowing the fp16 numeric boundaries.</li>
+<li>Optionally prefilter the shadow map using a two-pass separable gaussian blur.</li>
+<li>Have OpenGL automatically generate mipmaps.</li>
+<li>Render the scene normally from the camera&rsquo;s point of view. In the fragment shader, read the shadow map to get the moments $M_1$ and $M_2$. If the current fragment has depth $&lt; \mu$, then the surface is unshadowed. Otherwise, compute the variance from the first two moments (equation 4) and scale the light intensity by $p_{\max}$ (equation 5).</li>
+</ol>
+<p>Footnote 1: we only need two components, but current hardware does not support rendering to two component fp16 textures. Optionally one could use multiple render targets instead of multiple components.</p></div><div class="bi-zh" lang="zh-CN"><p>GeForce 6 系列支持对每分量 16 位浮点纹理（fp16）做滤波，因此我们使用硬件的多级渐远纹理与各向异性滤波。我们的实现大致如下：</p>
+<ol>
+<li>从光源视角渲染到一个四分量 fp16 帧缓存对象。在片元程序中，把当前片元的深度与深度的平方输出到帧缓存。我们把深度缩放到 $[0,1]$ 范围内，以免溢出 fp16 的数值边界。</li>
+<li>（可选）用两趟可分离高斯模糊对阴影贴图做预滤波。</li>
+<li>让 OpenGL 自动生成多级渐远纹理。</li>
+<li>从相机视角正常渲染场景。在片元着色器中读取阴影贴图，得到矩 $M_1$ 与 $M_2$。若当前片元的深度 $&lt; \mu$，则该表面不受阴影。否则由前两个矩计算方差（式 4），并用 $p_{\max}$（式 5）缩放光的强度。</li>
+</ol>
+<p>脚注 1：我们只需要两个分量，但当前硬件不支持渲染到两分量的 fp16 纹理。也可以选用多渲染目标来代替多分量。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">实现 · 32 位版本 / The 32-bit version</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In addition, we implemented a version using a 32-bit per component shadow map. Since our hardware does not support filtering at that precision, we implemented bilinear filtering in the fragment shader. In principle we could also emulate mipmapping and anisotropic filtering with shader code; in practice, this would run too slowly on current hardware.</p></div><div class="bi-zh" lang="zh-CN"><p>此外，我们还实现了使用每分量 32 位阴影贴图的版本。由于我们的硬件不支持该精度下的滤波，我们在片元着色器中实现了双线性滤波。原则上我们也可以用着色器代码模拟多级渐远纹理与各向异性滤波；但在实践中，这在当前硬件上会跑得太慢。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">实现 · 对照方法 / The comparison methods</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We also implemented the following alternate shadowing methods for comparison. Each of them uses a single unfiltered fp16 component to store the occluder depth.</p>
+<ol>
+<li>Simple shadow mapping using a single nearest neighbor depth comparison.</li>
+<li>Bilinear filtering of the neighboring four depth comparisons.</li>
+<li>Percentage closer filtering with gaussian weights, each sample being a nearest neighbor depth comparison.</li>
+<li>Percentage closer filtering with gaussian weights, each sample being the bilinear filtered result of the neighboring four depth comparisons.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><p>为了比较，我们还实现了下面几种替代的阴影方法。它们每一个都用单个未滤波的 fp16 分量来存储遮挡体的深度。</p>
+<ol>
+<li>使用单次最近邻深度比较的简单阴影贴图。</li>
+<li>对邻近的四次深度比较结果做双线性滤波。</li>
+<li>带高斯权重的百分比邻近滤波，每次采样为一次最近邻深度比较。</li>
+<li>带高斯权重的百分比邻近滤波，每次采样为邻近四次深度比较结果的双线性滤波结果。</li>
+</ol></div></div>
+</div>
+<div class="callout note"><p class="thm-head">图 2 与图 3 / Figures 2 and 3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 2: comparison of variance shadow mapping without mipmapping (left) and with mipmapping (right). Original figure on PDF page 3.</p>
+<p>Figure 3: left to right: 1) standard shadow mapping, 2) 5x5 percentage closer filtering, 3) 5x5 bilinear percentage closer filtering, 4) variance shadow maps with 5x5 separable gaussian blur. Original figure on PDF page 3.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 2：不使用多级渐远纹理（左）与使用多级渐远纹理（右）的方差阴影贴图对比；原图见 PDF 第 3 页。）</p>
+<p>（图 3：从左到右：1）标准阴影贴图；2）5×5 百分比邻近滤波；3）5×5 双线性百分比邻近滤波；4）采用 5×5 可分离高斯模糊的方差阴影贴图；原图见 PDF 第 3 页。）</p></div></div>
+</div>
+<h2 id="results">Results / 结果</h2>
+<div class="callout note"><p class="thm-head">结果 · 多级渐远纹理与各向异性滤波 / Mipmapping and anisotropic filtering</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 2 shows the result of using mipmapping with variance shadow maps. As with color textures, mipmapping effectively reduces the aliasing of the shadow map when viewed from a distance. Anisotropic filtering can also be used with variance shadow maps, eliminating aliasing that occurs when viewing surfaces at shallow angles (see Figure 1).</p></div><div class="bi-zh" lang="zh-CN"><p>图 2 给出在方差阴影贴图上使用多级渐远纹理的结果。与颜色纹理一样，从远处观察时，多级渐远纹理有效地减轻了阴影贴图的走样。各向异性滤波同样可以用在方差阴影贴图上，消除以掠射角观察表面时出现的走样（见图 1）。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">图 4 / Figure 4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 4: when the variance over a filter region is high, light bleeding artifacts can occur. The circled region of the car&rsquo;s shadow should be solid black. Note that the contrast has been increased here so that the artifact can be seen more easily. Original figure on PDF page 4.</p></div><div class="bi-zh" lang="zh-CN"><p>（图 4：当滤波区域上的方差很大时，会出现漏光伪影。汽车阴影中被圈出的区域本应是全黑的。注意这里的对比度已被提高，以便更容易看清该伪影；原图见 PDF 第 4 页。）</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">结果 · 与 PCF 的并排比较 / Side by side with PCF</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Figure 3 shows a side-by-side comparison of the results of using a prefiltered variance shadow map, and an equivalent percentage closer filter. As the figure demonstrates, the output of these two methods is almost identical, and vastly superier to simple shadow mapping and standard nearest neighbor percentage closer filtering.</p></div><div class="bi-zh" lang="zh-CN"><p>图 3 并排比较了使用预滤波方差阴影贴图与等价百分比邻近滤波的结果。如图所示，这两种方法的输出几乎完全相同，并且远优于简单阴影贴图与标准的最近邻百分比邻近滤波。</p></div></div>
+</div>
+<h2 id="light-bleeding">Light Bleeding / 漏光</h2>
+<div class="callout note"><p class="thm-head">漏光 · 公式留下了什么 / What the formula leaves open</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Our formula for $p_{\max}$ was derived as a lower bound on the brightness, and although it works well in many situations, it is not guaranteed to be an accurate approximation. We can see from equation 5 that whenever the variance $\sigma^2$ is nonzero, $p_{\max}(d) &gt; 0$ for all $d$. When $\sigma^2$ is small, $p_{\max}$ goes to zero quickly, and so the effect is not very noticeable. However, when $\sigma^2$ is large the results can be noticeable as seen in figure 4.</p></div><div class="bi-zh" lang="zh-CN"><p>我们为 $p_{\max}$ 推导出的公式是作为亮度的下界得到的；尽管它在许多情形下表现良好，却不能保证是准确的近似。由式 5 可以看出，只要方差 $\sigma^2$ 非零，对所有的 $d$ 都有 $p_{\max}(d) &gt; 0$。当 $\sigma^2$ 很小时，$p_{\max}$ 迅速趋于零，因而这一效应并不明显。但当 $\sigma^2$ 很大时，结果就可能很明显，如图 4 所示。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">译注：漏光的成因 / Where light bleeding comes from</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The bound depends on $\sigma^2$ alone, and $\sigma^2$ grows with the spread of depths inside the filter footprint. A footprint that straddles an edge — a silhouette, or the corner of the car&rsquo;s shadow in figure 4 — covers both a near occluder and a far receiver, so the two-plane model would put $p$ near zero while the moments report a large spread. With $\sigma^2$ large, $\sigma^2 / (\sigma^2 + (t-\mu)^2)$ decays slowly in $t$: even at $t$ far beyond $\mu$ it stays clearly positive. The lit fraction is therefore non-zero everywhere the shadow should be solid, and the shadow bleeds light. A small variance, by contrast, drives the bound to zero within a short stretch of depth — which is why the artifact tracks depth complexity rather than filter size.</p></div><div class="bi-zh" lang="zh-CN"><p>这个界只依赖 $\sigma^2$，而 $\sigma^2$ 随滤波覆盖范围内深度的散布而增大。跨越边缘的覆盖范围——例如轮廓线，或图 4 中汽车阴影的拐角——同时覆盖了近处的遮挡体与远处的接收体，于是两平面模型给出的 $p$ 接近零，而矩报出的散布却很大。$\sigma^2$ 大时，$\sigma^2 / (\sigma^2 + (t-\mu)^2)$ 随 $t$ 衰减得很慢：即使 $t$ 远在 $\mu$ 之后，它仍明显为正。于是本该全黑的地方，受光份额处处非零，阴影就漏出了光。反过来，方差小时这个界在很短的一段深度范围内就降到零——这正是该伪影取决于深度复杂度、而非滤波尺寸的原因。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">漏光 · 实践中何时重要 / When it matters in practice</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In practice, this is a only a problem for scenes with a high depth complexity relative to the shadowed light source. For scenes with a low depth complexity (eg. many scenes lit by the sun), the artifacts are non-existent or negligible.</p></div><div class="bi-zh" lang="zh-CN"><p>在实践中，这只对相对于被阴影的光源而言深度复杂度很高的场景才是问题。对于深度复杂度低的场景（例如许多由太阳照明的场景），伪影不存在或可以忽略。</p></div></div>
+</div>
+<h2 id="performance">Performance / 性能</h2>
+<div class="callout note"><p class="thm-head">性能 · 测试场景 / The test scene</p>
+<div class="bi"><div class="bi-en" lang="en"><p>To compare the performance of several shadow mapping implementations we chose a very simple scene with a single spotlight, shown in Figure 1. Because all of the methods examined operate in image space, their performance is independent of geometric complexity.</p></div><div class="bi-zh" lang="zh-CN"><p>为了比较几种阴影贴图实现的性能，我们选了一个非常简单的场景，其中只有一个聚光灯，如图 1 所示。由于所考察的方法都在图像空间工作，它们的性能与几何复杂度无关。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">性能 · 测量方式与第一张表 / How the numbers were taken, and the first table</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The variance shadow map results used hardware mipmapping, trilinear and 16x anisotropic filtering. Hardware texture filtering is inapplicable to the other algorithms, and thus any required filtering was implemented in the shader. All measurements are in frames per second, taken on a GeForce 6800GT. Rendering at a resolution of 1024x768 and varying the shadow map size, the results are as follows:</p>
+<ul>
+<li>Columns: shadow map size 128x128, 256x256, 512x512, 1024x1024; values are frames per second.</li>
+<li>Shadow Map: 340, 334, 314, 243</li>
+<li>Bil. PCF 1x1: 224, 219, 209, 175</li>
+<li>VSM: 265, 255, 228, 154</li>
+<li>PCF 3x3: 153, 151, 149, 130</li>
+<li>Bil. PCF 3x3: 22, 22, 22, 21</li>
+<li>VSM 3x3: 254, 225, 154, 63</li>
+</ul>
+<p>Footnote 2: NVIDIA provides an extension to perform post-depth-comparison bilinear filtering of shadow map lookups [Everitt et al. 2000]. We have not used this extension in our implementation, but it should be noted that its usage may improve performance on some platforms.</p></div><div class="bi-zh" lang="zh-CN"><p>方差阴影贴图的结果使用了硬件的多级渐远纹理、三线性与 16 倍各向异性滤波。硬件的纹理滤波对其余算法并不适用，因此所需的滤波都在着色器中实现。所有测量值都是以每秒帧数计，在 GeForce 6800GT 上取得。以 1024x768 的分辨率渲染并改变阴影贴图尺寸，结果如下：</p>
+<ul>
+<li>列：阴影贴图尺寸 128×128、256×256、512×512、1024×1024；数值为每秒帧数。</li>
+<li>阴影贴图（Shadow Map）：340、334、314、243</li>
+<li>双线性 PCF 1×1（Bil. PCF 1x1）：224、219、209、175</li>
+<li>方差阴影贴图（VSM）：265、255、228、154</li>
+<li>PCF 3×3：153、151、149、130</li>
+<li>双线性 PCF 3×3（Bil. PCF 3x3）：22、22、22、21</li>
+<li>方差阴影贴图 3×3（VSM 3x3）：254、225、154、63</li>
+</ul>
+<p>脚注 2：NVIDIA 提供了一个扩展，可对阴影贴图的查询结果做深度比较之后的双线性滤波 [Everitt et al. 2000]。我们的实现没有使用这个扩展，但应当指出，使用它在某些平台上可以提升性能。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">性能 · 第二张表：帧缓存分辨率 / The second table: framebuffer resolution</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We now fix the shadow map size at 512x512 and vary the framebuffer resolution:</p>
+<ul>
+<li>Columns: framebuffer resolution 640x480, 800x600, 1024x768, 1280x960; values are frames per second.</li>
+<li>Shadow Map: 470, 470, 314, 210</li>
+<li>Bil. PCF 1x1: 457, 309, 209, 133</li>
+<li>VSM: 450, 334, 228, 159</li>
+<li>PCF 3x3: 336, 229, 149, 92</li>
+<li>Bil. PCF 3x3: 53, 33, 22, 15</li>
+<li>VSM 3x3: 230, 195, 154, 119</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><p>现在我们固定阴影贴图尺寸为 512x512，改变帧缓存分辨率：</p>
+<ul>
+<li>列：帧缓存分辨率 640×480、800×600、1024×768、1280×960；数值为每秒帧数。</li>
+<li>阴影贴图（Shadow Map）：470、470、314、210</li>
+<li>双线性 PCF 1×1（Bil. PCF 1x1）：457、309、209、133</li>
+<li>方差阴影贴图（VSM）：450、334、228、159</li>
+<li>PCF 3×3：336、229、149、92</li>
+<li>双线性 PCF 3×3（Bil. PCF 3x3）：53、33、22、15</li>
+<li>方差阴影贴图 3×3（VSM 3x3）：230、195、154、119</li>
+</ul></div></div>
+</div>
+<div class="callout note"><p class="thm-head">性能 · 读法 / Reading the numbers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Notice that the PCF results do not vary greatly with shadow map size, but rather by the number of onscreen pixels. By contrast, the VSM results scale with the framebuffer resolution at the same rate as standard shadow mapping. However, when using a prefilter such as in the VSM 3x3 case, the variance shadow mapping performance scales with the shadow map size.</p></div><div class="bi-zh" lang="zh-CN"><p>注意，PCF 的结果随阴影贴图尺寸变化不大，更多取决于屏幕像素的数目。相比之下，VSM 的结果随帧缓存分辨率变化的速率与标准阴影贴图相同。不过，在使用预滤波时（如 VSM 3×3 的情形），方差阴影贴图的性能会随阴影贴图尺寸变化。</p></div></div>
+</div>
+<h2 id="numerical-stability">Numerical Stability / 数值稳定性</h2>
+<div class="callout note"><p class="thm-head">数值稳定性 · 两个相近的大数相减 / Subtracting two nearly equal numbers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Equation 4 for computing the variance is known to be numerically unstable when using floating point arithmetic. This is because when the variance is small compared to the average depths we have $E(x^2) \approx E(x)^2$ and so we are subtracting two approximately equal large numbers, potentially resulting in loss of precision. In practice, we found that artifacts were sometimes visible when using a 16-bit floating point shadow map, but never with 32-bit floating point values.</p></div><div class="bi-zh" lang="zh-CN"><p>已知用浮点算术计算方差时，式 4 在数值上是不稳定的。这是因为当方差相对于平均深度很小时有 $E(x^2) \approx E(x)^2$，于是我们在做两个近似相等的大数相减，可能损失精度。在实践中我们发现，使用 16 位浮点阴影贴图时偶尔能看到伪影，而使用 32 位浮点值则从未出现。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">数值稳定性 · 拆分与重组 / Splitting and recombining</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The fp16 artifacts can be largely eliminated by splitting each 32-bit float into two 16-bit floats for storage (since we are currently forced by the hardware to use a four component texture anyways) and recombining them after the texture lookup. Moreover, we expect future hardware to support mipmapping and anisotropic filtering of 32-bit floating point textures and thus resolve this issue.</p></div><div class="bi-zh" lang="zh-CN"><p>fp16 的伪影基本上可以通过把每个 32 位浮点数拆成两个 16 位浮点数来存储（既然当前硬件反正迫使我们使用四分量纹理），并在纹理查询之后再重组来消除。此外，我们预期未来的硬件会支持 32 位浮点纹理的多级渐远纹理与各向异性滤波，从而彻底解决这一问题。</p></div></div>
+</div>
+<h2 id="conclusions">Conclusions / 结论</h2>
+<div class="callout note"><p class="thm-head">结论 / Conclusions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have introduced variance shadow maps as a simple and effective solution to the problem of aliasing in shadow maps. Our results are based on an upper bound on the result of percentage closer filtering based on the mean and variance of a distribution of depths, which we showed provides a good approximation to percentage closer filtering. Finally, we have shown that variance shadow maps can be implemented easily on modern graphics hardware and compare favorably in both performance and quality to existing real time techniques for shadow map filtering.</p></div><div class="bi-zh" lang="zh-CN"><p>我们提出了方差阴影贴图，作为阴影贴图走样问题的一个简单而有效的解法。我们的结果建立在一个界之上：基于深度分布的均值与方差，对百分比邻近滤波的结果给出上界，我们已表明它为百分比邻近滤波提供了良好的近似。最后我们表明，方差阴影贴图可以很容易地在现代图形硬件上实现，并且在性能与质量上都不亚于现有的实时阴影贴图滤波技术。</p></div></div>
+</div>
+<h2 id="acknowledgements">Acknowledgements / 致谢</h2>
+<div class="callout note"><p class="thm-head">致谢 / Acknowledgements</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We would like to thank Michael McCool and Stefanus Du Toit for their helpful suggestions, and Chris Iacobucci for the car model.</p></div><div class="bi-zh" lang="zh-CN"><p>感谢 Michael McCool 与 Stefanus Du Toit 提出的有益建议，以及 Chris Iacobucci 提供的汽车模型。</p></div></div>
+</div>
+<h2 id="references">References / 参考文献</h2>
+<p>Crow, F. 1977. Shadow algorithms for computer graphics. In Computer Graphics (Proc. SIGGRAPH), vol. 11, 242–248.</p>
+<p>Crow, F. C. 1984. Summed-area tables for texture mapping. H. Christiansen, Ed., vol. 18, 207–212. Held in Minneapolis, Minnesota.</p>
+<p>Everitt, C., Rege, A., and Cebenoyan, C. 2000. Hardware shadow mapping. Tech. rep., NVIDIA Corp., Feb. Available at http://www.nvidia.com/.</p>
+<p>Fernando, R., Fernandez, S., Bala, K., and Greenberg, D. P. 2001. Adaptive shadow maps. In SIGGRAPH &lsquo;01: Proceedings of the 28th annual conference on Computer graphics and interactive techniques, ACM Press, New York, NY, USA, 387–390.</p>
+<p>Kim, T.-Y., and Neumann, U. 2001. Opacity shadow maps. In Proceedings of the 12th Eurographics Workshop on Rendering Techniques, Springer-Verlag, London, UK, 177–182.</p>
+<p>Lokovic, T., and Veach, E. 2000. Deep shadow maps. In Computer Graphics (Proc. SIGGRAPH), 385–392.</p>
+<p>Martin, T., and Tan, T.-S. 2004. Anti-aliasing and continuity with trapezoidal shadow maps. In Proceedings of the 2nd EG Symposium on Rendering, Eurographics Association, Springer Computer Science, Eurographics.</p>
+<p>McCool, M., and Du Toit, S. 2004. Metaprogramming GPUs with Sh. AK Peters.</p>
+<p>Reeves, W., Salesin, D., and Cook, R. 1987. Rendering antialiased shadows with depth maps. In Proc. SIGGRAPH, vol. 21, 283–291.</p>
+<p>Stamminger, M., and Drettakis, G. 2002. Perspective shadow maps. In SIGGRAPH &lsquo;02: Proceedings of the 29th annual conference on Computer graphics and interactive techniques, ACM Press, New York, NY, USA, 557–562.</p>
+<p>Williams, L. 1978. Casting curved shadows on curved surfaces. In Proc. SIGGRAPH, vol. 12, 270–274.</p>
+<p>Williams, L. 1983. Pyramidal parametrics. In Computer Graphics (SIGGRAPH &lsquo;83 Proceedings), 1–11.</p>
+<p>Wimmer, M., Scherzer, D., and Purgathofer, W. 2004. Light space perspective shadow maps. In Proceedings of the 2nd EG Symposium on Rendering, Eurographics Association, Springer Computer Science, Eurographics.</p><div class="note-foot"><div class="pager"><span><a href="1806-实时软阴影算法综述.html">← 1806 实时软阴影算法综述（CGF 2003）</a></span><span><a href="1808-粗糙表面折射的微表面模型.html">1808 粗糙表面折射的微表面模型（EGSR 2007） →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1806-实时软阴影算法综述.html">1806</a><a class="chip" href="1808-粗糙表面折射的微表面模型.html">1808</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

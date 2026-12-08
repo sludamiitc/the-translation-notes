@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闭包与开闭运算：Rudin §2.19–2.30 对照读</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 闭包与开闭运算：Rudin §2.19–2.30 对照读</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1106 · 分析</p><h1>闭包与开闭运算：Rudin §2.19–2.30 对照读 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#analysis">数学分析 / 实分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Rudin《Principles of Mathematical Analysis》3rd §2.19–§2.30（书页 29–32 / PDF 41–44）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-11">分析</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#1-219-220">1. 两条底料：2.19 与 2.20</a></li><li><a href="#2-226">2. 2.26：闭包的定义</a></li><li><a href="#3-227">3. 2.27：闭包的三条性质</a></li><li><a href="#4-228">4. 2.28：实轴上算闭包的工具</a></li><li><a href="#5-222225">5. 2.22–2.25：开与闭的运算，以及有限性为什么不可去</a></li><li><a href="#6">6. 原文放到习题里的两条闭包恒等式</a></li><li><a href="#7-five-lines-to-keep">7. 五行复习 / Five lines to keep</a></li><li><a href="#8-self-check">8. 自测 / Self-check</a></li><li><a href="#9-see-also">9. 关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Rudin puts the closure where the topology becomes computable: 2.26 defines $\overline{E}=E\cup E'$, 2.27 gives the three properties every later proof quotes (the closure is closed; it equals $E$ exactly when $E$ is closed; it is the smallest closed set containing $E$), and 2.28 is the only tool for computing closures on the line. The two lemmas underneath are 2.19 (a neighborhood is open) and 2.20 (a limit point forces infinitely many points into every neighborhood). Around them sit 2.22–2.25: De Morgan, open $\Leftrightarrow$ complement closed, and the union/intersection rules whose failure for infinite collections is the point of 2.25. This note quotes all of it verbatim, adds the two closure identities Rudin leaves to the exercises, and keeps a five-line summary for review.</p></div><div class="bi-zh" lang="zh-CN"><p>Rudin 把闭包放在&rdquo;拓扑开始可计算&rdquo;的位置：2.26 定义 $\overline{E}=E\cup E'$，2.27 给出后面每个证明都要引的三条性质（闭包是闭的；它等于 $E$ 当且仅当 $E$ 闭；它是包含 $E$ 的最小闭集），2.28 是实轴上算闭包的唯一工具。底下撑着的两条是 2.19（邻域是开集）与 2.20（极限点把无穷多个点塞进每个邻域）。周边是 2.22–2.25：De Morgan、开 $\Leftrightarrow$ 补闭，以及并交运算规则——它们在无限族上失效，而 2.25 的全部要点就是这个。本篇逐条引原文，补上 Rudin 留给习题的两条闭包恒等式，末尾留一份五行复习。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">文字层：上划线在重排本里丢了 / The text layer drops the overlines</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The retyped PDF used here prints &ldquo;$E$ is closed&rdquo; for &ldquo;$\overline{E}$ is closed&rdquo; and &ldquo;$E = E \cup E'$&rdquo; for &ldquo;$\overline{E}=E\cup E'$&rdquo;: every overline in 2.26–2.28 is lost in the text layer, and one proof even capitalises the point $p$ as $P$. The quotations below restore the overlines; all of them were checked against the printed page (PDF p41–44, book p29–32).</p></div><div class="bi-zh" lang="zh-CN"><p>本篇所用的重排 PDF 把 2.26–2.28 里的上划线全丢了：&rdquo;$\overline{E}$ 是闭的&rdquo;印成&rdquo;$E$ 是闭的&rdquo;，&rdquo;$\overline{E}=E\cup E'$&rdquo;印成&rdquo;$E=E\cup E'$&rdquo;；2.27(a) 的证明里还有一处把点 $p$ 印成了 $P$。下面的引文把上划线补回，全部与纸面核对过（PDF 第 41–44 页，书页 29–32）。</p></div></div>
+</div>
+<h2 id="1-219-220">1. 两条底料：2.19 与 2.20</h2>
+<div class="callout theorem"><p class="thm-head">2.19 定理（邻域是开集 / every neighborhood is open）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.19 Theorem.</strong> Every neighborhood is an open set.</p>
+<p><em>Proof.</em> Consider a neighborhood $E=N_{r}(p)$, and let $q$ be any point of $E$. Then there is a positive real number $h$ such that $d(p,q)=r-h$. For all points $s$ such that $d(q,s)&lt;h$, we have then
+$$d(p,s)\le d(p,q)+d(q,s)&lt;r-h+h=r,$$
+so that $s\in E$. Thus $q$ is an interior point of $E$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.19 定理.</strong> 每个邻域都是开集。</p>
+<p><em>证明.</em> 取邻域 $E=N_{r}(p)$，设 $q$ 是 $E$ 中任一点。则有正数 $h$ 使 $d(p,q)=r-h$。于是对一切满足 $d(q,s)&lt;h$ 的 $s$，有
+$$d(p,s)\le d(p,q)+d(q,s)&lt;r-h+h=r,$$
+故 $s\in E$。所以 $q$ 是 $E$ 的内点。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：这一条凭什么要先证 / Why this one comes first</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Because &ldquo;closed&rdquo; is defined by neighbourhoods.</strong> 2.27(a) proves that the complement of $\overline{E}$ is open by producing, for each $p\notin\overline{E}$, a neighborhood of $p$ that misses $E$ — and it needs that neighborhood itself to be open in order to conclude. Without 2.19 the argument would show only that every point of the complement has <em>some</em> subset, not a neighborhood of interior points.</p>
+<p><strong>The proof is one triangle inequality.</strong> That is the whole content: the ball of radius $h$ around $q$ fits inside the ball of radius $r$ around $p$. Everything else about open sets in metric spaces is this estimate, iterated.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>因为&rdquo;闭&rdquo;就是靠邻域定义的.</strong> 2.27(a) 要证 $\overline{E}$ 的补集开：对每个 $p\notin\overline{E}$ 造一个不含 $E$ 的邻域，而&rdquo;开&rdquo;的结论要求这个邻域本身是开的。没有 2.19，只能得到&rdquo;补集里每点都有某个子集&rdquo;，而不是&rdquo;每点都是内点&rdquo;。</p>
+<p><strong>证明只有一次三角不等式.</strong> 全部内容就是：以 $q$ 为心、半径 $h$ 的球整个落在以 $p$ 为心、半径 $r$ 的球里。度量空间里关于开集的一切，都是这个估计的反复使用。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">2.20 定理（极限点逼出无穷多点 / a limit point forces infinitely many）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.20 Theorem.</strong> If $p$ is a limit point of a set $E$, then every neighborhood of $p$ contains infinitely many points of $E$.</p>
+<p><em>Proof.</em> Suppose there is a neighborhood $N$ of $p$ which contains only a finite number of points of $E$. Let $q_{1},\dots,q_{n}$ be those points of $N\cap E$ which are distinct from $p$, and put
+$$r=\min_{1\le m\le n}d(p,q_{m}).$$
+[We use this notation to denote the smallest of the numbers $d(p,q_{1}),\dots,d(p,q_{n})$.] The minimum of a finite set of positive numbers is clearly positive, so that $r&gt;0$. The neighborhood $N_{r}(p)$ contains no point $q$ of $E$ such that $q\neq p$, so that $p$ is not a limit point of $E$. This contradiction establishes the theorem.</p>
+<p><strong>Corollary.</strong> A finite point set has no limit points.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.20 定理.</strong> 若 $p$ 是集 $E$ 的极限点，则 $p$ 的每个邻域都含有 $E$ 的无穷多个点。</p>
+<p><em>证明.</em> 设有 $p$ 的邻域 $N$ 只含 $E$ 的有限多个点。令 $q_{1},\dots,q_{n}$ 为 $N\cap E$ 中异于 $p$ 的那些点，取
+$$r=\min_{1\le m\le n}d(p,q_{m}).$$
+[此记号表示 $d(p,q_{1}),\dots,d(p,q_{n})$ 中最小的那个。] 有限个正数的最小值显然为正，故 $r&gt;0$。邻域 $N_{r}(p)$ 不含 $E$ 中任何 $q\neq p$ 的点，于是 $p$ 不是 $E$ 的极限点。矛盾，定理得证。</p>
+<p><strong>推论.</strong> 有限点集没有极限点。</p></div></div>
+</div>
+<h2 id="2-226">2. 2.26：闭包的定义</h2>
+<div class="callout definition"><p class="thm-head">2.26 定义（闭包 / the closure of E）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.26 Definition.</strong> If $X$ is a metric space, if $E\subset X$, and if $E'$ denotes the set of all limit points of $E$ in $X$, then the closure of $E$ is the set
+$$\overline{E}=E\cup E'.$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.26 定义.</strong> 设 $X$ 是度量空间，$E\subset X$，$E'$ 表示 $E$ 在 $X$ 中全体极限点之集，则 $E$ 的<strong>闭包</strong>是集合
+$$\overline{E}=E\cup E'.$$</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：三种等价的读法 / Three equivalent readings</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>By points.</strong> $x\in\overline{E}$ iff every neighborhood of $x$ meets $E$. This is the form used in every proof, and it is immediate from the definition: $x\notin\overline{E}$ means $x\notin E$ and $x\notin E'$, i.e. some neighborhood of $x$ misses $E$.</p>
+<p><strong>By sets.</strong> $\overline{E}$ is the intersection of all closed sets containing $E$ — that is 2.27(c), and it is the form used in every <em>computation</em>.</p>
+<p><strong>By complements.</strong> $x\in\overline{E}$ iff $x$ is not an interior point of $E^{c}$. So closure and interior are dual, and 2.27 has an exact mirror image for interiors.</p>
+<p><strong>The trap.</strong> $E'$ is not &ldquo;the points outside $E$ that $E$ accumulates to&rdquo;: a point of $E$ may be a limit point of $E$ (all of $[0,1]$ is), and $E'$ is defined relative to the ambient space $X$, not to $E$ as a space.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>按点.</strong> $x\in\overline{E}$ 当且仅当 $x$ 的每个邻域都与 $E$ 相交。这是所有证明里实际使用的形式，也是定义的同义反复：$x\notin\overline{E}$ 意味着 $x\notin E$ 且 $x\notin E'$，即存在一个不含 $E$ 的邻域。</p>
+<p><strong>按集合.</strong> $\overline{E}$ 是包含 $E$ 的一切闭集之交——这就是 2.27(c)，也是所有<strong>计算</strong>里使用的形式。</p>
+<p><strong>按补集.</strong> $x\in\overline{E}$ 当且仅当 $x$ 不是 $E^{c}$ 的内点。所以闭包与内部是对偶的，2.27 就有一条逐字对应的&rdquo;内部&rdquo;版本。</p>
+<p><strong>陷阱.</strong> $E'$ 不是&rdquo;$E$ 收敛到的、$E$ 外面的那些点&rdquo;：$E$ 中的点也可以是 $E$ 的极限点（$[0,1]$ 每一点都是），而且 $E'$ 是相对环境空间 $X$ 定义的，不是把 $E$ 自身当作空间。</p></div></div>
+</div>
+<h2 id="3-227">3. 2.27：闭包的三条性质</h2>
+<div class="callout theorem"><p class="thm-head">2.27 定理（闭包是闭的、是不动点、是最小闭超集 / closed, idempotent, smallest）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.27 Theorem.</strong> If $X$ is a metric space and $E\subset X$, then (a) $\overline{E}$ is closed, (b) $\overline{E}=E$ if and only if $E$ is closed, (c) $\overline{E}\subset F$ for every closed set $F\subset X$ such that $E\subset F$.</p>
+<p>By (a) and (c), $\overline{E}$ is the smallest closed subset of $X$ that contains $E$.</p>
+<p><em>Proof.</em> (a) If $p\in X$ and $p\notin\overline{E}$ then $p$ is neither a point of $E$ nor a limit point of $E$. Hence $p$ has a neighborhood which does not intersect $E$. The complement of $\overline{E}$ is therefore open. Hence $\overline{E}$ is closed.</p>
+<p>(b) If $\overline{E}=E$, (a) implies that $E$ is closed. If $E$ is closed, then $E'\subset E$ [by Definitions 2.18(d) and 2.26], hence $\overline{E}=E$.</p>
+<p>(c) If $F$ is closed and $F\supset E$, then $F\supset F'$, hence $F\supset E'$. Thus $F\supset\overline{E}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.27 定理.</strong> 设 $X$ 是度量空间，$E\subset X$，则 (a) $\overline{E}$ 闭； (b) $\overline{E}=E$ 当且仅当 $E$ 闭； (c) 对每个满足 $E\subset F$ 的闭集 $F\subset X$，有 $\overline{E}\subset F$。</p>
+<p>由 (a) 与 (c)，$\overline{E}$ 是 $X$ 中包含 $E$ 的最小闭子集。</p>
+<p><em>证明.</em> (a) 若 $p\in X$、$p\notin\overline{E}$，则 $p$ 既不是 $E$ 的点也不是 $E$ 的极限点。故存在不含 $E$ 的邻域。于是 $\overline{E}$ 的补集开，从而 $\overline{E}$ 闭。</p>
+<p>(b) 若 $\overline{E}=E$，由 (a) 知 $E$ 闭。若 $E$ 闭，则 $E'\subset E$（由定义 2.18(d) 与 2.26），故 $\overline{E}=E$。</p>
+<p>(c) 若 $F$ 闭且 $F\supset E$，则 $F\supset F'$，从而 $F\supset E'$。于是 $F\supset\overline{E}$。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：三条各管什么 / What each part is for</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>(a) is the licence.</strong> It is the only reason one may say &ldquo;the closed set $\overline{E}$&rdquo; at all: 2.27(a) is what turns a construction into an object.</p>
+<p><strong>(b) is the test.</strong> In practice one proves a set closed by showing $\overline{E}\subset E$ — equivalently &ldquo;every limit point is in it&rdquo;, which is 2.18(d). The other direction, $\overline{E}=E$ whenever $E$ is closed, is what makes the word &ldquo;closed&rdquo; mean &ldquo;unchanged by closure&rdquo;.</p>
+<p><strong>(c) is the workhorse.</strong> Every computation of a closure in this book goes through (c): to prove $\overline{E}\subset$ something, prove that something is closed and contains $E$. In particular $A\cup B$ closed and $\supset A$ gives $\overline{A}\subset A\cup B$ — the step used in the exercise-level identities of §5.</p>
+<p><strong>A one-line version of (a), for reuse.</strong> $x\notin\overline{E}$ implies the existence of $r&gt;0$ with $B(x,r)\cap E=\varnothing$; taking the contrapositive, $x\in\overline{E}$ iff every ball about $x$ meets $E$. Both directions are used constantly and neither is worth reproving.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>(a) 是许可证.</strong> 它是唯一让人有资格说&rdquo;闭集 $\overline{E}$&rdquo;的东西：2.27(a) 把一个构造变成了对象。</p>
+<p><strong>(b) 是判据.</strong> 实践中证明&rdquo;某集闭&rdquo;就是证 $\overline{E}\subset E$——等价于&rdquo;每个极限点都在里面&rdquo;，即 2.18(d)。反方向（闭集的闭包等于自己）则是让&rdquo;闭&rdquo;这个词真正等于&rdquo;取闭包不改&rdquo;。</p>
+<p><strong>(c) 是干活的那条.</strong> 全书每一次闭包计算都走 (c)：要证 $\overline{E}\subset$ 某集合，就证那个集合闭且包含 $E$。特别地，$A\cup B$ 闭且 $\supset A$ 就给出 $\overline{A}\subset A\cup B$——§5 那两条恒等式用的正是这一步。</p>
+<p><strong>(a) 的可复用一行版.</strong> $x\notin\overline{E}$ 意味着存在 $r&gt;0$ 使 $B(x,r)\cap E=\varnothing$；取逆否即&rdquo;$x\in\overline{E}$ 当且仅当 $x$ 的每个球都与 $E$ 相交&rdquo;。两个方向天天用，都不值得重新证。</p></div></div>
+</div>
+<h2 id="4-228">4. 2.28：实轴上算闭包的工具</h2>
+<div class="callout theorem"><p class="thm-head">2.28 定理（sup 落在闭包里 / the sup lies in the closure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.28 Theorem.</strong> Let $E$ be a nonempty set of real numbers which is bounded above. Let $y=\sup E$. Then $y\in\overline{E}$. Hence $y\in E$ if $E$ is closed.</p>
+<p>Compare this with the examples in Sec. 1.9.</p>
+<p><em>Proof.</em> If $y\in E$ then $y\in\overline{E}$. Assume $y\notin E$. For every $h&gt;0$ there exists then a point $x\in E$ such that $y-h&lt;x&lt;y$, for otherwise $y-h$ would be an upper bound of $E$. Thus $y$ is a limit point of $E$. Hence $y\in\overline{E}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.28 定理.</strong> 设 $E$ 是非空、有上界的实数集，$y=\sup E$。则 $y\in\overline{E}$。于是若 $E$ 闭，则 $y\in E$。</p>
+<p>可与 §1.9 中的例子对照。</p>
+<p><em>证明.</em> 若 $y\in E$ 则 $y\in\overline{E}$。设 $y\notin E$。此时对每个 $h&gt;0$ 都存在 $x\in E$ 使 $y-h&lt;x&lt;y$，否则 $y-h$ 就是 $E$ 的上界。故 $y$ 是 $E$ 的极限点，从而 $y\in\overline{E}$。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：实轴上闭包只剩两个数可算 / On the line, a closure costs one sup and one inf</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The recipe.</strong> For $E\subset\mathbb{R}$: $\overline{E}=E\cup\{\text{limit points}\}$, and every limit point of $E$ is a limit of a sequence in $E$ (2.46 of the exercises, or just: pick $x_{n}\in E\cap B(p,1/n)$). So on the line the closure is determined by the sup and inf of $E$ together with the endpoints of its &ldquo;gaps&rdquo;. 2.28 is the half that needs completeness: it is exactly where $\mathbb{Q}$ fails and $\mathbb{R}$ works.</p>
+<p><strong>Where it is spent.</strong> 2.47 (a connected subset of $\mathbb{R}$ is an interval) takes $z=\sup(A\cap[x,y])$ and needs $z\in\overline{A}$ — that is 2.28, verbatim. The same step appears in the proof that a monotone sequence converges, and in every &ldquo;the sup is attained or approached&rdquo; argument in optimisation.</p>
+<p><strong>The failure it prevents.</strong> In $\mathbb{Q}$: $E=\{q\in\mathbb{Q}:q^{2}&lt;2\}$ is nonempty and bounded above <em>inside</em> $\mathbb{Q}$, but $\sup_{\mathbb{Q}}E$ does not exist; and the set $\{q\in\mathbb{Q}:q&lt;\sqrt2\}$ has no least upper bound in $\mathbb{Q}$ at all. So 2.28 is a theorem about $\mathbb{R}$, not about ordered fields in general.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>配方.</strong> 对 $E\subset\mathbb{R}$，$\overline{E}=E\cup\{$极限点$\}$，而 $E$ 的每个极限点都是 $E$ 中某列的极限（练习 2.46，或者干脆取 $x_{n}\in E\cap B(p,1/n)$）。所以实轴上的闭包由 $E$ 的 sup、inf 以及各个&rdquo;缺口&rdquo;的端点决定。2.28 是需要完备性的那一半：$\mathbb{Q}$ 在这里失败，$\mathbb{R}$ 在这里成功。</p>
+<p><strong>花在哪.</strong> 2.47（实轴的连通子集是区间）取 $z=\sup(A\cap[x,y])$ 后需要 $z\in\overline{A}$——那就是 2.28，一字不差。同一步也出现在&rdquo;单调有界列收敛&rdquo;的证明里，以及优化里每一次&rdquo;上确界取到或被逼近&rdquo;的论证中。</p>
+<p><strong>它防的是什么.</strong> 在 $\mathbb{Q}$ 中：$E=\{q\in\mathbb{Q}:q^{2}&lt;2\}$ 在 $\mathbb{Q}$ 内部非空且有上界，但 $\sup_{\mathbb{Q}}E$ 不存在；而 $\{q\in\mathbb{Q}:q&lt;\sqrt2\}$ 在 $\mathbb{Q}$ 中根本没有上确界。所以 2.28 是关于 $\mathbb{R}$ 的定理，不是关于一般序域的定理。</p></div></div>
+</div>
+<div class="callout remark"><p class="thm-head">阐释：ℝ 与 ℚ——是闭包，还是完备化 / Closure versus completion</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>The true statement.</strong> $\mathbb{Q}$ is dense in $\mathbb{R}$ — 1.20(b): between any two reals there is a rational — and density in the sense of 2.18(j) is exactly $\overline{\mathbb{Q}}^{\,\mathbb{R}}=\mathbb{R}$. But $\overline{\mathbb{Q}}^{\,\mathbb{Q}}=\mathbb{Q}$: every space is closed in itself. So &ldquo;the closure of $\mathbb{Q}$&rdquo; is meaningless until an ambient space is named, and that relativity is what 2.29–2.30 is about.</p>
+<p><strong>Why it cannot be the construction.</strong> A closure needs the ambient space to exist already, so &ldquo;take the closure of $\mathbb{Q}$&rdquo; would presuppose $\mathbb{R}$. Rudin&rsquo;s appendix does something else: <em>&ldquo;Theorem 1.19 will be proved in this appendix by constructing $\mathbb{R}$ from $\mathbb{Q}$. Step 1 — The members of $\mathbb{R}$ will be certain subsets of $\mathbb{Q}$, called cuts&rdquo;</em> (PDF p28, book p16). A cut is a nonempty proper $\alpha\subset\mathbb{Q}$ that is downward closed and has no largest member; $\alpha&lt;\beta$ means $\alpha\subsetneq\beta$; and Step 3 gets the least-upper-bound property by taking $\gamma=\bigcup_{\alpha\in A}\alpha$. The l.u.b. property is <strong>proved</strong>, not inherited from any closure.</p>
+<p><strong>The right analogue: completion.</strong> &ldquo;Closed&rdquo; says: contains every limit of a sequence in it. &ldquo;Complete&rdquo; says: contains every limit of a <em>Cauchy</em> sequence in it. Same gesture one level up — and completion can literally be written as a closure. Let $S\subset\mathbb{Q}^{\mathbb{N}}$ be the bounded Cauchy sequences with the sup metric and $N\subset S$ the null sequences; then $S/N$ is a complete space in which the constant sequences give a dense copy of $\mathbb{Q}$. So $\overline{\mathbb{Q}}=\mathbb{R}$ holds verbatim there, but what was built is the completion.</p>
+<p><strong>One line.</strong> Closure is relative, completion is intrinsic. &ldquo;$\mathbb{R}$ is the closure of $\mathbb{Q}$&rdquo; presupposes $\mathbb{R}$ and drops the property that actually pins it down — minimality: $\mathbb{R}$ is the smallest complete ordered field containing $\mathbb{Q}$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>命题本身是对的.</strong> $\mathbb{Q}$ 在 $\mathbb{R}$ 中稠密——1.20(b)：任意两实数之间都有有理数——而 2.18(j) 的&rdquo;稠密&rdquo;正是 $\overline{\mathbb{Q}}^{\,\mathbb{R}}=\mathbb{R}$。但 $\overline{\mathbb{Q}}^{\,\mathbb{Q}}=\mathbb{Q}$：任何空间在自身中都是闭的。所以不指定环境空间，&rdquo;$\mathbb{Q}$ 的闭包&rdquo;没有意义；这种相对性正是 2.29–2.30 讲的东西。</p>
+<p><strong>为什么它不可能是构造.</strong> 闭包要求环境空间已经存在，所以&rdquo;取 $\mathbb{Q}$ 的闭包&rdquo;会预设 $\mathbb{R}$。Rudin 的附录做的是另一件事：<em>&ldquo;定理 1.19 将在本附录中由 $\mathbb{Q}$ 构造 $\mathbb{R}$ 来证明。第一步——$\mathbb{R}$ 的元素将是 $\mathbb{Q}$ 的某些子集，称为分割（cut）&rdquo;</em>（PDF 第 28 页，书页 16）。分割是 $\mathbb{Q}$ 的非空真子集，向下封闭且无最大元；$\alpha&lt;\beta$ 定义为 $\alpha\subsetneq\beta$；第三步取 $\gamma=\bigcup_{\alpha\in A}\alpha$ 得到最小上界性。上确界性质是<strong>证出来的</strong>，不是从某个闭包继承来的。</p>
+<p><strong>正确的对应物是完备化.</strong> &ldquo;闭&rdquo;说：含自己在其中取极限的每个点列之极限。&rdquo;完备&rdquo;说：含自己在其中取极限的每个 <strong>Cauchy 列</strong>之极限。同一动作升一级——而完备化真的可以写成取闭包：令 $S\subset\mathbb{Q}^{\mathbb{N}}$ 为有界 Cauchy 列、带上确界度量，$N\subset S$ 为零列，则 $S/N$ 是完备空间，常数列在其中给出 $\mathbb{Q}$ 的一个稠密拷贝。于是 $\overline{\mathbb{Q}}=\mathbb{R}$ 在那里逐字成立，但造出来的东西是完备化。</p>
+<p><strong>一句话.</strong> 闭包是相对的，完备化是内蕴的。&rdquo;$\mathbb{R}$ 是 $\mathbb{Q}$ 的闭包&rdquo;这句话既预设了 $\mathbb{R}$，又丢掉了真正钉住它的那条性质——最小性：$\mathbb{R}$ 是包含 $\mathbb{Q}$ 的最小完备有序域。</p></div></div>
+</div>
+<h2 id="5-222225">5. 2.22–2.25：开与闭的运算，以及有限性为什么不可去</h2>
+<div class="callout theorem"><p class="thm-head">2.22–2.24（De Morgan、补集对偶、并交 / De Morgan, duality, unions and intersections）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.22 Theorem.</strong> Let $\{E_{\alpha}\}$ be a (finite or infinite) collection of sets $E_{\alpha}$. Then
+$$\left(\bigcup_{\alpha}E_{\alpha}\right)^{c}=\bigcap_{\alpha}\left(E_{\alpha}^{c}\right).$$</p>
+<p><strong>2.23 Theorem.</strong> A set $E$ is open if and only if its complement is closed. (Corollary: $F$ is closed iff $F^{c}$ is open.)</p>
+<p><strong>2.24 Theorem.</strong> (a) For any collection $\{G_{\alpha}\}$ of open sets, $\bigcup_{\alpha}G_{\alpha}$ is open. (b) For any collection $\{F_{\alpha}\}$ of closed sets, $\bigcap_{\alpha}F_{\alpha}$ is closed. (c) For any finite collection $G_{1},\dots,G_{n}$ of open sets, $\bigcap_{i=1}^{n}G_{i}$ is open. (d) For any finite collection $F_{1},\dots,F_{n}$ of closed sets, $\bigcup_{i=1}^{n}F_{i}$ is closed.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.22 定理.</strong> 设 $\{E_{\alpha}\}$ 是（有限或无限的）集族，则
+$$\left(\bigcup_{\alpha}E_{\alpha}\right)^{c}=\bigcap_{\alpha}\left(E_{\alpha}^{c}\right).$$</p>
+<p><strong>2.23 定理.</strong> 集 $E$ 开，当且仅当其补集闭。（推论：$F$ 闭当且仅当 $F^{c}$ 开。）</p>
+<p><strong>2.24 定理.</strong> (a) 任意多个开集之并开；(b) 任意多个闭集之交闭；(c) 有限多个开集之交开；(d) 有限多个闭集之并闭。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">2.25 例（有限性丢不得 / finiteness is essential）</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>2.25 Example.</strong> In parts (c) and (d) of the preceding theorem, the finiteness of the collections is essential. For let $G_{n}$ be the segment $(-1/n,1/n)$ $(n=1,2,3,\dots)$. Then $G_{n}$ is an open subset of $\mathbb{R}^{1}$. Put $G=\bigcap_{n=1}^{\infty}G_{n}$. Then $G$ consists of a single point (namely, $x=0$) and is therefore not an open subset of $\mathbb{R}^{1}$. Thus the intersection of an infinite collection of open sets need not be open. Similarly, the union of an infinite collection of closed sets need not be closed.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>2.25 例.</strong> 上一定理的 (c)、(d) 两条里，族的有限性是本质的。取线段 $G_{n}=(-1/n,1/n)$ $(n=1,2,3,\dots)$，每个 $G_{n}$ 都是 $\mathbb{R}^{1}$ 的开子集。令 $G=\bigcap_{n=1}^{\infty}G_{n}$，则 $G$ 只含一点（即 $x=0$），故不是 $\mathbb{R}^{1}$ 的开子集。所以无限多个开集之交未必开。同样，无限多个闭集之并未必闭。</p></div></div>
+</div>
+<h2 id="6">6. 原文放到习题里的两条闭包恒等式</h2>
+<div class="callout remark"><p class="thm-head">命题（自建）：并的闭包 = 闭包的并，交的闭包 ⊆ 闭包的交 / Closure commutes with finite unions only</p>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Proposition (mine).</strong> Let $\{E_{\alpha}\}$ be any collection of subsets of a metric space $X$, and $A,B\subset X$. Then (1) $\overline{\bigcup_{\alpha}E_{\alpha}}=\bigcup_{\alpha}\overline{E_{\alpha}}$; (2) $\overline{A\cap B}\subset\overline{A}\cap\overline{B}$, and the inclusion may be strict.</p>
+<p><em>Proof of (1).</em> &ldquo;$\supset$&rdquo;: each $\overline{E_{\alpha}}$ is closed and contains $E_{\alpha}$, so $\bigcup_{\alpha}\overline{E_{\alpha}}$ is closed (2.24(b) applied to complements, or directly) and contains $\bigcup_{\alpha}E_{\alpha}$; by 2.27(c), $\overline{\bigcup_{\alpha}E_{\alpha}}\subset\bigcup_{\alpha}\overline{E_{\alpha}}$. &ldquo;$\subset$&rdquo;: $\bigcup_{\alpha}E_{\alpha}\supset E_{\beta}$ for each $\beta$, hence $\overline{\bigcup_{\alpha}E_{\alpha}}\supset\overline{E_{\beta}}$ for each $\beta$.</p>
+<p><em>Proof of (2).</em> $A\cap B\subset A$ gives $\overline{A\cap B}\subset\overline{A}$, and likewise into $\overline{B}$.</p>
+<p><em>Strictness.</em> $A=(0,1)$, $B=(1,2)$ in $\mathbb{R}$: $A\cap B=\varnothing$, so the left side is empty, while $\overline{A}\cap\overline{B}=\{1\}$.</p>
+<p><strong>Why this is the right pair to remember.</strong> (1) has no finiteness restriction; (2) does — replace the intersection by a finite one and equality still fails, so intersection simply never commutes. And (2)&rsquo;s strictness is exactly the phenomenon behind separated sets: 2.45 asks that both $A\cap\overline{B}$ and $\overline{A}\cap B$ be empty, which is stronger than $A\cap B=\varnothing$ precisely because closures can meet where the sets do not.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>命题（自建）.</strong> 设 $\{E_{\alpha}\}$ 是度量空间 $X$ 的任意子集族，$A,B\subset X$，则 (1) $\overline{\bigcup_{\alpha}E_{\alpha}}=\bigcup_{\alpha}\overline{E_{\alpha}}$； (2) $\overline{A\cap B}\subset\overline{A}\cap\overline{B}$，且包含可能是严格的。</p>
+<p><em>(1) 的证明.</em> &ldquo;$\supset$&rdquo;：每个 $\overline{E_{\alpha}}$ 闭且含 $E_{\alpha}$，故 $\bigcup_{\alpha}\overline{E_{\alpha}}$ 闭（对补集用 2.24(b)，或直接验证）且含 $\bigcup_{\alpha}E_{\alpha}$；由 2.27(c) 得 $\overline{\bigcup_{\alpha}E_{\alpha}}\subset\bigcup_{\alpha}\overline{E_{\alpha}}$。&rdquo;$\subset$&rdquo;：对每个 $\beta$ 有 $\bigcup_{\alpha}E_{\alpha}\supset E_{\beta}$，故 $\overline{\bigcup_{\alpha}E_{\alpha}}\supset\overline{E_{\beta}}$。</p>
+<p><em>(2) 的证明.</em> 由 $A\cap B\subset A$ 得 $\overline{A\cap B}\subset\overline{A}$，同理含于 $\overline{B}$。</p>
+<p><em>严格性.</em> 在 $\mathbb{R}$ 中取 $A=(0,1)$、$B=(1,2)$：$A\cap B=\varnothing$，左边是空集，而 $\overline{A}\cap\overline{B}=\{1\}$。</p>
+<p><strong>为什么这一对值得记.</strong> (1) 没有有限性限制；(2) 有——而且把交换成有限的，等号依然不成立，所以交根本不可交换。而 (2) 的严格性正是分离集那件事的根源：2.45 要求 $A\cap\overline{B}$ 与 $\overline{A}\cap B$ 都空，这比 $A\cap B=\varnothing$ 更强，恰恰因为闭包可以在两个集合不相交的地方相遇。</p></div></div>
+</div>
+<h2 id="7-five-lines-to-keep">7. 五行复习 / Five lines to keep</h2>
+<div class="callout note"><p class="thm-head">复习卡 / Review card</p>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li>$\overline{E}=E\cup E'$ — closure is &ldquo;the set plus its limit points&rdquo;.</li>
+<li>$\overline{E}$ is closed, and it is the <strong>smallest</strong> closed set containing $E$; this minimality (2.27(c)) is what every computation uses.</li>
+<li>$E$ closed $\iff\overline{E}=E\iff E^{c}$ open $\iff$ every limit point of $E$ lies in $E$.</li>
+<li>$\overline{\bigcup}=\bigcup\overline{\phantom{E}}$ (any family); $\overline{\bigcap}\subset\bigcap\overline{\phantom{E}}$ (strictly, even for two sets).</li>
+<li>On $\mathbb{R}$: $\sup E\in\overline{E}$ (2.28) — the only place completeness enters, and the step 2.47 spends.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>$\overline{E}=E\cup E'$——闭包 = 自己 + 极限点。</li>
+<li>$\overline{E}$ 闭，且是含 $E$ 的<strong>最小</strong>闭集；干活的全是这条最小性（2.27(c)）。</li>
+<li>$E$ 闭 $\iff\overline{E}=E\iff E^{c}$ 开 $\iff E$ 的每个极限点都在 $E$ 里。</li>
+<li>$\overline{\bigcup}=\bigcup\overline{\phantom{E}}$（任意族）；$\overline{\bigcap}\subset\bigcap\overline{\phantom{E}}$（即使两个集合也可能严格）。</li>
+<li>在 $\mathbb{R}$ 上：$\sup E\in\overline{E}$（2.28）——完备性唯一的入口，也是 2.47 花掉的那一步。</li>
+</ol></div></div>
+</div>
+<h2 id="8-self-check">8. 自测 / Self-check</h2>
+<div class="callout note"><p class="thm-head">自测：五问 / Five questions</p>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li>Prove $\overline{A\cup B}=\overline{A}\cup\overline{B}$ without quoting 2.24, using only 2.27(c).</li>
+<li>Give $A,B$ with $\overline{A\cap B}\subsetneq\overline{A}\cap\overline{B}$ and identify the point that the closures add.</li>
+<li>Why does 2.20 need the minimum of finitely many positive numbers, and what fails if $E$ is replaced by a set with infinitely many points in the neighborhood? (Answer: nothing fails; the point of the finite minimum is that it is positive.)</li>
+<li>Show that in $\mathbb{Q}$ the set $\{q:q^{2}&lt;2\}$ has no supremum, and state which line of 2.28&rsquo;s proof breaks.</li>
+<li>Where does 2.27(b) get used in the proof of 2.47, and in which direction?</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li>不用 2.24，只用 2.27(c)，证明 $\overline{A\cup B}=\overline{A}\cup\overline{B}$。</li>
+<li>举出 $A,B$ 使 $\overline{A\cap B}\subsetneq\overline{A}\cap\overline{B}$，并指出闭包多出来的那个点是哪一个。</li>
+<li>2.20 为什么需要&rdquo;有限个正数的最小值&rdquo;，若邻域里有 $E$ 的无穷多点，哪一步会坏？（答：不会坏；有限最小值的用处只在于它为正。）</li>
+<li>证明在 $\mathbb{Q}$ 中 $\{q:q^{2}&lt;2\}$ 没有上确界，并指出 2.28 证明的哪一行崩掉。</li>
+<li>2.27(b) 在 2.47 的证明里用在哪里，用的哪个方向？</li>
+</ol></div></div>
+</div>
+<h2 id="9-see-also">9. 关联 / See also</h2>
+<div class="callout note"><p class="thm-head">前后篇 / Where this sits</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>: the survey that first passes over 2.18–2.30; this note is the close reading of the closure half.</li>
+<li><a href="1105-紧集-Rudin-对照读.html">1105 紧集与连通</a>: the companion note; its §5 uses 2.28 and its §6 uses 2.45–2.47, both of which depend on 2.26–2.27 quoted here.</li>
+<li><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>: where $\sup$ comes from; 2.28 is the point where that completeness turns into topology.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a>：第一次通读 2.18–2.30 的那篇综述；本篇是其中闭包部分的精读。</li>
+<li><a href="1105-紧集-Rudin-对照读.html">1105 紧集与连通</a>：姊妹篇；它的 §5 用 2.28、§6 用 2.45–2.47，两者都依赖本篇引的 2.26–2.27。</li>
+<li><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a>：$\sup$ 从哪来；2.28 正是把完备性换成拓扑的那一步。</li>
+</ul></div></div>
+</div><div class="note-foot"><div class="pager"><span><a href="1105-紧集-Rudin-对照读.html">← 1105 紧集与连通：Rudin §2.31–2.47 对照读</a></span><span><a href="1107-连续-Rudin-对照读.html">1107 连续：Rudin §4.1–4.34 对照读 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1101-实数完备性与数列.html">1101</a><a class="chip" href="1102-度量空间与紧致性.html">1102</a><a class="chip" href="1103-连续性与一致收敛.html">1103</a><a class="chip" href="1104-多元微分与反函数定理.html">1104</a><a class="chip" href="1105-紧集-Rudin-对照读.html">1105</a><a class="chip" href="1107-连续-Rudin-对照读.html">1107</a><a class="chip" href="1108-数列与级数-Rudin-对照读.html">1108</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

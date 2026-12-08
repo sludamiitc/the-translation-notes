@@ -1,0 +1,955 @@
+[
+{
+"kind": "note",
+"title": "首页",
+"sub": "笔记 000 · 测度论与积分",
+"url": "/docs/notes/000-首页.html",
+"tags": [
+"measure-theory"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "阅读路线",
+"sub": "笔记 010 · 测度论与积分",
+"url": "/docs/notes/010-阅读路线.html",
+"tags": [
+"measure-theory"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "符号与约定",
+"sub": "笔记 020 · 测度论与积分",
+"url": "/docs/notes/020-符号与约定.html",
+"tags": [
+"measure-theory"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "首页",
+"sub": "笔记 1000 · 总论 / 符号与约定",
+"url": "/docs/notes/1000-首页.html",
+"tags": [
+"overview"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "使用说明",
+"sub": "笔记 1001 · 总论 / 符号与约定",
+"url": "/docs/notes/1001-使用说明.html",
+"tags": [
+"overview"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "外测度",
+"sub": "笔记 101 · 测度论与积分 / 测度论 · 测度的构造",
+"url": "/docs/notes/101-外测度.html",
+"tags": [
+"measure-theory",
+"measure",
+"Axler, Measure, Integration & Real Analysis, §2A, p.33–43"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "学习路线",
+"sub": "笔记 1010 · 总论 / 符号与约定",
+"url": "/docs/notes/1010-学习路线.html",
+"tags": [
+"overview"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "σ-代数与可测函数",
+"sub": "笔记 102 · 测度论与积分 / 测度论 · 测度的构造",
+"url": "/docs/notes/102-σ-代数与可测函数.html",
+"tags": [
+"measure-theory",
+"measure",
+"Axler, Measure, Integration & Real Analysis, §2B, p.44–59"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "符号与约定",
+"sub": "笔记 1020 · 总论 / 符号与约定",
+"url": "/docs/notes/1020-符号与约定.html",
+"tags": [
+"overview"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "测度",
+"sub": "笔记 103 · 测度论与积分 / 测度论 · 测度的构造",
+"url": "/docs/notes/103-测度.html",
+"tags": [
+"measure-theory",
+"measure",
+"Axler, Measure, Integration & Real Analysis, §2C Measures and Their Properties, p.41–46"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "数学地图",
+"sub": "笔记 1030 · 总论 / 符号与约定",
+"url": "/docs/notes/1030-数学地图.html",
+"tags": [
+"overview"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Lebesgue 测度",
+"sub": "笔记 104 · 测度论与积分 / 测度论 · 测度的构造",
+"url": "/docs/notes/104-Lebesgue-测度.html",
+"tags": [
+"measure-theory",
+"measure",
+"Axler, Measure, Integration & Real Analysis, §2D Lebesgue Measure, p.47–61"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "收敛模式",
+"sub": "笔记 105 · 测度论与积分 / 测度论 · 测度的构造",
+"url": "/docs/notes/105-收敛模式.html",
+"tags": [
+"measure-theory",
+"measure",
+"Axler, Measure, Integration & Real Analysis, §2E Convergence of Measurable Functions, p.62–72"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "实数完备性与数列",
+"sub": "笔记 1101 · 数学分析 / 实分析",
+"url": "/docs/notes/1101-实数完备性与数列.html",
+"tags": [
+"analysis",
+"Rudin, Principles of Mathematical Analysis (3rd ed.), Ch.1 & Ch.3"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "度量空间与紧致性",
+"sub": "笔记 1102 · 数学分析 / 实分析",
+"url": "/docs/notes/1102-度量空间与紧致性.html",
+"tags": [
+"analysis",
+"Rudin, Principles of Mathematical Analysis (3rd ed.), Ch.2 & Ch.4"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "连续性与一致收敛",
+"sub": "笔记 1103 · 数学分析 / 实分析",
+"url": "/docs/notes/1103-连续性与一致收敛.html",
+"tags": [
+"analysis",
+"Rudin, Principles of Mathematical Analysis (3rd ed.), Ch.7"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "多元微分与反函数定理",
+"sub": "笔记 1104 · 数学分析 / 实分析",
+"url": "/docs/notes/1104-多元微分与反函数定理.html",
+"tags": [
+"analysis",
+"Rudin, Principles of Mathematical Analysis (3rd ed.), Ch.9"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "紧集与连通：Rudin §2.31–2.47 对照读",
+"sub": "笔记 1105 · 数学分析 / 实分析",
+"url": "/docs/notes/1105-紧集-Rudin-对照读.html",
+"tags": [
+"analysis",
+"Rudin《Principles of Mathematical Analysis》3rd §2.31–§2.47（书页 33–39）",
+"中文版对照：机械工业出版社《数学分析原理》（译文问题见 §7）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "闭包与开闭运算：Rudin §2.19–2.30 对照读",
+"sub": "笔记 1106 · 数学分析 / 实分析",
+"url": "/docs/notes/1106-闭包与开闭运算-Rudin-对照读.html",
+"tags": [
+"analysis",
+"Rudin《Principles of Mathematical Analysis》3rd §2.19–§2.30（书页 29–32 / PDF 41–44）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "连续：Rudin §4.1–4.34 对照读",
+"sub": "笔记 1107 · 数学分析 / 实分析",
+"url": "/docs/notes/1107-连续-Rudin-对照读.html",
+"tags": [
+"analysis",
+"Rudin《Principles of Mathematical Analysis》3rd §4.1–§4.34（书页 76–90 / PDF 88–102）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "数列与级数：Rudin §3.1–3.55 对照读",
+"sub": "笔记 1108 · 数学分析 / 实分析",
+"url": "/docs/notes/1108-数列与级数-Rudin-对照读.html",
+"tags": [
+"analysis",
+"Rudin《Principles of Mathematical Analysis》3rd §3.1–§3.55（书页 43–71 / PDF 55–83）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "向量空间与线性映射",
+"sub": "笔记 1201 · 线性代数 / 泛函分析",
+"url": "/docs/notes/1201-向量空间与线性映射.html",
+"tags": [
+"linear-algebra",
+"Axler, Linear Algebra Done Right (4th ed.), Ch.1–3"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "特征值与对角化",
+"sub": "笔记 1202 · 线性代数 / 泛函分析",
+"url": "/docs/notes/1202-特征值与对角化.html",
+"tags": [
+"linear-algebra",
+"Axler, Linear Algebra Done Right (4th ed.), Ch.5, Ch.8"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "内积空间与谱定理",
+"sub": "笔记 1203 · 线性代数 / 泛函分析",
+"url": "/docs/notes/1203-内积空间与谱定理.html",
+"tags": [
+"linear-algebra",
+"Axler, Linear Algebra Done Right (4th ed.), Ch.6 Inner Product Spaces + Ch.7 Operators on Inner Product Spaces (§7A–7E)"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "QR 最小二乘与条件数",
+"sub": "笔记 1204 · 线性代数 / 泛函分析",
+"url": "/docs/notes/1204-QR-最小二乘与条件数.html",
+"tags": [
+"linear-algebra",
+"Trefethen & Bau, Numerical Linear Algebra, Lectures 1–15"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "矩阵微积分",
+"sub": "笔记 1205 · 线性代数 / 泛函分析",
+"url": "/docs/notes/1205-矩阵微积分.html",
+"tags": [
+"linear-algebra",
+"Petersen & Pedersen, The Matrix Cookbook (2012), §1–§3、§5.2"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "概率空间与随机变量",
+"sub": "笔记 1301 · 概率 / 随机场 / 采样分析",
+"url": "/docs/notes/1301-概率空间与随机变量.html",
+"tags": [
+"probability",
+"Axler, Measure, Integration & Real Analysis, Ch.12 (§12.1–12.39), p.380–399"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "蒙特卡洛基础",
+"sub": "笔记 1302 · 概率 / 随机场 / 采样分析",
+"url": "/docs/notes/1302-蒙特卡洛基础.html",
+"tags": [
+"probability",
+"Owen, Monte Carlo theory, methods and examples, Ch.2 (Simple Monte Carlo), Ch.4 (Non-uniform random variables)"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "方差缩减",
+"sub": "笔记 1303 · 概率 / 随机场 / 采样分析",
+"url": "/docs/notes/1303-方差缩减.html",
+"tags": [
+"probability",
+"Art Owen, Monte Carlo theory, methods and examples, Ch.8 Variance reduction"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "重要性采样",
+"sub": "笔记 1304 · 概率 / 随机场 / 采样分析",
+"url": "/docs/notes/1304-重要性采样.html",
+"tags": [
+"probability",
+"Art Owen, Monte Carlo theory, methods and examples, Ch.9 Importance sampling"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "测度与可测函数",
+"sub": "笔记 1401 · 测度论与积分",
+"url": "/docs/notes/1401-测度与可测函数.html",
+"tags": [
+"measure-theory",
+"Axler, Measure, Integration & Real Analysis, §2A–2E, p.13–46"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "积分与收敛定理",
+"sub": "笔记 1402 · 测度论与积分",
+"url": "/docs/notes/1402-积分与收敛定理.html",
+"tags": [
+"measure-theory",
+"Axler, Measure, Integration & Real Analysis, §3A–3B, p.73–115"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "乘积测度与 Radon–Nikodym",
+"sub": "笔记 1403 · 测度论与积分",
+"url": "/docs/notes/1403-乘积测度与-Radon–Nikodym.html",
+"tags": [
+"measure-theory",
+"Axler, Measure, Integration & Real Analysis, §5A–5B, p.116–134; §9B, p.267–274"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "傅里叶级数",
+"sub": "笔记 1501 · 信号与频域",
+"url": "/docs/notes/1501-傅里叶级数.html",
+"tags": [
+"signals",
+"Stein & Shakarchi, Fourier Analysis: An Introduction, Ch.1（起源：弦振动与热方程）、Ch.2（傅里叶级数的基本性质）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "傅里叶变换",
+"sub": "笔记 1502 · 信号与频域",
+"url": "/docs/notes/1502-傅里叶变换.html",
+"tags": [
+"signals",
+"Stein & Shakarchi, Fourier Analysis: An Introduction, Ch.5（R 上的傅里叶变换）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "采样定理与重建",
+"sub": "笔记 1503 · 信号与频域",
+"url": "/docs/notes/1503-采样定理与重建.html",
+"tags": [
+"signals",
+"Oppenheim & Schafer, Discrete-Time Signal Processing (3rd ed.), Ch.4（连续时间信号的采样）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "DFT 与 FFT",
+"sub": "笔记 1504 · 信号与频域",
+"url": "/docs/notes/1504-DFT-与-FFT.html",
+"tags": [
+"signals",
+"Oppenheim & Schafer, Discrete-Time Signal Processing (3rd ed.), Ch.8（离散傅里叶变换）、Ch.9（DFT 的计算）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "曲线与曲面",
+"sub": "笔记 1601 · 几何 / 微分几何 / 李群",
+"url": "/docs/notes/1601-曲线与曲面.html",
+"tags": [
+"geometry",
+"do Carmo, Differential Geometry of Curves and Surfaces, Ch.1–2"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "曲率",
+"sub": "笔记 1602 · 几何 / 微分几何 / 李群",
+"url": "/docs/notes/1602-曲率.html",
+"tags": [
+"geometry",
+"do Carmo, Differential Geometry of Curves and Surfaces, Ch.3"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "光滑流形与切空间",
+"sub": "笔记 1603 · 几何 / 微分几何 / 李群",
+"url": "/docs/notes/1603-光滑流形与切空间.html",
+"tags": [
+"geometry",
+"Lee, Introduction to Smooth Manifolds (2nd ed.), Ch.1–3"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "微分形式与积分",
+"sub": "笔记 1604 · 几何 / 微分几何 / 李群",
+"url": "/docs/notes/1604-微分形式与积分.html",
+"tags": [
+"geometry",
+"Lee, Introduction to Smooth Manifolds (2nd ed.), Ch.14–16"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "离散微分几何",
+"sub": "笔记 1605 · 几何 / 微分几何 / 李群",
+"url": "/docs/notes/1605-离散微分几何.html",
+"tags": [
+"geometry",
+"Crane, Discrete Differential Geometry: An Applied Introduction, Ch.2–6"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "计算拓扑",
+"sub": "笔记 1606 · 几何 / 微分几何 / 李群",
+"url": "/docs/notes/1606-计算拓扑.html",
+"tags": [
+"geometry",
+"Edelsbrunner & Harer, Computational Topology: An Introduction, Ch. I–III（PDF p.15–90）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "凸集与凸函数",
+"sub": "笔记 1701 · 优化与数值方法",
+"url": "/docs/notes/1701-凸集与凸函数.html",
+"tags": [
+"numerics",
+"Boyd & Vandenberghe, Convex Optimization, §2.1–2.6 (convex sets) and §3.1–3.5 (convex functions)"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "无约束优化",
+"sub": "笔记 1702 · 优化与数值方法",
+"url": "/docs/notes/1702-无约束优化.html",
+"tags": [
+"numerics",
+"Nocedal & Wright, Numerical Optimization (2nd ed.), Ch.1–3"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "数值积分与快速变换",
+"sub": "笔记 1703 · 优化与数值方法",
+"url": "/docs/notes/1703-数值积分与快速变换.html",
+"tags": [
+"numerics",
+"Heath, Scientific Computing: An Introductory Survey, Ch.8 §8.1–8.7, Ch.12 §12.1–12.3"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "辐射度量学",
+"sub": "笔记 1801 · 渲染数学",
+"url": "/docs/notes/1801-辐射度量学.html",
+"tags": [
+"rendering-math",
+"本库自写（综合 PBRT 第 5 章、Veach 1997 第 2 章、Nicodemus 1977）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "BRDF 与微表面",
+"sub": "笔记 1802 · 渲染数学",
+"url": "/docs/notes/1802-BRDF-与微表面.html",
+"tags": [
+"rendering-math",
+"本库自写（综合 Cook–Torrance 1982、Heitz 2014、Walter et al. 2007、Disney 2012）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "球面几何与球谐",
+"sub": "笔记 1803 · 渲染数学",
+"url": "/docs/notes/1803-球面几何与球谐.html",
+"tags": [
+"rendering-math",
+"本库自写（综合 Ramamoorthi & Hanrahan 2001、Sloan 2008、Arvo 1995）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "采样与积分估计",
+"sub": "笔记 1804 · 渲染数学",
+"url": "/docs/notes/1804-采样与积分估计.html",
+"tags": [
+"rendering-math",
+"本库自写（综合 Owen 2013、Veach 1997、Pharr et al. PBRT 第 13 章）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "光传输与路径积分",
+"sub": "笔记 1805 · 渲染数学",
+"url": "/docs/notes/1805-光传输与路径积分.html",
+"tags": [
+"rendering-math",
+"本库自写（综合 Veach 1997、Kajiya 1986、Arvo 1995）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "实时软阴影算法综述（CGF 2003）",
+"sub": "笔记 1806 · 渲染 / 实时图形",
+"url": "/docs/notes/1806-实时软阴影算法综述.html",
+"tags": [
+"rendering",
+"J.-M. Hasenfratz, M. Lapierre, N. Holzschuch, F. X. Sillion. A Survey of Real-time Soft Shadows Algorithms. Computer Graphics Forum 22(4), 2003, pp. 753–774（PDF 22 页，参考文献 55 条）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "方差阴影贴图（I3D 2006）",
+"sub": "笔记 1807 · 渲染 / 实时图形",
+"url": "/docs/notes/1807-方差阴影贴图.html",
+"tags": [
+"rendering",
+"W. Donnelly, A. Lauritzen. Variance Shadow Maps. Proc. ACM Symposium on Interactive 3D Graphics and Games (I3D), 2006（PDF 5 页，本库文件名为 SIGGRAPH 版）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "粗糙表面折射的微表面模型（EGSR 2007）",
+"sub": "笔记 1808 · 渲染 / 实时图形",
+"url": "/docs/notes/1808-粗糙表面折射的微表面模型.html",
+"tags": [
+"rendering",
+"B. Walter, S. R. Marschner, H. Li, K. E. Torrance. Microfacet Models for Refraction through Rough Surfaces. Proc. Eurographics Symposium on Rendering (EGSR), 2007（PDF 12 页）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "术语表",
+"sub": "笔记 1901 · 测度论 · 参考",
+"url": "/docs/notes/1901-术语表.html",
+"tags": [
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "定理速查",
+"sub": "笔记 1902 · 测度论 · 参考",
+"url": "/docs/notes/1902-定理速查.html",
+"tags": [
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "书单与章节映射",
+"sub": "笔记 1903 · 测度论 · 参考",
+"url": "/docs/notes/1903-书单与章节映射.html",
+"tags": [
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "符号-公式索引",
+"sub": "笔记 1904 · 测度论 · 参考",
+"url": "/docs/notes/1904-符号-公式索引.html",
+"tags": [
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "一个函数锁定一个分布：唯一性定理的五种证明",
+"sub": "笔记 1905 · 概率 / 随机场 / 采样分析 / 测度论与积分 / 测度论 · 参考",
+"url": "/docs/notes/1905-唯一性定理的五种证明.html",
+"tags": [
+"probability",
+"measure-theory",
+"reference",
+"Durrett《Probability: Theory and Examples》5th §3.3 — Thm 3.3.11 与 Cor 3.3.14",
+"Folland《Real Analysis》2nd §8.6 — Prop 8.50",
+"Feller Vol. II ch. XV（本库未收）",
+"Widder《The Laplace Transform》ch. II（本库未收）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "非负函数积分",
+"sub": "笔记 201 · 测度论与积分 / 测度论 · 积分",
+"url": "/docs/notes/201-非负函数积分.html",
+"tags": [
+"measure-theory",
+"integration",
+"Axler, Measure, Integration & Real Analysis, §3A, p.93–99"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "单调收敛定理与实值积分",
+"sub": "笔记 202 · 测度论与积分 / 测度论 · 积分",
+"url": "/docs/notes/202-单调收敛定理与实值积分.html",
+"tags": [
+"measure-theory",
+"integration",
+"Axler, Measure, Integration & Real Analysis, §3A, p.96–106"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "控制收敛定理",
+"sub": "笔记 203 · 测度论与积分 / 测度论 · 积分",
+"url": "/docs/notes/203-控制收敛定理.html",
+"tags": [
+"measure-theory",
+"integration",
+"Axler, Measure, Integration & Real Analysis, §3B, PDF p.107–113（书页 88–94）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Riemann 积分与 Lebesgue 积分",
+"sub": "笔记 204 · 测度论与积分 / 测度论 · 积分",
+"url": "/docs/notes/204-Riemann-积分与-Lebesgue-积分.html",
+"tags": [
+"measure-theory",
+"integration",
+"Axler, Measure, Integration & Real Analysis, §3B, PDF p.112–119（书页 93–100）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "极大函数与 Vitali 覆盖",
+"sub": "笔记 301 · 测度论与积分 / 测度论 · 微分与覆盖",
+"url": "/docs/notes/301-极大函数与-Vitali-覆盖.html",
+"tags": [
+"measure-theory",
+"differentiation",
+"Axler, Measure, Integration & Real Analysis, §4A, PDF p.121–126（书页 102–107）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Lebesgue 微分定理",
+"sub": "笔记 302 · 测度论与积分 / 测度论 · 微分与覆盖",
+"url": "/docs/notes/302-Lebesgue-微分定理.html",
+"tags": [
+"measure-theory",
+"differentiation",
+"Axler, Measure, Integration & Real Analysis, §4B, p.127–131"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "密度点与不定积分",
+"sub": "笔记 303 · 测度论与积分 / 测度论 · 微分与覆盖",
+"url": "/docs/notes/303-密度点与不定积分.html",
+"tags": [
+"measure-theory",
+"differentiation",
+"Axler, Measure, Integration & Real Analysis, §4B, p.129–134"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "乘积 σ-代数与单调类定理",
+"sub": "笔记 401 · 测度论与积分 / 测度论 · 乘积测度",
+"url": "/docs/notes/401-乘积-σ-代数与单调类定理.html",
+"tags": [
+"measure-theory",
+"product-measure",
+"Axler, Measure, Integration & Real Analysis, §5A, p.136–141"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "乘积测度",
+"sub": "笔记 402 · 测度论与积分 / 测度论 · 乘积测度",
+"url": "/docs/notes/402-乘积测度.html",
+"tags": [
+"measure-theory",
+"product-measure",
+"Axler, Measure, Integration & Real Analysis, §5A, p.142–147"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Tonelli 与 Fubini",
+"sub": "笔记 403 · 测度论与积分 / 测度论 · 乘积测度",
+"url": "/docs/notes/403-Tonelli-与-Fubini.html",
+"tags": [
+"measure-theory",
+"product-measure",
+"Axler, Measure, Integration & Real Analysis, §5B, p.148–154"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "R^n 上的 Lebesgue 积分",
+"sub": "笔记 404 · 测度论与积分 / 测度论 · 乘积测度",
+"url": "/docs/notes/404-R^n-上的-Lebesgue-积分.html",
+"tags": [
+"measure-theory",
+"product-measure",
+"Axler, Measure, Integration & Real Analysis, §5C, p.155–164"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "全变差",
+"sub": "笔记 501 · 测度论与积分 / 测度论 · 符号测度",
+"url": "/docs/notes/501-全变差.html",
+"tags": [
+"measure-theory",
+"signed-measure",
+"Axler, Measure, Integration & Real Analysis, §9A, p.275–285"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Hahn 与 Jordan 分解",
+"sub": "笔记 502 · 测度论与积分 / 测度论 · 符号测度",
+"url": "/docs/notes/502-Hahn-与-Jordan-分解.html",
+"tags": [
+"measure-theory",
+"signed-measure",
+"Axler, Measure, Integration & Real Analysis, §9B, p.286–289"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Radon–Nikodym 定理",
+"sub": "笔记 503 · 测度论与积分 / 测度论 · 符号测度",
+"url": "/docs/notes/503-Radon–Nikodym-定理.html",
+"tags": [
+"measure-theory",
+"signed-measure",
+"Axler, Measure, Integration & Real Analysis, §9B, p.289–298"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "概率空间与独立性",
+"sub": "笔记 601 · 测度论与积分 / 测度论 · 概率",
+"url": "/docs/notes/601-概率空间与独立性.html",
+"tags": [
+"measure-theory",
+"probability-space",
+"Axler, Measure, Integration & Real Analysis, Ch. 12, §Probability Spaces – §Conditional Probability and Bayes' Theorem, p.399–410"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "分布、密度与大数定律",
+"sub": "笔记 602 · 测度论与积分 / 测度论 · 概率",
+"url": "/docs/notes/602-分布、密度与大数定律.html",
+"tags": [
+"measure-theory",
+"probability-space",
+"Axler, Measure, Integration & Real Analysis, Ch. 12, §Variance and Standard Deviation – §Weak Law of Large Numbers, p.407–418"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "期望就是积分",
+"sub": "笔记 701 · 测度论与积分 / 测度论 · 应用",
+"url": "/docs/notes/701-期望就是积分.html",
+"tags": [
+"measure-theory",
+"applications",
+"本库自写应用文（配 Axler §3A–3B、§4 与 §10）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "重要性采样与测度变换",
+"sub": "笔记 702 · 测度论与积分 / 测度论 · 应用",
+"url": "/docs/notes/702-重要性采样与测度变换.html",
+"tags": [
+"measure-theory",
+"applications",
+"本库自写应用文（配 Axler §3A–3B、§4，Folland §1–3）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "立体角与半球测度",
+"sub": "笔记 703 · 测度论与积分 / 测度论 · 应用",
+"url": "/docs/notes/703-立体角与半球测度.html",
+"tags": [
+"measure-theory",
+"applications",
+"本库自写应用文（配 Axler §4 与 §9，Folland §2）"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "L2 空间与球谐投影",
+"sub": "笔记 704 · 测度论与积分 / 测度论 · 应用",
+"url": "/docs/notes/704-L2-空间与球谐投影.html",
+"tags": [
+"measure-theory",
+"applications"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "从测度论到路径追踪",
+"sub": "笔记 705 · 测度论与积分 / 测度论 · 应用",
+"url": "/docs/notes/705-从测度论到路径追踪.html",
+"tags": [
+"measure-theory",
+"applications"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Folland 对照",
+"sub": "笔记 801 · 测度论与积分 / 测度论 · 参考",
+"url": "/docs/notes/801-Folland-对照.html",
+"tags": [
+"measure-theory",
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "Capinski 与 Bartle 对照",
+"sub": "笔记 802 · 测度论与积分 / 测度论 · 参考",
+"url": "/docs/notes/802-Capinski-与-Bartle-对照.html",
+"tags": [
+"measure-theory",
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "定理速查",
+"sub": "笔记 803 · 测度论与积分 / 测度论 · 参考",
+"url": "/docs/notes/803-定理速查.html",
+"tags": [
+"measure-theory",
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "术语表",
+"sub": "笔记 804 · 测度论与积分 / 测度论 · 参考",
+"url": "/docs/notes/804-术语表.html",
+"tags": [
+"measure-theory",
+"reference"
+],
+"year": ""
+},
+{
+"kind": "note",
+"title": "示例笔记：方言与渲染链",
+"sub": "笔记 999 · 总论 / 符号与约定",
+"url": "/docs/notes/999-demo.html",
+"tags": [
+"overview",
+"Rudin, PMA (3rd), Ch.11"
+],
+"year": ""
+}
+]

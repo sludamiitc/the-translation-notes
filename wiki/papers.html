@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文库 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="index.html">首页</a><a class="" href="domains.html">领域地图</a><a class="" href="reading-list.html">专家阅读清单</a><a class="active" href="papers.html">论文库</a><a class="" href="books.html">书籍</a><a class="" href="venues.html">会议</a><a class="" href="years.html">年份</a><a class="" href="sources.html">关于</a></nav>
+  <form class="topsearch" action="papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="index.html">首页</a><span class="sep">/</span><span>论文库</span></div>
+<p class="kicker">Library · 论文库</p>
+<h1>论文库检索</h1>
+<p class="lede">全部 2,480 篇文献（23.27 GB）。可按关键词、领域、子类、会议、年份与来源筛选，点击标题直接打开 PDF。</p>
+<p class="meta-line">2480 篇 · 1939—2026</p>
+</div>
+<div id="papers-app" data-base="../library">
+  <div class="filters">
+    <label class="wide">关键词<input id="f-q" type="search" placeholder="shadow / fluid / restir …"></label>
+    <label>领域<select id="f-dom"></select></label>
+    <label>子类<select id="f-cat"></select></label>
+    <label>会议 / 出处<select id="f-ven"></select></label>
+    <label>起始年<input id="f-from" type="number" min="1930" max="2030" placeholder="2015"></label>
+    <label>截止年<input id="f-to" type="number" min="1930" max="2030" placeholder="2026"></label>
+    <label>来源<select id="f-org"><option value="">全部</option><option value="library">原库</option><option value="rtr4">RTR4 合集</option></select></label>
+    <label>排序<select id="f-sort"><option value="year-desc">年份（新→旧）</option><option value="year-asc">年份（旧→新）</option><option value="title">标题 A–Z</option></select></label>
+    <button id="f-reset" type="button">清空</button>
+  </div>
+  <div class="resultbar" id="papers-bar"></div>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>年</th><th>会议</th><th>标题</th><th>子类</th><th class="num">页</th><th class="num">MB</th></tr></thead>
+    <tbody id="papers-tbody"></tbody></table></div>
+  <button class="loadmore" id="papers-more" type="button" style="display:none">加载更多</button>
+  <noscript><p class="empty">需要启用 JavaScript 才能使用检索功能。</p></noscript>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="reading-list.html">阅读清单</a>
+    <a href="papers.html">论文库</a>
+    <a href="sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

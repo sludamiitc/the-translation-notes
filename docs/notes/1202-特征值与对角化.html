@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特征值与对角化</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 特征值与对角化</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1202 · 线性代数</p><h1>特征值与对角化 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#linear-algebra">线性代数 / 泛函分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Linear Algebra Done Right (4th ed.), Ch.5, Ch.8</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-12">线性代数</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#5a-invariant-subspaces">5A 不变子空间 / Invariant Subspaces</a></li><li><a href="#5a-eigenvalues-and-eigenvectors">5A（续）特征值与特征向量 / Eigenvalues and Eigenvectors</a></li><li><a href="#5b-the-minimal-polynomial">5B 极小多项式 / The Minimal Polynomial</a></li><li><a href="#5c-upper-triangular-matrices">5C 上三角矩阵 / Upper-Triangular Matrices</a></li><li><a href="#5d-diagonalizable-operators">5D 可对角化 / Diagonalizable Operators</a></li><li><a href="#5e-gershgorin-commutativity-and-gershgorin-disks">5E 交换性与 Gershgorin / Commutativity and Gershgorin Disks</a></li><li><a href="#8a-generalized-eigenvectors">8A 幂零算子与广义特征向量 / Generalized Eigenvectors</a></li><li><a href="#8b-generalized-eigenspace-decomposition">8B 广义特征空间分解 / Generalized Eigenspace Decomposition</a></li><li><a href="#8c-jordan-characteristic-polynomial-and-jordan-form">8C 特征多项式与 Jordan 形 / Characteristic Polynomial and Jordan Form</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#exercises">习题 / Exercises</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This note follows Axler&rsquo;s Chapters 5 and 8. From Chapter 5: invariant subspaces, eigenvalues and eigenvectors, the minimal polynomial, upper-triangular matrices, diagonalizability, the Gershgorin disk theorem, and simultaneous diagonalization. From Chapter 8: generalized eigenvectors, nilpotent operators, generalized eigenspaces and their decomposition, multiplicity, the characteristic polynomial, the Cayley–Hamilton theorem, Jordan form, and the trace.</p></div><div class="bi-zh" lang="zh-CN"><p>本篇沿 Axler 第 5 章与第 8 章。第 5 章：不变子空间、特征值与特征向量、极小多项式、上三角矩阵、可对角化、Gershgorin 圆盘定理、同时对角化。第 8 章：广义特征向量、幂零算子、广义特征空间及其分解、重数、特征多项式、Cayley–Hamilton 定理、Jordan 形与迹。</p></div></div>
+</div>
+<div class="callout abstract"><p class="thm-head">为什么图形学要读它 / Why graphics needs it</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Eigenvalues are the numbers a linear map cannot avoid: they govern covariance ellipsoids (PCA), the decay rates of iterative solvers, the stability of animation systems, and the conditioning of every matrix you invert. Jordan form explains what happens when eigenvalues collide — the case where &ldquo;diagonalizable&rdquo; fails and numerical algorithms start to degrade.</p></div><div class="bi-zh" lang="zh-CN"><p>特征值是线性映射无法回避的数：它们支配协方差椭球（PCA）、迭代求解器的收敛速率、动画系统的稳定性，以及你要求逆的每个矩阵的条件数。Jordan 形解释了特征值重根时会发生什么——那正是&rdquo;可对角化&rdquo;失效、数值算法开始退化的情形。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">记号 / Notation in this note</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$T\in\mathcal{L}(V)$ is an operator on a finite-dimensional vector space over $\mathbb{F}$. Vectors are bold, $\mathbf{v}$; eigenvalues are $\lambda$; $I$ is the identity operator; $T^{k}$ means $T$ composed with itself $k$ times. $\mathbb{C}$ is assumed whenever the field matters.</p></div><div class="bi-zh" lang="zh-CN"><p>$T\in\mathcal{L}(V)$ 是 $\mathbb{F}$ 上有限维向量空间上的算子。向量用粗体 $\mathbf{v}$；特征值用 $\lambda$；$I$ 为恒等算子；$T^{k}$ 表示 $T$ 与自身复合 $k$ 次。凡涉及域的选择时，默认 $\mathbb{C}$。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Everything from <a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a>: basis, dimension, the dimension formula (3.21), matrix of an operator (3.31), the change-of-basis formula (3.84), null spaces and ranges. In particular 3.84 is what makes &ldquo;diagonalizable&rdquo; a statement about <em>operators</em>, not about matrices.</p></div><div class="bi-zh" lang="zh-CN"><p><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a> 的全部内容：基、维数、维数公式（3.21）、算子的矩阵（3.31）、基变换公式（3.84）、零空间与值域。尤其是 3.84，它使&rdquo;可对角化&rdquo;成为关于<strong>算子</strong>而非关于矩阵的陈述。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>One algebraic fact is used repeatedly: over $\mathbb{C}$, every nonconstant polynomial factors into linear factors, so every polynomial of degree $m\ge1$ has a root. This is the fundamental theorem of algebra, and it is the only reason Chapter 8 restricts to $\mathbb{C}$.</p></div><div class="bi-zh" lang="zh-CN"><p>反复用到一条代数事实：在 $\mathbb{C}$ 上，每个非零次多项式都分解为一次因式之积，故每个次数 $m\ge1$ 的多项式都有根。这就是代数基本定理，也是第 8 章把域限制为 $\mathbb{C}$ 的唯一理由。</p></div></div>
+<h2 id="5a-invariant-subspaces">5A 不变子空间 / Invariant Subspaces</h2>
+<div class="callout definition"><p class="thm-head">Definition 5.1 / 5.2（算子与不变子空间 / Operator, invariant subspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A linear map from $V$ to $V$ is called an <strong>operator</strong> on $V$ (5.1). Suppose $T\in\mathcal{L}(V)$. A subspace $U$ of $V$ is called <strong>invariant</strong> under $T$ if $Tu\in U$ for every $u\in U$ (5.2). Equivalently, $T|_{U}$ is an operator on $U$.</p></div><div class="bi-zh" lang="zh-CN"><p>从 $V$ 到 $V$ 的线性映射称为 $V$ 上的<strong>算子</strong>（5.1）。设 $T\in\mathcal{L}(V)$。若对每个 $u\in U$ 都有 $Tu\in U$，则称 $V$ 的子空间 $U$ 在 $T$ 下<strong>不变</strong>（5.2）。等价地，$T|_{U}$ 是 $U$ 上的算子。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 5.3 / 5.4（不变的例子 / Examples of invariant subspaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(5.3) Let $D\in\mathcal{L}(\mathcal{P}(\mathbb{R}))$ be differentiation. Then $\mathcal{P}_m(\mathbb{R})$ is invariant under $D$ for every $m$, because differentiating a polynomial of degree at most $m$ gives one of degree at most $m-1$. But the set of polynomials of degree exactly $m$ is <em>not</em> invariant (it is not even a subspace). (5.4) For $T\in\mathcal{L}(V)$ the subspaces $\{0\}$, $V$, $\operatorname{null}T$, and $\operatorname{range}T$ are all invariant under $T$; these four need not be distinct.</p></div><div class="bi-zh" lang="zh-CN"><p>（5.3）设 $D\in\mathcal{L}(\mathcal{P}(\mathbb{R}))$ 为微分。则对每个 $m$，$\mathcal{P}_m(\mathbb{R})$ 在 $D$ 下不变，因为次数不超过 $m$ 的多项式求导后次数不超过 $m-1$。但&rdquo;次数恰为 $m$ 的多项式&rdquo;全体<strong>不</strong>不变（它甚至不是子空间）。 （5.4）对 $T\in\mathcal{L}(V)$，子空间 $\{0\}$、$V$、$\operatorname{null}T$、$\operatorname{range}T$ 都在 $T$ 下不变；这四个不必互不相同。</p></div></div>
+</div>
+<h2 id="5a-eigenvalues-and-eigenvectors">5A（续）特征值与特征向量 / Eigenvalues and Eigenvectors</h2>
+<div class="callout definition"><p class="thm-head">Definition 5.5（特征值 / Eigenvalue）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$. A number $\lambda\in\mathbb{F}$ is called an <strong>eigenvalue</strong> of $T$ if there exists $\mathbf{v}\in V$ such that $\mathbf{v}\neq0$ and $T\mathbf{v}=\lambda\mathbf{v}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$。若存在 $\mathbf{v}\in V$ 使 $\mathbf{v}\neq0$ 且 $T\mathbf{v}=\lambda\mathbf{v}$，则称数 $\lambda\in\mathbb{F}$ 是 $T$ 的<strong>特征值</strong>。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.7（特征值的等价条件 / Equivalent conditions to be an eigenvalue）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $\lambda\in\mathbb{F}$. Then the following are equivalent: (a) $\lambda$ is an eigenvalue of $T$; (b) $T-\lambda I$ is not injective; (c) $T-\lambda I$ is not surjective; (d) $T-\lambda I$ is not invertible.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$\lambda\in\mathbb{F}$。则以下各条等价： (a) $\lambda$ 是 $T$ 的特征值； (b) $T-\lambda I$ 不是单射； (c) $T-\lambda I$ 不是满射； (d) $T-\lambda I$ 不可逆。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The equivalence of (b), (c), (d) is 3.63 together with 3.65 (in finite dimensions, injective $\Leftrightarrow$ surjective $\Leftrightarrow$ invertible for an operator). For (a) $\Leftrightarrow$ (b): $\lambda$ is an eigenvalue iff there is $\mathbf{v}\neq0$ with $T\mathbf{v}=\lambda\mathbf{v}$, i.e. with $(T-\lambda I)\mathbf{v}=0$, i.e. iff $\operatorname{null}(T-\lambda I)\neq\{0\}$, which by 3.15 is exactly &ldquo;not injective&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>(b)、(c)、(d) 的等价性是 3.63 与 3.65（有限维中算子单射 $\Leftrightarrow$ 满射 $\Leftrightarrow$ 可逆）。 关于 (a) $\Leftrightarrow$ (b)：$\lambda$ 是特征值，当且仅当存在 $\mathbf{v}\neq0$ 使 $T\mathbf{v}=\lambda\mathbf{v}$，即 $(T-\lambda I)\mathbf{v}=0$，即 $\operatorname{null}(T-\lambda I)\neq\{0\}$；由 3.15，这恰是&rdquo;不是单射&rdquo;。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 5.8（特征向量 / Eigenvector）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $\lambda\in\mathbb{F}$. A vector $\mathbf{v}\in V$ is called an <strong>eigenvector</strong> of $T$ corresponding to $\lambda$ if $\mathbf{v}\neq0$ and $T\mathbf{v}=\lambda\mathbf{v}$. Since $T\mathbf{v}=\lambda\mathbf{v}$ iff $(T-\lambda I)\mathbf{v}=0$, a nonzero $\mathbf{v}$ is an eigenvector of $T$ corresponding to $\lambda$ iff $\mathbf{v}\in\operatorname{null}(T-\lambda I)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$\lambda\in\mathbb{F}$。若 $\mathbf{v}\neq0$ 且 $T\mathbf{v}=\lambda\mathbf{v}$，则称 $\mathbf{v}\in V$ 是 $T$ 对应于 $\lambda$ 的<strong>特征向量</strong>。由于 $T\mathbf{v}=\lambda\mathbf{v}$ 等价于 $(T-\lambda I)\mathbf{v}=0$，非零向量 $\mathbf{v}$ 是 $T$ 对应于 $\lambda$ 的特征向量，当且仅当 $\mathbf{v}\in\operatorname{null}(T-\lambda I)$。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 5.9（旋转：实域无特征值、复域有 / A rotation with no real eigenvalues）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(\mathbb{F}^2)$ is defined by $T(w,z)=(-z,w)$. (a) If $\mathbb{F}=\mathbb{R}$, then $T$ is a counterclockwise rotation by $90^\circ$ about the origin. A nonzero vector rotated by $90^\circ$ can never be a scalar multiple of itself, so $T$ has no eigenvalues and hence no eigenvectors. (b) If $\mathbb{F}=\mathbb{C}$, we must find $\lambda$ such that $T(w,z)=\lambda(w,z)$ has a solution with $(w,z)\neq(0,0)$. That equation is equivalent to the simultaneous equations
+$$
+\begin{aligned}
+-z&amp;=\lambda w,\\
+w&amp;=\lambda z .
+\end{aligned}
+\tag{5.10}
+$$
+Substituting $w=\lambda z$ into the first equation gives $-z=\lambda^2z$. Since $z\neq0$ (otherwise 5.10 forces $w=0$), this gives $\lambda^2=-1$, so $\lambda=i$ or $\lambda=-i$. The eigenvectors corresponding to $i$ are $(w,-wi)$ with $w\neq0$, and those corresponding to $-i$ are $(w,wi)$ with $w\neq0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(\mathbb{F}^2)$ 定义为 $T(w,z)=(-z,w)$。 (a) 若 $\mathbb{F}=\mathbb{R}$，则 $T$ 是绕原点逆时针旋转 $90^\circ$。非零向量旋转 $90^\circ$ 后不可能等于自身的标量倍，故 $T$ 没有特征值，因而没有特征向量。 (b) 若 $\mathbb{F}=\mathbb{C}$，需找 $\lambda$ 使 $T(w,z)=\lambda(w,z)$ 有非 $(0,0)$ 的解。该方程等价于方程组
+$$
+\begin{aligned}
+-z&amp;=\lambda w,\\
+w&amp;=\lambda z .
+\end{aligned}
+
+$$
+把 $w=\lambda z$ 代入第一式得 $-z=\lambda^2z$。因 $z\neq0$（否则 5.10 迫使 $w=0$），得 $\lambda^2=-1$，故 $\lambda=i$ 或 $\lambda=-i$。对应于 $i$ 的特征向量为 $(w,-wi)$（$w\neq0$），对应于 $-i$ 的为 $(w,wi)$（$w\neq0$）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.11（不同特征值的特征向量线性无关 / Eigenvectors for distinct eigenvalues are independent）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$. Then every list of eigenvectors of $T$ corresponding to distinct eigenvalues of $T$ is linearly independent.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$。则 $T$ 的、对应于互不相同特征值的任意特征向量列表都线性无关。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose the result is false. Then there is a smallest positive integer $m$ for which there exist a linearly dependent list $\mathbf{v}_1,\dots,\mathbf{v}_m$ of eigenvectors corresponding to distinct eigenvalues $\lambda_1,\dots,\lambda_m$. Note $m\ge2$, since an eigenvector is nonzero by definition and a one-element list of a nonzero vector is independent. Thus there are $a_1,\dots,a_m\in\mathbb{F}$, none zero (by minimality of $m$), with
+$$a_1\mathbf{v}_1+\cdots+a_m\mathbf{v}_m=0 .$$
+Apply $T-\lambda_mI$ to both sides:
+$$a_1(\lambda_1-\lambda_m)\mathbf{v}_1+\cdots+a_{m-1}(\lambda_{m-1}-\lambda_m)\mathbf{v}_{m-1}=0 .$$
+Because the eigenvalues are distinct, none of the coefficients $a_k(\lambda_k-\lambda_m)$ is zero, so this is a shorter linearly dependent list of eigenvectors corresponding to distinct eigenvalues — contradicting the minimality of $m$.</p></div><div class="bi-zh" lang="zh-CN"><p>反设结论不成立。则存在最小的正整数 $m$，使存在线性相关的列表 $\mathbf{v}_1,\dots,\mathbf{v}_m$，其元素是对应于互不相同特征值 $\lambda_1,\dots,\lambda_m$ 的特征向量。注意 $m\ge2$：特征向量按定义非零，而单个非零向量构成的列表无关。于是存在不全为 $0$ 的 $a_1,\dots,a_m\in\mathbb{F}$（由 $m$ 的最小性，实际上每个都不为 $0$），使
+$$a_1\mathbf{v}_1+\cdots+a_m\mathbf{v}_m=0 .$$
+两边作用 $T-\lambda_mI$：
+$$a_1(\lambda_1-\lambda_m)\mathbf{v}_1+\cdots+a_{m-1}(\lambda_{m-1}-\lambda_m)\mathbf{v}_{m-1}=0 .$$
+因特征值互不相同，各系数 $a_k(\lambda_k-\lambda_m)$ 都不为 $0$，于是得到一个更短的、由互不相同特征值对应的特征向量构成的线性相关列表——与 $m$ 的最小性矛盾。$\blacksquare$</p></div></div>
+</div>
+<div class="callout corollary"><p class="thm-head">Corollary 5.12（特征值个数不超过维数 / At most $\dim V$ eigenvalues）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>An operator on an $n$-dimensional vector space has at most $n$ distinct eigenvalues.</p></div><div class="bi-zh" lang="zh-CN"><p>$n$ 维向量空间上的算子至多有 $n$ 个互不相同的特征值。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\lambda_1,\dots,\lambda_m$ are distinct eigenvalues with eigenvectors $\mathbf{v}_1,\dots,\mathbf{v}_m$, then by 5.11 the list is linearly independent; by 2.22 its length is at most $\dim V=n$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\lambda_1,\dots,\lambda_m$ 是互不相同的特征值，$\mathbf{v}_1,\dots,\mathbf{v}_m$ 为对应特征向量，则由 5.11 该列表线性无关；由 2.22 其长度不超过 $\dim V=n$。$\blacksquare$</p></div></div>
+</div>
+<h2 id="5b-the-minimal-polynomial">5B 极小多项式 / The Minimal Polynomial</h2>
+<div class="callout definition"><p class="thm-head">Definition 5.14（$p(T)$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $p\in\mathcal{P}(\mathbb{F})$ is given by $p(z)=a_0+a_1z+\cdots+a_mz^m$. Then $p(T)$ is the operator
+$$p(T)=a_0I+a_1T+\cdots+a_mT^m .$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$，$p\in\mathcal{P}(\mathbb{F})$ 由 $p(z)=a_0+a_1z+\cdots+a_mz^m$ 给出。则 $p(T)$ 是算子
+$$p(T)=a_0I+a_1T+\cdots+a_mT^m .$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.17（乘性 / Multiplicative properties）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $p,q\in\mathcal{P}(\mathbb{F})$ and $T\in\mathcal{L}(V)$. Then
+$$(pq)(T)=p(T)q(T)=q(T)p(T).$$
+In particular every polynomial in $T$ commutes with every other polynomial in $T$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $p,q\in\mathcal{P}(\mathbb{F})$、$T\in\mathcal{L}(V)$。则
+$$(pq)(T)=p(T)q(T)=q(T)p(T).$$
+特别地，$T$ 的任意两个多项式算子彼此交换。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.18（$p(T)$ 的零空间与值域不变 / Invariance of $\operatorname{null}p(T)$ and $\operatorname{range}p(T)$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $p\in\mathcal{P}(\mathbb{F})$. Then $\operatorname{null}p(T)$ and $\operatorname{range}p(T)$ are invariant under $T$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$p\in\mathcal{P}(\mathbb{F})$。则 $\operatorname{null}p(T)$ 与 $\operatorname{range}p(T)$ 都在 $T$ 下不变。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $u\in\operatorname{null}p(T)$, then $p(T)(Tu)=T\big(p(T)u\big)=T(0)=0$ because $T$ commutes with $p(T)$ (5.17), so $Tu\in\operatorname{null}p(T)$. If $v\in\operatorname{range}p(T)$, say $v=p(T)u$, then $Tv=Tp(T)u=p(T)(Tu)\in\operatorname{range}p(T)$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $u\in\operatorname{null}p(T)$，则由 5.17（$T$ 与 $p(T)$ 交换）得 $p(T)(Tu)=T\big(p(T)u\big)=T(0)=0$，故 $Tu\in\operatorname{null}p(T)$。若 $v\in\operatorname{range}p(T)$，设 $v=p(T)u$，则 $Tv=Tp(T)u=p(T)(Tu)\in\operatorname{range}p(T)$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.19（特征值的存在性 / Existence of eigenvalues）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Every operator on a finite-dimensional nonzero complex vector space has an eigenvalue. More generally, every operator on a finite-dimensional nonzero <em>real</em> vector space of odd dimension has an eigenvalue.</p></div><div class="bi-zh" lang="zh-CN"><p>有限维非零复向量空间上的每个算子都有特征值。更一般地，奇数维的有限维非零<strong>实</strong>向量空间上的每个算子都有特征值。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $T\in\mathcal{L}(V)$ with $\dim V=n\ge1$ and $\mathbf{v}\neq0$. The $n+1$ vectors
+$$\mathbf{v},\ T\mathbf{v},\ T^2\mathbf{v},\dots,T^n\mathbf{v}$$
+cannot be linearly independent in an $n$-dimensional space (2.22), so there are $a_0,\dots,a_n$, not all $0$, with
+$$a_0\mathbf{v}+a_1T\mathbf{v}+\cdots+a_nT^n\mathbf{v}=0 .$$
+Let $p$ be the polynomial $p(z)=a_0+a_1z+\cdots+a_nz^n$, so $p(T)\mathbf{v}=0$ and $p\neq0$. Over $\mathbb{C}$, factor $p$ into linear factors: $p(z)=c(z-\lambda_1)\cdots(z-\lambda_n)$. Then
+$$c(T-\lambda_1I)\cdots(T-\lambda_nI)\mathbf{v}=0 .$$
+If all $T-\lambda_kI$ were injective, their composition would be injective, contradicting that it sends $\mathbf{v}\neq0$ to $0$. So some $T-\lambda_kI$ is not injective, and by 5.7 $\lambda_k$ is an eigenvalue.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$，$\dim V=n\ge1$，取 $\mathbf{v}\neq0$。$n+1$ 个向量
+$$\mathbf{v},\ T\mathbf{v},\ T^2\mathbf{v},\dots,T^n\mathbf{v}$$
+在 $n$ 维空间中不可能线性无关（2.22），故存在不全为 $0$ 的 $a_0,\dots,a_n$ 使
+$$a_0\mathbf{v}+a_1T\mathbf{v}+\cdots+a_nT^n\mathbf{v}=0 .$$
+令 $p(z)=a_0+a_1z+\cdots+a_nz^n$，则 $p(T)\mathbf{v}=0$ 且 $p\neq0$。在 $\mathbb{C}$ 上把 $p$ 分解为一次因式：$p(z)=c(z-\lambda_1)\cdots(z-\lambda_n)$，于是
+$$c(T-\lambda_1I)\cdots(T-\lambda_nI)\mathbf{v}=0 .$$
+若所有 $T-\lambda_kI$ 都是单射，其复合也是单射，但它把 $\mathbf{v}\neq0$ 送到 $0$，矛盾。故某个 $T-\lambda_kI$ 不是单射，由 5.7，$\lambda_k$ 是特征值。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 5.21 / 5.22 / 5.24（首一多项式与极小多项式 / Monic polynomial, minimal polynomial）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A polynomial is <strong>monic</strong> if its highest-degree coefficient is $1$ (5.21). Every operator $T\in\mathcal{L}(V)$ has a unique monic polynomial $p$ of smallest degree such that $p(T)=0$ (5.22); moreover $\deg p\le\dim V$. This $p$ is called the <strong>minimal polynomial</strong> of $T$ (5.24).</p></div><div class="bi-zh" lang="zh-CN"><p>若最高次项系数为 $1$，则称多项式是<strong>首一的</strong>（5.21）。每个算子 $T\in\mathcal{L}(V)$ 都有唯一的首一多项式 $p$，它在使 $p(T)=0$ 的多项式中次数最小（5.22）；而且 $\deg p\le\dim V$。这个 $p$ 称为 $T$ 的<strong>极小多项式</strong>（5.24）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.27（特征值 = 极小多项式的零点 / Eigenvalues are the zeros of the minimal polynomial）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $p$ is the minimal polynomial of $T$. Then $\lambda$ is an eigenvalue of $T$ if and only if $p(\lambda)=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$，$p$ 是 $T$ 的极小多项式。则 $\lambda$ 是 $T$ 的特征值，当且仅当 $p(\lambda)=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>($\Rightarrow$) Suppose $\lambda$ is an eigenvalue with eigenvector $\mathbf{v}$. Because $T\mathbf{v}=\lambda\mathbf{v}$, induction on $k$ gives $T^{k}\mathbf{v}=\lambda^{k}\mathbf{v}$ for every $k\ge0$. Hence
+$$0=p(T)\mathbf{v}=\big(a_0I+a_1T+\cdots+a_mT^{m}\big)\mathbf{v}=\big(a_0+a_1\lambda+\cdots+a_m\lambda^{m}\big)\mathbf{v}=p(\lambda)\mathbf{v},$$
+and $\mathbf{v}\neq0$ forces $p(\lambda)=0$. ($\Leftarrow$) Suppose $p(\lambda)=0$. Then $p(z)=(z-\lambda)q(z)$ with $\deg q=\deg p-1$. Since $p$ has minimal degree among polynomials killing $T$, $q(T)\neq0$, so there is $\mathbf{v}$ with $q(T)\mathbf{v}\neq0$. Put $\mathbf{w}=q(T)\mathbf{v}\neq0$; then
+$$(T-\lambda I)\mathbf{w}=(T-\lambda I)q(T)\mathbf{v}=p(T)\mathbf{v}=0,$$
+so $\mathbf{w}$ is an eigenvector with eigenvalue $\lambda$.</p></div><div class="bi-zh" lang="zh-CN"><p>($\Rightarrow$) 设 $\lambda$ 是特征值、$\mathbf{v}$ 为对应特征向量。由 $T\mathbf{v}=\lambda\mathbf{v}$ 得 $T^k\mathbf{v}=\lambda^k\mathbf{v}$ 对一切 $k\ge0$ 成立，于是
+$$0=p(T)\mathbf{v}=\big(a_0+a_1\lambda+\cdots+a_m\lambda^m\big)\mathbf{v}=p(\lambda)\mathbf{v},$$
+由 $\mathbf{v}\neq0$ 得 $p(\lambda)=0$。 ($\Leftarrow$) 设 $p(\lambda)=0$。则由因式定理 $p(z)=(z-\lambda)q(z)$，$\deg q=\deg p-1$。因 $p$ 是使 $T$ 为零的多项式中次数最小的，$q(T)\neq0$，故存在 $\mathbf{v}$ 使 $q(T)\mathbf{v}\neq0$。令 $\mathbf{w}=q(T)\mathbf{v}\neq0$，则
+$$(T-\lambda I)\mathbf{w}=(T-\lambda I)q(T)\mathbf{v}=p(T)\mathbf{v}=0,$$
+故 $\mathbf{w}$ 是特征值为 $\lambda$ 的特征向量。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.32（不可逆与常数项 / Non-invertibility and the constant term）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $p$ is its minimal polynomial. Then $T$ is not invertible if and only if the constant term of $p$ is $0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$，$p$ 为其极小多项式。则 $T$ 不可逆，当且仅当 $p$ 的常数项为 $0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $p(z)=a_0+a_1z+\cdots+a_{m-1}z^{m-1}+z^m$. If $a_0=0$, then $p(z)=zq(z)$ with $\deg q=m-1$, so $0=p(T)=Tq(T)$ while $q(T)\neq0$ (minimality). Hence $T$ has a nonzero vector in its null space, so $T$ is not injective, hence not invertible. If $a_0\neq0$, then from $0=a_0I+T(a_1I+\cdots+T^{m-1})$ we get
+$$I=T\cdot\Big(-\frac{a_1}{a_0}I-\cdots-\frac{1}{a_0}T^{m-1}\Big),$$
+exhibiting an inverse of $T$; so $T$ is invertible.</p></div><div class="bi-zh" lang="zh-CN"><p>写 $p(z)=a_0+a_1z+\cdots+a_{m-1}z^{m-1}+z^m$。 若 $a_0=0$，则 $p(z)=zq(z)$，$\deg q=m-1$，故 $0=p(T)=Tq(T)$ 而 $q(T)\neq0$（极小性）。于是 $T$ 的零空间含非零向量，$T$ 不是单射，故不可逆。 若 $a_0\neq0$，则由 $0=a_0I+T(a_1I+\cdots+T^{m-1})$ 得
+$$I=T\cdot\Big(-\frac{a_1}{a_0}I-\cdots-\frac{1}{a_0}T^{m-1}\Big),$$
+即给出 $T$ 的逆，故 $T$ 可逆。$\blacksquare$</p></div></div>
+</div>
+<h2 id="5c-upper-triangular-matrices">5C 上三角矩阵 / Upper-Triangular Matrices</h2>
+<div class="callout definition"><p class="thm-head">Definition 5.38（上三角矩阵 / Upper-triangular matrix）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A matrix is <strong>upper triangular</strong> if all entries below the diagonal are $0$: $A_{j,k}=0$ whenever $j&gt;k$.</p></div><div class="bi-zh" lang="zh-CN"><p>若对角线以下的元素全为 $0$，即当 $j&gt;k$ 时 $A_{j,k}=0$，则称矩阵是<strong>上三角的</strong>。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.41（上三角矩阵的对角元是特征值 / Diagonal entries are the eigenvalues）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ has an upper-triangular matrix with respect to some basis of $V$. Then the eigenvalues of $T$ are exactly the entries on the diagonal of that matrix.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$ 关于 $V$ 的某个基有上三角矩阵。则 $T$ 的特征值恰为该矩阵对角线上的元素。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.44 / 5.47（上三角矩阵存在的充要条件 / Criterion for an upper-triangular matrix）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$. Then $T$ has an upper-triangular matrix with respect to some basis of $V$ if and only if the minimal polynomial of $T$ equals $(z-\lambda_1)\cdots(z-\lambda_m)$ for some $\lambda_1,\dots,\lambda_m\in\mathbb{F}$ (5.44). In particular, if $\mathbb{F}=\mathbb{C}$ then every operator on $V$ has an upper-triangular matrix (5.47), because over $\mathbb{C}$ every monic polynomial factors into linear factors.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$。则 $T$ 关于 $V$ 的某个基有上三角矩阵，当且仅当 $T$ 的极小多项式可写成 $(z-\lambda_1)\cdots(z-\lambda_m)$，其中 $\lambda_1,\dots,\lambda_m\in\mathbb{F}$（5.44）。特别地，若 $\mathbb{F}=\mathbb{C}$，则 $V$ 上每个算子都有上三角矩阵（5.47），因为在 $\mathbb{C}$ 上每个首一多项式都分解为一次因式之积。</p></div></div>
+</div>
+<h2 id="5d-diagonalizable-operators">5D 可对角化 / Diagonalizable Operators</h2>
+<div class="callout definition"><p class="thm-head">Definition 5.48 / 5.50（对角矩阵与可对角化 / Diagonal matrix, diagonalizable）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A diagonal matrix is a square matrix whose off-diagonal entries are all $0$ (5.48). An operator $T\in\mathcal{L}(V)$ is <strong>diagonalizable</strong> if $T$ has a diagonal matrix with respect to some basis of $V$ (5.50).</p></div><div class="bi-zh" lang="zh-CN"><p>对角矩阵是副对角线元素全为 $0$ 的方阵（5.48）。若 $T\in\mathcal{L}(V)$ 关于 $V$ 的某个基有对角矩阵，则称 $T$ 是<strong>可对角化的</strong>（5.50）。</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 5.52（特征空间 / Eigenspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $\lambda\in\mathbb{F}$. The <strong>eigenspace</strong> of $T$ corresponding to $\lambda$, denoted $E(\lambda,T)$, is
+$$E(\lambda,T)=\operatorname{null}(T-\lambda I)=\{\mathbf{v}\in V:T\mathbf{v}=\lambda\mathbf{v}\}.$$
+Thus $E(\lambda,T)$ is the set of eigenvectors with eigenvalue $\lambda$, together with $0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$\lambda\in\mathbb{F}$。$T$ 对应于 $\lambda$ 的<strong>特征空间</strong>记作 $E(\lambda,T)$：
+$$E(\lambda,T)=\operatorname{null}(T-\lambda I)=\{\mathbf{v}\in V:T\mathbf{v}=\lambda\mathbf{v}\}.$$
+即 $E(\lambda,T)$ 是特征值为 $\lambda$ 的特征向量再加上 $0$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.54 / 5.55（可对角化的等价条件 / Conditions equivalent to diagonalizability）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ has distinct eigenvalues $\lambda_1,\dots,\lambda_m$. Then
+$$E(\lambda_1,T)+\cdots+E(\lambda_m,T)\ \text{is a direct sum} \tag{5.54}$$
+and the following are equivalent:
+(a) $T$ is diagonalizable; (b) $V=E(\lambda_1,T)\oplus\cdots\oplus E(\lambda_m,T)$; (c) $\dim V=\dim E(\lambda_1,T)+\cdots+\dim E(\lambda_m,T)$, i.e.
+$$\dim V=\sum_{k=1}^{m}\dim E(\lambda_k,T). \tag{5.55}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$ 的互不相同特征值为 $\lambda_1,\dots,\lambda_m$。则
+$$E(\lambda_1,T)+\cdots+E(\lambda_m,T)\ \text{是直和} $$
+且以下各条等价：
+(a) $T$ 可对角化； (b) $V=E(\lambda_1,T)\oplus\cdots\oplus E(\lambda_m,T)$； (c) $\dim V=\dim E(\lambda_1,T)+\cdots+\dim E(\lambda_m,T)$，即
+$$\dim V=\sum_{k=1}^{m}\dim E(\lambda_k,T). $$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p><em>(5.54)</em> Suppose $\mathbf{v}_1+\cdots+\mathbf{v}_m=0$ with $\mathbf{v}_k\in E(\lambda_k,T)$. The nonzero $\mathbf{v}_k$&rsquo;s form a list of eigenvectors with distinct eigenvalues, hence are linearly independent by 5.11; a linearly independent list summing to $0$ must consist of zeros. By 1.45 the sum is direct.
+<em>(a) $\Rightarrow$ (b)</em> If $T$ has a diagonal matrix with respect to a basis, that basis consists of eigenvectors, so every $\mathbf{v}\in V$ is a sum of eigenvectors, i.e. lies in the sum of the eigenspaces. Combined with (5.54), $V$ is their direct sum.
+<em>(b) $\Rightarrow$ (c)</em> Take dimensions in (b).
+<em>(c) $\Rightarrow$ (a)</em> Choose bases of each $E(\lambda_k,T)$ and concatenate them. The total length equals $\dim V$ by (c), and the concatenated list is linearly independent (it is a list of eigenvectors with distinct eigenvalues, 5.11), hence a basis of $V$ by 2.38. In that basis the matrix of $T$ is diagonal.</p></div><div class="bi-zh" lang="zh-CN"><p><em>(5.54)</em> 设 $\mathbf{v}_1+\cdots+\mathbf{v}_m=0$，$\mathbf{v}_k\in E(\lambda_k,T)$。其中非零者构成由互不相同特征值对应的特征向量组成的列表，由 5.11 线性无关；而线性无关列表之和为 $0$ 时必全为零。由 1.45，该和是直和。
+<em>(a) $\Rightarrow$ (b)</em> 若 $T$ 关于某基有对角矩阵，则该基由特征向量组成，故每个 $\mathbf{v}\in V$ 都是特征向量之和，即属于各特征空间之和。结合 (5.54)，$V$ 是它们的直和。
+<em>(b) $\Rightarrow$ (c)</em> 对 (b) 两边取维数。
+<em>(c) $\Rightarrow$ (a)</em> 取各 $E(\lambda_k,T)$ 的基并拼接。由 (c) 总长度等于 $\dim V$；拼接列表线性无关（它是互不相同特征值对应的特征向量列表，5.11），故由 2.38 是 $V$ 的基。在该基下 $T$ 的矩阵为对角矩阵。$\blacksquare$</p></div></div>
+</div>
+<div class="callout corollary"><p class="thm-head">Corollary 5.58 / Theorem 5.62（充分条件与充要条件 / Sufficient and necessary conditions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $T\in\mathcal{L}(V)$ has $\dim V$ distinct eigenvalues, then $T$ is diagonalizable (5.58). More generally, $T$ is diagonalizable if and only if its minimal polynomial is a product of distinct linear factors (5.62):
+$$p(z)=(z-\lambda_1)\cdots(z-\lambda_m),\qquad \lambda_j\ \text{distinct}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>若 $T\in\mathcal{L}(V)$ 有 $\dim V$ 个互不相同的特征值，则 $T$ 可对角化（5.58）。更一般地，$T$ 可对角化当且仅当其极小多项式是互不相同一次因式之积（5.62）：
+$$p(z)=(z-\lambda_1)\cdots(z-\lambda_m),\qquad \lambda_j\ \text{互不相同}.$$</p></div></div>
+</div>
+<h2 id="5e-gershgorin-commutativity-and-gershgorin-disks">5E 交换性与 Gershgorin / Commutativity and Gershgorin Disks</h2>
+<div class="callout theorem"><p class="thm-head">定义 5.66 + 定理 5.67（Gershgorin 圆盘 / Gershgorin disks）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(\mathbb{C}^n)$ has matrix $A$. For $j=1,\dots,n$ the <strong>Gershgorin disk</strong> $D_j$ is
+$$D_j=\Big\{z\in\mathbb{C}:|z-A_{j,j}|\le\sum_{k\neq j}|A_{j,k}|\Big\}.$$
+Then every eigenvalue of $T$ lies in at least one of the disks $D_1,\dots,D_n$ (5.67).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(\mathbb{C}^n)$ 的矩阵为 $A$。对 $j=1,\dots,n$，<strong>Gershgorin 圆盘</strong> $D_j$ 定义为
+$$D_j=\Big\{z\in\mathbb{C}:|z-A_{j,j}|\le\sum_{k\neq j}|A_{j,k}|\Big\}.$$
+则 $T$ 的每个特征值至少落在某个圆盘 $D_1,\dots,D_n$ 中（5.67）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\lambda$ be an eigenvalue with eigenvector $\mathbf{v}$, and let $j$ be an index with $|\mathbf{v}_j|$ maximal among the coordinates of $\mathbf{v}$ (so $|\mathbf{v}_j|&gt;0$). From $A\mathbf{v}=\lambda\mathbf{v}$ at row $j$,
+$$(\lambda-A_{j,j})\mathbf{v}_j=\sum_{k\neq j}A_{j,k}\mathbf{v}_k,$$
+so
+$$|\lambda-A_{j,j}|\,|\mathbf{v}_j|\le\sum_{k\neq j}|A_{j,k}|\,|\mathbf{v}_k|\le\Big(\sum_{k\neq j}|A_{j,k}|\Big)|\mathbf{v}_j| .$$
+Dividing by $|\mathbf{v}_j|&gt;0$ shows $\lambda\in D_j$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\lambda$ 是特征值，$\mathbf{v}$ 为对应特征向量，取 $j$ 使 $|\mathbf{v}_j|$ 在 $\mathbf{v}$ 的各坐标中最大（故 $|\mathbf{v}_j|&gt;0$）。由 $A\mathbf{v}=\lambda\mathbf{v}$ 的第 $j$ 行得
+$$(\lambda-A_{j,j})\mathbf{v}_j=\sum_{k\neq j}A_{j,k}\mathbf{v}_k,$$
+于是
+$$|\lambda-A_{j,j}|\,|\mathbf{v}_j|\le\sum_{k\neq j}|A_{j,k}|\,|\mathbf{v}_k|\le\Big(\sum_{k\neq j}|A_{j,k}|\Big)|\mathbf{v}_j| .$$
+除以 $|\mathbf{v}_j|&gt;0$ 即得 $\lambda\in D_j$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 5.76（同时可对角化 $\Leftrightarrow$ 交换 / Simultaneous diagonalizability ⟺ commutativity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $S,T\in\mathcal{L}(V)$ are diagonalizable. Then there is a basis of $V$ with respect to which both $S$ and $T$ have diagonal matrices if and only if $ST=TS$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $S,T\in\mathcal{L}(V)$ 都可对角化。则存在 $V$ 的基使 $S$ 与 $T$ 同时有对角矩阵，当且仅当 $ST=TS$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>($\Rightarrow$) If both are diagonal in one basis, their matrices commute, hence $ST=TS$ (3.43 and 3.81). ($\Leftarrow$) Suppose $ST=TS$. By 5.75, each eigenspace $E(\lambda,S)$ is invariant under $T$, so $T|_{E(\lambda,S)}$ is an operator on it. Since $T$ is diagonalizable, so is its restriction (5.65), so $E(\lambda,S)$ has a basis of eigenvectors of $T$. Concatenating these bases over the distinct eigenvalues $\lambda$ of $S$ gives a basis of $V$ (by 5.55, since $S$ is diagonalizable) consisting of vectors that are eigenvectors of both $S$ and $T$. In that basis both matrices are diagonal.</p></div><div class="bi-zh" lang="zh-CN"><p>($\Rightarrow$) 若两者在同一基下都是对角矩阵，则其矩阵交换，故 $ST=TS$（3.43 与 3.81）。 ($\Leftarrow$) 设 $ST=TS$。由 5.75，每个特征空间 $E(\lambda,S)$ 在 $T$ 下不变，故 $T|_{E(\lambda,S)}$ 是其上的算子。因 $T$ 可对角化，其限制也可对角化（5.65），故 $E(\lambda,S)$ 有由 $T$ 的特征向量组成的基。对 $S$ 的各互不相同特征值 $\lambda$ 把这些基拼接，得到 $V$ 的基（由 5.55，因 $S$ 可对角化），其中每个向量同时是 $S$ 与 $T$ 的特征向量。在该基下两个矩阵都是对角矩阵。$\blacksquare$</p></div></div>
+</div>
+<h2 id="8a-generalized-eigenvectors">8A 幂零算子与广义特征向量 / Generalized Eigenvectors</h2>
+<div class="callout theorem"><p class="thm-head">Theorem 8.1–8.4（零空间链与 Fitting 分解 / The null-space chain）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$. Then
+$$\{0\}=\operatorname{null}T^{0}\subseteq\operatorname{null}T^{1}\subseteq\operatorname{null}T^{2}\subseteq\cdots \tag{8.1}$$
+and if $\operatorname{null}T^{m}=\operatorname{null}T^{m+1}$ for some $m$, then $\operatorname{null}T^{m}=\operatorname{null}T^{m+k}$ for every $k\ge0$ (8.2). Taking $n=\dim V$, the chain stops growing at step $n$:
+$$\operatorname{null}T^{n}=\operatorname{null}T^{n+1}=\cdots, \tag{8.3}$$
+and consequently
+$$V=\operatorname{null}T^{n}\oplus\operatorname{range}T^{n}. \tag{8.4}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$。则
+$$\displaystyle \{0\}=\operatorname{null}T^{0}\subseteq\operatorname{null}T^{1}\subseteq\operatorname{null}T^{2}\subseteq\cdots $$
+且若对某个 $m$ 有 $\operatorname{null}T^{m}=\operatorname{null}T^{m+1}$，则对一切 $k\ge0$ 有 $\operatorname{null}T^{m}=\operatorname{null}T^{m+k}$（8.2）。取 $n=\dim V$，该链在第 $n$ 步停止增长：
+$$\operatorname{null}T^{n}=\operatorname{null}T^{n+1}=\cdots, $$
+从而
+$$V=\operatorname{null}T^{n}\oplus\operatorname{range}T^{n}. $$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof（8.3 与 8.4 的思路 / Idea of 8.3 and 8.4）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For (8.3): the dimensions $\dim\operatorname{null}T^{k}$ form an increasing sequence of integers bounded by $n=\dim V$, so it can increase at most $n$ times; hence $\operatorname{null}T^{n}=\operatorname{null}T^{n+1}$, and (8.2) propagates the equality. For (8.4): if $v\in\operatorname{null}T^{n}\cap\operatorname{range}T^{n}$, write $v=T^{n}u$; then $0=T^{n}v=T^{2n}u$, so $u\in\operatorname{null}T^{2n}=\operatorname{null}T^{n}$ (by 8.3), hence $v=T^{n}u=0$. So the intersection is $\{0\}$, and the dimension count $\dim\operatorname{null}T^{n}+\dim\operatorname{range}T^{n}=\dim V$ (3.21) upgrades $V=\operatorname{null}T^{n}+\operatorname{range}T^{n}$ to a direct sum (1.46).</p></div><div class="bi-zh" lang="zh-CN"><p>关于 (8.3)：维数 $\dim\operatorname{null}T^{k}$ 是递增的整数列且被 $n=\dim V$ 界住，故至多增加 $n$ 次；于是 $\operatorname{null}T^{n}=\operatorname{null}T^{n+1}$，再由 (8.2) 传播该等式。 关于 (8.4)：若 $v\in\operatorname{null}T^{n}\cap\operatorname{range}T^{n}$，写 $v=T^{n}u$，则 $0=T^{n}v=T^{2n}u$，故 $u\in\operatorname{null}T^{2n}=\operatorname{null}T^{n}$（由 8.3），于是 $v=T^{n}u=0$。故交集为 $\{0\}$，而维数计数 $\dim\operatorname{null}T^{n}+\dim\operatorname{range}T^{n}=\dim V$（3.21）把 $V=\operatorname{null}T^{n}+\operatorname{range}T^{n}$ 提升为直和（1.46）。$\blacksquare$</p></div></div>
+</div>
+<div class="callout definition"><p class="thm-head">Definition 8.8 / 8.14（广义特征向量与幂零 / Generalized eigenvector, nilpotent）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $\lambda\in\mathbb{F}$. A vector $\mathbf{v}\in V$ is a <strong>generalized eigenvector</strong> of $T$ corresponding to $\lambda$ if $\mathbf{v}\neq0$ and
+$$(T-\lambda I)^{k}\mathbf{v}=0$$
+for some positive integer $k$ (8.8). An operator $T\in\mathcal{L}(V)$ is <strong>nilpotent</strong> if $T^{k}=0$ for some positive integer $k$ (8.14).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$\lambda\in\mathbb{F}$。若 $\mathbf{v}\neq0$ 且存在正整数 $k$ 使
+$$(T-\lambda I)^{k}\mathbf{v}=0,$$
+则称 $\mathbf{v}\in V$ 是 $T$ 对应于 $\lambda$ 的<strong>广义特征向量</strong>（8.8）。若存在正整数 $k$ 使 $T^{k}=0$，则称算子 $T\in\mathcal{L}(V)$ 是<strong>幂零的</strong>（8.14）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 8.9 / 8.11 / 8.12（广义特征向量的基本性质 / Basic facts）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\mathbb{F}=\mathbb{C}$, then $V$ has a basis consisting of generalized eigenvectors of $T$ (8.9). A generalized eigenvector of $T$ corresponds to a unique eigenvalue (8.11). Any list of generalized eigenvectors of $T$ corresponding to distinct eigenvalues is linearly independent (8.12).</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\mathbb{F}=\mathbb{C}$，则 $V$ 有由 $T$ 的广义特征向量组成的基（8.9）。$T$ 的每个广义特征向量只对应唯一的特征值（8.11）。$T$ 的、对应于互不相同特征值的任意广义特征向量列表都线性无关（8.12）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 8.16（幂零算子的幂 / A nilpotent operator raised to $\dim V$ is $0$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ is nilpotent. Then $T^{\dim V}=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$ 幂零。则 $T^{\dim V}=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $n=\dim V$. By 8.3, $\operatorname{null}T^{n}=\operatorname{null}T^{n+1}$. Since $T$ is nilpotent, $T^{k}=0$ for some $k$, so $\operatorname{null}T^{k}=V$. If $k\le n$ then $V=\operatorname{null}T^{k}\subseteq\operatorname{null}T^{n}\subseteq V$, so $\operatorname{null}T^{n}=V$ and $T^{n}=0$. If $k&gt;n$, then the chain (8.1) is already constant from step $n$ onward, so $\operatorname{null}T^{n}=\operatorname{null}T^{k}=V$ again. Hence $T^{n}=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>令 $n=\dim V$。由 8.3，$\operatorname{null}T^{n}=\operatorname{null}T^{n+1}$。因 $T$ 幂零，存在 $k$ 使 $T^{k}=0$，故 $\operatorname{null}T^{k}=V$。若 $k\le n$，则 $V=\operatorname{null}T^{k}\subseteq\operatorname{null}T^{n}\subseteq V$，故 $\operatorname{null}T^{n}=V$，即 $T^{n}=0$。若 $k&gt;n$，则链 (8.1) 自第 $n$ 步起已恒定，故同样有 $\operatorname{null}T^{n}=\operatorname{null}T^{k}=V$。因此 $T^{n}=0$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">Theorem 8.17（幂零算子的特征值 / Eigenvalues of a nilpotent operator）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $T\in\mathcal{L}(V)$ is nilpotent, then $0$ is the only eigenvalue of $T$: any eigenvalue $\lambda$ satisfies $\lambda^{k}=0$ for the $k$ with $T^{k}=0$, hence $\lambda=0$; and $0$ is an eigenvalue unless $V=\{0\}$, because $T$ is not injective.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $T\in\mathcal{L}(V)$ 幂零，则 $0$ 是 $T$ 的唯一特征值：任一特征值 $\lambda$ 满足 $\lambda^{k}=0$（$k$ 取使 $T^{k}=0$ 者），故 $\lambda=0$；而只要 $V\neq\{0\}$，$0$ 就是特征值，因为 $T$ 不是单射。</p></div></div>
+</div>
+<h2 id="8b-generalized-eigenspace-decomposition">8B 广义特征空间分解 / Generalized Eigenspace Decomposition</h2>
+<div class="callout definition"><p class="thm-head">Definition 8.19（广义特征空间 / Generalized eigenspace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $\lambda\in\mathbb{F}$. The <strong>generalized eigenspace</strong> of $T$ corresponding to $\lambda$, denoted $G(\lambda,T)$, is
+$$G(\lambda,T)=\{\mathbf{v}\in V:(T-\lambda I)^{k}\mathbf{v}=0\ \text{for some positive integer}\ k\}.$$
+Thus $G(\lambda,T)$ consists of the generalized eigenvectors corresponding to $\lambda$, together with $0$. Since every eigenvector is a generalized eigenvector (take $k=1$), we have $E(\lambda,T)\subseteq G(\lambda,T)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$\lambda\in\mathbb{F}$。$T$ 对应于 $\lambda$ 的<strong>广义特征空间</strong>记作 $G(\lambda,T)$：
+$$G(\lambda,T)=\{\mathbf{v}\in V:(T-\lambda I)^{k}\mathbf{v}=0,\ \text{对某个正整数}\ k\}.$$
+即 $G(\lambda,T)$ 是 $\lambda$ 对应的广义特征向量再加上 $0$。因每个特征向量都是广义特征向量（取 $k=1$），有 $E(\lambda,T)\subseteq G(\lambda,T)$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 8.20（广义特征空间的描述 / Description of generalized eigenspaces）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ and $\lambda\in\mathbb{F}$. Then
+$$G(\lambda,T)=\operatorname{null}(T-\lambda I)^{\dim V}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$、$\lambda\in\mathbb{F}$。则
+$$G(\lambda,T)=\operatorname{null}(T-\lambda I)^{\dim V}.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mathbf{v}\in\operatorname{null}(T-\lambda I)^{\dim V}$. Then by definition $\mathbf{v}\in G(\lambda,T)$, so $G(\lambda,T)\supseteq\operatorname{null}(T-\lambda I)^{\dim V}$. Conversely, suppose $\mathbf{v}\in G(\lambda,T)$. Then there is a positive integer $k$ with $\mathbf{v}\in\operatorname{null}(T-\lambda I)^{k}$. Apply 8.1 and 8.3 with $T-\lambda I$ in place of $T$: the null spaces stabilize at step $\dim V$, so $\mathbf{v}\in\operatorname{null}(T-\lambda I)^{\dim V}$. Hence $G(\lambda,T)\subseteq\operatorname{null}(T-\lambda I)^{\dim V}$, completing the proof.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathbf{v}\in\operatorname{null}(T-\lambda I)^{\dim V}$。按定义 $\mathbf{v}\in G(\lambda,T)$，故 $G(\lambda,T)\supseteq\operatorname{null}(T-\lambda I)^{\dim V}$。 反之，设 $\mathbf{v}\in G(\lambda,T)$。则存在正整数 $k$ 使 $\mathbf{v}\in\operatorname{null}(T-\lambda I)^{k}$。对 $T-\lambda I$ 施用 8.1 与 8.3：零空间在第 $\dim V$ 步稳定，故 $\mathbf{v}\in\operatorname{null}(T-\lambda I)^{\dim V}$。于是 $G(\lambda,T)\subseteq\operatorname{null}(T-\lambda I)^{\dim V}$，证毕。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 8.22（广义特征空间分解 / Generalized eigenspace decomposition）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mathbb{F}=\mathbb{C}$ and $T\in\mathcal{L}(V)$. Let $\lambda_1,\dots,\lambda_m$ be the distinct eigenvalues of $T$. Then (a) $G(\lambda_k,T)$ is invariant under $T$ for each $k$; (b) $(T-\lambda_kI)|_{G(\lambda_k,T)}$ is nilpotent for each $k$; (c) $V=G(\lambda_1,T)\oplus\cdots\oplus G(\lambda_m,T)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathbb{F}=\mathbb{C}$、$T\in\mathcal{L}(V)$，$\lambda_1,\dots,\lambda_m$ 为 $T$ 的互不相同特征值。则 (a) 对每个 $k$，$G(\lambda_k,T)$ 在 $T$ 下不变； (b) 对每个 $k$，$(T-\lambda_kI)|_{G(\lambda_k,T)}$ 幂零； (c) $V=G(\lambda_1,T)\oplus\cdots\oplus G(\lambda_m,T)$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(a) By 8.20, $G(\lambda_k,T)=\operatorname{null}(T-\lambda_kI)^{\dim V}$. Apply 5.18 with $p(z)=(z-\lambda_k)^{\dim V}$: the null space of $p(T)$ is invariant under $T$. (b) If $\mathbf{v}\in G(\lambda_k,T)$ then $(T-\lambda_kI)^{\dim V}\mathbf{v}=0$ by 8.20, so the $\dim V$-th power of the restriction is $0$; that is nilpotency. (c) The sum is direct by 8.12 (generalized eigenvectors with distinct eigenvalues are independent). For the equality, 8.9 gives a basis of $V$ consisting of generalized eigenvectors; each of them belongs to some $G(\lambda_k,T)$ by 8.11. Hence the $G$&rsquo;s span $V$.</p></div><div class="bi-zh" lang="zh-CN"><p>(a) 由 8.20，$G(\lambda_k,T)=\operatorname{null}(T-\lambda_kI)^{\dim V}$。取 $p(z)=(z-\lambda_k)^{\dim V}$ 施用 5.18：$p(T)$ 的零空间在 $T$ 下不变。 (b) 若 $\mathbf{v}\in G(\lambda_k,T)$，由 8.20 得 $(T-\lambda_kI)^{\dim V}\mathbf{v}=0$，故该限制的 $\dim V$ 次幂为零，即幂零。 (c) 由 8.12（互不相同特征值对应的广义特征向量线性无关），该和是直和。至于等于 $V$：8.9 给出由广义特征向量组成的 $V$ 的基，而由 8.11 每个都属于某个 $G(\lambda_k,T)$。故诸 $G$ 张成 $V$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定义 8.23 + 定理 8.25（重数与维数 / Multiplicity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mathbb{F}=\mathbb{C}$ and $T\in\mathcal{L}(V)$. The <strong>multiplicity</strong> of an eigenvalue $\lambda$ of $T$ is defined to be $\dim G(\lambda,T)$ (8.23). If $\lambda_1,\dots,\lambda_m$ are the distinct eigenvalues of $T$, then
+$$\sum_{k=1}^{m}\dim G(\lambda_k,T)=\dim V . \tag{8.25}$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathbb{F}=\mathbb{C}$、$T\in\mathcal{L}(V)$。特征值 $\lambda$ 的<strong>重数</strong>定义为 $\dim G(\lambda,T)$（8.23）。若 $\lambda_1,\dots,\lambda_m$ 是 $T$ 的互不相同特征值，则
+$$\sum_{k=1}^{m}\dim G(\lambda_k,T)=\dim V. $$</p></div></div>
+</div>
+<h2 id="8c-jordan-characteristic-polynomial-and-jordan-form">8C 特征多项式与 Jordan 形 / Characteristic Polynomial and Jordan Form</h2>
+<div class="callout definition"><p class="thm-head">Definition 8.26 / Theorem 8.28（特征多项式 / Characteristic polynomial）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mathbb{F}=\mathbb{C}$, $T\in\mathcal{L}(V)$, and $\lambda_1,\dots,\lambda_m$ are the distinct eigenvalues of $T$ with multiplicities $d_1,\dots,d_m$. The <strong>characteristic polynomial</strong> of $T$ is
+$$p(z)=(z-\lambda_1)^{d_1}\cdots(z-\lambda_m)^{d_m}.$$
+It has degree $\dim V$, and its zeros are exactly the eigenvalues of $T$ (8.28).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathbb{F}=\mathbb{C}$、$T\in\mathcal{L}(V)$，$\lambda_1,\dots,\lambda_m$ 是 $T$ 的互不相同特征值，重数分别为 $d_1,\dots,d_m$。$T$ 的<strong>特征多项式</strong>为
+$$p(z)=(z-\lambda_1)^{d_1}\cdots(z-\lambda_m)^{d_m}.$$
+其次数为 $\dim V$，零点恰为 $T$ 的特征值（8.28）。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 8.29 / 8.30（Cayley–Hamilton / Cayley–Hamilton theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mathbb{F}=\mathbb{C}$ and $T\in\mathcal{L}(V)$, with characteristic polynomial $p$. Then
+$$p(T)=0 .$$
+Moreover, the characteristic polynomial is a polynomial multiple of the minimal polynomial (8.30).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathbb{F}=\mathbb{C}$、$T\in\mathcal{L}(V)$，特征多项式为 $p$。则
+$$p(T)=0 .$$
+而且特征多项式是极小多项式的多项式倍（8.30）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof（思路 / Idea）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Pick a basis with respect to which $T$ has an upper-triangular matrix (5.47), with diagonal entries $\lambda_1,\dots,\lambda_n$ listed with multiplicity. Then $T-\lambda_jI$ is upper triangular with a zero in position $(j,j)$, so the product $(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_nI)$ is upper triangular with all diagonal entries zero — and a product of the form $p(T)$ with $p$ upper triangular and zero diagonal is nilpotent, hence $0$ when raised to the $n$-th power. A careful induction on the basis vectors (using that the first $k$ basis vectors span an invariant subspace) upgrades &ldquo;nilpotent&rdquo; to &ldquo;$=0$&rdquo;, giving $p(T)=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>取使 $T$ 有上三角矩阵的基（5.47），其对角元为按重数排列的 $\lambda_1,\dots,\lambda_n$。则 $T-\lambda_jI$ 是上三角矩阵且在 $(j,j)$ 位置为零，故乘积 $(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_nI)$ 是上三角矩阵且对角元全为零。对基向量作归纳（用到前 $k$ 个基向量张成不变子空间），可把&rdquo;幂零&rdquo;加强为&rdquo;$=0$&rdquo;，从而 $p(T)=0$。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定义 8.44 + 定理 8.45–8.46（Jordan 基与 Jordan 形 / Jordan basis and Jordan form）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $T\in\mathcal{L}(V)$ is nilpotent. A basis of $V$ is called a <strong>Jordan basis</strong> for $T$ if, with respect to it, $T$ has a block diagonal matrix in which every block has $1$&rsquo;s on the superdiagonal and $0$&rsquo;s elsewhere (8.44). Every nilpotent operator has a Jordan basis (8.45). Consequently, if $\mathbb{F}=\mathbb{C}$ and $T\in\mathcal{L}(V)$, there is a basis of $V$ with respect to which $T$ has a block diagonal matrix whose blocks are <strong>Jordan blocks</strong>
+$$J_k(\lambda)=\begin{pmatrix}\lambda&amp;1&amp;&amp;\\&amp;\lambda&amp;\ddots&amp;\\&amp;&amp;\ddots&amp;1\\&amp;&amp;&amp;\lambda\end{pmatrix},$$
+i.e. $\lambda$ on the diagonal and $1$ on the superdiagonal (8.46). <!-- 公式按上下文重建 --> This block diagonal matrix is the <strong>Jordan form</strong> of $T$; it is unique up to reordering the blocks.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $T\in\mathcal{L}(V)$ 幂零。若 $V$ 的某个基使 $T$ 有分块对角矩阵，且每块的上副对角线为 $1$、其余为 $0$，则称该基为 $T$ 的 <strong>Jordan 基</strong>（8.44）。每个幂零算子都有 Jordan 基（8.45）。 于是，若 $\mathbb{F}=\mathbb{C}$、$T\in\mathcal{L}(V)$，则存在 $V$ 的基使 $T$ 有分块对角矩阵，其各块为 <strong>Jordan 块</strong>
+$$J_k(\lambda)=\begin{pmatrix}\lambda&amp;1&amp;&amp;\\&amp;\lambda&amp;\ddots&amp;\\&amp;&amp;\ddots&amp;1\\&amp;&amp;&amp;\lambda\end{pmatrix},$$
+即对角元为 $\lambda$、上副对角线为 $1$（8.46）。这个分块对角矩阵称为 $T$ 的 <strong>Jordan 形</strong>；它在重排各块的顺序下唯一。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定义 8.47 + 定理 8.49–8.52（迹 / Trace）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The <strong>trace</strong> of a square matrix is the sum of its diagonal entries (8.47). For square matrices of the same size,
+$$\operatorname{trace}(AB)=\operatorname{trace}(BA), \tag{8.49}$$
+which implies that the trace of the matrix of an operator does not depend on the basis (8.50); this common value is the <strong>trace of the operator</strong> $T$, written $\operatorname{trace}T$ (8.51). On a complex vector space,
+$$\operatorname{trace}T=\sum_{k=1}^{m}d_k\lambda_k, \tag{8.52}$$
+the sum of the eigenvalues counted with multiplicity — that is, the coefficient of $z^{n-1}$ in the characteristic polynomial (8.54).</p></div><div class="bi-zh" lang="zh-CN"><p>方阵的<strong>迹</strong>是其对角元之和（8.47）。对同阶方阵，
+$$\operatorname{trace}(AB)=\operatorname{trace}(BA).$$
+由此可知算子的矩阵之迹与基无关（8.50）；这个共同值称为<strong>算子 $T$ 的迹</strong>，记作 $\operatorname{trace}T$（8.51）。在复向量空间上，
+$$\operatorname{trace}T=\sum_{k=1}^{m}d_k\lambda_k .$$
+即按重数计的特征值之和——也就是特征多项式中 $z^{n-1}$ 的系数（8.54）。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">1. 特征值与主成分、协方差 / Eigenvalues, PCA, and covariance</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A covariance matrix $\Sigma=\mathbb{E}\big[(\mathbf{x}-\mu)(\mathbf{x}-\mu)^{\mathsf T}\big]$ is symmetric, so by the spectral theorem (<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>) it has an orthonormal basis of eigenvectors with real eigenvalues. Those eigenvalues are the variances along the principal axes, and the eigenvectors are the axes themselves: this is exactly PCA. In rendering the same object appears as the <em>shape</em> of a microfacet distribution (a 2×2 covariance in the tangent plane), as the anisotropy of a filter footprint, and as the axes of a bounding ellipsoid used for culling.</p></div><div class="bi-zh" lang="zh-CN"><p>协方差矩阵 $\Sigma=\mathbb{E}\big[(\mathbf{x}-\mu)(\mathbf{x}-\mu)^{\mathsf T}\big]$ 是对称的，故由谱定理（<a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a>）它有由特征向量组成的标准正交基，特征值为实数。这些特征值就是沿主轴方向的方差，特征向量就是主轴本身：这正是 PCA。渲染中同一个对象会以多种面貌出现：微表面分布的形状（切平面内的 $2\times2$ 协方差）、滤波足迹的各向异性、以及用于剔除的包围椭球的轴。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">2. 对角化与矩阵快速幂 / Diagonalization and fast matrix powers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $T$ is diagonalizable with $A=C^{-1}BC$ (3.84) and $B$ diagonal, then
+$$A^{n}=C^{-1}B^{n}C,$$
+so powers cost $O(n)$ scalar exponentiations instead of $n$ matrix multiplications. This is how a per-frame animation system evaluates a linear recurrence, how a Markov-chain light transport solver exponentiates its transport operator, and how the matrix exponential $e^{tA}$ is computed when $A$ is diagonalizable. When $A$ is <em>not</em> diagonalizable, 5.62 tells you exactly what failed: the minimal polynomial has a repeated root.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $T$ 可对角化，$A=C^{-1}BC$（3.84）且 $B$ 对角，则
+$$A^{n}=C^{-1}B^{n}C,$$
+于是求幂只需 $O(n)$ 次标量幂运算，而不是 $n$ 次矩阵乘法。逐帧动画系统求线性递推、Markov 链式光传输求解器对传输算子求幂、以及 $A$ 可对角化时矩阵指数 $e^{tA}$ 的计算，都靠这一条。当 $A$ <strong>不</strong>可对角化时，5.62 精确指出坏在哪里：极小多项式有重根。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3. Jordan 形与数值退化 / Jordan form and numerical degeneracy</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A Jordan block $J_k(\lambda)$ is the canonical example of a matrix that cannot be diagonalized: it has a single eigenvalue of multiplicity $k$ but only a one-dimensional eigenspace. Numerically this is the worst case. Perturbing $J_k(\lambda)$ by a matrix of norm $\varepsilon$ splits the eigenvalue into $k$ eigenvalues at distance roughly $\varepsilon^{1/k}$ from $\lambda$ — for $k=4$ and $\varepsilon=10^{-16}$ that is $10^{-4}$, a catastrophic amplification. This is why &ldquo;nearly repeated eigenvalues&rdquo; make eigen-solvers and inverse iteration unreliable, and why 8.22 (the generalized eigenspace decomposition) is the right tool: it gives a stable invariant decomposition even when no eigenbasis exists.</p></div><div class="bi-zh" lang="zh-CN"><p>Jordan 块 $J_k(\lambda)$ 是不可对角化矩阵的典范：它只有一个重数为 $k$ 的特征值，但特征空间只有一维。数值上这是最坏情形。用范数 $\varepsilon$ 的矩阵扰动 $J_k(\lambda)$，特征值会分裂成 $k$ 个距 $\lambda$ 约 $\varepsilon^{1/k}$ 的特征值——取 $k=4$、$\varepsilon=10^{-16}$ 得 $10^{-4}$，放大了十二个数量级。这就是&rdquo;特征值近乎重根&rdquo;会让特征求解器与反迭代不可靠的原因，也是为什么 8.22（广义特征空间分解）才是正确的工具：即使不存在特征基，它也给出稳定的不变分解。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">4. 幂零部分与旋转的小角展开 / Nilpotent parts and small-angle rotations</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $T=\lambda I+N$ with $N$ nilpotent (8.22(b)). Then
+$$T^{k}=(\lambda I+N)^{k}=\sum_{j=0}^{k}\binom{k}{j}\lambda^{k-j}N^{j},$$
+and the sum truncates at the nilpotency index — a finite binomial expansion instead of an infinite series. Rodrigues&rsquo; rotation formula is exactly this: a rotation by angle $\theta$ is $I+\sin\theta\,K+(1-\cos\theta)K^{2}$ where $K$ is the skew matrix of the axis, and $K^{3}=-K$ plays the role of the nilpotent truncation. Shear matrices are literally $I+N$ with $N^{2}=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>把 $T$ 写成 $T=\lambda I+N$，$N$ 幂零（8.22(b)）。则
+$$T^{k}=(\lambda I+N)^{k}=\sum_{j=0}^{k}\binom{k}{j}\lambda^{k-j}N^{j},$$
+求和式在幂零指数处截断——是有限二项式展开，而非无穷级数。Rodrigues 旋转公式正是这个形状：转角 $\theta$ 的旋转为 $I+\sin\theta\,K+(1-\cos\theta)K^{2}$，其中 $K$ 是轴对应的反对称矩阵，而 $K^{3}=-K$ 起到&rdquo;幂零截断&rdquo;的作用。剪切矩阵字面上就是 $N^{2}=0$ 的 $I+N$。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">5. 迹、Gershgorin 与廉价的正确性检查 / Trace, Gershgorin disks, and cheap sanity checks</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because $\operatorname{trace}T$ equals the sum of the eigenvalues (8.52) and is basis-independent (8.50), it is a free check on any eigen-solver: sum the computed eigenvalues and compare with the diagonal sum. Gershgorin disks (5.67) give a second free check — every computed eigenvalue must fall inside one of $n$ disks read directly off the matrix, at cost $O(n^{2})$ and no iterations. In the other direction, the trace is what randomized estimators actually estimate (Hutchinson: $\mathbb{E}[\mathbf{z}^{\mathsf T}A\mathbf{z}]=\operatorname{trace}A$ for Rademacher $\mathbf{z}$), which is how stochastic trace estimation enters variance and denoising pipelines.</p></div><div class="bi-zh" lang="zh-CN"><p>由于 $\operatorname{trace}T$ 等于特征值之和（8.52）且与基无关（8.50），它是任何特征求解器的免费校验：把算出的特征值相加，与对角元之和比较。Gershgorin 圆盘（5.67）提供第二道免费校验——每个算出的特征值必须落在 $n$ 个圆盘之一内，代价 $O(n^{2})$ 且无需迭代。反过来，迹也是随机估计量真正在估计的量（Hutchinson：对 Rademacher 向量 $\mathbf{z}$ 有 $\mathbb{E}[\mathbf{z}^{\mathsf T}A\mathbf{z}]=\operatorname{trace}A$），随机迹估计正是由此进入方差与降噪管线。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<p>::: {.callout .question head=&rdquo;自测 1：$2\times2$ 的特征值与对角化&rdquo;} 设 $A=\begin{pmatrix}3&amp;1\\ 0&amp;3\end{pmatrix}$。求特征值、特征空间与极小多项式，判断是否可对角化。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>特征多项式 $(z-3)^2$，故唯一特征值 $\lambda=3$（重数 2）。$A-3I=\begin{pmatrix}0&amp;1\\ 0&amp;0\end{pmatrix}$，零空间为 $\operatorname{span}((1,0))$，一维。极小多项式：$A-3I\neq0$ 但 $(A-3I)^2=0$，故 $p(z)=(z-3)^2$，有重根。由 5.62，$A$ 不可对角化（这是最小的非平凡 Jordan 块 $J_2(3)$）。</p>
+</div>
+<p>:::</p>
+<div class="callout question"><p class="thm-head">自测 2：极小多项式与可对角化</p>
+<p>设 $T$ 的极小多项式为 $z^2-1$。$T$ 是否可对角化？它的特征值是什么？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$z^2-1=(z-1)(z+1)$ 是互不相同一次因式之积，故由 5.62 可对角化。特征值是极小多项式的零点（5.27）：$\lambda=\pm1$。于是 $T$ 相似于 $\operatorname{diag}(1,\dots,1,-1,\dots,-1)$，其中 $-1$ 的重数为 $\dim\operatorname{null}(T+I)$。特别地 $T^2=I$（对合），几何上是一个关于某子空间的反射。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3：为什么重根不等于不可对角化</p>
+<p>举一个可对角化但特征值有重数的例子，并说明它与自测 1 的差别。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$A=3I=\begin{pmatrix}3&amp;0\\ 0&amp;3\end{pmatrix}$ 的特征值 $3$ 重数为 $2$，但 $A$ 已经是对角矩阵，当然可对角化；其特征空间是二维的。与自测 1 的差别在于<strong>几何重数</strong>：自测 1 中 $\dim E(3,A)=1&lt;2$，这里 $\dim E(3,A)=2$。判据是 5.55(c)：$\dim V=\sum\dim E(\lambda_j,T)$，而不是&rdquo;特征值是否互不相同&rdquo;。5.58 只给充分条件。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4：迹的校验</p>
+<p>设某 $3\times3$ 矩阵的数值特征求解器返回 $\lambda_1=2.0000$、$\lambda_2=1.0001$、$\lambda_3=-0.9999$，而矩阵对角元之和为 $2$。这组结果可信吗？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>特征值之和 $=2.0002$，与迹 $2$ 相差 $2\times10^{-4}$，远大于双精度舍入量级，说明结果有偏差或者矩阵接近退化。再用 Gershgorin 圆盘核对每个特征值是否落在某个圆盘内（5.67）。若两个特征值 $1.0001$ 与 $-0.9999$ 本应是一对 $\pm1$，则扰动可能在放大——正是 Jordan 块附近 $\varepsilon^{1/k}$ 效应的征兆。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：广义特征向量与幂零部分</p>
+<p>设 $T=\begin{pmatrix}2&amp;1\\ 0&amp;2\end{pmatrix}$。求 $G(2,T)$ 与 $E(2,T)$，并写出 $T=2I+N$ 中的 $N$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$N=T-2I=\begin{pmatrix}0&amp;1\\ 0&amp;0\end{pmatrix}$，满足 $N^2=0$（幂零）。$E(2,T)=\operatorname{null}N=\operatorname{span}((1,0))$，一维；$G(2,T)=\operatorname{null}N^{2}=\operatorname{null}0=\mathbb{R}^2$（由 8.20，$\dim V=2$）。重数 $\dim G(2,T)=2$，而 $\dim E(2,T)=1$——两者的差正是&rdquo;不可对角化&rdquo;的度量。</p>
+</div>
+</div>
+<h2 id="exercises">习题 / Exercises</h2>
+<div class="callout note"><p class="thm-head">习题处理</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Exercises are not translated here; their numbers are listed in the source book under 5A–5E and 8A–8C.</p></div><div class="bi-zh" lang="zh-CN"><p>习题不在本篇翻译；其编号见原书对应小节（5A–5E、8A–8C）。</p></div></div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a> —— 前置：基、维数、维数公式、基变换 3.84；本篇的每个&rdquo;可对角化&rdquo;陈述都要靠它落地。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 加上内积后，对称/正规算子的特征基可以取成标准正交基，PCA 与 SVD 由此而来。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— 特征值决定条件数；本篇自测 3 的 $\varepsilon^{1/k}$ 现象在那里变成具体的误差界。</li>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a> —— $\sigma(A)$、$\mathcal{M}(T)$、$\operatorname{trace}$ 的全库统一记号。</li>
+<li><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a> —— Hutchinson 迹估计把本篇 8.52 变成可采样的估计量。</li>
+<li><a href="1903-书单与章节映射.html">1903 书单与章节映射</a> —— Axler Ch.5、Ch.8 与前驱/后继教材的对应表。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1201-向量空间与线性映射.html">← 1201 向量空间与线性映射</a></span><span><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1201-向量空间与线性映射.html">1201</a><a class="chip" href="1203-内积空间与谱定理.html">1203</a><a class="chip" href="1204-QR-最小二乘与条件数.html">1204</a><a class="chip" href="1205-矩阵微积分.html">1205</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

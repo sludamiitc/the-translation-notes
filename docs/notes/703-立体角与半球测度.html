@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立体角与半球测度</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 立体角与半球测度</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 703 · 应用</p><h1>立体角与半球测度 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#applications">测度论 · 应用</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">本库自写应用文（配 Axler §4 与 §9，Folland §2）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-7">从测度论到渲染</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#1-solid-angle-is-a-measure">1. 立体角是一个测度 / Solid angle is a measure</a></li><li><a href="#2-two-measures-on-the-hemisphere">2. 半球上的两个测度 / Two measures on the hemisphere</a></li><li><a href="#3-cosine-weighted-sampling">3. 余弦加权采样 / Cosine-weighted sampling</a></li><li><a href="#4-area-measure-to-solid-angle-measure">4. 面积测度 → 立体角测度 / Area measure to solid angle measure</a></li><li><a href="#5-three-measures-in-one-table">5. 三个测度一张表 / Three measures in one table</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">这一篇做什么 / What this note does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The $d\omega$, $\cos\theta$ and $r^2$ of the rendering equation are usually memorised as formula parts. This note shows which <strong>measure</strong> each of them is, why that measure, and where the Jacobian comes from when the measure is changed. After reading you should be able to derive $\int_{H^2}\cos\theta\,d\omega=\pi$ and the area–solid angle conversion yourself.</p></div><div class="bi-zh" lang="zh-CN"><p>渲染方程里的 $d\omega$、$\cos\theta$、$r^2$ 经常被当成&rdquo;公式配件&rdquo;背下来。这一篇说明它们各自是<strong>哪个测度</strong>、<strong>为什么是这个测度</strong>，以及换测度时 Jacobian 从哪来。读完你应该能自己推出 $\int_{H^2}\cos\theta\,d\omega=\pi$ 和面积—立体角换算。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>
+<p><a href="402-乘积测度.html">402 乘积测度</a>: the product structure behind spherical coordinates.</p>
+</li>
+<li>
+<p><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>: splitting a double integral.</p>
+</li>
+<li>
+<p><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>: volume measure on $\mathbb{R}^3$ and its pushforwards.</p>
+</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>
+<p><a href="402-乘积测度.html">402 乘积测度</a>：球坐标下的乘积结构。</p>
+</li>
+<li>
+<p><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>：把二重积分拆开。</p>
+</li>
+<li>
+<p><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>：$\mathbb{R}^3$ 上的体积测度及其推前。</p>
+</li>
+</ul></div></div>
+<h2 id="1-solid-angle-is-a-measure">1. 立体角是一个测度 / Solid angle is a measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $S^2=\{\omega\in\mathbb{R}^3:\|\omega\|=1\}$ be the unit sphere. The <strong>solid angle measure</strong> $\sigma$ is the surface-area measure on $S^2$: for $A\subseteq S^2$,
+$$
+\sigma(A) = \text{area}(A).
+\tag{1.1}
+$$</p>
+<p>It satisfies the axioms of a measure (<a href="103-测度.html">103 测度</a>): nonnegative, zero on the empty set, countably additive. Its normalisation constants are
+$$
+\sigma(S^2)=4\pi,\qquad \sigma(H^2)=2\pi,
+\tag{1.2}
+$$</p>
+<p>where $H^2=\{\omega:\omega_z&gt;0\}$ is the upper hemisphere.</p></div><div class="bi-zh" lang="zh-CN"><p>单位球面 $S^2=\{\omega\in\mathbb{R}^3:\|\omega\|=1\}$。<strong>立体角测度</strong> $\sigma$ 就是 $S^2$ 上的曲面面积测度：对 $A\subseteq S^2$，$\sigma(A) = \text{area}(A)$，即上式 (1.1)。</p>
+<p>它满足测度公理（<a href="103-测度.html">103 测度</a>）：非负、空集为 0、可数可加。归一化常数如上式 (1.2)：$\sigma(S^2)=4\pi$、$\sigma(H^2)=2\pi$，其中 $H^2=\{\omega:\omega_z&gt;0\}$ 是上半球。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In spherical coordinates $\omega=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$ with $\theta\in[0,\pi]$ and $\varphi\in[0,2\pi)$, the surface element is
+$$
+d\sigma = \sin\theta\,d\theta\,d\varphi .
+\tag{1.3}
+$$</p>
+<p>This is not a definition but the pushforward of the volume measure of $\mathbb{R}^3$ onto the sphere: push the Lebesgue measure of the parameter domain $(\theta,\varphi)$ forward through the map, using its Jacobian, and $\sin\theta\,d\theta\,d\varphi$ appears. For the rigorous version see <a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>球坐标 $\omega=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$，$\theta\in[0,\pi]$，$\varphi\in[0,2\pi)$，曲面面积元为上式 (1.3)：$d\sigma = \sin\theta\,d\theta\,d\varphi$。</p>
+<p>这不是&rdquo;定义&rdquo;，而是 $\mathbb{R}^3$ 体积测度在球面上的推前（pushforward）：把 $(\theta,\varphi)$ 的参数域上的 Lebesgue 测度用映射的 Jacobian 推过去，得到 $\sin\theta\,d\theta\,d\varphi$。严格版本见 <a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a>。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / A common slip</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Sampling uniformly on the $(\theta,\varphi)$ plane is <strong>not</strong> sampling uniformly on the sphere, because the density must carry the factor $\sin\theta$. This is why the pdf of &ldquo;uniform hemisphere sampling&rdquo; is $\dfrac{1}{2\pi}$ rather than $\dfrac{1}{\pi^2}$.</p></div><div class="bi-zh" lang="zh-CN"><p>在 $(\theta,\varphi)$ 平面上均匀采样<strong>不是</strong>在球面上均匀采样，因为密度要乘 $\sin\theta$。这就是&rdquo;均匀半球采样&rdquo;的 pdf 写成 $\dfrac{1}{2\pi}$ 而不是 $\dfrac{1}{\pi^2}$ 的原因。</p></div></div>
+</div>
+<h2 id="2-two-measures-on-the-hemisphere">2. 半球上的两个测度 / Two measures on the hemisphere</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The rendering equation integrates over the hemisphere:
+$$
+L_o(x,\omega_o)=\int_{H^2} f_r(x,\omega_i,\omega_o)\,L_i(x,\omega_i)\,\cos\theta_i\,d\sigma(\omega_i).
+\tag{2.1}
+$$</p>
+<p>The factor $\cos\theta_i$ appearing here is not a &ldquo;physical coefficient&rdquo; but the density of the <strong>projected solid angle measure</strong>:
+$$
+d\sigma^{\perp}(\omega) := \cos\theta\,d\sigma(\omega).
+\tag{2.2}
+$$</p>
+<p>The measure $\sigma^\perp$ is still a measure on $H^2$ (the density $\cos\theta\ge 0$ is absolutely continuous with respect to $\sigma$), and its total mass is
+$$
+\sigma^{\perp}(H^2)=\int_{H^2}\cos\theta\,d\sigma
+=\int_0^{2\pi}\!\!\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\,d\varphi
+=2\pi\cdot\frac12=\pi .
+\tag{2.3}
+$$</p>
+<p><strong>This $\pi$ is the source of every &ldquo;cosine-weighted&rdquo; normalisation constant.</strong></p></div><div class="bi-zh" lang="zh-CN"><p>渲染方程积分在半球上，即上式 (2.1)：$L_o(x,\omega_o)=\int_{H^2} f_r(x,\omega_i,\omega_o)\,L_i(x,\omega_i)\,\cos\theta_i\,d\sigma(\omega_i)$。</p>
+<p>这里出现了 $\cos\theta_i$。它不是&rdquo;物理系数&rdquo;，而是<strong>投影立体角测度</strong>的密度，即上式 (2.2)：$d\sigma^{\perp}(\omega) := \cos\theta\,d\sigma(\omega)$。</p>
+<p>$\sigma^\perp$ 仍是 $H^2$ 上的测度（密度 $\cos\theta\ge 0$ 关于 $\sigma$ 绝对连续），总量为上式 (2.3)：$\sigma^{\perp}(H^2)=2\pi\cdot\frac12=\pi$。</p>
+<p><strong>这个 $\pi$ 是所有&rdquo;余弦加权&rdquo;归一化常数的来源。</strong></p></div></div>
+<h2 id="3-cosine-weighted-sampling">3. 余弦加权采样 / Cosine-weighted sampling</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Take the pdf
+$$
+p(\omega)=\frac{\cos\theta}{\pi},\qquad \omega\in H^2 .
+\tag{3.1}
+$$</p>
+<p>It is indeed a pdf: $\int_{H^2}p\,d\sigma=1$ by (2.3). Inverting the CDF gives
+$$
+\theta=\arcsin\sqrt{u_1},\qquad \varphi=2\pi u_2,\qquad u_1,u_2\sim U(0,1),
+\tag{3.2}
+$$</p>
+<p>or equivalently $\cos\theta=\sqrt{1-u_1}$. In the estimator the factor $\cos\theta$ cancels against $p$, leaving only $\pi$:
+$$
+\frac{f(\omega)\cos\theta}{p(\omega)}=\pi f(\omega).
+\tag{3.3}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>取 pdf 为上式 (3.1)：$p(\omega)=\dfrac{\cos\theta}{\pi}$，$\omega\in H^2$。它确实是 pdf：$\int_{H^2}p\,d\sigma=1$（由 (2.3)）。用逆 CDF 得到上式 (3.2)：$\theta=\arcsin\sqrt{u_1}$、$\varphi=2\pi u_2$，$u_1,u_2\sim U(0,1)$，或等价的 $\cos\theta=\sqrt{1-u_1}$。</p>
+<p>估计量里 $\cos\theta$ 与 $p$ 约掉，只剩 $\pi$，即上式 (3.3)：$\dfrac{f(\omega)\cos\theta}{p(\omega)}=\pi f(\omega)$。</p></div></div>
+<div class="callout tip"><p class="thm-head">图形学视角 / The graphics reading</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The slogan &ldquo;cosine-weighted sampling absorbs the cosine into the pdf&rdquo; means precisely this: change the integral from the measure $\sigma^\perp$ to the measure $\sigma$, whose RN derivative is $\cos\theta$; then choose $p=\cos\theta/\pi$, and the two cancel exactly.</p></div><div class="bi-zh" lang="zh-CN"><p>&ldquo;余弦加权采样把 $\cos$ 吸收进 pdf&rdquo;这句话的严格含义是：把积分从测度 $\sigma^\perp$ 换到测度 $\sigma$，RN 导数是 $\cos\theta$；再选 $p=\cos\theta/\pi$，两者恰好抵消。</p></div></div>
+</div>
+<h2 id="4-area-measure-to-solid-angle-measure">4. 面积测度 → 立体角测度 / Area measure to solid angle measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>When the light is an area light, the integral is written over the light&rsquo;s area:
+$$
+\int_{A} L_i(y\to x)\,\frac{\cos\theta_x\cos\theta_y}{\|x-y\|^2}\,dA(y).
+\tag{4.1}
+$$</p>
+<p>Derivation: seen from $x$, the surface element $dA(y)$ subtends the solid angle
+$$
+d\sigma(\omega) = \frac{\cos\theta_y\,dA(y)}{\|x-y\|^2},
+\tag{4.2}
+$$</p>
+<p>where $\theta_y$ is the angle between the normal at $y$ and $y-x$. Hence the RN derivative of area measure with respect to solid angle measure is $\dfrac{\cos\theta_y}{\|x-y\|^2}$; multiplying once more by $\cos\theta_x$ (the projected solid angle) in the rendering equation yields the double-cosine formula above.</p></div><div class="bi-zh" lang="zh-CN"><p>光源是面光源时，积分写在光源面积上，即上式 (4.1)：$\int_{A} L_i(y\to x)\,\dfrac{\cos\theta_x\cos\theta_y}{\|x-y\|^2}\,dA(y)$。</p>
+<p>推导：从 $x$ 看过去，面元 $dA(y)$ 张开的立体角是上式 (4.2)：$d\sigma(\omega) = \dfrac{\cos\theta_y\,dA(y)}{\|x-y\|^2}$，其中 $\theta_y$ 是 $y$ 处法线与 $y-x$ 的夹角。于是面积测度到立体角测度的 RN 导数为 $\dfrac{\cos\theta_y}{\|x-y\|^2}$；渲染方程里再乘一个 $\cos\theta_x$（投影立体角），就得到上面的双余弦公式。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / A common slip</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The $1/r^2$ is not &ldquo;energy attenuation&rdquo; but <strong>the Jacobian of a change of measure</strong>. Radiance $L$ is constant along a straight line; what changes is how much solid angle a given patch of area subtends.</p></div><div class="bi-zh" lang="zh-CN"><p>$1/r^2$ 不是&rdquo;能量衰减&rdquo;，而是<strong>测度变换的 Jacobian</strong>。辐射亮度 $L$ 沿直线不变；变的是&rdquo;同一块面积对应多少立体角&rdquo;。</p></div></div>
+</div>
+<h2 id="5-three-measures-in-one-table">5. 三个测度一张表 / Three measures in one table</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Any question of the form &ldquo;multiply by $\cos$ or not, divide by $r^2$ or not&rdquo; is answered by asking: on which measure am I integrating, and on which measure am I sampling?</p></div><div class="bi-zh" lang="zh-CN"><p>任何&rdquo;乘不乘 $\cos$、除不除 $r^2$&rdquo;的问题，先查这张表：你是在哪个测度上积分，采样又在哪个测度上。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>测度 / Measure</th>
+<th>记号 / Symbol</th>
+<th>密度（相对 $\sigma$）/ density w.r.t. $\sigma$</th>
+<th>总量 / total mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>立体角测度 / solid angle</td>
+<td>$\sigma$</td>
+<td>$1$</td>
+<td>$4\pi$（全球 / full sphere）/$2\pi$（半球 / hemisphere）</td>
+</tr>
+<tr>
+<td>投影立体角测度 / projected solid angle</td>
+<td>$\sigma^\perp$</td>
+<td>$\cos\theta$</td>
+<td>$\pi$</td>
+</tr>
+<tr>
+<td>面积测度（光源）/ area (light source)</td>
+<td>$A$</td>
+<td>$\dfrac{\cos\theta_y}{\|x-y\|^2}$（推到 $\sigma$ / pushed to $\sigma$）</td>
+<td>光源面积 / area of the light</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">三条检查 / Three sanity checks</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>The dimension of a hemisphere integral should be &ldquo;solid angle&rdquo;; over the full sphere the total is $4\pi$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>半球积分的结果量纲应是&rdquo;立体角&rdquo;，全球面是 $4\pi$。</li>
+</ul></div></div>
+<ul>
+<li>
+<p>The pdf of uniform hemisphere sampling is $1/(2\pi)$; writing $1/\pi$ in code means the projected measure was mistaken for the spherical one.</p>
+</li>
+<li>
+<p>The NEE weight must contain $\cos\theta_x$, $\cos\theta_y$, $1/r^2$ <strong>and</strong> the area pdf of the light, all four.</p>
+</li>
+<li>
+<p>均匀半球采样的 pdf 是 $1/(2\pi)$；若代码里写 $1/\pi$，就是把投影测度当成了球面测度。</p>
+</li>
+<li>
+<p>NEE 的权重里必须同时出现 $\cos\theta_x$、$\cos\theta_y$、$1/r^2$ 与光源面积 pdf。</p>
+</li>
+</ul>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">1. 证明 $\int_{H^2}\cos\theta\,d\sigma=\pi$。/ Prove that $\int_{H^2}\cos\theta\,d\sigma=\pi$.</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In spherical coordinates: $\int_0^{2\pi}\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\,d\varphi=2\pi\cdot\frac12=\pi$.</p></div><div class="bi-zh" lang="zh-CN"><p>球坐标展开：$\int_0^{2\pi}\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\,d\varphi=2\pi\cdot\frac12=\pi$。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">2. 余弦加权采样的 $(\theta,\varphi)$ 联合密度是什么？ / What is the joint $(\theta,\varphi)$ density of cosine-weighted sampling?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$p(\theta,\varphi)=\dfrac{\cos\theta\sin\theta}{\pi}$, because $d\sigma=\sin\theta\,d\theta\,d\varphi$.</p></div><div class="bi-zh" lang="zh-CN"><p>$p(\theta,\varphi)=\dfrac{\cos\theta\sin\theta}{\pi}$，因为 $d\sigma=\sin\theta\,d\theta\,d\varphi$。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">3. 为什么 $L$ 沿直线不变而 $1/r^2$ 还会出现？ / Why does $1/r^{2}$ appear although $L$ is constant along a line?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because what changes is the measure of integration (area $\to$ solid angle), not the radiance itself.</p></div><div class="bi-zh" lang="zh-CN"><p>因为换的是积分测度（面积→立体角），不是辐射亮度本身。</p></div></div>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="402-乘积测度.html">402 乘积测度</a> —— 球坐标的乘积结构 / the product structure of spherical coordinates.</li>
+<li><a href="404-R^n-上的-Lebesgue-积分.html">404 R^n 上的 Lebesgue 积分</a> —— 推前测度与 Jacobian / pushforward measures and Jacobians.</li>
+<li><a href="702-重要性采样与测度变换.html">702 重要性采样与测度变换</a> —— Jacobian 作为 RN 导数 / the Jacobian as an RN derivative.</li>
+<li><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a> —— 总映射 / the overall map to path tracing.</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="702-重要性采样与测度变换.html">← 702 重要性采样与测度变换</a></span><span><a href="704-L2-空间与球谐投影.html">704 L2 空间与球谐投影 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="701-期望就是积分.html">701</a><a class="chip" href="702-重要性采样与测度变换.html">702</a><a class="chip" href="704-L2-空间与球谐投影.html">704</a><a class="chip" href="705-从测度论到路径追踪.html">705</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

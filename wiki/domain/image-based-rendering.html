@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图像渲染与光场 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>图像渲染与光场</span></div>
+<p class="kicker">渲染与光传输 · Image-Based Rendering &amp; Light Fields</p>
+<h1>图像渲染与光场</h1>
+<p class="lede">本领域研究如何用预先采集的图像而非完整几何来合成新视角，核心是光场与全光函数的采样与重建，以及图像变形、分层深度图像和 impostor 等表示。它回答给定有限视角图像后如何正确插值、处理遮挡与合成虚实融合的问题，是虚拟漫游、VR、影视虚实融合与光场显示的基础，也是现代神经视图合成的直接前身。</p>
+<p class="meta-line">25 篇论文 · 24 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>25</b><span>本领域论文（库内）</span></div><div class="fig"><b>24</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">针孔相机模型</span><span class="chip">图像处理与重采样</span><span class="chip">多视图几何基础</span></div>
+<div class="callout quote">先读相机模型、多视图几何与图像变形的入门材料，再用 1939 年光场文献与 1996 年两篇奠基论文建立全光函数—光板—重采样的统一图景；进阶按图像缓存→LDI→impostor 与 billboard→图像空间变形的顺序阅读，并实现一个 LDI 或 billboard 渲染器；精通阶段关注光场显示、自由视点重光照与神经视图合成，理解遮挡、欠采样与视差等经典问题如何被新表示继承。检验标准是能定性分析任一种表示在采样密度与视差变化下的伪影来源。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Computer%20Vision%20Algorithms%20and%20Applications%20%28Book%29.pdf" target="_blank" rel="noopener">Computer Vision Algorithms and Applications</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Szeliski 的计算机视觉教材，相机模型、多视图几何与图像配准讲得系统；作为 IBR 所需的几何与摄影测量底子来读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1989%20-%20Fundamentals%20of%20Texture%20Mapping%20and%20Image%20Warping%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Fundamentals of Texture Mapping and Image Warping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1989</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">纹理映射与图像变形的经典技术报告，推导透视校正与重采样；IBR 的核心操作就是图像变形，先把这套数学弄扎实。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1939%20-%20The%20Light%20Field%20%28Paper%29.pdf" target="_blank" rel="noopener">The Light Field</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1939</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">光场概念的原始文献，描述光线在空间中的辐射分布；读它是为了建立全光函数的历史脉络与物理直觉。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1996%20-%20Light%20Field%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Light Field Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把光场参数化为光板并用线性插值合成新视角，是 IBR 的开山作；重点理解采样密度与可支持视角范围之间的权衡。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1996%20-%20The%20Lumigraph%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Lumigraph</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">与 Light Field Rendering 同期独立提出的光场重建框架，引入几何代理与自适应采样；对照阅读两者的假设差异最有效。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%20High%20Dynamic%20Range%20Imaging-%20Acquisition%2C%20Display%2C%20and%20Image-Based%20Lighting%20%28Book%29.pdf" target="_blank" rel="noopener">High Dynamic Range Imaging- Acquisition, Display, and Image-Based Lighting</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2006</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">HDR 与图像照明的权威教材，讲环境光采集、表示与渲染；这是 IBR 与光照融合、实现虚实融合的关键背景。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2003%20-%20SIGGRAPH%20HDRI%20and%20Image-Based%20Lighting%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH HDRI and Image-Based Lighting course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程，系统介绍 HDRI 采集与图像照明；适合作为教材之外的实践路线与工业案例补充。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1995%20-%20Visual%20Navigation%20of%20Large%20Environments%20Using%20Textured%20Clusters%20%28ACM%29.pdf" target="_blank" rel="noopener">Visual Navigation of Large Environments Using Textured Clusters</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1995</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用带纹理的簇做大规模场景图像化漫游，是 image-based walkthrough 的早期代表；看它如何用有限图像覆盖大范围视点。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1997%20-%20Nailboards-%20A%20Rendering%20Primitive%20for%20Image%20Caching%20in%20Dynamic%20Scenes%20%28EGSR%29.pdf" target="_blank" rel="noopener">Nailboards- A Rendering Primitive for Image Caching in Dynamic Scenes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1997</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">用可旋转的钉子板图元缓存动态场景的渲染结果；理解 impostor 作为渲染加速原语被引入的动机。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20Layered%20Depth%20Images%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Layered Depth Images</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">分层深度图像：每像素存多条深度样本以支持视差与遮挡；这是 IBR 遮挡问题的标准答案，务必理解层分解与合成顺序。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20Per-Object%20Image%20Warping%20with%20Layered%20Impostors%20%28EGSR%29.pdf" target="_blank" rel="noopener">Per-Object Image Warping with Layered Impostors</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">把分层 impostor 与图像变形结合，提高单物体多视角合成质量；重点看层数选择、包围盒与视角依赖的更新策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1999%20-%20LDI%20Tree-%20A%20Hierarchical%20Representation%20for%20Image-Based%20Rendering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">LDI Tree- A Hierarchical Representation for Image-Based Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 LDI 组织成层次结构以支持多分辨率渲染；读它理解如何用空间层次控制 IBR 的采样密度与绘制代价。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2000%20-%20Image-Based%20Visual%20Hulls%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Image-Based Visual Hulls</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用视锥体交与图像空间求交做实时视图合成，是几何代理加图像路线的代表；注意其精度与性能的折中。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Point-Based%20Impostors%20for%20Real-Time%20Visualization%20%28EGSR%29.pdf" target="_blank" rel="noopener">Point-Based Impostors for Real-Time Visualization</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">用点云 impostor 做实时可视化；理解点粒度如何替代多边形，以及空洞与排序问题的处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20Billboard%20Clouds%20for%20Extreme%20Model%20Simplification%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Billboard Clouds for Extreme Model Simplification</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用一组 billboard 云近似复杂模型，是极端简化下的 impostor 代表作；重点看拟合误差度量与朝向优化。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Polypostors-%202D%20Polygonal%20Impostors%20for%203D%20Crowds%20%28ACM%29.pdf" target="_blank" rel="noopener">Polypostors- 2D Polygonal Impostors for 3D Crowds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用二维多边形 impostor 批量渲染人群，展示 IBR 在工业级实时场景中的组合用法；注意其轮廓拟合与 LOD 切换策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2009%20-%20Volumetric%20Billboards%20%28CGF%29.pdf" target="_blank" rel="noopener">Volumetric Billboards</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2009</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">把 billboard 扩展为体积表示以支持视差与自遮挡；读它理解 2.5D 表示如何弥补纯图像方法的不足。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Iterative%20Image%20Warping%20%28CGF%29.pdf" target="_blank" rel="noopener">Iterative Image Warping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">用迭代图像变形修正前向映射的采样与遮挡错误；读它掌握变形、重采样与空洞填充的完整流程。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">6 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Near-Eye%20Light%20Field%20Displays%20%28ACM%29.pdf" target="_blank" rel="noopener">Near-Eye Light Field Displays</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">近眼光场显示的代表工作，把光场渲染与头显结合；读它理解光场的角度采样与显示分辨率之间的物理约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Layered%20Light%20Field%20Reconstruction%20for%20Defocus%20Blur%20%28ACM%29.pdf" target="_blank" rel="noopener">Layered Light Field Reconstruction for Defocus Blur</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">用分层光场重建做景深渲染；读它看光场表示如何与分层深度思想结合以支持大光圈效果。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Deferred%20Neural%20Lighting%20Free-Viewpoint%20Relighting%20from%20Unstructured%20P%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Deferred Neural Lighting Free-Viewpoint Relighting from Unstructured P</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">从无结构照片做自由视点重光照，把图像式渲染与神经延迟着色结合；这是 IBR 与重光照交叉的前沿方向。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Deep%20Relightable%20Textures%20Volumetric%20Performance%20Capture%20with%20Neural%20R%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Deep Relightable Textures Volumetric Performance Capture with Neural R</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">用神经重光照纹理做体积人体捕获的自由视点渲染；读它理解多相机捕获数据如何组织成可重光照的表示。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2025%20-%20Reshadable%20Impostors%20with%20Level-of-Detail%20for%20Real-Time%20Distant%20Object%20%28EGSR%29.pdf" target="_blank" rel="noopener">Reshadable Impostors with Level-of-Detail for Real-Time Distant Object</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">重新审视 impostor 在远景 LOD 中的用法，支持可重着色与层级切换；说明经典 IBR 原语在实时管线中仍有生命力。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2025%20-%20Neural%20Texture%20Splatting%20Expressive%203D%20Gaussian%20Splatting%20for%20View%20Syn%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Neural Texture Splatting Expressive 3D Gaussian Splatting for View Syn</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把神经纹理与三维高斯泼溅结合做表达力更强的视图合成；作为 IBR 的现代神经后继来读，注意其与经典光场采样的对应。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/19-image-based-rendering.html">
+  <span class="card-num">Category</span>
+  <h3>图像与光场渲染</h3>
+  <p class="card-en">01-real-time-rendering/19-image-based-rendering</p>
+  <p class="card-desc">光场、impostor/billboard、layered depth image、视图合成与图像变形。</p>
+  <p class="card-meta"><span><b>25</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=image-based-rendering">在论文库中检索本领域全部 25 篇论文</a></p>
+<div class="entry-nav"><a href="ray-tracing-acceleration.html"><span class="dir">上一领域</span>← 光线追踪与加速结构</a><a href="geometry-acquisition.html" style="text-align:right"><span class="dir">下一领域</span>几何重建与获取 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

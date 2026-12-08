@@ -1,0 +1,79 @@
+path,kind,subject,title,author,ed,size_mb,pages,group
+"books/A concise introduction to geometric numerical integration (Blanes, Sergio Casas, Fernando) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,numerics,A concise introduction to geometric numerical integration,"Blanes, Sergio Casas, Fernando",,2.9,230,books
+"books/A First Course in Continuum Mechanics (Oscar Gonzalez, Andrew M. Stuart) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,A First Course in Continuum Mechanics,"Oscar Gonzalez, Andrew M. Stuart",,2.2,533,books
+"books/R. M. Murray, Z. Li & S. S. Sastry - A Mathematical Introduction to Robotic Manipulation (1st).pdf",book,robotics,A Mathematical Introduction to Robotic Manipulation,"R. M. Murray, Z. Li & S. S. Sastry",1st,2.7,474,books
+"books/Calculus On Manifolds A Modern Approach To Classical Theorems Of Advanced Calculus (Michael Spivak) (z-library.sk, 1lib.sk, z-lib.sk).epub",book,geometry,Calculus On Manifolds A Modern Approach To Classical Theorems Of Advanced Calculus,Michael Spivak,,5.0,,books
+"books/Complex Analysis (Elias M. Stein, Rami Shakarchi) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,signals,Complex Analysis,"Elias M. Stein, Rami Shakarchi",,2.8,398,books
+"books/Computational Topology - An Introduction (Herbert Edelsbrunner, John Harer) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,Computational Topology - An Introduction,"Herbert Edelsbrunner, John Harer",,2.3,294,books
+books/S. Boyd & L. Vandenberghe - Convex Optimization (1st).pdf,book,numerics,Convex Optimization,S. Boyd & L. Vandenberghe,1st,6.6,714,books
+"books/Differential Geometry of Curves and Surfaces (Manfredo P. do Carmo) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,Differential Geometry of Curves and Surfaces,Manfredo P. do Carmo,,9.8,529,books
+"books/Discrete-Time Signal Processing (Alan V. Oppenheim, Ronald W. Schafer) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,signals,Discrete-Time Signal Processing,"Alan V. Oppenheim, Ronald W. Schafer",,10.7,1137,books
+"books/Div, Grad, Curl, and All That An Informal Text on Vector Calculus, Fourth Edition (H. M. Schey) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,"Div, Grad, Curl, and All That An Informal Text on Vector Calculus, Fourth Edition",H. M. Schey,,22.4,178,books
+books/H. P. Langtangen & S. Linge - Finite Difference Computing with PDEs (1st).pdf,book,numerics,Finite Difference Computing with PDEs,H. P. Langtangen & S. Linge,1st,6.6,522,books
+"books/Fluid Mechanics. Landau and Lifshitz Course of Theoretical Physics, Volume 6 (L. D. Landau, E. M. Lifshitz) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,"Fluid Mechanics. Landau and Lifshitz Course of Theoretical Physics, Volume 6","L. D. Landau, E. M. Lifshitz",,10.2,547,books
+"books/Fluid Simulation for Computer Graphics, Second Edition (Bridson, Robert) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,"Fluid Simulation for Computer Graphics, Second Edition","Bridson, Robert",,9.1,269,books
+"books/Fourier Analysis An Introduction (Elias M. Stein, Rami Shakarchi) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,signals,Fourier Analysis An Introduction,"Elias M. Stein, Rami Shakarchi",,1.4,326,books
+"books/Fourier Analysis An Introduction (Elias M. Stein, Rami Shakarchi) (z-library.sk, 1lib.sk, z-lib.sk) (1).pdf",book,signals,"Fourier Analysis An Introduction (Elias M. Stein, Rami Shakarchi) (1)",,,1.4,326,books
+books/C. E. Rasmussen & C. K. I. Williams - Gaussian Processes for Machine Learning (1st).pdf,book,probability,Gaussian Processes for Machine Learning,C. E. Rasmussen & C. K. I. Williams,1st,3.9,266,books
+"books/Geometry and the imagination (David Hilbert) (z-library.sk, 1lib.sk, z-lib.sk).djvu",book,geometry,Geometry and the imagination,David Hilbert,,4.2,,books
+"books/Geometry and the Imagination (Hilbert David) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,Geometry and the Imagination,Hilbert David,,50.4,369,books
+books/R. Vershynin - High-Dimensional Probability (2nd).pdf,book,probability,High-Dimensional Probability,R. Vershynin,2nd,5.4,341,books
+"books/Introduction to Smooth Manifolds, Second Edition (John M. Lee) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,"Introduction to Smooth Manifolds, Second Edition",John M. Lee,,7.2,723,books
+books/Keenan Crane - Discrete Differential Geometry- An Applied Introduction (course notes).pdf,book,geometry,Keenan Crane - Discrete Differential Geometry- An Applied Introduction (course notes),,,3.6,174,books
+"books/Linear Algebra and Its Applications, Fourth Edition (David C. Lay) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,linear-algebra,"Linear Algebra and Its Applications, Fourth Edition",David C. Lay,,8.6,576,books
+"books/Linear Algebra Done Right, 4th Edition (Sheldon Axler) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,linear-algebra,"Linear Algebra Done Right, 4th Edition",Sheldon Axler,,6.5,408,books
+books/G. Teschl - Mathematical Methods in Quantum Mechanics (2nd).pdf,book,analysis,Mathematical Methods in Quantum Mechanics,G. Teschl,2nd,1.5,317,books
+books/M. P. Deisenroth et al. - Mathematics for Machine Learning (1st).pdf,book,ml,Mathematics for Machine Learning,M. P. Deisenroth et al.,1st,16.8,417,books
+"books/Measure, Integral and Probability (Marek Capiński, Ekkehard Kopp) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,"Measure, Integral and Probability","Marek Capiński, Ekkehard Kopp",,4.6,229,books
+"books/Measure, Integration & Real Analysis.pdf",book,analysis,"Measure, Integration & Real Analysis",,,5.9,430,books
+"books/Art B. Owen - Monte Carlo Theory, Methods and Examples (1st).pdf",book,probability,"Monte Carlo Theory, Methods and Examples",Art B. Owen,1st,6.9,560,books
+"books/Numerical geometric integration of ODE (Hairer E.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,numerics,Numerical geometric integration of ODE,Hairer E.,,2.5,95,books
+"books/Numerical Linear Algebra (Lloyd N. Trefethen, David Bau III) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,linear-algebra,Numerical Linear Algebra,"Lloyd N. Trefethen, David Bau III",,4.9,376,books
+"books/Numerical Optimization (Stephen Wright, Jorge Nocedal) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,numerics,Numerical Optimization,"Stephen Wright, Jorge Nocedal",,4.3,686,books
+"books/Optics (Eugene Hecht) (z-library.sk, 1lib.sk, z-lib.sk).epub",book,optics,Optics,Eugene Hecht,,10.3,,books
+"books/Optics (Eugene Hecht) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,optics,Optics,Eugene Hecht,,38.1,704,books
+"books/Partial Partial Differential Equations An Introduction, Second Edition (Walter A. Strauss) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,numerics,"Partial Partial Differential Equations An Introduction, Second Edition",Walter A. Strauss,,2.7,466,books
+"books/Polygon mesh processing (Botsch M., et al.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,Polygon mesh processing,"Botsch M., et al.",,22.8,243,books
+"books/Principles of Mathematical Analysis Third Edition (Retyped, Edited, Updated) (Walter Rudin) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,"Principles of Mathematical Analysis Third Edition (Retyped, Edited, Updated)",Walter Rudin,,2.0,330,books
+"books/Probability with martingales (Williams, D. (David), 1938-) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,probability,"Probability with martingales (Williams, D. (David), 1938-)",,,10.1,268,books
+books/R. Durrett - Probability- Theory and Examples (5th).pdf,book,probability,Probability- Theory and Examples,R. Durrett,5th,2.1,490,books
+"books/Radiative Heat Transfer (Michael F. Modest) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,optics,Radiative Heat Transfer,Michael F. Modest,,9.0,951,books
+"books/Radiative transfer (Chandrasekhar S.) (z-library.sk, 1lib.sk, z-lib.sk).djvu",book,optics,Radiative transfer,Chandrasekhar S.,,7.4,,books
+"books/Random fields and their geometry (Robert J. Adler) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,probability,Random fields and their geometry,Robert J. Adler,,1.5,249,books
+"books/Real Analysis Modern Techniques and Their Applications, Second Edition (Gerald B. Folland) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,"Real Analysis Modern Techniques and Their Applications, Second Edition",Gerald B. Folland,,7.3,499,books
+books/real-time-rendering-4th/,bundle,graphics,real-time-rendering-4th,,,,,books
+"books/Riemannian manifolds  an introduction to curvature (Lee, John M., 1950-) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,Riemannian manifolds  an introduction to curvature,"Lee, John M., 1950-",,1.2,232,books
+"books/Scientific Computing An Introductory Survey, Revised Second Edition (Michael T. Heath) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,numerics,"Scientific Computing An Introductory Survey, Revised Second Edition",Michael T. Heath,,3.0,590,books
+"books/Solving ordinary differential equations (Hairer, E. (Ernst), Nørsett etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,"Solving ordinary differential equations (Hairer, E. (Ernst), Nørsett etc.)",,,18.8,504,books
+"books/Solving ordinary differential equations (Hairer, E. (Ernst), Nørsett etc.) (z-library.sk, 1lib.sk, z-lib.sk) (1).pdf",book,physics,"Solving ordinary differential equations (Hairer, E. (Ernst), Nørsett etc.) (1)",,,25.8,631,books
+"books/Spectral Methods in Matlab (Lloyd N. Trefethen) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,numerics,Spectral Methods in Matlab,Lloyd N. Trefethen,,3.1,181,books
+"books/Ten Lectures On Wavelets (Ingrid Daubechies) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,signals,Ten Lectures On Wavelets,Ingrid Daubechies,,7.8,378,books
+"books/The Elements of Integration and Lebesgue Measure (Robert G. Bartle) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,The Elements of Integration and Lebesgue Measure,Robert G. Bartle,,2.2,193,books
+"books/The Foundations of Geometry (David Hilbert) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,The Foundations of Geometry,David Hilbert,,1.0,101,books
+"books/The Fourier Transform  Its Applications (Ronald Bracewell) (z-library.sk, 1lib.sk, z-lib.sk).djvu",book,signals,The Fourier Transform  Its Applications,Ronald Bracewell,,7.4,,books
+books/K. B. Petersen & M. S. Pedersen - The Matrix Cookbook (2012).pdf,book,linear-algebra,The Matrix Cookbook (2012),K. B. Petersen & M. S. Pedersen,,0.7,72,books
+"books/The Principle Of Relativity A Collection Of Original Papers On The Special And General Theory Of Relativity (Lorentz, Einstein, Minkowski, Sommerfeld etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,signals,The Principle Of Relativity A Collection Of Original Papers On The Special And General Theory Of Relativity,"Lorentz, Einstein, Minkowski, Sommerfeld etc.",,13.6,241,books
+"books/The Principles of Mathematical Logic (David Hilbert, Wilhelm Ackermann) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,other,The Principles of Mathematical Logic,"David Hilbert, Wilhelm Ackermann",,12.3,184,books
+"books/The Probability Lifesaver All the Tools You Need to Understand Chance (Steven J. Miller) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,probability,The Probability Lifesaver All the Tools You Need to Understand Chance,Steven J. Miller,,8.8,737,books
+"books/Topology (James Munkres) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,Topology,James Munkres,,7.9,507,books
+"books/Vector Calculus, Linear Algebra and Differential Forms A Unified Approach (John Hamal Hubbard, Barbara Burke Hubbard) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,linear-algebra,"Vector Calculus, Linear Algebra and Differential Forms A Unified Approach","John Hamal Hubbard, Barbara Burke Hubbard",,14.6,698,books
+"books/Vector Calculus, Linear Algebra and Differential Forms A Unified Approach, Fifth Edition (John H. Hubbard, Barbara Burke Hubbard) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,linear-algebra,"Vector Calculus, Linear Algebra and Differential Forms A Unified Approach, Fifth Edition","John H. Hubbard, Barbara Burke Hubbard",,28.4,837,books
+"books/Visual Group Theory (Nathan Carter) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,other,Visual Group Theory,Nathan Carter,,3.8,312,books
+"books/偏微分方程 ([美]L.C.Evans) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,偏微分方程,[美]L.C.Evans,,126.2,522,books
+"books/光学（第五版） ([美] Eugene，Hecht（尤金・赫克特） 著，秦克诚 译) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,optics,光学（第五版） ([美] Eugene，Hecht（尤金・赫克特） 著，秦克诚 译),,,155.4,871,books
+"books/向量微积分、线性代数和微分形式 统一方法 第5版 习题解答 ( etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,向量微积分、线性代数和微分形式 统一方法 第5版 习题解答,etc.,,87.2,308,books
+"books/向量微积分、线性代数和微分形式统一方法 第5版(制作索引) ([美]约翰·哈马尔·哈巴德 [法]芭芭拉· 伯克·哈巴德) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,向量微积分、线性代数和微分形式统一方法 第5版(制作索引) ([美]约翰·哈马尔·哈巴德 [法]芭芭拉· 伯克·哈巴德),,,95.3,814,books
+"books/基本分析讲义 第三卷 单复变量理论 (李逸) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,基本分析讲义 第三卷 单复变量理论 (李逸),,,1.9,138,books
+"books/基本分析讲义 第二卷 多变量理论 (李逸) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,基本分析讲义 第二卷 多变量理论 (李逸),,,7.8,715,books
+books/基本分析讲义_第一卷_交付版7.6.pdf,book,analysis,基本分析讲义_第一卷_交付版7.6,,,6.1,690,books
+"books/常微分方程的解法 1 非刚性问题 影印版 第2版 (E.HAIRER S.P.NRSETT G.WANNER, 瑞士]E. Hairer etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,常微分方程的解法 1 非刚性问题 影印版 第2版,"E.HAIRER S.P.NRSETT G.WANNER, 瑞士]E. Hairer etc.",,24.3,545,books
+"books/常微分方程的解法 2 刚性与微分代数问题 第2版 (（瑞士）海尔（Hairer，E.）等著, 瑞士]E. Hairer etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,常微分方程的解法 2 刚性与微分代数问题 第2版,"（瑞士）海尔（Hairer，E.）等著, 瑞士]E. Hairer etc.",,31.5,631,books
+"books/拓扑学 (芒克里斯 (James R.Munkres)) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,拓扑学 (芒克里斯 (James R.Munkres)),,,20.4,416,books
+"books/数学分析原理 (Rudin) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,数学分析原理,Rudin,,3.9,161,books
+"books/数学分析原理 (Walter Rudin) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,数学分析原理,Walter Rudin,,18.5,311,books
+"books/数学分析原理 (Walter Rudin、鲁丁) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,数学分析原理 (Walter Rudin、鲁丁),,,9.4,315,books
+"books/普林斯顿概率论读本 (Steven J. Miller(史蒂文.J.米勒)) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,probability,普林斯顿概率论读本 (Steven J. Miller(史蒂文.J.米勒)),,,17.0,735,books
+"books/泛函分析 (Walter Rudin) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,analysis,泛函分析,Walter Rudin,,24.3,329,books
+"books/直观几何（上下册） ([德] D.希尔伯特（David Hilbert） etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,geometry,直观几何（上下册）,[德] D.希尔伯特（David Hilbert） etc.,,89.2,358,books
+"books/相对论原理：狭义相对论和广义相对论经典论文集 ([美]A.爱因斯坦 等 赵志田(译) 刘一贯(译)) (z-library.sk, 1lib.sk, z-lib.sk).pdf",book,physics,相对论原理：狭义相对论和广义相对论经典论文集 ([美]A.爱因斯坦 等 赵志田(译) 刘一贯(译)),,,6.5,192,books
+theses/Eric Veach - Robust Monte Carlo Methods for Light Transport Simulation (PhD thesis).pdf,thesis,graphics,Eric Veach - Robust Monte Carlo Methods for Light Transport Simulation (PhD thesis),,,5.0,432,theses

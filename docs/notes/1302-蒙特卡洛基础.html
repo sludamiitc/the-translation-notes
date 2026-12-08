@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蒙特卡洛基础</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 蒙特卡洛基础</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1302 · 概率与蒙特卡洛</p><h1>蒙特卡洛基础 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#probability">概率 / 随机场 / 采样分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Owen, Monte Carlo theory, methods and examples, Ch.2 (Simple Monte Carlo), Ch.4 (Non-uniform random variables)</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-13">概率与蒙特卡洛</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#20-simple-monte-carlo">2.0 简单蒙特卡洛 / Simple Monte Carlo</a></li><li><a href="#21-accuracy-of-simple-monte-carlo">2.1 简单蒙特卡洛的精度 / Accuracy of simple Monte Carlo</a></li><li><a href="#22-error-estimation">2.2 误差估计 / Error estimation</a></li><li><a href="#40-non-uniform-random-variables">4.0 非均匀随机变量 / Non-uniform random variables</a></li><li><a href="#41-cdf-inverting-the-cdf">4.1 逆变换 CDF / Inverting the CDF</a></li><li><a href="#42-examples-of-inversion">4.2 逆变换的例子 / Examples of inversion</a></li><li><a href="#43-inversion-for-the-normal-distribution">4.3 正态分布的逆变换 / Inversion for the normal distribution</a></li><li><a href="#44-inversion-for-discrete-random-variables">4.4 离散分布的逆变换 / Inversion for discrete random variables</a></li><li><a href="#45-numerical-inversion">4.5 数值反演 / Numerical inversion</a></li><li><a href="#46-other-transformations">4.6 其他变换 / Other transformations</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#boxmuller">Box–Muller</a></li><li style="margin-left:1.1em;font-size:0.94em"><a href="#maxima-minima-and-order-statistics">最大值、最小值与次序统计量 / Maxima, minima and order statistics</a></li><li><a href="#47-acceptance-rejection">4.7 接受–拒绝采样 / Acceptance-Rejection</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li><li><a href="#exercises-in-the-source">习题 / Exercises in the source</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chapter 2 of Owen shows that simple Monte Carlo is an unbiased estimator with RMSE $\sigma/\sqrt{n}$ independent of dimension, and derives the CLT/Hoeffding confidence intervals plus the sample-variance estimate. Chapter 4 shows how to turn a uniform stream into any distribution: inversion of the CDF, the normal and discrete cases, Box–Muller, and acceptance-rejection with its geometric subgraph interpretation.</p></div><div class="bi-zh" lang="zh-CN"><p>Owen 第 2 章说明：简单蒙特卡洛是无偏估计量，其均方根误差为 $\sigma/\sqrt{n}$ 且与维数无关；并给出基于中心极限定理与 Hoeffding 不等式的置信区间及样本方差估计。第 4 章说明怎样把均匀随机数变成任意分布：CDF 逆变换、正态与离散情形、Box–Muller，以及带&rdquo;曲线下面积&rdquo;几何解释的拒绝采样。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Two things are assumed throughout: a probability space with expectation and variance (Chapter 12 of the same measure-theory background), and a uniform random number generator on $[0,1)$ treated as an inexhaustible stream of IID $U(0,1)$ values.</p></div><div class="bi-zh" lang="zh-CN"><p>全篇假定两件事：一是具备期望与方差的概率空间（同一套测度论背景的第 12 章）；二是把 $[0,1)$ 上的均匀随机数发生器当作取之不尽的 i.i.d. $U(0,1)$ 序列。</p></div></div>
+<ul>
+<li><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a> —— 期望 $E$、方差 $\sigma^2$、分布函数、独立同分布的定义；本篇的 $\mu,\sigma,\hat\mu_n$ 都建立在那套语言上。</li>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a> —— 估计量 $\widehat{\theta}$、依概率收敛 $\xrightarrow{p}$、依分布收敛 $\xrightarrow{d}$ 的记号。</li>
+<li><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a> —— $E(Y)=\int Y\,dP$；&rdquo;方差有限&rdquo;这一假设在积分语言里就是 $Y\in L^2$。</li>
+</ul>
+<p>记号声明：向量用粗体 $\mathbf{v}$；本篇的 $f$ 一律指目标概率密度（不是被积函数），被积函数用 $h$ 或直接用 $f$ 时以文字说明。原书用 $f$ 表示密度、$p$ 表示密度、也用 $f$ 表示被积函数，容易混淆，翻译时凡有歧义处均显式注明。</p>
+<h2 id="20-simple-monte-carlo">2.0 简单蒙特卡洛 / Simple Monte Carlo</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The examples in Chapter 1 used simple Monte Carlo. That is a direct simulation of the problem of interest. Simple Monte Carlo is often called crude Monte Carlo to distinguish it from more sophisticated methods. Despite these mildly pejorative names, simple Monte Carlo is often the appropriate method. In this chapter we look at further issues that come up in simple Monte Carlo. In simple Monte Carlo our goal is to estimate a population expectation by the corresponding sample expectation. That problem has been very thoroughly studied in probability and statistics. This chapter shows how to apply results from probability and statistics to simple Monte Carlo. Using the laws of large numbers and the central limit theorem, we can see how accurate simple Monte Carlo is. We also derive confidence intervals for a sample mean, using the sample data values themselves.</p></div><div class="bi-zh" lang="zh-CN"><p>第 1 章的例子用的都是简单蒙特卡洛，即对所关心问题的直接模拟。简单蒙特卡洛常被称为&rdquo;朴素蒙特卡洛&rdquo;（crude Monte Carlo），以区别于更精细的方法。尽管这些名字带着一点贬义，简单蒙特卡洛往往正是合适的方法。本章讨论简单蒙特卡洛中进一步出现的问题。在简单蒙特卡洛里，我们的目标是用样本期望估计总体期望。这个问题在概率论与统计学中已被研究得极其透彻。本章说明如何把概率统计的结论用到简单蒙特卡洛上：借助大数定律与中心极限定理，可以判断简单蒙特卡洛到底有多准；还可用样本数据本身给出样本均值的置信区间。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In a simple Monte Carlo problem we express the quantity we want to know as the expected value of a random variable $Y$, such as $\mu=E(Y)$. Then we generate values $Y_1,\dots,Y_n$ independently and randomly from the distribution of $Y$ and take their average
+$$\hat\mu_n=\frac{1}{n}\sum_{i=1}^{n}Y_i \tag{2.1}$$
+as our estimate of $\mu$.</p></div><div class="bi-zh" lang="zh-CN"><p>在简单蒙特卡洛问题中，我们把待求的量写成某个随机变量 $Y$ 的期望，例如 $\mu=E(Y)$；然后独立、随机地从 $Y$ 的分布中取 $Y_1,\dots,Y_n$，以其平均
+$$\hat\mu_n=\frac{1}{n}\sum_{i=1}^{n}Y_i \tag{2.1}$$
+作为 $\mu$ 的估计。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In practice, there is usually a bit more to the story. Commonly $Y=f(X)$ where the random variable $X\in D\subseteq\mathbb{R}^d$ has a probability density function $p(x)$, and $f$ is a real-valued function defined over $D$. Then $\mu=\int_D f(x)p(x)\,dx$. For some problems it is easier to work with expectations while for other tasks it is simpler to work directly with the integrals. In still other settings $X$ is a discrete random variable with a probability mass function that we also call $p$. The input $X$ need not even be a point in Euclidean space at all. It could be the path taken by a wandering particle or it could be an image. But so long as $Y=f(X)$ is a quantity that can be averaged, such as a real number or vector, we can apply simple Monte Carlo.</p></div><div class="bi-zh" lang="zh-CN"><p>实践中通常还有一层结构。常见的是 $Y=f(X)$，其中随机变量 $X\in D\subseteq\mathbb{R}^d$ 有概率密度 $p(x)$，$f$ 是定义在 $D$ 上的实值函数；此时 $\mu=\int_D f(x)p(x)\,dx$。有些问题用期望的语言更方便，有些则直接写积分更简单。在另一些场合，$X$ 是离散随机变量，其概率质量函数我们也记作 $p$。输入 $X$ 甚至不必是欧氏空间中的点：它可以是游走粒子走过的路径，也可以是一幅图像。只要 $Y=f(X)$ 是可以求平均的量（实数或向量），就能用简单蒙特卡洛。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The primary justification for simple Monte Carlo is through the laws of large numbers. Let $Y$ be a random variable for which $\mu=E(Y)$ exists, and suppose that $Y_1,\dots,Y_n$ are independent and identically distributed with the same distribution as $Y$. Then under the weak law of large numbers,
+$$\lim_{n\to\infty}P\left(|\hat\mu_n-\mu|\le\epsilon\right)=1 \tag{2.2}$$
+holds for any $\epsilon&gt;0$. The weak law tells us that our chance of missing by more than $\epsilon$ goes to zero. The strong law of large numbers tells us a bit more. The absolute error $|\hat\mu_n-\mu|$ will eventually get below $\epsilon$ and then stay there forever:
+$$P\left(\lim_{n\to\infty}|\hat\mu_n-\mu|=0\right)=1. \tag{2.3}$$
+We had to assume that $\mu$ exists. This is an extremely mild assumption. If $\mu$ did not exist why would we be trying to estimate it?</p></div><div class="bi-zh" lang="zh-CN"><p>简单蒙特卡洛的首要依据是大数定律。设 $Y$ 是使 $\mu=E(Y)$ 存在的随机变量，$Y_1,\dots,Y_n$ 独立同分布且与 $Y$ 同分布。则由弱大数定律，对任意 $\epsilon&gt;0$ 有
+$$\lim_{n\to\infty}P\left(|\hat\mu_n-\mu|\le\epsilon\right)=1 . \tag{2.2}$$
+弱大数定律说的是：误差超过 $\epsilon$ 的机会趋于零。强大数定律说得更强一些：绝对误差 $|\hat\mu_n-\mu|$ 终将降到 $\epsilon$ 以下并且此后一直如此：
+$$P\left(\lim_{n\to\infty}|\hat\mu_n-\mu|=0\right)=1 . \tag{2.3}$$
+这里必须假定 $\mu$ 存在。这是一个极温和的假定——若 $\mu$ 不存在，我们又何必去估计它？</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>While both laws of large numbers tell us that Monte Carlo will eventually produce an error as small as we like, neither tells us how large $n$ has to be for this to happen. They also don&rsquo;t say for a given sample $Y_1,\dots,Y_n$ whether the error is likely to be small.</p></div><div class="bi-zh" lang="zh-CN"><p>两条大数定律都只说&rdquo;蒙特卡洛终究能把误差做到任意小&rdquo;，都没有说 $n$ 要多大才能做到；也没有说对给定的一组样本 $Y_1,\dots,Y_n$，误差是否很可能已经很小。</p></div></div>
+<h2 id="21-accuracy-of-simple-monte-carlo">2.1 简单蒙特卡洛的精度 / Accuracy of simple Monte Carlo</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The situation improves markedly when $Y$ has a finite variance. Suppose that $\mathrm{Var}(Y)=\sigma^2&lt;\infty$. In IID sampling, $\hat\mu_n$ is a random variable and it has its own mean and variance. The mean of $\hat\mu_n$ is
+$$E(\hat\mu_n)=\frac{1}{n}\sum_{i=1}^{n}E(Y_i)=\mu. \tag{2.4}$$
+Because the expected value of $\hat\mu_n$ is equal to $\mu$ we say that simple Monte Carlo is unbiased. The variance of $\hat\mu_n$ is
+$$E\left((\hat\mu_n-\mu)^2\right)=\frac{\sigma^2}{n}, \tag{2.5}$$
+by elementary manipulations.</p></div><div class="bi-zh" lang="zh-CN"><p>当 $Y$ 的方差有限时，情况明显改善。设 $\mathrm{Var}(Y)=\sigma^2&lt;\infty$。在 i.i.d. 抽样下，$\hat\mu_n$ 是随机变量，有自己的均值与方差。$\hat\mu_n$ 的均值是
+$$E(\hat\mu_n)=\frac{1}{n}\sum_{i=1}^{n}E(Y_i)=\mu . \tag{2.4}$$
+由于 $\hat\mu_n$ 的期望等于 $\mu$，我们说简单蒙特卡洛是<strong>无偏</strong>的。$\hat\mu_n$ 的方差是
+$$E\left((\hat\mu_n-\mu)^2\right)=\frac{\sigma^2}{n}, \tag{2.5}$$
+只需初等运算即可得到。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>While it is intuitively obvious that the answer should get worse with increased variance and better with increased sample size, equation (2.5) gives us the exact rate of exchange. The root mean squared error (RMSE) of $\hat\mu_n$ is $\sqrt{E((\hat\mu_n-\mu)^2)}=\sigma/\sqrt{n}$. To emphasize that the error is of order $n^{-1/2}$ and de-emphasize $\sigma$, we write RMSE $=O(n^{-1/2})$ as $n\to\infty$. To get one more decimal digit of accuracy is like asking for an RMSE one tenth as large, and that requires a 100-fold increase in computation. To get three more digits of accuracy requires one million times as much computation. It is clear that simple Monte Carlo computation is poorly suited for problems that must be answered with high precision.</p></div><div class="bi-zh" lang="zh-CN"><p>&ldquo;方差越大结果越差、样本越多结果越好&rdquo;在直觉上显然，而式 (2.5) 给出了两者精确的兑换率。$\hat\mu_n$ 的均方根误差（root mean squared error, RMSE）为 $\sqrt{E((\hat\mu_n-\mu)^2)}=\sigma/\sqrt{n}$。为强调误差是 $n^{-1/2}$ 阶、淡化 $\sigma$，我们写 $n\to\infty$ 时 RMSE $=O(n^{-1/2})$。多要一位十进制精度，相当于要求 RMSE 缩小到十分之一，这需要把计算量增加 $100$ 倍；多要三位精度需要一百万倍的计算量。可见简单蒙特卡洛不适合那些必须高精度回答的问题。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Equation (2.5) also shows that if we can change the problem in some way that reduces $\sigma^2$ by a factor of two while leaving $\mu$ unchanged, then we gain just as much as we would by doubling $n$. If we can recode the function to make it twice as fast, or switch to a computer that is twice as fast, then we make the same gain as we would get by cutting $\sigma^2$ in two. The economics of the $\sigma/\sqrt{n}$ error rate also work in reverse. If raising $n$ from $n_1$ to $n_2$ only makes our accuracy a little better, then reducing $n$ from $n_2$ to $n_1$ must only make our accuracy a little worse. We might well decide that software that runs slower, reducing $n$ for a given time budget, is worthwhile if it provides some other benefit, such as a more rapid programming.</p></div><div class="bi-zh" lang="zh-CN"><p>式 (2.5) 还说明：若能以某种方式把 $\sigma^2$ 减半而保持 $\mu$ 不变，收益与把 $n$ 加倍完全相同。若能把函数重写使其快一倍，或换一台快一倍的机器，收益也与把 $\sigma^2$ 减半相同。$\sigma/\sqrt{n}$ 这条误差率的经济学反过来也成立：若把 $n$ 从 $n_1$ 提到 $n_2$ 只让精度好一点点，那么把 $n$ 从 $n_2$ 降回 $n_1$ 也只会让精度差一点点。所以我们完全可能选择跑得较慢的软件（在固定时间预算下减小 $n$），只要它带来别的好处，例如更快的开发速度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The $n^{-1/2}$ rate is very slow compared to the rate seen in many numerical problems. For example, when $d=1$, then Simpson&rsquo;s method can integrate a function with an error that is $O(n^{-4})$, when the integrand has a continuous fourth derivative. Simpson&rsquo;s rule with $n$ points is then about as accurate as Monte Carlo with $An^8$ points, where $A$ depends on the relationship between the fourth derivative of the integrand and its variance.</p></div><div class="bi-zh" lang="zh-CN"><p>与许多数值问题相比，$n^{-1/2}$ 这个速率很慢。例如 $d=1$ 时，若被积函数有四阶连续导数，Simpson 法积分误差为 $O(n^{-4})$。于是用 $n$ 个点的 Simpson 法则，其精度大约相当于用 $An^{8}$ 个点的蒙特卡洛，其中 $A$ 依赖被积函数四阶导数与方差之间的关系。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A striking feature about the formula $\sigma/\sqrt{n}$ is that the dimension $d$ of the argument $x$ does not appear in it anywhere. In applications $d$ can be 2 or $d$ can be 1000 and the RMSE is still $\sigma/\sqrt{n}$. By contrast, a straightforward extension of Simpson&rsquo;s rule to $d$ dimensions has an error rate of $O(n^{-4/d})$, making it useless for large $d$. Another feature that does not appear in (2.5) is the smoothness of $f$. Competing methods like Simpson&rsquo;s rule that beat Monte Carlo in low dimensional smooth problems can do badly when $f$ is not smooth. The rate in Simpson&rsquo;s rule requires a bounded fourth derivative for $f$. Simple Monte Carlo is most competitive in high dimensional problems that are not smooth, and for which closed forms are unavailable.</p></div><div class="bi-zh" lang="zh-CN"><p>$\sigma/\sqrt{n}$ 有一个惊人的特点：自变量 $x$ 的维数 $d$ 在任何地方都不出现。应用中 $d$ 可以是 $2$，也可以是 $1000$，RMSE 仍然是 $\sigma/\sqrt{n}$。相反，把 Simpson 规则直接推广到 $d$ 维，误差率变成 $O(n^{-4/d})$，维数一大就完全没用。式 (2.5) 里另一样不出现的东西是 $f$ 的光滑性。Simpson 规则这类在低维光滑问题上胜过蒙特卡洛的方法，在 $f$ 不光滑时可以表现很差——Simpson 的速率要求 $f$ 的四阶导数有界。简单蒙特卡洛在高维、不光滑、又没有闭式解的问题上最具竞争力。</p></div></div>
+<h2 id="22-error-estimation">2.2 误差估计 / Error estimation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>One of the great strengths of the Monte Carlo method is that the sample values themselves can be used to get a rough idea of the error $\hat\mu_n-\mu$. A rough idea is usually good enough. We are usually more interested in a good estimate of $\mu$ itself than of the error. The average squared error in Monte Carlo sampling is $\sigma^2/n$. We seldom know $\sigma^2$ but it is easy to estimate it from the sample values. The most commonly used estimates of $\sigma^2$ are
+$$s^2=\frac{1}{n-1}\sum_{i=1}^{n}(Y_i-\hat\mu_n)^2,\quad\text{and,} \tag{2.6}$$
+$$\hat\sigma^2=\frac{1}{n}\sum_{i=1}^{n}(Y_i-\hat\mu_n)^2. \tag{2.7}$$
+Monte Carlo sampling typically uses such large values of $n$ that (2.6) and (2.7) will be much closer to each other than either of them is to the actual variance $\sigma^2$. The familiar motivation for (2.6) is that it is unbiased:
+$$E(s^2)=\sigma^2, \tag{2.8}$$
+for $n\ge2$. Both formulas will appear in the variance estimates that we use.</p></div><div class="bi-zh" lang="zh-CN"><p>蒙特卡洛方法的一大优势是：样本值本身就能给出误差 $\hat\mu_n-\mu$ 的粗略概念。粗略概念通常够用——我们关心的往往是对 $\mu$ 本身的良好估计，而不是对误差的估计。蒙特卡洛抽样的平均平方误差是 $\sigma^2/n$。我们很少知道 $\sigma^2$，但用样本值估计它很容易。最常用的 $\sigma^2$ 估计是
+$$s^2=\frac{1}{n-1}\sum_{i=1}^{n}(Y_i-\hat\mu_n)^2, \tag{2.6}$$
+以及
+$$\hat\sigma^2=\frac{1}{n}\sum_{i=1}^{n}(Y_i-\hat\mu_n)^2. \tag{2.7}$$
+蒙特卡洛抽样通常 $n$ 极大，以致 (2.6) 与 (2.7) 彼此的差距远小于它们各自与真实方差 $\sigma^2$ 的差距。(2.6) 为人熟知的理由是它无偏：
+$$E(s^2)=\sigma^2,\qquad n\ge2 . \tag{2.8}$$
+两个公式都会出现在后面用到的方差估计里。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A variance estimate $s^2$ tells us that our error is on the order of $s/\sqrt{n}$. We know that $\hat\mu_n$ has mean $\mu$ and we can estimate its variance by $s^2/n$. From the central limit theorem (CLT), we also know that $\hat\mu_n-\mu$ has approximately a normal distribution with mean $0$ and variance $\sigma^2/n$. Before stating the CLT we need some notation. The normal distribution with mean $0$ and variance $1$, called the standard normal distribution, has probability density function
+$$\phi(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}},\qquad -\infty&lt;z&lt;\infty, \tag{2.9}$$
+and cumulative distribution function
+$$\Phi(a)=\int_{-\infty}^{a}\phi(z)\,dz,\qquad -\infty&lt;a&lt;\infty. \tag{2.10}$$
+The normal quantile function $\Phi^{-1}$ maps $(0,1)$ onto $\mathbb{R}$. When $Z$ has the standard normal distribution, we write $Z\sim N(0,1)$.</p></div><div class="bi-zh" lang="zh-CN"><p>方差估计 $s^2$ 告诉我们误差量级为 $s/\sqrt{n}$。已知 $\hat\mu_n$ 的均值为 $\mu$，其方差可用 $s^2/n$ 估计。由中心极限定理（central limit theorem, CLT），还知道 $\hat\mu_n-\mu$ 近似服从均值为 $0$、方差为 $\sigma^2/n$ 的正态分布。叙述 CLT 之前需要一些记号。均值为 $0$、方差为 $1$ 的正态分布称为标准正态分布，其概率密度为
+$$\phi(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}},\qquad -\infty&lt;z&lt;\infty, \tag{2.9}$$
+累积分布函数为
+$$\Phi(a)=\int_{-\infty}^{a}\phi(z)\,dz,\qquad -\infty&lt;a&lt;\infty . \tag{2.10}$$
+正态分位数函数 $\Phi^{-1}$ 把 $(0,1)$ 映到 $\mathbb{R}$。当 $Z$ 服从标准正态分布时，记 $Z\sim N(0,1)$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.1（i.i.d. 中心极限定理 / IID central limit theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $Y_1,Y_2,\dots,Y_n$ be independent and identically distributed random variables with mean $\mu$ and finite variance $\sigma^2&gt;0$. Let $\hat\mu_n=\frac{1}{n}\sum_{i=1}^{n}Y_i$. Then for all $z\in\mathbb{R}$
+$$P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{\sigma}\le z\right)\to\Phi(z) \tag{2.11}$$
+as $n\to\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $Y_1,Y_2,\dots,Y_n$ 独立同分布，均值 $\mu$、方差 $\sigma^2\in(0,\infty)$，$\hat\mu_n=\frac{1}{n}\sum_{i=1}^{n}Y_i$。则对一切 $z\in\mathbb{R}$，当 $n\to\infty$ 时
+$$P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{\sigma}\le z\right)\to\Phi(z). \tag{2.11}$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（2.1）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chung (1974). (The original text cites this reference rather than reproducing a proof; the standard argument is via characteristic functions.)</p></div><div class="bi-zh" lang="zh-CN"><p>原文引 Chung (1974)（原书未复述证明；标准做法是用特征函数）。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>We will sometimes use a vector version of Theorem 2.1. If $Y_1,\dots,Y_n\in\mathbb{R}^d$ are IID with mean $\mu\in\mathbb{R}^d$ and finite variance-covariance matrix $\Sigma\in\mathbb{R}^{d\times d}$, then $\sqrt{n}(\bar Y-\mu)\xrightarrow{d}N(0,\Sigma)$ as $n\to\infty$, where $\bar Y=(1/n)\sum_{i=1}^{n}Y_i$ and $N(0,\Sigma)$ denotes a $d$ dimensional multivariate normal distribution with mean $0$ and variance $\Sigma$.</p></div><div class="bi-zh" lang="zh-CN"><p>有时会用到定理 2.1 的向量版本。若 $Y_1,\dots,Y_n\in\mathbb{R}^d$ 独立同分布，均值 $\mu\in\mathbb{R}^d$、协方差矩阵 $\Sigma\in\mathbb{R}^{d\times d}$ 有限，则 $n\to\infty$ 时 $\sqrt{n}(\bar Y-\mu)\xrightarrow{d}N(0,\Sigma)$，其中 $\bar Y=(1/n)\sum_{i=1}^{n}Y_i$，$N(0,\Sigma)$ 表示均值为 $0$、协方差为 $\Sigma$ 的 $d$ 维多元正态分布。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem 2.1 can be used to get approximate confidence intervals for $\mu$, but it requires that we know $\sigma$. As $n\to\infty$, $P(|s-\sigma|&gt;\epsilon)\to0$ for any $\epsilon&gt;0$, by a short argument applying the weak law of large numbers to both $(1/n)\sum_{i=1}^{n}Y_i$ and $(1/n)\sum_{i=1}^{n}Y_i^2$. As a result, we can substitute $s$ for $\sigma$. That is, under the conditions of Theorem 2.1
+$$P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{s}\le z\right)\to\Phi(z) \tag{2.12}$$
+as $n\to\infty$. This plug-in operation can be justified by Slutsky&rsquo;s Theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>定理 2.1 可用来给出 $\mu$ 的近似置信区间，但需要知道 $\sigma$。对任意 $\epsilon&gt;0$，$n\to\infty$ 时 $P(|s-\sigma|&gt;\epsilon)\to0$——把弱大数定律分别用于 $(1/n)\sum_{i=1}^{n}Y_i$ 与 $(1/n)\sum_{i=1}^{n}Y_i^2$ 即可。因此可以用 $s$ 代替 $\sigma$：在定理 2.1 的条件下，当 $n\to\infty$ 时
+$$P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{s}\le z\right)\to\Phi(z). \tag{2.12}$$
+这一步&rdquo;代入&rdquo;由 Slutsky 定理保证。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Restating equation (2.12) we find for $\Delta&gt;0$ that
+$$P\left(|\hat\mu_n-\mu|\ge\frac{\Delta s}{\sqrt{n}}\right)=P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{s}\le-\Delta\right)+P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{s}\ge\Delta\right)\to\Phi(-\Delta)+\left(1-\Phi(\Delta)\right)=2\Phi(-\Delta)$$
+by symmetry of the $N(0,1)$ distribution. For a 95% confidence interval we allow a 5% chance of non-coverage, and therefore set $2\Phi(-\Delta)=0.05$. Then $\Delta=-\Phi^{-1}(.025)=\Phi^{-1}(0.975)\approx1.96$, yielding the familiar 95% confidence interval
+$$\hat\mu_n-1.96\frac{s}{\sqrt{n}}\le\mu\le\hat\mu_n+1.96\frac{s}{\sqrt{n}} .$$
+We will write such intervals as $\hat\mu_n\pm1.96s/\sqrt{n}$. We might well prefer a 99% confidence interval, and then we have only to replace $\Phi^{-1}(0.975)$ by $\Phi^{-1}(0.995)\approx2.58$. To summarize, equation (2.12) justifies CLT-based approximate confidence intervals of the form
+$$\hat\mu_n\pm1.96\,s/\sqrt{n},\qquad \hat\mu_n\pm2.58\,s/\sqrt{n},\quad\text{and,} \tag{2.13}$$
+$$\hat\mu_n\pm\Phi^{-1}(1-\alpha/2)\,s/\sqrt{n}, \tag{2.14}$$
+for 95, 99, and $100(1-\alpha)$ percent confidence respectively.</p></div><div class="bi-zh" lang="zh-CN"><p>改写 (2.12)，对 $\Delta&gt;0$ 得
+$$P\left(|\hat\mu_n-\mu|\ge\frac{\Delta s}{\sqrt{n}}\right)=P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{s}\le-\Delta\right)+P\left(\sqrt{n}\,\frac{\hat\mu_n-\mu}{s}\ge\Delta\right)\to\Phi(-\Delta)+\left(1-\Phi(\Delta)\right)=2\Phi(-\Delta),$$
+最后一式用了 $N(0,1)$ 的对称性。取 $95\%$ 置信区间就是容许 $5\%$ 的未覆盖率，即令 $2\Phi(-\Delta)=0.05$，于是 $\Delta=-\Phi^{-1}(.025)=\Phi^{-1}(0.975)\approx1.96$，得到熟悉的 $95\%$ 置信区间
+$$\hat\mu_n-1.96\frac{s}{\sqrt{n}}\le\mu\le\hat\mu_n+1.96\frac{s}{\sqrt{n}} .$$
+这类区间记作 $\hat\mu_n\pm1.96s/\sqrt{n}$。若想要 $99\%$ 置信区间，只需把 $\Phi^{-1}(0.975)$ 换成 $\Phi^{-1}(0.995)\approx2.58$。总之，式 (2.12) 给出基于 CLT 的近似置信区间
+$$\hat\mu_n\pm1.96\,s/\sqrt{n},\qquad \hat\mu_n\pm2.58\,s/\sqrt{n}, \tag{2.13}$$
+以及对应 $100(1-\alpha)\%$ 置信度的
+$$\hat\mu_n\pm\Phi^{-1}(1-\alpha/2)\,s/\sqrt{n}. \tag{2.14}$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In special circumstances we may want a probabilistic bound for $\mu$. We may then use one-sided confidence intervals $(-\infty,\hat\mu+\Phi^{-1}(1-\alpha)s/\sqrt{n}]$ or $[\hat\mu+\Phi^{-1}(\alpha)s/\sqrt{n},\infty)$, for upper or lower bounds, respectively. Example 2.1 (Ghosh&rsquo;s distances). The example in §1.2 had $n=10{,}000$ sample distances between pairs of points randomly selected in $[0,1]\times[0,0.6]$. The mean value of $d$ was $0.4227$ with $s^2=0.04763$. Therefore the 99% confidence interval is $0.4227\pm2.58\sqrt{0.04763}/\sqrt{n}$.</p></div><div class="bi-zh" lang="zh-CN"><p>特殊场合下我们可能想要 $\mu$ 的概率上界或下界，此时可用单侧置信区间 $(-\infty,\hat\mu+\Phi^{-1}(1-\alpha)s/\sqrt{n}]$ 或 $[\hat\mu+\Phi^{-1}(\alpha)s/\sqrt{n},\infty)$。例 2.1（Ghosh 的距离）：§1.2 的例子在 $[0,1]\times[0,0.6]$ 中随机取点对，得到 $n=10{,}000$ 个样本距离，$d$ 的均值为 $0.4227$、$s^2=0.04763$。因此 $99\%$ 置信区间为 $0.4227\pm2.58\sqrt{0.04763}/\sqrt{n}$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.2（Hoeffding 不等式 / Hoeffding's inequality）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $Y_1,\dots,Y_n$ be independent random variables with $P(a_i\le Y_i\le b_i)=1$ for $i=1,\dots,n$. Then for $\epsilon&gt;0$
+$$P\left(\sum_i\left(Y_i-E(Y_i)\right)\ge\epsilon\right)\le e^{-2\epsilon^2/\sum_{i=1}^{n}(b_i-a_i)^2},$$
+and
+$$P\left(\sum_i\left(Y_i-E(Y_i)\right)\le-\epsilon\right)\le e^{-2\epsilon^2/\sum_{i=1}^{n}(b_i-a_i)^2}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $Y_1,\dots,Y_n$ 独立，且 $P(a_i\le Y_i\le b_i)=1$（$i=1,\dots,n$）。则对 $\epsilon&gt;0$，
+$$P\left(\sum_i\left(Y_i-E(Y_i)\right)\ge\epsilon\right)\le e^{-2\epsilon^2/\sum_{i=1}^{n}(b_i-a_i)^2},$$
+且
+$$P\left(\sum_i\left(Y_i-E(Y_i)\right)\le-\epsilon\right)\le e^{-2\epsilon^2/\sum_{i=1}^{n}(b_i-a_i)^2}.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（2.2）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This statement is from Devroye et al. (1996). The original proof is in Hoeffding (1963).</p></div><div class="bi-zh" lang="zh-CN"><p>此叙述取自 Devroye 等 (1996)，原始证明见 Hoeffding (1963)（原书未复述）。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="callout corollary"><p class="thm-head">Corollary 2.1（有界情形的样本量下界 / sample size for a bounded interval）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $Y_1,\dots,Y_n$ be independent random variables with mean $\mu$ such that $a\le Y_i\le b$ for finite $a$ and $b$. Let $\hat\mu=(1/n)\sum_{i=1}^{n}Y_i$ and $\delta\in(0,1)$. Then for $\varepsilon&gt;0$, $P(|\hat\mu-\mu|\ge\varepsilon/2)\le\delta$ when $n\ge2(b-a)^2\log(2/\delta)/\varepsilon^2$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $Y_1,\dots,Y_n$ 独立、均值为 $\mu$，且 $a\le Y_i\le b$（$a,b$ 有限）。令 $\hat\mu=(1/n)\sum_{i=1}^{n}Y_i$，$\delta\in(0,1)$。则对 $\varepsilon&gt;0$，当 $n\ge2(b-a)^2\log(2/\delta)/\varepsilon^2$ 时有 $P(|\hat\mu-\mu|\ge\varepsilon/2)\le\delta$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（2.1 Corollary）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The event $|\hat\mu-\mu|\ge\varepsilon/2$ is the same as $\left|\sum_{i=1}^{n}(Y_i-\mu)\right|\ge\epsilon\equiv n\varepsilon/2$. From Theorem 2.2, $P(|\hat\mu-\mu|\ge\varepsilon/2)\le2\exp\left(-\frac{1}{2}\varepsilon^2n/(b-a)^2\right)$. For $n$ of the stated size this probability is no more than $2\exp(-\log(2/\delta))=\delta$.</p></div><div class="bi-zh" lang="zh-CN"><p>事件 $|\hat\mu-\mu|\ge\varepsilon/2$ 等价于 $\left|\sum_{i=1}^{n}(Y_i-\mu)\right|\ge\epsilon\equiv n\varepsilon/2$。由定理 2.2，$P(|\hat\mu-\mu|\ge\varepsilon/2)\le2\exp\left(-\frac{1}{2}\varepsilon^2n/(b-a)^2\right)$。当 $n$ 取所述大小时，该概率不超过 $2\exp(-\log(2/\delta))=\delta$。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Corollary 2.1 shows how large $n$ must be, for the interval $\hat\mu\pm\varepsilon/2$ to have a guaranteed confidence level of $100(1-\delta)\%$ or more. For 99% confidence we take $\delta=0.01$. Then we need $n\ge2\log(2/\delta)(b-a)^2/\varepsilon^2\approx10.6(b-a)^2/\varepsilon^2$.</p></div><div class="bi-zh" lang="zh-CN"><p>推论 2.1 说明：要让区间 $\hat\mu\pm\varepsilon/2$ 有 $100(1-\delta)\%$ 以上的<strong>保证</strong>置信度，$n$ 需要多大。取 $99\%$ 置信度即 $\delta=0.01$，此时需要 $n\ge2\log(2/\delta)(b-a)^2/\varepsilon^2\approx10.6(b-a)^2/\varepsilon^2$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 2.3（Slutsky 定理 / Slutsky's Theorem）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that random variables $Y_n\xrightarrow{d}Y$ and $Z_n\xrightarrow{d}\tau$. Then $Y_n+Z_n\xrightarrow{d}Y$ and $Y_nZ_n\xrightarrow{d}\tau Y$. If $\tau\ne0$ then $Y_n/Z_n\xrightarrow{d}Y/\tau$.</p></div><div class="bi-zh" lang="zh-CN"><p>设随机变量 $Y_n\xrightarrow{d}Y$、$Z_n\xrightarrow{d}\tau$。则 $Y_n+Z_n\xrightarrow{d}Y$、$Y_nZ_n\xrightarrow{d}\tau Y$；若 $\tau\ne0$，则 $Y_n/Z_n\xrightarrow{d}Y/\tau$。</p></div></div>
+<p>这里 $Z_n\xrightarrow{d}\tau$ 指 $Z_n$ 依分布收敛到退化随机变量 $Z$（$P(Z=\tau)=1$）；&rdquo;$Z_n$ 依概率收敛到 $\tau$&rdquo;即对一切 $\epsilon&gt;0$ 有 $P(|Z_n-\tau|&gt;\epsilon)\to0$，它蕴含 $Z_n\xrightarrow{d}\tau$。</p>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（2.3）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Lehmann and Romano (2005, Chapter 11). Knight (2000, Chapter 3) gives a more general version where the conclusion is that $g(Y_n,Z_n)\xrightarrow{d}g(Y,\tau)$ for a continuous function $g$.</p></div><div class="bi-zh" lang="zh-CN"><p>原文引 Lehmann 与 Romano (2005, 第 11 章)。Knight (2000, 第 3 章) 给出更一般的版本：对连续函数 $g$ 有 $g(Y_n,Z_n)\xrightarrow{d}g(Y,\tau)$。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For the CLT with an estimated standard deviation, suppose that $0&lt;\sigma&lt;\infty$, as is usual. Then $\sqrt{n}\,\frac{\bar Y-\mu}{\sigma}\xrightarrow{d}N(0,1)$ and $\frac{s}{\sigma}\xrightarrow{d}1$, and so from Slutsky&rsquo;s Theorem
+$$\sqrt{n}\,\frac{\bar Y-\mu}{s}=\frac{\sqrt{n}(\bar Y-\mu)/\sigma}{s/\sigma}\xrightarrow{d}N(0,1),$$
+which is (2.12).</p></div><div class="bi-zh" lang="zh-CN"><p>对&rdquo;用估计的标准差&rdquo;的 CLT：设通常的 $0&lt;\sigma&lt;\infty$，则 $\sqrt{n}\,\frac{\bar Y-\mu}{\sigma}\xrightarrow{d}N(0,1)$ 且 $\frac{s}{\sigma}\xrightarrow{d}1$，于是由 Slutsky 定理
+$$\sqrt{n}\,\frac{\bar Y-\mu}{s}=\frac{\sqrt{n}(\bar Y-\mu)/\sigma}{s/\sigma}\xrightarrow{d}N(0,1),$$
+这正是 (2.12)。</p></div></div>
+<h2 id="40-non-uniform-random-variables">4.0 非均匀随机变量 / Non-uniform random variables</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Uniform random variables are the basic building block for Monte Carlo methods. Often, the first thing we do with them is construct the non-uniform random variables that our problem requires. Most widely used mathematical computing environments include generators for a wide selection of non-uniform distributions. The ones with famous names (normal, Poisson, binomial, exponential, gamma, etc.) might all be implemented for us. But from time to time we need to sample from a distribution that our environment does not include, perhaps because our application is the first to require it. Then we need to understand how non-uniform random numbers are generated in order to make a custom solution. Also, the methods for generating random vectors and processes as well as the way in which Markov chain Monte Carlo works, are based on the same ideas that we use to generate non-uniform scalar random variables. Therefore even when we have all the univariate distributions we need, it pays to understand how they are obtained.</p></div><div class="bi-zh" lang="zh-CN"><p>均匀随机变量是蒙特卡洛方法的基本砖块。我们通常做的第一件事，就是用它们造出问题所需的非均匀随机变量。大多数常用数学计算环境都自带一大票非均匀分布的生成器：正态、Poisson、二项、指数、Gamma 等有名的分布大概都已实现。但我们时不时需要从环境里没有的分布采样——也许我们的应用正是第一个需要它的。这时就得理解非均匀随机数是怎么造出来的，才能自己动手。此外，生成随机向量与随机过程的方法、乃至 Markov 链蒙特卡洛的工作方式，都建立在与生成一维非均匀随机变量相同的思想上。所以即便我们需要的所有一维分布都已备齐，弄清它们的来历仍然值得。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This chapter shows how to get non-uniform random variables from uniform ones. We will look at general principles like inversion and acceptance-rejection sampling that apply to many settings. We will also include some very specific techniques, tricks almost, that work wonders on a few problems, but are not general purpose tools.</p></div><div class="bi-zh" lang="zh-CN"><p>本章说明怎样从均匀随机变量得到非均匀随机变量。我们会看适用于许多场合的一般原理，如逆变换与接受–拒绝采样；也会收录一些非常专门的技巧——几乎是戏法——它们在少数问题上效果奇佳，但不是通用工具。</p></div></div>
+<h2 id="41-cdf-inverting-the-cdf">4.1 逆变换 CDF / Inverting the CDF</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The most direct way to convert uniform into non-uniform random variables is by inverting the cumulative distribution function. This is the gold standard method. It is available in principle for every distribution, and it allows very powerful variance reduction methods (see Chapter 8) to be applied, and so we look at it first. Unfortunately, it is often very hard to do and so we also look at alternatives.</p></div><div class="bi-zh" lang="zh-CN"><p>把均匀随机变量变成非均匀随机变量最直接的办法，是反演累积分布函数。这是&rdquo;金标准&rdquo;方法：原则上它对每个分布都可用，而且能配合非常强力的方差缩减方法（见第 8 章），所以我们先讲它。可惜它常常极难施行，因此我们也要看替代方案。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The distribution of a real valued random variable $X$ can be completely specified through its cumulative distribution function (CDF)
+$$F(x)=P(X\le x). \tag{4.1}$$
+For a proper distribution, $F(\infty)=1$ and $F(-\infty)=0$. A CDF is continuous from the right: $\lim_{x'\to x+}F(x')=F(x)$.</p></div><div class="bi-zh" lang="zh-CN"><p>实值随机变量 $X$ 的分布可以由其累积分布函数（cumulative distribution function, CDF）完全确定：
+$$F(x)=P(X\le x). \tag{4.1}$$
+对正规分布有 $F(\infty)=1$、$F(-\infty)=0$。CDF 右连续：$\lim_{x'\to x+}F(x')=F(x)$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>There are two main kinds of real random variables, continuous and discrete. When $X$ has a continuous distribution then it has a probability density function $f(x)\ge0$ satisfying
+$$P(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a),$$
+for $-\infty\le a\le b\le\infty$. In particular $\int_{-\infty}^{\infty}f(x)\,dx=1$. When $X$ has a discrete distribution then $P(X=x_k)=p_k$ for $0\le k&lt;N$ where $p_k\ge0$ and $\sum_k p_k=1$. The values $x_k$ are called atoms. Often $x_k$ are integers or natural numbers. The number $N$ of distinct values can be finite or countably infinite. Sometimes we need distributions with both discrete and continuous parts. If $F_d$ is a discrete CDF, $F_c$ is a continuous one, and $0&lt;\lambda&lt;1$, then $\lambda F_d+(1-\lambda)F_c$ is the CDF of a distribution with atoms from $F_d$ and a density which comes from $F_c$.</p></div><div class="bi-zh" lang="zh-CN"><p>实随机变量主要有两类：连续与离散。$X$ 有连续分布时，它有权密度 $f(x)\ge0$ 满足
+$$P(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a),\qquad -\infty\le a\le b\le\infty,$$
+特别地 $\int_{-\infty}^{\infty}f(x)\,dx=1$。$X$ 有离散分布时，$P(X=x_k)=p_k$（$0\le k&lt;N$），其中 $p_k\ge0$、$\sum_k p_k=1$；$x_k$ 称为原子（atom），常为整数或自然数，个数 $N$ 可有限也可可数无限。有时需要既有离散部分又有连续部分的分布：若 $F_d$ 是离散 CDF、$F_c$ 是连续 CDF、$0&lt;\lambda&lt;1$，则 $\lambda F_d+(1-\lambda)F_c$ 是这样一个分布的 CDF——它带着来自 $F_d$ 的原子，以及来自 $F_c$ 的密度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Inversion is simplest for continuous distributions. Suppose that the random variable $X$ has PDF $f(x)&gt;0$ for all $x\in\mathbb{R}$. Then $F(x)$ is monotone and continuous and it has an inverse $F^{-1}$. If we generate $U\sim U(0,1)$ and put $X=F^{-1}(U)$, then
+$$P(X\le x)=P(F^{-1}(U)\le x)=P(F(F^{-1}(U))\le F(x))=P(U\le F(x))=F(x).$$
+Therefore $X\sim F$.</p></div><div class="bi-zh" lang="zh-CN"><p>对连续分布，逆变换最简单。设随机变量 $X$ 的密度 $f(x)&gt;0$ 对一切 $x\in\mathbb{R}$ 成立，则 $F(x)$ 单调连续，有反函数 $F^{-1}$。取 $U\sim U(0,1)$，令 $X=F^{-1}(U)$，则
+$$P(X\le x)=P(F^{-1}(U)\le x)=P(F(F^{-1}(U))\le F(x))=P(U\le F(x))=F(x),$$
+故 $X\sim F$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For some distributions, we run into problems with this recipe. For example suppose that $f(x)=0$ for all $x$ in the interval $[a,b]$ with $a&lt;b$ and let $u=F(a)$. Then $F(x)=u$ for all $a\le x\le b$ and so $F$ does not have a unique inverse at $u$. Perhaps worse, suppose that $X$ is a discrete random variable with $F(x)&gt;\lim_{\epsilon\to0+}F(x-\epsilon)\equiv F(x-)$. Then for $u$ in the interval $[F(x-),F(x))$, there is no value $x'$ with $F(x')=u$. Both of these problems are solved by defining
+$$F^{-1}(u)=\inf\{x\mid F(x)\ge u\},\qquad 0&lt;u&lt;1. \tag{4.2}$$
+The set in (4.2) is never empty, and it always attains its infimum because $F$ is continuous from the right.</p></div><div class="bi-zh" lang="zh-CN"><p>对某些分布，这套配方会出问题。例如设 $f(x)=0$ 对整个区间 $[a,b]$（$a&lt;b$）成立，令 $u=F(a)$，则 $F(x)=u$ 对一切 $a\le x\le b$ 成立，于是 $F$ 在 $u$ 处没有唯一的反函数值。更糟的情形：设 $X$ 是离散随机变量，$F(x)&gt;\lim_{\epsilon\to0+}F(x-\epsilon)\equiv F(x-)$，则对 $u\in[F(x-),F(x))$，根本不存在 $x'$ 使 $F(x')=u$。两个问题都由下面的定义解决：
+$$F^{-1}(u)=\inf\{x\mid F(x)\ge u\},\qquad 0&lt;u&lt;1 . \tag{4.2}$$
+(4.2) 中的集合非空，且因 $F$ 右连续，下确界总能取到。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Points $u=0$ and $1$ have zero probability of arising when $u$ is an observed $U(0,1)$ value, but they could arise numerically. We extend equation (4.2) to these values via $F^{-1}(1)=\lim_{u\to1-}F^{-1}(u)$ and $F^{-1}(0)=\lim_{u\to0+}F^{-1}(u)$, obtaining $\pm\infty$ for unbounded distributions like $N(0,1)$.</p></div><div class="bi-zh" lang="zh-CN"><p>当 $u$ 是观测到的 $U(0,1)$ 值时，$u=0$ 与 $u=1$ 出现的概率为零，但数值计算中可能出现。用 $F^{-1}(1)=\lim_{u\to1-}F^{-1}(u)$ 与 $F^{-1}(0)=\lim_{u\to0+}F^{-1}(u)$ 把 (4.2) 延拓到这两个值；对 $N(0,1)$ 这类无界分布，延拓的结果是 $\pm\infty$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>When $F(x)=u$ for all $u\in[a,b]$ then $F^{-1}(u)$ is the left endpoint $a$ of that horizontal interval. When $F(x)&gt;F(x-)$ there is a vertical interval of height $F(x)-F(x-)$ such that $u$ in this interval gives $F^{-1}(u)=x$. From the geometry it is clear that equation (4.2) should handle these cases well, but the point is important enough to prove.</p></div><div class="bi-zh" lang="zh-CN"><p>当 $F(x)=u$ 对一切 $u\in[a,b]$ 成立（即 $F$ 在一段上水平）时，$F^{-1}(u)$ 取该水平段的左端点 $a$；当 $F(x)&gt;F(x-)$（竖直跳跃）时，高度为 $F(x)-F(x-)$ 的竖直段上的每个 $u$ 都给出 $F^{-1}(u)=x$。从几何上看，(4.2) 应当能处理好这两种情形，但这一点足够重要，值得证明。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 4.1（逆变换 / inverting the CDF）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $F$ be a cumulative distribution function and let $F^{-1}$ be its inverse as given by (4.2). If $U\sim U(0,1)$ and $X=F^{-1}(U)$ then $X\sim F$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $F$ 是累积分布函数，$F^{-1}$ 是 (4.2) 给出的逆。若 $U\sim U(0,1)$、$X=F^{-1}(U)$，则 $X\sim F$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（4.1）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>It is enough to show that $F(x)\le u$ if and only if $x\le F^{-1}(u)$ for $0&lt;u&lt;1$. Both $F$ and $F^{-1}$ are nondecreasing. Because the infimum in equation (4.2) is attained, $F^{-1}(u)\in\{x\mid F(x)\ge u\}$ and so $F(F^{-1}(u))\ge u$. Similarly, $F^{-1}(F(x))\le x$. Now suppose that $F^{-1}(u)\le x$. Reversing it, we get $x\ge F^{-1}(u)$, so $F(x)\ge F(F^{-1}(u))\ge u$, from which $u\le F(x)$. Conversely, suppose that $u\le F(x)$. Then $F^{-1}(u)\le F^{-1}(F(x))\le x$.</p></div><div class="bi-zh" lang="zh-CN"><p>只需证明对 $0&lt;u&lt;1$ 有：$F(x)\le u$ 当且仅当 $x\le F^{-1}(u)$。$F$ 与 $F^{-1}$ 都单调不减。由于 (4.2) 中的下确界能取到，$F^{-1}(u)\in\{x\mid F(x)\ge u\}$，故 $F(F^{-1}(u))\ge u$；同理 $F^{-1}(F(x))\le x$。现设 $F^{-1}(u)\le x$，则 $x\ge F^{-1}(u)$，故 $F(x)\ge F(F^{-1}(u))\ge u$，即 $u\le F(x)$。反之设 $u\le F(x)$，则 $F^{-1}(u)\le F^{-1}(F(x))\le x$。</p></div></div>
+<p>$\blacksquare$</p>
+<p>这条证明的关键是&rdquo;下确界能取到&rdquo;——这正是 $F$ 右连续的作用。有了 $F(x)\le u\iff x\le F^{-1}(u)$ 这对等价，$P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$ 就是一行的事（$U$ 在 $[0,1]$ 上均匀）。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Inversion allows very sharp investigation of the effects on a simulation of different input distributions. If there are three candidate distributions $F$, $G$, and $H$ for a random variable $X$ in a simulation, then generating $X_i$ via $F^{-1}(U_i)$, $G^{-1}(U_i)$ and $H^{-1}(U_i)$ respectively allows us to make better comparisons of these three distributions than we would get simulating them separately. This is the method of common random numbers from §8.6. Inversion is also very convenient for antithetic sampling (§8.2) and stratification (§8.4).</p></div><div class="bi-zh" lang="zh-CN"><p>逆变换让我们能非常精细地考察&rdquo;输入分布不同&rdquo;对模拟结果的影响。若模拟中随机变量 $X$ 有三个候选分布 $F,G,H$，那么分别用 $F^{-1}(U_i)$、$G^{-1}(U_i)$、$H^{-1}(U_i)$ 生成 $X_i$，比分别独立模拟这三个分布更容易做比较——这就是 §8.6 的公共随机数法。逆变换也非常适合对偶采样（§8.2）与分层（§8.4）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>When $U\sim U(0,1)$ then $1-U\sim U(0,1)$ too. It follows that $F^{-1}(1-U)\sim F$ as well. Sometimes this complementary inversion formula ends up being a little simpler to use. When it is important for large values of $X$ to correspond to large values of $U$, for example when comparing two simulations, then we need the ordinary inversion method.</p></div><div class="bi-zh" lang="zh-CN"><p>$U\sim U(0,1)$ 时 $1-U\sim U(0,1)$，因此 $F^{-1}(1-U)\sim F$。有时这个&rdquo;补逆变换&rdquo;公式用起来更简单（例如指数分布里 $-\log U$ 比 $-\log(1-U)$ 少一步减法）。但当&rdquo;$X$ 的大值必须对应 $U$ 的大值&rdquo;很重要时（例如比较两个模拟），就必须用普通逆变换。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We defined inversion to operate on $U(0,1)$ random variables, but the idea works more generally. If $F$ is a continuous CDF and $G$ is any CDF, then
+$$Y=G^{-1}(F(X)) \tag{4.3}$$
+produces a $G$ distributed variable $Y$ from an $F$ distributed variable $X$, because $F(X)\sim U(0,1)$. The function $G^{-1}(F(\cdot))$ is called the QQ transformation because it transforms quantiles of the distribution $F$ into corresponding quantiles of $G$. Sometimes $G^{-1}(F(\cdot))$ has a simpler form than either $G^{-1}$ or $F$ so we can go directly from $X\sim F$ to $Y=(G^{-1}\circ F)(X)\sim G$ without first passing through $U(0,1)$. The construction $Y=\mu+\sigma Z$, with $\sigma&gt;0$, for generating $Y\sim N(\mu,\sigma^2)$ via $Z\sim N(0,1)$ is an example of (4.3) that we use automatically without thinking of inversion. If $X=F^{-1}(U)$ for $U\sim U(0,1)$ where $F$ is a discrete distribution, then $F(X)$ does not have the $U(0,1)$ distribution and so (4.3) will not work in general for discrete $F$.</p></div><div class="bi-zh" lang="zh-CN"><p>我们把逆变换定义在 $U(0,1)$ 随机变量上，但这一想法可以更一般。若 $F$ 连续、$G$ 是任一 CDF，则
+$$Y=G^{-1}(F(X)) \tag{4.3}$$
+把服从 $F$ 的 $X$ 变成服从 $G$ 的 $Y$，因为 $F(X)\sim U(0,1)$。函数 $G^{-1}(F(\cdot))$ 称为 QQ 变换（quantile–quantile），因为它把 $F$ 的分位数映成 $G$ 的相应分位数。有时 $G^{-1}(F(\cdot))$ 比 $G^{-1}$ 或 $F$ 本身都简单，于是可以直接从 $X\sim F$ 得到 $Y=(G^{-1}\circ F)(X)\sim G$，不必先经过 $U(0,1)$。用 $Z\sim N(0,1)$ 造 $Y\sim N(\mu,\sigma^2)$ 的构造 $Y=\mu+\sigma Z$（$\sigma&gt;0$）就是 (4.3) 的一个例子——我们用得太自然，根本不会想到&rdquo;逆变换&rdquo;三个字。注意：若 $F$ 是离散分布、$X=F^{-1}(U)$，则 $F(X)$ 不服从 $U(0,1)$，因此 (4.3) 对离散 $F$ 一般不成立。</p></div></div>
+<h2 id="42-examples-of-inversion">4.2 逆变换的例子 / Examples of inversion</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Many important univariate distributions can be sampled by inversion using simple closed form expressions. Some of the most useful ones are listed here.</p></div><div class="bi-zh" lang="zh-CN"><p>许多重要的一维分布都能用简单的闭式表达式做逆变换采样，下面列出最有用的一些。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 4.1（指数分布 / exponential distribution）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The standard exponential distribution has density $f(x)=e^{-x}$ on $x&gt;0$. If $X$ has this distribution, then $E(X)=1$, and we write $X\sim\mathrm{Exp}(1)$. The cumulative distribution function is $F(x)=P(X\le x)=1-e^{-x}$, with $F^{-1}(u)=-\log(1-u)$. Therefore taking $X=-\log(1-U)$ for $U\sim U(0,1)$ generates standard exponential random variables. Complementary inversion uses $X=-\log(U)$. The exponential distribution with rate $\lambda&gt;0$ (and mean $\theta=1/\lambda$) has PDF $\lambda\exp(-\lambda x)$ for $0\le x&lt;\infty$. If $X$ has this distribution, then we write $X\sim\mathrm{Exp}(1)/\lambda$ or equivalently $X\sim\theta\,\mathrm{Exp}(1)$, depending on whether the problem is more naturally formulated in terms of the rate $\lambda$ or mean $\theta$. We may generate $X$ by taking $X=-\log(1-U)/\lambda$.</p></div><div class="bi-zh" lang="zh-CN"><p>标准指数分布在 $x&gt;0$ 上的密度为 $f(x)=e^{-x}$。若 $X$ 服从该分布，则 $E(X)=1$，记 $X\sim\mathrm{Exp}(1)$。其 CDF 为 $F(x)=P(X\le x)=1-e^{-x}$，逆为 $F^{-1}(u)=-\log(1-u)$。因此对 $U\sim U(0,1)$ 取 $X=-\log(1-U)$ 就生成标准指数随机变量；补逆变换则用 $X=-\log(U)$。速率为 $\lambda&gt;0$（均值 $\theta=1/\lambda$）的指数分布在 $0\le x&lt;\infty$ 上的密度为 $\lambda\exp(-\lambda x)$；若 $X$ 服从它，则记 $X\sim\mathrm{Exp}(1)/\lambda$ 或 $X\sim\theta\,\mathrm{Exp}(1)$，取决于问题用速率 $\lambda$ 还是均值 $\theta$ 表述更自然。生成方式为 $X=-\log(1-U)/\lambda$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The exponential distribution has a memoryless property in that
+$$P(X\ge x+\Delta\mid X\ge x)=\frac{e^{-\lambda(x+\Delta)}}{e^{-\lambda x}}=e^{-\lambda\Delta}$$
+does not depend on $x$. Exponential distributions are therefore unsuitable as a model for the lifetime of a product that wears out over time. The Weibull distribution of Example 4.7 provides some better alternatives.</p></div><div class="bi-zh" lang="zh-CN"><p>指数分布具有无记忆性：
+$$P(X\ge x+\Delta\mid X\ge x)=\frac{e^{-\lambda(x+\Delta)}}{e^{-\lambda x}}=e^{-\lambda\Delta}$$
+与 $x$ 无关。因此指数分布不适合作&rdquo;随时间磨损&rdquo;的产品寿命模型；例 4.7 的 Weibull 分布是更好的选择。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 4.2（Bernoulli 分布 / Bernoulli distribution）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A Bernoulli random variable $X$ takes the value $1$ with probability $p$ and $0$ with probability $1-p$. We write $X\sim\mathrm{Bern}(p)$. To sample the Bernoulli distribution by inversion, take $X=\mathbf{1}_{1-U\le p}$.</p></div><div class="bi-zh" lang="zh-CN"><p>Bernoulli 随机变量 $X$ 以概率 $p$ 取值 $1$、以概率 $1-p$ 取值 $0$，记 $X\sim\mathrm{Bern}(p)$。用逆变换采样即取 $X=\mathbf{1}_{1-U\le p}$（等价地 $X=\mathbf{1}_{U&lt;p}$）。</p></div></div>
+</div>
+<h2 id="43-inversion-for-the-normal-distribution">4.3 正态分布的逆变换 / Inversion for the normal distribution</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We write
+$$\phi(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}},\qquad -\infty&lt;z&lt;\infty,$$
+for the $N(0,1)$ probability density function. The $N(0,1)$ CDF is $\Phi(z)=\int_{-\infty}^{z}\phi(x)\,dx$. Efficient, accurate evaluation of $\Phi^{-1}$ is a small industry of its own; there is no closed form, and the practical recipe is a rational approximation valid to a few ulps over a stated range.</p></div><div class="bi-zh" lang="zh-CN"><p>记
+$$\phi(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}},\qquad -\infty&lt;z&lt;\infty,$$
+为 $N(0,1)$ 的概率密度，$N(0,1)$ 的 CDF 为 $\Phi(z)=\int_{-\infty}^{z}\phi(x)\,dx$。高效而精确地计算 $\Phi^{-1}$ 自成一个行当：它没有闭式解，实用做法是在给定范围内精确到几个 ulp 的有理逼近。</p></div></div>
+<div class="callout example"><p class="thm-head">Algorithm 4.2（用 Odeh–Evans AS70 逼近 $\Phi^{-1}$ / approximate $\Phi^{-1}(u)$ by AS70）</p>
+<div class="bi"><div class="bi-en" lang="en"><pre><code>if u &gt; 1/2 then return -Φ^{-1}(1 - u)
+if u &lt; 10^{-20} then u ← 10^{-20}   // not intended for the extreme tails
+v ← sqrt(-2 log(u))
+A ← (((a4*v + a3)*v + a2)*v + a1)*v + a0
+B ← (((b4*v + b3)*v + b2)*v + b1)*v + b0
+return -(v + A/B)
+</code></pre>
+<p>This algorithm approximates $\Phi^{-1}$ by the method of Odeh and Evans (1974). It uses constants $a_i$ and $b_i$ from Table 4.1. The published algorithm returned $0$ and signalled an error for $u\notin[10^{-20},1-10^{-20}]$. A later algorithm due to Wichura is more accurate, though less compactly written.</p></div><div class="bi-zh" lang="zh-CN"><pre><code>if u &gt; 1/2 then return -Φ^{-1}(1 - u)
+if u &lt; 10^{-20} then u ← 10^{-20}   // 不适用于极端尾部
+v ← sqrt(-2 log(u))
+A ← (((a4*v + a3)*v + a2)*v + a1)*v + a0
+B ← (((b4*v + b3)*v + b2)*v + b1)*v + b0
+return -(v + A/B)
+</code></pre>
+<p>该算法用 Odeh 与 Evans (1974) 的方法逼近 $\Phi^{-1}$，常数 $a_i,b_i$ 取自表 4.1。已发表的版本在 $u\notin[10^{-20},1-10^{-20}]$ 时返回 $0$ 并报错。后来 Wichura 的算法更精确，只是写法没那么紧凑。</p></div></div>
+</div>
+<h2 id="44-inversion-for-discrete-random-variables">4.4 离散分布的逆变换 / Inversion for discrete random variables</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Inversion is easy to use for discrete random variables taking finitely many values. Sort the atoms and form the cumulative sums $F(x_k)$; to sample, draw $U\sim U(0,1)$ and return the first atom $x_k$ with $F(x_k)\ge U$, which is exactly (4.2). A linear scan costs $O(N)$; bisection on the sorted cumulative sums costs $O(\log N)$ per sample. Because a discrete CDF is a step function, $F^{-1}$ is a step function too, and the same uniform $U$ always maps into the same atom — this is what makes inversion compatible with stratification and common random numbers for discrete distributions as well.</p></div><div class="bi-zh" lang="zh-CN"><p>对取有限多个值的离散随机变量，逆变换很好用。把原子排序、形成累积和 $F(x_k)$；采样时取 $U\sim U(0,1)$，返回第一个满足 $F(x_k)\ge U$ 的原子 $x_k$——这正是 (4.2)。线性扫描每次 $O(N)$；在有序累积和上二分则每次 $O(\log N)$。由于离散 CDF 是阶梯函数，$F^{-1}$ 也是阶梯函数，同一个 $U$ 总是映到同一个原子——这正是逆变换对离散分布也能配合分层与公共随机数的原因。</p></div></div>
+<div class="callout example"><p class="thm-head">Algorithm 4.3（在 $\{1,\dots,N\}$ 上二分反演 CDF / bisection-based inversion of a CDF）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Binary search on the array of cumulative probabilities: keep a lower index $lo$ and upper index $hi$; repeatedly test the midpoint. Each sample costs about $\log_2 N$ CDF evaluations, and no extra memory beyond the cumulative array. This is the discrete analogue of Algorithm 4.2&rsquo;s role: when no closed form for $F^{-1}$ exists, search for it.</p></div><div class="bi-zh" lang="zh-CN"><p>在累积概率数组上做二分：维护下界索引 $lo$ 与上界 $hi$，反复测试中点。每个样本约需 $\log_2 N$ 次 CDF 求值，除累积数组外不占额外内存。它与算法 4.2 扮演同样的角色：当 $F^{-1}$ 没有闭式时，就用搜索代替。</p></div></div>
+</div>
+<h2 id="45-numerical-inversion">4.5 数值反演 / Numerical inversion</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>In some problems we have no direct $F^{-1}$ available but we might be able to invert $F$ numerically. When we already have an algorithm to compute $F$, we can simply use bisection to search for $x$ such that $F(x)=u$. Bisection is easy to code, but slow: each sample costs about $\log_2(1/\varepsilon)$ evaluations for absolute accuracy $\varepsilon$. Newton&rsquo;s method converges much faster when the density $f$ is available, since $F'=f$, but it needs a good starting point and can fail on flat regions where $f$ is nearly zero.</p></div><div class="bi-zh" lang="zh-CN"><p>有些问题里没有现成的 $F^{-1}$，但可以数值地反演 $F$。既有计算 $F$ 的算法，就可以直接用二分搜索满足 $F(x)=u$ 的 $x$。二分易写但慢：要达到绝对精度 $\varepsilon$，每个样本约需 $\log_2(1/\varepsilon)$ 次求值。若密度 $f$ 可得（因 $F'=f$），Newton 法收敛快得多，但需要好的初值，且在 $f$ 接近零的平坦区可能失败。</p></div></div>
+<h2 id="46-other-transformations">4.6 其他变换 / Other transformations</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Inversion is a conceptually simple method for transforming a single $U(0,1)$ random variable $U$ into a single random variable $X$ having distribution $F$. While conceptually simple, it can be numerically awkward. Sometimes we get a better result from more general transformations, usually consuming multiple $U(0,1)$ variables. These other transformations typically depend on specialized relationships among distributions. When available they provide a particularly elegant solution to a specific problem. They may also be faster than inversion.</p></div><div class="bi-zh" lang="zh-CN"><p>逆变换在概念上很简单：把一个 $U(0,1)$ 随机变量 $U$ 变成一个服从 $F$ 的随机变量 $X$。概念虽简单，数值上却可能别扭。有时更一般的变换能给出更好的结果，代价通常是消耗多个 $U(0,1)$ 随机变量。这些变换往往依赖分布之间的特殊关系；一旦可用，它们对特定问题给出格外优雅的解，也可能比逆变换更快。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Monotone transformations.</strong> Given a distribution $F$ with mean $0$ and standard deviation $1$ we may shift it to have mean $\mu$ and scale it to have standard deviation $\sigma&gt;0$. If $X\sim F$ then $Y=\mu+\sigma X$ has the desired mean and standard deviation. When $X$ has a probability density function, then so does $Y$ and
+$$f_Y(y)=\frac{1}{\sigma}f_X\left(\frac{y-\mu}{\sigma}\right). \tag{4.7}$$
+More generally, suppose $X\sim f_X$ on $\mathbb{R}$ and $Y=\tau(X)$ for some invertible increasing function $\tau$. Then $P(Y\le y)=P(\tau(X)\le y)=P(X\le\tau^{-1}(y))$ and so $Y$ has density function
+$$f_Y(y)=\frac{d}{dy}P(X\le\tau^{-1}(y))=f_X(\tau^{-1}(y))\,\frac{d}{dy}\tau^{-1}(y). \tag{4.8}$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>单调变换。</strong> 给定均值 $0$、标准差 $1$ 的分布 $F$，可以把它平移成均值 $\mu$、缩放成标准差 $\sigma&gt;0$：若 $X\sim F$，则 $Y=\mu+\sigma X$ 具有所要的均值与标准差。$X$ 有密度时 $Y$ 也有，且
+$$f_Y(y)=\frac{1}{\sigma}f_X\left(\frac{y-\mu}{\sigma}\right). \tag{4.7}$$
+更一般地，设 $X\sim f_X$（在 $\mathbb{R}$ 上），$Y=\tau(X)$，其中 $\tau$ 是可逆递增函数。则 $P(Y\le y)=P(\tau(X)\le y)=P(X\le\tau^{-1}(y))$，故 $Y$ 的密度为
+$$f_Y(y)=\frac{d}{dy}P(X\le\tau^{-1}(y))=f_X(\tau^{-1}(y))\,\frac{d}{dy}\tau^{-1}(y). \tag{4.8}$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For example, let $\tau(x)=x^p$, for $p&gt;0$, and suppose that $X\sim U(0,1)$. Then $Y=\tau(X)=X^p$ has density function $f_Y(y)=\frac{1}{p}y^{(1/p)-1}$, $0&lt;y&lt;1$, and taking $p=1/2$ yields a triangular density function $f_Y(y)=2y\,\mathbf{1}_{0&lt;y&lt;1}$. The log-normal distribution is defined by a monotone transformation. Let $X\sim N(\mu,\sigma^2)$. Then $Y=\exp(X)$ has the log-normal distribution with parameters $\mu$ and $\sigma$. Its probability density function is
+$$f_Y(y)=\frac{1}{y\sqrt{2\pi}\sigma}\exp\left(-\frac{(\log(y)-\mu)^2}{2\sigma^2}\right),\qquad 0&lt;y&lt;\infty .$$
+An increasing transformation $\tau$ from $X\sim F_X$ (where $F_X$ is continuous) to $Y=\tau(X)\sim F_Y$ implements the QQ transformation $F_Y^{-1}(F_X(\cdot))$.</p></div><div class="bi-zh" lang="zh-CN"><p>例如取 $\tau(x)=x^p$（$p&gt;0$），设 $X\sim U(0,1)$，则 $Y=X^p$ 的密度为 $f_Y(y)=\frac{1}{p}y^{(1/p)-1}$（$0&lt;y&lt;1$）；取 $p=1/2$ 得三角密度 $f_Y(y)=2y\,\mathbf{1}_{0&lt;y&lt;1}$。对数正态分布也由单调变换定义：设 $X\sim N(\mu,\sigma^2)$，则 $Y=\exp(X)$ 服从参数为 $\mu,\sigma$ 的对数正态分布，其密度为
+$$f_Y(y)=\frac{1}{y\sqrt{2\pi}\sigma}\exp\left(-\frac{(\log(y)-\mu)^2}{2\sigma^2}\right),\qquad 0&lt;y&lt;\infty .$$
+从 $X\sim F_X$（$F_X$ 连续）经递增变换 $\tau$ 到 $Y=\tau(X)\sim F_Y$，实现的正是 QQ 变换 $F_Y^{-1}(F_X(\cdot))$。</p></div></div>
+<h3 id="boxmuller">Box–Muller</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>One of the best-known transformations is the Box-Muller method for generating two normally distributed random variables from two uniformly distributed ones. The Box-Muller prescription is to generate two independent $N(0,1)$ variables, $Z_1$ and $Z_2$ via
+$$Z_1=\sqrt{-2\log U_1}\cos(2\pi U_2),\qquad Z_2=\sqrt{-2\log U_1}\sin(2\pi U_2) \tag{4.9}$$
+where $U_1,U_2\sim U(0,1)$ and are independent.</p></div><div class="bi-zh" lang="zh-CN"><p>最有名的变换之一是 Box–Muller 方法：用两个均匀随机变量生成两个正态随机变量。Box–Muller 的配方是
+$$Z_1=\sqrt{-2\log U_1}\cos(2\pi U_2),\qquad Z_2=\sqrt{-2\log U_1}\sin(2\pi U_2), \tag{4.9}$$
+其中 $U_1,U_2\sim U(0,1)$ 且相互独立。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A short explanation is available, using properties of the normal distribution. Box-Muller works because points from the $N(0,I_2)$ distribution, when written in polar coordinates, have an angle $\theta\sim U[0,2\pi)$ that is independent of the radius $R$. Taking $\theta=2\pi U_2$ generates the angle. As for the radius, $R^2=Z_1^2+Z_2^2\sim\chi^2_{(2)}$, which is the same as $2\times\mathrm{Exp}(1)$, the exponential distribution with mean $2$ (rate $1/2$). Thus we may take $R=\sqrt{-2\log(U_1)}$ using (complementary) inversion of the exponential distribution. Without knowing these facts about the normal distribution, we could prove the Box-Muller formula via the change of variable formula for probability density functions.</p></div><div class="bi-zh" lang="zh-CN"><p>用正态分布的性质可以简短解释。Box–Muller 之所以成立，是因为 $N(0,I_2)$ 分布的点写成极坐标后，角度 $\theta\sim U[0,2\pi)$ 与半径 $R$ 独立。取 $\theta=2\pi U_2$ 就生成了角度。半径方面，$R^2=Z_1^2+Z_2^2\sim\chi^2_{(2)}$，而 $\chi^2_{(2)}$ 就是 $2\times\mathrm{Exp}(1)$，即均值为 $2$（速率 $1/2$）的指数分布；因此用指数分布的（补）逆变换取 $R=\sqrt{-2\log(U_1)}$。即使不知道正态的这些事实，也可以用密度的换元公式直接证明 Box–Muller 公式。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The Box-Muller method is not the fastest way to generate $N(0,1)$ random variables, and numerical computing environments don&rsquo;t always use it. There is some cost in computing $\cos$, $\sin$, $\log$ and $\surd$ that, with clever programming can be avoided. Box-Muller remains very popular because it is simple to use. The expression (4.9) for $Z_1$ is literally a one-liner, and so it is easy to debug and even very rudimentary computing environments have all the functions it needs. These advantages often outweigh the small speed disadvantage. We don&rsquo;t really need to use $Z_2$, though of course with a little extra programming complexity we can deliver $Z_1$ and save $Z_2$ for the next function call, if it comes, or arrange to generate all our $N(0,1)$ random variables in pairs.</p></div><div class="bi-zh" lang="zh-CN"><p>Box–Muller 并不是生成 $N(0,1)$ 随机变量最快的方法，数值计算环境也不一定用它。计算 $\cos$、$\sin$、$\log$、$\surd$ 有一些开销，巧妙的编程可以避开。但 Box–Muller 依然极受欢迎，因为它用起来简单：(4.9) 中 $Z_1$ 的表达式字面上就是一行代码，易于调试，连最简陋的计算环境也具备它需要的全部函数。这些优点往往压过那点速度劣势。其实不必用到 $Z_2$——当然，多写一点代码就能先交付 $Z_1$、把 $Z_2$ 存起来供下次调用，或者干脆成对地生成所有 $N(0,1)$ 随机变量。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Box-Muller is also exact, if we assume that $\sin$, $\cos$, $\log$ and the square root are implemented in exact arithmetic. In floating point computations, a well implemented $\Phi^{-1}$ need not be less accurate than $\sin$ or $\cos$ or the others, so exactness of Box-Muller is not a compelling advantage. While Box-Muller is simple to use for plain independent $N(0,1)$ random variables, it can be awkward to incorporate into variance reduction methods. There is a lot to be said for inversion, $Z=\Phi^{-1}(U)$, which is also a one-liner when we have an implementation of $\Phi^{-1}$ at hand. With inversion, the number of uniform random variables consumed equals the number of $N(0,1)$ variables produced and this helps to synchronize some simulations.</p></div><div class="bi-zh" lang="zh-CN"><p>若假定 $\sin,\cos,\log$ 与开方都按精确算术实现，Box–Muller 也是精确的。但在浮点计算中，实现良好的 $\Phi^{-1}$ 未必比 $\sin,\cos$ 之类更不准，所以&rdquo;精确&rdquo;并不是 Box–Muller 的决定性优势。Box–Muller 用于生成彼此独立的 $N(0,1)$ 很方便，但融进方差缩减方法时可能别扭。逆变换 $Z=\Phi^{-1}(U)$ 有很多可取之处：手头已有 $\Phi^{-1}$ 实现时，它同样只是一行。而且用逆变换时，消耗的均匀随机变量个数恰好等于产出的 $N(0,1)$ 个数，这有助于让某些模拟保持同步（分层、公共随机数都依赖这一点）。</p></div></div>
+<h3 id="maxima-minima-and-order-statistics">最大值、最小值与次序统计量 / Maxima, minima and order statistics</h3>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $Y=\max(X_1,\dots,X_r)$ where $X_i$ are independent with CDF $F$. Then
+$$P(Y\le y)=P\left(\max_{1\le i\le r}X_i\le y\right)=P(X_1\le y)^r=F(y)^r .$$
+To sample from the CDF $G=F^r$, we may take the maximum of $r$ independent samples from $F$. As a case in point, suppose that $F$ is the uniform distribution on $(0,1)$ and that $r=2$. That is $Y=\max(U_1,U_2)$ where $U_k\sim U(0,1)$. Then $G(y)=y^2$, so $Y$ has the triangular density $g(y)=2y$ on $0\le y\le1$. Taking $\max(U_1,U_2)$ could be much faster than $\sqrt{U_1}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $Y=\max(X_1,\dots,X_r)$，其中 $X_i$ 独立、CDF 为 $F$。则
+$$P(Y\le y)=P\left(\max_{1\le i\le r}X_i\le y\right)=P(X_1\le y)^r=F(y)^r .$$
+要从 CDF 为 $G=F^r$ 的分布采样，取 $r$ 个来自 $F$ 的独立样本的最大值即可。例如 $F$ 是 $(0,1)$ 上的均匀分布、$r=2$，即 $Y=\max(U_1,U_2)$；此时 $G(y)=y^2$，故 $Y$ 在 $0\le y\le1$ 上有三角密度 $g(y)=2y$。取 $\max(U_1,U_2)$ 可能比 $\sqrt{U_1}$ 快得多。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Similarly, if $Y=\min(X_1,\dots,X_r)$ for independent $X_k\sim F$, then the CDF $G$ of $Y$ satisfies $G(y)=1-(1-F(y))^r$. As an example, $Y=\min(U_1,U_2)$ has the triangular distribution with density $g(y)=2(1-y)$ for $0\le y\le1$, for independent $U_i\sim U(0,1)$. The minimum and maximum are special cases of order statistics.</p></div><div class="bi-zh" lang="zh-CN"><p>同理，若 $Y=\min(X_1,\dots,X_r)$，$X_k$ 独立且服从 $F$，则 $Y$ 的 CDF 满足 $G(y)=1-(1-F(y))^r$。例如 $Y=\min(U_1,U_2)$（$U_i$ 独立均匀）在 $0\le y\le1$ 上有三角密度 $g(y)=2(1-y)$。最小值与最大值都是次序统计量（order statistics）的特例。</p></div></div>
+<h2 id="47-acceptance-rejection">4.7 接受–拒绝采样 / Acceptance-Rejection</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Sometimes we cannot find a computable transformation that takes a fixed number of $U(0,1)$ random variables and produces a random variable $X$ with the distribution $F$ that we want. In these cases, we can often sample from another distribution $G$, and then by strategically rejecting some values from $G$ while accepting the others, induce a sampling bias that works in our favor to produce $F$ distributed values. The method is variously called rejection sampling, accept-reject and acceptance-rejection sampling. We present the idea below, assuming that $F$ and $G$ are continuous distributions with probability density functions $f$ and $g$ respectively. But the method extends naturally to discrete distributions.</p></div><div class="bi-zh" lang="zh-CN"><p>有时我们找不到一个可计算的变换，用固定个数的 $U(0,1)$ 随机变量产出服从目标分布 $F$ 的随机变量 $X$。这时往往可以从另一个分布 $G$ 采样，然后有策略地拒绝一部分、接受另一部分，人为引入一个对我们有利的抽样偏置，使被接受的值服从 $F$。这个方法有多个名字：拒绝采样、接受–拒绝、接受–拒绝采样。下面假设 $F,G$ 是连续分布、密度分别为 $f,g$；方法自然推广到离散分布。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>To use acceptance-rejection, we find a density $g(x)$ and a finite constant $c$ satisfying three conditions: we can draw samples from $g$, we can compute the function $f/g$, and
+$$f(x)\le cg(x) \tag{4.12}$$
+always holds. We repeatedly sample candidates $Y\sim g$. Given that $Y=y$, the candidate $y$ is accepted with probability $A(y)=f(y)/(cg(y))$. Otherwise it is rejected and we try the next candidate. The first accepted value is delivered as the observed value $x$ of $X$. There will never be proposals with $g(y)=0$ but for completeness we specify $A(y)=0$ when $g(y)=0$. Then $g(y)A(y)=f(y)/c$ holds for all $y$.</p></div><div class="bi-zh" lang="zh-CN"><p>使用接受–拒绝采样，需要找一个密度 $g(x)$ 与有限常数 $c$，满足三个条件：能从 $g$ 抽样；能计算函数 $f/g$；以及
+$$f(x)\le cg(x) \tag{4.12}$$
+对一切 $x$ 成立。然后反复从 $g$ 抽取候选 $Y$。已知 $Y=y$ 时，以概率 $A(y)=f(y)/(cg(y))$ 接受候选 $y$；否则拒绝，再取下一个候选。第一个被接受的值就是 $X$ 的观测值 $x$。由于 (4.12)，不会有 $g(y)=0$ 而 $f(y)&gt;0$ 的候选；为完备起见规定 $g(y)=0$ 时 $A(y)=0$。于是对一切 $y$ 有 $g(y)A(y)=f(y)/c$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The condition (4.12) ensures that $A(y)\le1$. Notice that if $f(x)/g(x)$ is unbounded, then we cannot use $g$. The intuition behind acceptance-rejection sampling is as follows. If candidates have density $g(y)$ and they are accepted with probability $A(y)$, then the accepted ones should have density proportional to $A(y)g(y)$. Choosing $A\propto f/g$ gives us $Ag\propto f$. The proof is in Theorem 4.2 below.</p></div><div class="bi-zh" lang="zh-CN"><p>条件 (4.12) 保证 $A(y)\le1$。注意：若 $f(x)/g(x)$ 无界，则 $g$ 不能用。接受–拒绝的直觉如下：若候选的密度为 $g(y)$、以概率 $A(y)$ 被接受，则被接受者的密度应当正比于 $A(y)g(y)$；取 $A\propto f/g$ 就得到 $Ag\propto f$。严格证明见定理 4.2。</p></div></div>
+<div class="callout example"><p class="thm-head">Algorithm 4.5（接受–拒绝采样 / acceptance-rejection sampling）</p>
+<div class="bi"><div class="bi-en" lang="en"><pre><code>given c with f(x) ≤ c g(x), ∀x ∈ R
+repeat
+    Y ~ g
+    U ~ U(0,1)
+until U ≤ f(Y)/(c g(Y))
+X ← Y
+deliver X
+</code></pre>
+<p>Smaller values of $c$ correspond to more efficient sampling schemes. The smallest allowable value is $c=\sup_x f(x)/g(x)$. The supremum is over $x$ with $f(x)&gt;0$, that is we can work as if $f(x)/g(x)=0$ when $f(x)=g(x)=0$. We always have $c\ge1$ because $1=\int f(x)\,dx\le\int cg(x)\,dx=c$.</p></div><div class="bi-zh" lang="zh-CN"><pre><code>给定 c，使 f(x) ≤ c g(x) 对一切 x ∈ R 成立
+repeat
+    Y ~ g
+    U ~ U(0,1)
+until U ≤ f(Y)/(c g(Y))
+X ← Y
+输出 X
+</code></pre>
+<p>$c$ 越小，采样方案越高效。允许的最小值是 $c=\sup_x f(x)/g(x)$，上确界只对满足 $f(x)&gt;0$ 的 $x$ 取（即 $f(x)=g(x)=0$ 时可以当作 $f(x)/g(x)=0$）。恒有 $c\ge1$，因为 $1=\int f(x)\,dx\le\int cg(x)\,dx=c$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 4.2（接受–拒绝的正确性 / correctness of acceptance-rejection）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $f(x)$ and $g(x)$ be probability density functions with $f(x)\le cg(x)$ for all $x\in\mathbb{R}$. Then $X$ generated by Algorithm 4.5 has probability density function $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f(x),g(x)$ 是概率密度，且 $f(x)\le cg(x)$ 对一切 $x\in\mathbb{R}$ 成立。则由算法 4.5 生成的 $X$ 的密度为 $f$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（4.2）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $Y\sim g$ and $U\sim U(0,1)$ be independent. Given $Y=y$, the proposal is accepted if $U\le A(y)$ where $A(y)$ satisfies $g(y)A(y)=f(y)/c$. The probability that $Y$ is accepted is
+$$\int_{-\infty}^{\infty}g(y)A(y)\,dy=\int_{-\infty}^{\infty}f(y)/c\,dy=\frac{1}{c}.$$
+Now for any $x\in\mathbb{R}$,
+$$P(X\le x)=\int_{(-\infty,x]}g(y)A(y)\,dy+\left(1-\frac{1}{c}\right)P(X\le x)=\frac{1}{c}\int_{(-\infty,x]}f(y)\,dy+\left(1-\frac{1}{c}\right)P(X\le x),$$
+where the first term comes from acceptance of $Y$ and the second (recursive) term comes from rejection of $Y$. Therefore $P(X\le x)=\int_{(-\infty,x]}f(y)\,dy$ and so $X\sim f$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $Y\sim g$、$U\sim U(0,1)$ 且独立。已知 $Y=y$ 时，若 $U\le A(y)$（其中 $A(y)$ 满足 $g(y)A(y)=f(y)/c$）则接受该候选。$Y$ 被接受的概率是
+$$\int_{-\infty}^{\infty}g(y)A(y)\,dy=\int_{-\infty}^{\infty}f(y)/c\,dy=\frac{1}{c}.$$
+现在对任意 $x\in\mathbb{R}$，
+$$P(X\le x)=\int_{(-\infty,x]}g(y)A(y)\,dy+\left(1-\frac{1}{c}\right)P(X\le x)=\frac{1}{c}\int_{(-\infty,x]}f(y)\,dy+\left(1-\frac{1}{c}\right)P(X\le x),$$
+第一项来自&rdquo;$Y$ 被接受&rdquo;，第二项（递归项）来自&rdquo;$Y$ 被拒绝、重新再来&rdquo;。因此 $P(X\le x)=\int_{(-\infty,x]}f(y)\,dy$，即 $X\sim f$。</p></div></div>
+<p>$\blacksquare$</p>
+<p>注：原文用 $\int_{(-\infty,x]}f(y)\,dy$ 表示 $\int_{-\infty}^{x}f(y)\,dy$；该论证推广到第 5 章的 $d$ 维情形时，只需把 $(-\infty,x]$ 换成矩形 $\prod_{j=1}^{d}(-\infty,x_j]$。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>From the proof of Theorem 4.2 we see that the probability of acceptance is $1/c$. Therefore the number $N$ of proposals that we must make before one is accepted has a geometric distribution with $P(N=k)=c^{-1}(1-c^{-1})^{k-1}$. As a result $E(N)=c$, which is intuitively obvious: if in the long run we accept $1/c$ of the candidates, then we must generate $c$ times as many candidates as accepted variables.</p></div><div class="bi-zh" lang="zh-CN"><p>由定理 4.2 的证明可见接受概率为 $1/c$。因此从开始到第一次被接受所需的候选个数 $N$ 服从几何分布：$P(N=k)=c^{-1}(1-c^{-1})^{k-1}$。于是 $E(N)=c$，这与直觉一致：若长期看只有 $1/c$ 的候选被接受，则为了得到同样多的被接受变量，必须生成 $c$ 倍多的候选。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 4.25（用 Cauchy 分布做提议抽正态 / normal from Cauchy）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $f(x)=\phi(x)$ be the $N(0,1)$ density and $g(x)=\pi^{-1}(1+x^2)^{-1}$ be the standard Cauchy distribution. We can sample $Y\sim g$ and accept $Y=y$ with probability $f(y)/(cg(y))$ where
+$$c=\sup_x\sqrt{\frac{\pi}{2}}\,(1+x^2)\exp(-x^2/2).$$
+The supremum is attained at $x=\pm1$ and has value $c\approx1.52$. As a result, the acceptance probability is $1/c\approx0.658$. We cannot use acceptance-rejection with proposals from $N(0,1)$ to sample from the Cauchy distribution because $g(x)/f(x)$ is unbounded.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $f(x)=\phi(x)$（$N(0,1)$ 密度）、$g(x)=\pi^{-1}(1+x^2)^{-1}$（标准 Cauchy 分布）。可以从 $g$ 抽 $Y$，并以概率 $f(y)/(cg(y))$ 接受 $Y=y$，其中
+$$c=\sup_x\sqrt{\frac{\pi}{2}}\,(1+x^2)\exp(-x^2/2).$$
+上确界在 $x=\pm1$ 取到，值 $c\approx1.52$，故接受概率 $1/c\approx0.658$。反过来，用 $N(0,1)$ 作提议去抽 Cauchy 分布则不行，因为 $g(x)/f(x)$ 无界（Cauchy 的尾部比正态重得多）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>There is a geometric interpretation to acceptance-rejection sampling. If we sample a point $(X,Z)$ uniformly in the portion of the plane between the horizontal axis and the curve $f(x)$, then the marginal distribution of $X$ is $f$. To get such a point $(X,Z)$ we can sample uniformly from the region under the curve $cg(x)$ which lies above $f(x)$ and keep only the points below $f$. To establish the geometric interpretation, we introduce sets of the form
+$$S_M(h)=\left\{(x,z)\mid 0\le z\le Mh(x),\ x\in\mathbb{R}\right\}\subset\mathbb{R}^2,$$
+where $h$ is a probability density function on $\mathbb{R}$, such as $f$ or $g$, and $M&gt;0$ could be either $1$ or $c$ as needed.</p></div><div class="bi-zh" lang="zh-CN"><p>接受–拒绝采样有一个几何解释：若在平面上&rdquo;横轴与曲线 $f(x)$ 之间&rdquo;的区域里均匀取点 $(X,Z)$，则 $X$ 的边缘分布就是 $f$。要得到这样的点 $(X,Z)$，可以先在&rdquo;位于 $f$ 上方、由 $cg(x)$ 围出的区域&rdquo;里均匀取点，只保留下方落在 $f$ 之下的点。为把这一几何解释说清楚，引入集合
+$$S_M(h)=\left\{(x,z)\mid 0\le z\le Mh(x),\ x\in\mathbb{R}\right\}\subset\mathbb{R}^2,$$
+其中 $h$ 是 $\mathbb{R}$ 上的概率密度（如 $f$ 或 $g$），$M&gt;0$ 视需要取 $1$ 或 $c$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 4.3（曲线下均匀取点的边缘分布 / marginal of a uniform point under a curve）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $(X,Z)\sim U(S_M(h))$ for $M&gt;0$ and a probability density function $h$ on $\mathbb{R}$, then $X\sim h$.</p></div><div class="bi-zh" lang="zh-CN"><p>若对 $M&gt;0$ 与 $\mathbb{R}$ 上的概率密度 $h$ 有 $(X,Z)\sim U(S_M(h))$，则 $X\sim h$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（4.3）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Write $S=S_M(h)$, suppose that $(X,Z)\sim U(S)$ and pick $x\in\mathbb{R}$. Then
+$$P(X\le x)=\frac{\operatorname{vol}\left(S\cap(-\infty,x]\times[0,\infty)\right)}{\operatorname{vol}(S)}=\frac{\int_{(-\infty,x]}\int_0^{Mh(y)}1\,dz\,dy}{\int_{\mathbb{R}}\int_0^{Mh(y)}1\,dz\,dy}.$$
+Now $\int_0^{Mh(y)}1\,dz=Mh(y)$ and so $P(X\le x)=\int_{(-\infty,x]}h(y)\,dy$, as required.</p></div><div class="bi-zh" lang="zh-CN"><p>记 $S=S_M(h)$，设 $(X,Z)\sim U(S)$，取 $x\in\mathbb{R}$。则
+$$P(X\le x)=\frac{\operatorname{vol}\left(S\cap(-\infty,x]\times[0,\infty)\right)}{\operatorname{vol}(S)}=\frac{\int_{(-\infty,x]}\int_0^{Mh(y)}1\,dz\,dy}{\int_{\mathbb{R}}\int_0^{Mh(y)}1\,dz\,dy}.$$
+而 $\int_0^{Mh(y)}1\,dz=Mh(y)$，故 $P(X\le x)=\int_{(-\infty,x]}h(y)\,dy$，即所求（分母为 $M\cdot1=M$，约掉）。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 4.4（构造曲线下均匀点 / constructing a uniform point under a curve）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $X\sim h$ and that $Z=Mh(X)U$ where $U\sim U(0,1)$ is independent of $X$ and $M&gt;0$. Then $(X,Z)\sim U(S_M(h))$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X\sim h$，$Z=Mh(X)U$，其中 $U\sim U(0,1)$ 与 $X$ 独立、$M&gt;0$。则 $(X,Z)\sim U(S_M(h))$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（4.4）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This follows from Devroye (1986, Theorem 3.1). We sketch it here under the further assumption that $h$ is Riemann integrable. Let $R\equiv[x_0,x_1]\times[z_0,z_1]$ be an arbitrary rectangle. We need to show that $P((X,Z)\in R)=\operatorname{vol}(R\cap S_M(h))/M$. First assume that $R$ is strictly inside $S=S_M(h)$. Then
+$$P((X,Z)\in R)=\int_{x_0}^{x_1}h(x)P(z_0\le Z\le z_1\mid X=x)\,dx=\int_{x_0}^{x_1}h(x)P\left(\frac{z_0}{Mh(x)}\le U\le\frac{z_1}{Mh(x)}\mid X=x\right)dx=\frac{1}{M}(x_1-x_0)(z_1-z_0)=\frac{\operatorname{vol}(R)}{M}.$$
+Similarly, if $R\cap S_M(h)=\varnothing$ then $P((X,Z)\in R)=0$. A general rectangle may intersect $S_M(h)$ without being contained in it. We can write that rectangle as the union of $n^2$ congruent subrectangles with height and width $1/n$ times that of the original. The probability content of the rectangle is between $1/M$ times the volume of subrectangles contained within $R$ and $1/M$ times the volume of subrectangles that intersect $R$. Those are Riemann sums that converge to $\operatorname{vol}(R\cap S_M(h))$ for Riemann integrable $h$.</p></div><div class="bi-zh" lang="zh-CN"><p>此结论来自 Devroye (1986, 定理 3.1)。这里在&rdquo;$h$ Riemann 可积&rdquo;的额外假设下给一个梗概。取任意矩形 $R\equiv[x_0,x_1]\times[z_0,z_1]$，需证 $P((X,Z)\in R)=\operatorname{vol}(R\cap S_M(h))/M$。先设 $R$ 严格含于 $S=S_M(h)$ 内：
+$$P((X,Z)\in R)=\int_{x_0}^{x_1}h(x)P(z_0\le Z\le z_1\mid X=x)\,dx=\int_{x_0}^{x_1}h(x)P\left(\frac{z_0}{Mh(x)}\le U\le\frac{z_1}{Mh(x)}\mid X=x\right)dx=\frac{\operatorname{vol}(R)}{M}.$$
+同理，若 $R\cap S_M(h)=\varnothing$ 则概率为 $0$。一般矩形可能与 $S_M(h)$ 相交但不含于其中：把它拆成 $n^2$ 个全等小矩形（高宽各为原来的 $1/n$），则原矩形的概率含量介于&rdquo;$1/M$ 乘含于 $R$ 的小矩形体积&rdquo;与&rdquo;$1/M$ 乘与 $R$ 相交的小矩形体积&rdquo;之间；当 $h$ Riemann 可积时，这两个 Riemann 和都收敛到 $\operatorname{vol}(R\cap S_M(h))$。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Algorithm 4.5 uses properly normalized density functions. In some applications we know $f$ or $g$ or both only up to a constant of proportionality. For instance $f$ might be a well-known density restricted to a set $A$ whose probability is unknown. The geometric viewpoint shows us that acceptance-rejection sampling can be used when one or both of $f,g$ is unnormalized. As the following theorem shows, we can generate points uniformly under a curve proportional to $g(y)$, accepting only those points under a curve proportional to $f(y)$, and thereby sample from $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>算法 4.5 用的是已归一化的密度。有些应用里我们只知道 $f$ 或 $g$（或两者）的某个常数倍。例如 $f$ 可能是一个著名密度限制在集合 $A$ 上，而 $P(A)$ 未知。几何视角告诉我们：只要 $f,g$ 之一或两者未归一化，接受–拒绝照样可用。如下一条定理所示，我们可以在&rdquo;正比于 $g(y)$ 的曲线&rdquo;下均匀取点，只接受那些落在&rdquo;正比于 $f(y)$ 的曲线&rdquo;之下的点，从而从 $f$ 采样。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 4.5（未归一化密度的接受–拒绝 / acceptance-rejection with unnormalized densities）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\tilde f(x)\ge0$ with $0&lt;\int_{-\infty}^{\infty}\tilde f(x)\,dx&lt;\infty$ and $\tilde g(x)\ge0$ with $0&lt;\int_{-\infty}^{\infty}\tilde g(x)\,dx&lt;\infty$. Suppose that $\tilde f(x)\le c\tilde g(x)$ holds for all $x$ and some $c&lt;\infty$. Let candidates $Y$ be sampled from the density proportional to $\tilde g$. Let a candidate $Y=y$ be accepted with probability $\tilde f(y)/(c\tilde g(y))$. Then the accepted random variables have probability density proportional to $\tilde f$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\tilde f(x)\ge0$ 且 $0&lt;\int_{-\infty}^{\infty}\tilde f(x)\,dx&lt;\infty$；$\tilde g(x)\ge0$ 且 $0&lt;\int_{-\infty}^{\infty}\tilde g(x)\,dx&lt;\infty$。设对一切 $x$ 与某个 $c&lt;\infty$ 有 $\tilde f(x)\le c\tilde g(x)$。令候选 $Y$ 按正比于 $\tilde g$ 的密度抽取，并以概率 $\tilde f(y)/(c\tilde g(y))$ 接受候选 $Y=y$。则被接受的随机变量的密度正比于 $\tilde f$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（4.5）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $U\sim U(0,1)$ independently of $Y\sim g$ where $g(y)=\tilde g(y)/c_g$ for $c_g=\int_{-\infty}^{\infty}\tilde g(y)\,dy$. Define $Z=cU\tilde g(Y)=cc_gUg(Y)$. By Theorem 4.4 the candidates satisfy $(Y,Z)\sim U(S_{cc_g}(g))$. We may accept the points that satisfy $U\le\tilde f(Y)/(c\tilde g(Y))$, in which case $Z\le\tilde f(Y)=c_ff(Y)$. An accepted point $(X,Z)\sim U(S_{cc_g}(g)\cap S_{c_f}(f))$. Now $cc_gg(y)=c\tilde g(y)\ge\tilde f(y)=c_ff(y)$ so $S_{c_f}(f)\subseteq S_{cc_g}(g)$. Therefore the accepted points satisfy $(X,Z)\sim U(S_{c_f}(f))$ and so their first component has distribution $f$ by Theorem 4.3. The acceptance probability is
+$$\frac{\operatorname{vol}(S_{c_f}(f))}{\operatorname{vol}(S_{cc_g}(g))}=\frac{c_f}{cc_g},$$
+where $c_f$ and $c_g$ are the integrals of $\tilde f$ and $\tilde g$ respectively.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $U\sim U(0,1)$ 与 $Y\sim g$ 独立，其中 $g(y)=\tilde g(y)/c_g$、$c_g=\int_{-\infty}^{\infty}\tilde g(y)\,dy$。令 $Z=cU\tilde g(Y)=cc_gUg(Y)$。由定理 4.4，候选满足 $(Y,Z)\sim U(S_{cc_g}(g))$。我们接受满足 $U\le\tilde f(Y)/(c\tilde g(Y))$ 的点，此时 $Z\le\tilde f(Y)=c_ff(Y)$。于是被接受的点 $(X,Z)\sim U(S_{cc_g}(g)\cap S_{c_f}(f))$。而 $cc_gg(y)=c\tilde g(y)\ge\tilde f(y)=c_ff(y)$，故 $S_{c_f}(f)\subseteq S_{cc_g}(g)$。因此被接受的点满足 $(X,Z)\sim U(S_{c_f}(f))$，由定理 4.3 其第一分量的分布为 $f$。接受概率为
+$$\frac{\operatorname{vol}(S_{c_f}(f))}{\operatorname{vol}(S_{cc_g}(g))}=\frac{c_f}{cc_g},$$
+其中 $c_f$、$c_g$ 分别是 $\tilde f$、$\tilde g$ 的积分。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="callout example"><p class="thm-head">Example 4.26（正态分布的尾部 / tail of a normal distribution）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Here we sample from the tail of a normal distribution by shifting and scaling exponentially distributed proposals. Let $f(x)\propto\tilde f(x)=\exp(-x^2/2)$ on $[A,\infty)$ where $A\ge1$. Let $g(x)\propto\tilde g(x)=\exp(-A(x-A))$ on $[A,\infty)$. We can sample from $g$ by taking $Y\sim A+\mathrm{Exp}(1)/A$. Using complementary inversion, our proposal is $Y=A-\log(U)/A$. The function $\tilde f(x)/\tilde g(x)=\exp(A(x-A)-x^2/2)$ is decreasing on $[A,\infty)$ and so $\tilde f(x)/\tilde g(x)\le\tilde f(A)/\tilde g(A)=\exp(-A^2/2)$. Therefore we can use $c=\exp(-A^2/2)$. In this case, we know the normalizing constants. We can use them to find that the acceptance probability is
+$$\frac{1}{c}\frac{\int_A^{\infty}\exp(-x^2/2)\,dx}{\int_A^{\infty}\exp(-A(x-A))\,dx}=A\exp\left(\frac{A^2}{2}\right)\sqrt{2\pi}\,\Phi(-A).$$</p></div><div class="bi-zh" lang="zh-CN"><p>这里用平移缩放的指数提议来抽正态分布的尾部。令 $f(x)\propto\tilde f(x)=\exp(-x^2/2)$ 定义在 $[A,\infty)$ 上（$A\ge1$）；$g(x)\propto\tilde g(x)=\exp(-A(x-A))$，同样定义在 $[A,\infty)$ 上。从 $g$ 抽样可取 $Y\sim A+\mathrm{Exp}(1)/A$，用补逆变换即 $Y=A-\log(U)/A$。函数 $\tilde f(x)/\tilde g(x)=\exp(A(x-A)-x^2/2)$ 在 $[A,\infty)$ 上递减，故 $\tilde f(x)/\tilde g(x)\le\tilde f(A)/\tilde g(A)=\exp(-A^2/2)$，于是可取 $c=\exp(-A^2/2)$。此处归一化常数已知，可算出接受概率为
+$$\frac{1}{c}\frac{\int_A^{\infty}\exp(-x^2/2)\,dx}{\int_A^{\infty}\exp(-A(x-A))\,dx}=A\exp\left(\frac{A^2}{2}\right)\sqrt{2\pi}\,\Phi(-A).$$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>A related standard trick: to sample uniformly from the unit sphere $S^{2}$, sample uniformly in the cube $[-1,1]^{3}$, reject points outside the unit ball, and normalize the survivors. The rejection step is an instance of Theorem 4.2 with $f$ the uniform density on the ball and $g$ the uniform density on the cube, $c=8/(4\pi/3)=6/\pi$, so the acceptance probability is $\pi/6\approx0.524$. Normalizing a uniform point of the ball gives a uniform point of the sphere because the map $x\mapsto x/\|x\|$ pushes the ball&rsquo;s volume measure forward to the sphere&rsquo;s area measure with constant density.</p></div><div class="bi-zh" lang="zh-CN"><p>一个相关的标准技巧：要在单位球面 $S^{2}$ 上均匀采样，先在立方体 $[-1,1]^{3}$ 里均匀取点，拒绝落在单位球外的点，再把留下的点归一化。拒绝这一步正是定理 4.2 的实例：$f$ 取球上的均匀密度、$g$ 取立方体上的均匀密度，$c=8/(4\pi/3)=6/\pi$，故接受概率为 $\pi/6\approx0.524$。把球内的均匀点归一化即得球面上的均匀点，因为映射 $x\mapsto x/\|x\|$ 把球的体积测度前推为球面的面积测度，且密度为常数。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>A pixel is an estimator, not a value.</strong> Equation (2.1) is literally the renderer&rsquo;s inner loop: $\hat\mu_n$ is the pixel&rsquo;s accumulated radiance divided by $n$. Equations (2.4) and (2.5) say this estimator is unbiased with variance $\sigma^{2}/n$, which is why a converged render is &ldquo;correct on average&rdquo; and why the error bar shrinks as $1/\sqrt{n}$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>像素是估计量，不是一个值。</strong> 式 (2.1) 字面就是渲染器的内层循环：$\hat\mu_n$ 是像素累积辐射亮度除以 $n$。(2.4) 与 (2.5) 说这个估计量无偏、方差为 $\sigma^{2}/n$——这就是&rdquo;收敛的渲染在平均意义下正确&rdquo;、误差条按 $1/\sqrt{n}$ 收缩的原因。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="2">
+<li><strong>Sample count versus variance is an exchange rate, not a law of nature.</strong> From (2.5), quadrupling $n$ only halves the noise; equivalently, halving $\sigma^{2}$ is worth exactly as much as doubling $n$. This is the entire economic argument for <a href="1303-方差缩减.html">1303 方差缩减</a>: it is cheaper to shrink $\sigma$ than to add samples.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="2">
+<li><strong>采样数与方差之间是兑换率，不是自然律。</strong> 由 (2.5)，$n$ 翻四倍只让噪声减半；等价地，把 $\sigma^{2}$ 减半与把 $n$ 加倍收益完全相同。这正是 <a href="1303-方差缩减.html">1303 方差缩减</a> 的全部经济学论证：压低 $\sigma$ 比加样本便宜。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="3">
+<li><strong>Inverse transform is how light sources are chosen.</strong> Discretize the light-selection probabilities into cumulative sums, draw one $U$, and return the first index whose cumulative probability exceeds $U$ — that is exactly (4.2) with a discrete $F$ (§4.4). The same $U$ then feeds the direction sample, so the two uniforms are consumed in a fixed order; this is what makes light sampling stratifiable and what makes common random numbers work across shading models (§4.1).</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="3">
+<li><strong>逆变换就是光源选择的实现方式。</strong> 把各光源的选择概率累积成数组，取一个 $U$，返回第一个累积概率超过 $U$ 的下标——这正是 $F$ 离散时的 (4.2)（§4.4）。同一个 $U$ 随后用于方向采样，两个均匀数的消耗顺序固定；这让光源采样可分层，也让公共随机数能跨着色模型生效（§4.1）。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="4">
+<li><strong>Rejection sampling is how sphere and hemisphere samples are made uniform.</strong> Sampling $\theta$ uniformly in $[0,\pi]$ and $\phi$ uniformly in $[0,2\pi]$ is <em>not</em> uniform on the sphere — the density carries a $\sin\theta$ factor, which is exactly the Jacobian issue of (4.8). Rejection (cube → ball → normalize, acceptance $\pi/6\approx0.524$; or disc → hemisphere, acceptance $1/2$) avoids the Jacobian entirely by construction, at the cost of $E(N)=c$ proposals per sample (Theorem 4.2). Cosine-weighted hemisphere sampling can also be done by rejection on the disc, or better by Malley&rsquo;s method (sample the disc, lift to the hemisphere), which is the geometric statement of Theorem 4.3.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="4">
+<li><strong>拒绝采样是球面与半球均匀采样的实现方式。</strong> 在 $[0,\pi]$ 上均匀取 $\theta$、在 $[0,2\pi]$ 上均匀取 $\phi$ <strong>并不</strong>给出球面上的均匀分布——密度里带着 $\sin\theta$ 因子，这正是 (4.8) 的 Jacobian 问题。拒绝法（立方体 → 球 → 归一化，接受率 $\pi/6\approx0.524$；或圆盘 → 半球，接受率 $1/2$）在构造上完全绕开了 Jacobian，代价是每个样本需要 $E(N)=c$ 个候选（定理 4.2）。余弦加权的半球采样也可以用圆盘上的拒绝法实现，更好的做法是 Malley 方法（先在圆盘上采样，再抬到半球），它正是定理 4.3 的几何陈述。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="5">
+<li><strong>The subgraph picture is the mental model for every pdf.</strong> $S_M(h)=\{(x,z):0\le z\le Mh(x)\}$ turns &ldquo;sample from a density&rdquo; into &ldquo;throw darts under a curve&rdquo;. Theorem 4.3 says the horizontal coordinate of a uniform dart is correctly distributed; Theorem 4.5 says the curve need not be normalized. This is why unnormalized BRDF lobes (with unknown normalization) can still be sampled by rejection, and why the acceptance rate reads off as an area ratio $c_f/(cc_g)$.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="5">
+<li><strong>&ldquo;曲线下区域&rdquo;是每个 pdf 的心智模型。</strong> $S_M(h)=\{(x,z):0\le z\le Mh(x)\}$ 把&rdquo;从密度采样&rdquo;变成&rdquo;在曲线下撒点&rdquo;。定理 4.3 说均匀撒点的横坐标分布正确；定理 4.5 说曲线不必归一化。这就是为什么归一化常数未知的 BRDF 波瓣也能用拒绝法采样，也是为什么接受率可以直接读成面积比 $c_f/(cc_g)$。</li>
+</ol></div></div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1 / Self-check 1</p>
+<p>用 (2.5) 说明：若要把 RMSE 从 $0.1$ 降到 $0.01$，样本数要增加多少倍？若同时把方差减半呢？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>RMSE $=\sigma/\sqrt{n}$。要缩小 $10$ 倍需 $n$ 增 $100$ 倍。若同时把 $\sigma^{2}$ 减半（$\sigma$ 变为 $\sigma/\sqrt2$），则 $\sigma/\sqrt{2n'}=\sigma/(10\sqrt n)$ 要求 $2n'=100n$，即 $n'=50n$——只需 $50$ 倍。这说明&rdquo;降方差&rdquo;与&rdquo;加样本&rdquo;在同一兑换率上，两者可以相乘叠加。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2 / Self-check 2</p>
+<p>为什么 Box–Muller 需要 $\sqrt{-2\log U_1}$，而不是 $\sqrt{-2\log(1-U_1)}$？两者都对吗？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>两者都对。$U_1\sim U(0,1)$ 时 $1-U_1$ 也服从 $U(0,1)$，而 $-\log$ 是单调变换，故 $-\log U_1$ 与 $-\log(1-U_1)$ 都服从 $\mathrm{Exp}(1)$。Box–Muller 需要的是&rdquo;半径平方 $R^{2}\sim2\,\mathrm{Exp}(1)$&rdquo;，即 $R=\sqrt{2E}$、$E\sim\mathrm{Exp}(1)$；用哪种写法只影响数值细节（$U_1$ 接近 $0$ 时 $-\log U_1$ 数值更稳，因为不必先做 $1-U_1$ 的相减消位）。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3 / Self-check 3</p>
+<p>用 Theorem 4.1 说明：为什么&rdquo;$F$ 有平坦段&rdquo;和&rdquo;$F$ 有跳跃&rdquo;都不会破坏逆变换的正确性？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>定理 4.1 的证明只用到一个等价关系：$F(x)\le u\iff x\le F^{-1}(u)$，而它只依赖 $F$ 单调不减与右连续（保证 (4.2) 的下确界取到）。平坦段上 $F^{-1}$ 取左端点，跳跃段上整段 $u$ 映到跳跃点——两种情形下上述等价关系仍然成立，故 $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$。换言之，正确性只要求 $F$ 是&rdquo;合法的 CDF&rdquo;，不要求它严格递增或连续。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4 / Self-check 4</p>
+<p>设 $g$ 是 $[0,1]$ 上的均匀密度、$f(x)=2x$（$0\le x\le1$）。用拒绝采样时最优的 $c$ 是多少？接受率多少？期望尝试次数多少？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$f(x)/g(x)=2x$ 在 $[0,1]$ 上最大为 $2$，故最优 $c=2$。接受概率 $1/c=1/2$，期望尝试次数 $E(N)=c=2$。</p>
+<p>也可以直接用逆变换：$F(x)=x^{2}$，$F^{-1}(u)=\sqrt u$，一次采样即得，无拒绝。这说明&rdquo;拒绝采样可用&rdquo;不等于&rdquo;应当用&rdquo;——能用逆变换时逆变换更省。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5 / Self-check 5</p>
+<p>为什么不能用 $N(0,1)$ 作提议分布去抽 Cauchy 分布，却可以反过来（Example 4.25）？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>拒绝采样要求 $f\le cg$，即 $f/g$ 有界。以 Cauchy 为目标 $f$、正态为提议 $g$ 时 $f/g$ 在尾部趋于无穷（Cauchy 尾部 $\sim1/(\pi x^{2})$，正态尾部 $\sim e^{-x^{2}/2}$），故不存在有限的 $c$——这正对应&rdquo;拒绝法抽不出比提议更重的尾&rdquo;。</p>
+<p>反过来以正态为目标、Cauchy 为提议，$f/g\propto(1+x^{2})e^{-x^{2}/2}$ 有界，上确界在 $x=\pm1$ 取到，$c\approx1.52$，接受率约 $0.658$。<strong>经验法则：提议分布的尾部必须至少和目标一样重。</strong></p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6 / Self-check 6</p>
+<p>在单位球面上均匀采样，若用&rdquo;立方体拒绝 + 归一化&rdquo;，接受率是多少？若改用&rdquo;球坐标 + 按 $\sin\theta$ 加权&rdquo;呢？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>立方体拒绝：$c=\lambda_3([-1,1]^{3})/\lambda_3(B^{3})=8/(4\pi/3)=6/\pi$，接受率 $\pi/6\approx0.524$，即平均约 $1.91$ 个候选出一个点。</p>
+<p>球坐标法：取 $\phi=2\pi U_1$、$\theta=\arccos(1-2U_2)$（对 $\cos\theta$ 均匀而非对 $\theta$ 均匀），一次成功，接受率 $1$，但要算 $\arccos$。若错误地对 $\theta$ 均匀采样，则密度带有 $\sin\theta$ 偏差，两极会过密——这正是 (4.8) 的 Jacobian 被漏掉的表现。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a> —— 期望、方差、分布函数、i.i.d. 的定义；本篇的 $\mu,\sigma^{2}$、Theorem 2.1 的 CLT 都建立在那套语言上，Theorem 4.1 与那里的 12.29 是同一件事的两种写法。</li>
+<li><a href="1303-方差缩减.html">1303 方差缩减</a> —— 从 $\sigma/\sqrt{n}$ 出发的第一条工程结论：分层、对偶、公共随机数都在利用逆变换的&rdquo;同一个 $U$&rdquo;性质。</li>
+<li><a href="1304-重要性采样.html">1304 重要性采样</a> —— 把&rdquo;提议分布&rdquo;从&rdquo;必须满足 $f\le cg$&rdquo;放宽到&rdquo;只需 $g&gt;0$ 处 $f&gt;0$&rdquo;，用权重 $f/g$ 代替拒绝，是拒绝采样的连续化推广。</li>
+<li><a href="1804-采样与积分估计.html">1804 采样与积分估计</a> —— 像素 = 估计量、噪声 = 标准差；本篇 (2.1)–(2.5) 是那一篇所有误差条的数学出处。</li>
+<li><a href="1703-数值积分与快速变换.html">1703 数值积分与快速变换</a> —— Simpson 的 $O(n^{-4})$ 与蒙特卡洛的 $O(n^{-1/2})$ 的对照，以及&rdquo;维数诅咒&rdquo;的定量说明。</li>
+<li><a href="1901-术语表.html">1901 术语表</a> —— estimator、unbiased、acceptance rate、inverse transform 等术语的中英对照。</li>
+</ul>
+<h2 id="exercises-in-the-source">习题 / Exercises in the source</h2>
+<p>Ch.2 的习题（§2.9）与 Ch.4 的习题（§4.10）未逐题翻译。与本篇正文直接相关的是：Exercise 4.10（验证 Example 4.25 中 $c$ 的上确界在 $x=\pm1$ 取到）、Exercise 4.3（说明 (4.3) 对离散 $F$ 失效）以及 §2.3 中关于分位数与比率估计的习题。原书 §2.4–§2.8 讨论用蒙特卡洛估计概率、分位数、比率与重尾情形，属于专门话题，本篇未展开。</p><div class="note-foot"><div class="pager"><span><a href="1301-概率空间与随机变量.html">← 1301 概率空间与随机变量</a></span><span><a href="1303-方差缩减.html">1303 方差缩减 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1301-概率空间与随机变量.html">1301</a><a class="chip" href="1303-方差缩减.html">1303</a><a class="chip" href="1304-重要性采样.html">1304</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

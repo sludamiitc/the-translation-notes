@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 首页</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1000 · 索引</p><h1>首页 <span class="badge">完成</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#overview">总论 / 符号与约定</a></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-10">索引</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#how-to-read">怎么读 / How to read</a></li><li><a href="#10-real-analysis">10 实分析 / Real analysis</a></li><li><a href="#20-linear-algebra">20 线性代数 / Linear algebra</a></li><li><a href="#30-probability-monte-carlo">30 概率与蒙特卡洛 / Probability &amp; Monte Carlo</a></li><li><a href="#40-measure-theory">40 测度论 / Measure theory</a></li><li><a href="#50-signals-frequency">50 信号与频域 / Signals &amp; frequency</a></li><li><a href="#60-geometry">60 几何 / Geometry</a></li><li><a href="#70-optimization-numerics">70 优化与数值 / Optimization &amp; numerics</a></li><li><a href="#80-rendering-mathematics">80 渲染数学 / Rendering mathematics（本库自写，中英对照）</a></li><li><a href="#90-reference">90 参考 / Reference</a></li><li><a href="#dependency-map">全库依赖图 / Dependency map</a></li></ol></div><div class="callout abstract"><p class="thm-head">What this is / 这是什么</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A bilingual (English–Chinese) knowledge base of the mathematics behind computer graphics: real analysis, linear algebra, probability and Monte Carlo, measure theory, signals and Fourier analysis, geometry and topology, optimization and numerical methods, and the rendering mathematics that uses all of them. Source text is quoted paragraph by paragraph, followed by a full Chinese translation; every formula is native LaTeX.</p></div><div class="bi-zh" lang="zh-CN"><p>一套面向计算机图形学的<strong>中英对照</strong>数学知识库：实分析、线性代数、概率与蒙特卡洛、测度论、信号与傅里叶分析、几何与拓扑、优化与数值方法，以及把上述工具全部用上的渲染数学。原文逐段引用，紧接完整中文翻译；公式全部为原生 LaTeX。</p></div></div>
+</div>
+<h2 id="how-to-read">怎么读 / How to read</h2>
+<div class="callout info"><p class="thm-head">规模 / Scope</p>
+<div class="bi"><div class="bi-en" lang="en"><p>29 translated notes + 5 rendering notes + 4 reference notes, ≈1.89 million characters, 2,200+ EN/ZH paragraph pairs, 1,000+ display formulas. Every definition, theorem and proof in the covered chapters is translated; exercises are listed by number but not translated.</p></div><div class="bi-zh" lang="zh-CN"><p>29 篇翻译笔记 + 5 篇渲染应用 + 4 篇参考，约 189 万字符，2200+ 组 EN/ZH 段落对，1000+ 个独立公式。覆盖章节内的定义、定理、证明全部译出；习题只列编号、未译。</p></div></div>
+</div>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>Entry</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1001-使用说明.html">1001 使用说明</a></td>
+<td>How to use</td>
+<td>对照格式、阅读器设置、记号约定</td>
+</tr>
+<tr>
+<td><a href="1010-学习路线.html">1010 学习路线</a></td>
+<td>Study route</td>
+<td>基础 4 周 / 进阶 6 个月 / 专题速查</td>
+</tr>
+<tr>
+<td><a href="1020-符号与约定.html">1020 符号与约定</a></td>
+<td>Notation</td>
+<td>全库统一记号</td>
+</tr>
+<tr>
+<td><a href="1030-数学地图.html">1030 数学地图</a></td>
+<td>Math map</td>
+<td>主题依赖图</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-real-analysis">10 实分析 / Real analysis</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1101-实数完备性与数列.html">1101 实数完备性与数列</a></td>
+<td>Rudin, <em>Principles</em>, Ch.1 &amp; 3</td>
+<td>上确界、Cauchy 列、级数</td>
+</tr>
+<tr>
+<td><a href="1102-度量空间与紧致性.html">1102 度量空间与紧致性</a></td>
+<td>Rudin, Ch.2 &amp; 4</td>
+<td>开闭集、紧、连续</td>
+</tr>
+<tr>
+<td><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a></td>
+<td>Rudin, Ch.7</td>
+<td>函数列、一致收敛、等度连续</td>
+</tr>
+<tr>
+<td><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a></td>
+<td>Rudin, Ch.9</td>
+<td>导数、压缩映射、反函数/隐函数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="20-linear-algebra">20 线性代数 / Linear algebra</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1201-向量空间与线性映射.html">1201 向量空间与线性映射</a></td>
+<td>Axler, <em>LADR</em>, Ch.1–3</td>
+<td>基、维数、矩阵表示</td>
+</tr>
+<tr>
+<td><a href="1202-特征值与对角化.html">1202 特征值与对角化</a></td>
+<td>Axler, Ch.5 &amp; 8</td>
+<td>特征值、广义特征向量、Jordan 形</td>
+</tr>
+<tr>
+<td><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a></td>
+<td>Axler, Ch.6–7</td>
+<td>正交、伴随、谱定理、SVD</td>
+</tr>
+<tr>
+<td><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a></td>
+<td>Trefethen &amp; Bau, Lectures 1–15</td>
+<td>QR、最小二乘、条件数、稳定性</td>
+</tr>
+<tr>
+<td><a href="1205-矩阵微积分.html">1205 矩阵微积分</a></td>
+<td>Matrix Cookbook（选译）</td>
+<td>矩阵求导、迹、行列式恒等式</td>
+</tr>
+</tbody>
+</table>
+<h2 id="30-probability-monte-carlo">30 概率与蒙特卡洛 / Probability &amp; Monte Carlo</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1301-概率空间与随机变量.html">1301 概率空间与随机变量</a></td>
+<td>Axler, Ch.12 + Owen, Ch.1</td>
+<td>概率=测度、随机变量、期望</td>
+</tr>
+<tr>
+<td><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a></td>
+<td>Owen, Ch.2</td>
+<td>估计量、方差、误差</td>
+</tr>
+<tr>
+<td><a href="1303-方差缩减.html">1303 方差缩减</a></td>
+<td>Owen, Ch.8</td>
+<td>分层、对偶、控制变量</td>
+</tr>
+<tr>
+<td><a href="1304-重要性采样.html">1304 重要性采样</a></td>
+<td>Owen, Ch.9</td>
+<td>权重、有效样本、诊断</td>
+</tr>
+</tbody>
+</table>
+<h2 id="40-measure-theory">40 测度论 / Measure theory</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1401-测度与可测函数.html">1401 测度与可测函数</a></td>
+<td>Axler, <em>MIRA</em>, §2</td>
+<td>外测度、σ-代数、可测函数</td>
+</tr>
+<tr>
+<td><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a></td>
+<td>Axler, §3</td>
+<td>积分、MCT、Fatou、DCT</td>
+</tr>
+<tr>
+<td><a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a></td>
+<td>Axler, §5 &amp; §9</td>
+<td>Fubini、全变差、密度</td>
+</tr>
+</tbody>
+</table>
+<div class="callout tip"><p class="thm-head">深读卷</p>
+<p>同目录 <code>vaults/measure-theory</code> 是<strong>中英对照完整版</strong>（33 篇，176 万字符，22 篇正文全证明）。这里 §40 的三篇是压缩导读；要逐条读证明、看原文措辞，去那个库。</p>
+</div>
+<h2 id="50-signals-frequency">50 信号与频域 / Signals &amp; frequency</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1501-傅里叶级数.html">1501 傅里叶级数</a></td>
+<td>Stein &amp; Shakarchi, Ch.1–2</td>
+<td>热方程、系数、收敛</td>
+</tr>
+<tr>
+<td><a href="1502-傅里叶变换.html">1502 傅里叶变换</a></td>
+<td>Stein &amp; Shakarchi, Ch.5</td>
+<td>变换、卷积、Plancherel</td>
+</tr>
+<tr>
+<td><a href="1503-采样定理与重建.html">1503 采样定理与重建</a></td>
+<td>Oppenheim &amp; Schafer, Ch.4</td>
+<td>采样、混叠、重建滤波器</td>
+</tr>
+<tr>
+<td><a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a></td>
+<td>Oppenheim &amp; Schafer, Ch.8–9</td>
+<td>DFT、循环卷积、FFT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="60-geometry">60 几何 / Geometry</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1601-曲线与曲面.html">1601 曲线与曲面</a></td>
+<td>do Carmo, Ch.1–2</td>
+<td>参数曲线、第一/第二基本形式</td>
+</tr>
+<tr>
+<td><a href="1602-曲率.html">1602 曲率</a></td>
+<td>do Carmo, Ch.3</td>
+<td>Gauss 映射、主曲率、Gauss 曲率</td>
+</tr>
+<tr>
+<td><a href="1603-光滑流形与切空间.html">1603 光滑流形与切空间</a></td>
+<td>Lee, Ch.1–3</td>
+<td>流形、光滑映射、切向量</td>
+</tr>
+<tr>
+<td><a href="1604-微分形式与积分.html">1604 微分形式与积分</a></td>
+<td>Lee, Ch.14–16</td>
+<td>形式、外微分、Stokes</td>
+</tr>
+<tr>
+<td><a href="1605-离散微分几何.html">1605 离散微分几何</a></td>
+<td>Crane, Ch.2–6</td>
+<td>单纯复形、离散曲率、Laplace</td>
+</tr>
+<tr>
+<td><a href="1606-计算拓扑.html">1606 计算拓扑</a></td>
+<td>Edelsbrunner &amp; Harer, Ch.1–3</td>
+<td>复形、同调、Betti 数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="70-optimization-numerics">70 优化与数值 / Optimization &amp; numerics</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>原文</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a></td>
+<td>Boyd &amp; Vandenberghe, Ch.2–3</td>
+<td>凸性、共轭、拟凸</td>
+</tr>
+<tr>
+<td><a href="1702-无约束优化.html">1702 无约束优化</a></td>
+<td>Nocedal &amp; Wright, Ch.1–3</td>
+<td>最优性条件、线搜索、收敛</td>
+</tr>
+<tr>
+<td><a href="1703-数值积分与快速变换.html">1703 数值积分与快速变换</a></td>
+<td>Heath, Ch.8 &amp; 12</td>
+<td>求积、FFT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="80-rendering-mathematics">80 渲染数学 / Rendering mathematics（本库自写，中英对照）</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1801-辐射度量学.html">1801 辐射度量学</a></td>
+<td>radiance/irradiance、立体角、传输方程</td>
+</tr>
+<tr>
+<td><a href="1802-BRDF-与微表面.html">1802 BRDF 与微表面</a></td>
+<td>能量守恒、Cook–Torrance、GGX/Smith</td>
+</tr>
+<tr>
+<td><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a></td>
+<td>$S^2$ 上的积分、SH 投影、旋转</td>
+</tr>
+<tr>
+<td><a href="1804-采样与积分估计.html">1804 采样与积分估计</a></td>
+<td>MC 估计、分层、MIS、QMC</td>
+</tr>
+<tr>
+<td><a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a></td>
+<td>路径空间、吞吐量、Neumann 级数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="90-reference">90 参考 / Reference</h2>
+<table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="1901-术语表.html">1901 术语表</a></td>
+<td>中英术语对照</td>
+</tr>
+<tr>
+<td><a href="1902-定理速查.html">1902 定理速查</a></td>
+<td>按主题查定理</td>
+</tr>
+<tr>
+<td><a href="1903-书单与章节映射.html">1903 书单与章节映射</a></td>
+<td>原书 → 本库笔记 → 页码</td>
+</tr>
+<tr>
+<td><a href="1904-符号-公式索引.html">1904 符号-公式索引</a></td>
+<td>常用公式速查</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependency-map">全库依赖图 / Dependency map</h2>
+<pre><code class="language-mermaid">graph TD
+  A[101 实数完备性与数列] --&gt; B[102 度量空间与紧致性]
+  B --&gt; C[103 连续性与一致收敛]
+  C --&gt; D[104 多元微分与反函数定理]
+  A --&gt; E[201 向量空间与线性映射]
+  E --&gt; F[202 特征值与对角化]
+  F --&gt; G[203 内积空间与谱定理]
+  G --&gt; H[204 QR 最小二乘与条件数]
+  B --&gt; I[401 测度与可测函数]
+  I --&gt; J[402 积分与收敛定理]
+  J --&gt; K[403 乘积测度与 Radon–Nikodym]
+  K --&gt; L[301 概率空间与随机变量]
+  L --&gt; M[302 蒙特卡洛基础]
+  M --&gt; N[303 方差缩减]
+  N --&gt; O[304 重要性采样]
+  C --&gt; P[501 傅里叶级数]
+  P --&gt; Q[502 傅里叶变换]
+  Q --&gt; R[503 采样定理与重建]
+  R --&gt; S[504 DFT 与 FFT]
+  D --&gt; T[601 曲线与曲面]
+  T --&gt; U[602 曲率]
+  U --&gt; V[603 光滑流形与切空间]
+  V --&gt; W[604 微分形式与积分]
+  E --&gt; X[605 离散微分几何]
+  X --&gt; Y[606 计算拓扑]
+  G --&gt; Z[701 凸集与凸函数]
+  Z --&gt; AA[702 无约束优化]
+  O --&gt; AB[804 采样与积分估计]
+  G --&gt; AC[803 球面几何与球谐]
+  AB --&gt; AD[805 光传输与路径积分]
+  AC --&gt; AD
+  AD --&gt; AE[801 辐射度量学]
+  AE --&gt; AF[802 BRDF 与微表面]
+</code></pre><div class="note-foot"><div class="pager"><span><a href="999-demo.html">← 999 示例笔记：方言与渲染链</a></span><span><a href="1001-使用说明.html">1001 使用说明 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="999-demo.html">999</a><a class="chip" href="1001-使用说明.html">1001</a><a class="chip" href="1010-学习路线.html">1010</a><a class="chip" href="1020-符号与约定.html">1020</a><a class="chip" href="1030-数学地图.html">1030</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

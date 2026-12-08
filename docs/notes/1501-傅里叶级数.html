@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傅里叶级数</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 傅里叶级数</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1501 · 信号与频域</p><h1>傅里叶级数 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#signals">信号与频域</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Stein &amp; Shakarchi, Fourier Analysis: An Introduction, Ch.1（起源：弦振动与热方程）、Ch.2（傅里叶级数的基本性质）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-15">信号与频域</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#11-derivation-of-the-wave-equation">1.1 弦振动方程的推导 / Derivation of the wave equation</a></li><li><a href="#12-solution-to-the-wave-equation">1.2 波动方程的解法 / Solution to the wave equation</a></li><li><a href="#21-derivation-of-the-heat-equation">2.1 热方程的推导 / Derivation of the heat equation</a></li><li><a href="#22-steady-state-heat-equation-in-the-disc">2.2 圆盘上的稳态热方程 / Steady-state heat equation in the disc</a></li><li><a href="#23-fourier-coefficients-and-partial-sums">2.3 傅里叶系数与部分和 / Fourier coefficients and partial sums</a></li><li><a href="#24-uniqueness-of-fourier-series">2.4 傅里叶系数的唯一性 / Uniqueness of Fourier series</a></li><li><a href="#25-convolutions">2.5 卷积 / Convolutions</a></li><li><a href="#26-good-kernels">2.6 好核 / Good kernels</a></li><li><a href="#27-cesaro-fejer-cesaro-summability-and-fejers-theorem">2.7 Cesàro 求和与 Fejér 定理 / Cesàro summability and Fejér’s theorem</a></li><li><a href="#28-abel-poisson-abel-summability-and-the-poisson-kernel">2.8 Abel 求和与 Poisson 核 / Abel summability and the Poisson kernel</a></li><li><a href="#29-parseval-parseval-and-mean-square-convergence">2.9 Parseval 恒等式与均方收敛 / Parseval and mean-square convergence</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Where Fourier series come from (the vibrating string, the heat equation) and what they are good for: the coefficients, the Dirichlet and Poisson kernels, convolution, and the three senses in which a series can recover a function (uniform, Cesàro, Abel). The chapter&rsquo;s punchline is that pointwise convergence is delicate, while <em>averaged</em> convergence is robust.</p></div><div class="bi-zh" lang="zh-CN"><p>傅里叶级数从哪里来（弦振动、热方程），以及它能做什么：系数、Dirichlet 核与 Poisson 核、卷积，以及级数还原一个函数的三种意义（一致、Cesàro、Abel）。本章的要点是：逐点收敛很脆弱，而<strong>取平均后的收敛</strong>非常稳固。</p></div></div>
+</div>
+<p>本篇记号随原书：圆上的函数以 $2\pi$ 为周期，变量写作 $\theta$；$\hat f(n)$ 为第 $n$ 个傅里叶系数；$S_N(f)$ 为第 $N$ 个对称部分和；卷积记 $f*g$。向量一律用粗体 $\mathbf{v}$（本篇基本不出现）。</p>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<ul>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a> —— $\hat f$、$f*g$、$\operatorname{sinc}$ 的全库约定在此。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 傅里叶系数就是 $f$ 在正交基 $e^{in\theta}$ 上的投影；Parseval 就是勾股定理。</li>
+<li><a href="1103-连续性与一致收敛.html">1103 连续性与一致收敛</a> —— 一致收敛、一致连续性、$\epsilon$-$\delta$ 论证贯穿全章（好核定理的证明全靠它们）。</li>
+<li><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a> —— 交换求和与积分（逐项积分）在每一条证明里都要用一次。</li>
+</ul>
+<h2 id="11-derivation-of-the-wave-equation">1.1 弦振动方程的推导 / Derivation of the wave equation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Imagine a homogeneous string placed in the $(x,y)$-plane, and stretched along the $x$-axis between $x=0$ and $x=L$. If it is set to vibrate, its displacement $y=u(x,t)$ is a function of $x$ and $t$, and the goal is to derive the differential equation which governs this function.</p></div><div class="bi-zh" lang="zh-CN"><p>想象一根均匀的弦置于 $(x,y)$ 平面内，沿 $x$ 轴绷紧在 $x=0$ 与 $x=L$ 之间。若使它振动，其位移 $y=u(x,t)$ 就是 $x$ 与 $t$ 的函数，目标是导出支配这个函数的微分方程。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For this purpose, we consider the string as being subdivided into a large number $N$ of masses distributed uniformly along the $x$-axis, so that the $n$th particle has its $x$-coordinate at $x_n=nL/N$. We conceive of the vibrating string as a complex system of $N$ particles, each oscillating in the vertical direction only; unlike the simple harmonic oscillator, each particle has its oscillation linked to its immediate neighbour by the tension of the string.</p></div><div class="bi-zh" lang="zh-CN"><p>为此，把弦看作被分成 $N$ 个大质量块，沿 $x$ 轴均匀分布，第 $n$ 个质点的 $x$ 坐标为 $x_n=nL/N$。于是振动弦是一个由 $N$ 个质点组成的复杂系统，每个质点只在竖直方向振动；与简谐振子不同，每个质点的振动通过弦的张力与其紧邻质点耦合。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We set $y_n(t)=u(x_n,t)$ and note that $x_{n+1}-x_n=h$ with $h=L/N$. If the string has constant density $\rho&gt;0$, it is reasonable to assign mass $\rho h$ to each particle. By Newton&rsquo;s law, $\rho h y_n''(t)$ equals the force acting on the $n$th particle. We assume that this force is due to the two nearby particles, and that the force coming from the right is proportional to $(y_{n+1}-y_n)/h$; hence we can write the tension as $(\tau/h)(y_{n+1}-y_n)$, where $\tau&gt;0$ is the coefficient of tension. There is a similar force $(\tau/h)(y_{n-1}-y_n)$ from the left.</p></div><div class="bi-zh" lang="zh-CN"><p>令 $y_n(t)=u(x_n,t)$，注意 $x_{n+1}-x_n=h$，其中 $h=L/N$。若弦有常密度 $\rho&gt;0$，给每个质点赋质量 $\rho h$ 是合理的。由 Newton 定律，$\rho h y_n''(t)$ 等于作用在第 $n$ 个质点上的力。假设这个力来自相邻两个质点，且来自右侧的力正比于 $(y_{n+1}-y_n)/h$，于是张力可写作 $(\tau/h)(y_{n+1}-y_n)$，其中 $\tau&gt;0$ 是张力系数。来自左侧的力类似，为 $(\tau/h)(y_{n-1}-y_n)$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Altogether, adding these forces gives the relation between the oscillators:
+$$\rho h y_n''(t)=\frac{\tau}{h}\big\{y_{n+1}(t)+y_{n-1}(t)-2y_n(t)\big\}. \tag{1.2}$$</p></div><div class="bi-zh" lang="zh-CN"><p>把这些力相加，得到振子之间的关系：
+$$\rho h y_n''(t)=\frac{\tau}{h}\big\{y_{n+1}(t)+y_{n-1}(t)-2y_n(t)\big\}. \tag{1.2}$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>On the one hand, $y_{n+1}+y_{n-1}-2y_n=u(x_n+h,t)+u(x_n-h,t)-2u(x_n,t)$. On the other hand, for any function $F$ with continuous second derivatives,
+$$\frac{F(x+h)+F(x-h)-2F(x)}{h^{2}}\to F''(x)\quad\text{as } h\to 0 .$$
+Thus, after dividing by $h$ in (1.2) and letting $h$ tend to zero (that is, $N\to\infty$), we conclude that
+$$\rho\frac{\partial^{2}u}{\partial t^{2}}=\tau\frac{\partial^{2}u}{\partial x^{2}},\qquad\text{or}\qquad \frac{1}{c^{2}}\frac{\partial^{2}u}{\partial t^{2}}=\frac{\partial^{2}u}{\partial x^{2}},\quad c=\sqrt{\tau/\rho}.$$
+This is the one-dimensional wave equation; the coefficient $c&gt;0$ is called the velocity of the motion.</p></div><div class="bi-zh" lang="zh-CN"><p>一方面，$y_{n+1}+y_{n-1}-2y_n=u(x_n+h,t)+u(x_n-h,t)-2u(x_n,t)$。另一方面，对任何二阶连续可微的函数 $F$，
+$$\frac{F(x+h)+F(x-h)-2F(x)}{h^{2}}\to F''(x)\quad(h\to0).$$
+于是在 (1.2) 中除以 $h$ 并令 $h\to0$（即 $N\to\infty$），得到
+$$\rho\frac{\partial^{2}u}{\partial t^{2}}=\tau\frac{\partial^{2}u}{\partial x^{2}},\qquad\text{或}\qquad \frac{1}{c^{2}}\frac{\partial^{2}u}{\partial t^{2}}=\frac{\partial^{2}u}{\partial x^{2}},\quad c=\sqrt{\tau/\rho}.$$
+这就是一维波动方程；系数 $c&gt;0$ 称为运动的速度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This PDE comes with an important simplifying remark about scaling. We may write $x=aX$ and $t=bT$ with $a,b&gt;0$; then $\partial^{2}U/\partial X^{2}=a^{2}\partial^{2}u/\partial x^{2}$ and similarly for $t$. Choosing $a=L/\pi$ and $b=L/(c\pi)$ transforms the equation into
+$$\frac{\partial^{2}U}{\partial T^{2}}=\frac{\partial^{2}U}{\partial X^{2}}$$
+on $0\le X\le\pi$, i.e. it sets $c=1$ and the interval to $[0,\pi]$. Hence we do not sacrifice generality by studying the wave equation on $[0,\pi]$ with velocity $c=1$.</p></div><div class="bi-zh" lang="zh-CN"><p>这个偏微分方程附带一条重要的化简说明，关于尺度变换。可令 $x=aX$、$t=bT$，$a,b&gt;0$；则 $\partial^{2}U/\partial X^{2}=a^{2}\partial^{2}u/\partial x^{2}$，对 $t$ 同理。取 $a=L/\pi$、$b=L/(c\pi)$，方程化为 $0\le X\le\pi$ 上的
+$$\frac{\partial^{2}U}{\partial T^{2}}=\frac{\partial^{2}U}{\partial X^{2}},$$
+即把 $c$ 归一为 $1$、把区间归一为 $[0,\pi]$。因此在 $[0,\pi]$ 上、以 $c=1$ 研究波动方程不失一般性。</p></div></div>
+<div class="callout warning"><p class="thm-head">这一步的物理含义 / The physical meaning</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The derivation shows exactly where linearity comes from: the force on each mass is a <em>linear</em> function of the neighbouring displacements, and the continuum limit of a linear system is a linear PDE. Linearity is what later allows us to superpose pure tones, which is the whole reason Fourier series enter the picture.</p></div><div class="bi-zh" lang="zh-CN"><p>这个推导精确地显示了线性从何而来：每个质点所受的力是相邻位移的<strong>线性</strong>函数，而线性系统的连续极限仍是线性偏微分方程。正是线性使我们后来能够叠加纯音，这也是傅里叶级数进入画面的全部原因。</p></div></div>
+</div>
+<h2 id="12-solution-to-the-wave-equation">1.2 波动方程的解法 / Solution to the wave equation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>There are two methods: using traveling waves, and using the superposition of standing waves. While the first is simple and elegant, it does not directly give full insight; the second does, and is of wide applicability. It was first believed that the second method applied only when the initial position and velocity were themselves superpositions of standing waves. As a consequence of Fourier&rsquo;s ideas, it became clear that the problem could be worked either way for all initial conditions.</p></div><div class="bi-zh" lang="zh-CN"><p>有两种方法：行波法，以及驻波叠加法。前者简单优雅，但不直接给出完整洞见；后者给出洞见，且适用范围广。人们最初以为第二种方法只适用于初始位置与初始速度本身就是驻波叠加的情形。由于傅里叶的想法，才清楚这个问题对任意初始条件都可以两路通吃。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><em>Traveling waves.</em>  Assume $c=1$, $L=\pi$. If $F$ is any twice differentiable function, then $u(x,t)=F(x+t)$ and $u(x,t)=F(x-t)$ solve the wave equation — a simple exercise in differentiation. The graph of $F(x-t)$ at time $t=0$ is the graph of $F$; at time $t=1$ it is the graph of $F$ translated to the right by $1$. So $F(x-t)$ is a wave traveling to the right with speed $1$, and $F(x+t)$ one traveling to the left with speed $1$.</p></div><div class="bi-zh" lang="zh-CN"><p><em>行波。</em>  设 $c=1$、$L=\pi$。若 $F$ 是任意二阶可微函数，则 $u(x,t)=F(x+t)$ 与 $u(x,t)=F(x-t)$ 都解波动方程——一次简单的求导练习即可验证。$F(x-t)$ 在 $t=0$ 的图像就是 $F$ 的图像；在 $t=1$ 时则是 $F$ 的图像向右平移 $1$。所以 $F(x-t)$ 是以速度 $1$ 向右传播的行波，$F(x+t)$ 则以速度 $1$ 向左传播。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Since the wave equation is linear, we may superpose two waves traveling in opposite directions: whenever $F$ and $G$ are twice differentiable,
+$$u(x,t)=F(x+t)+G(x-t)$$
+is a solution. In fact all solutions take this form. Dropping for a moment the restriction $0\le x\le\pi$, let $\xi=x+t$, $\eta=x-t$ and $v(\xi,\eta)=u(x,t)$; the change of variables formula gives $\partial^{2}v/\partial\xi\partial\eta=0$, and integrating twice gives $v(\xi,\eta)=F(\xi)+G(\eta)$.</p></div><div class="bi-zh" lang="zh-CN"><p>由于波动方程是线性的，可以叠加两列反向传播的波：只要 $F,G$ 二阶可微，
+$$u(x,t)=F(x+t)+G(x-t)$$
+就是解。事实上所有解都取这个形式。暂时去掉 $0\le x\le\pi$ 的限制，令 $\xi=x+t$、$\eta=x-t$、$v(\xi,\eta)=u(x,t)$；变量替换给出 $\partial^{2}v/\partial\xi\partial\eta=0$，积分两次得 $v(\xi,\eta)=F(\xi)+G(\eta)$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>To connect this with the physical problem we extend $f$ to all of $\mathbb{R}$ by making it odd on $[-\pi,\pi]$ and then $2\pi$-periodic; the solution $u$ is extended likewise. Then $F(x)+G(x)=f(x)$, and imposing the initial velocity $\partial_t u(x,0)=g(x)$ gives the system
+$$F(x)+G(x)=f(x),\qquad F'(x)-G'(x)=g(x).$$
+Differentiating the first and adding gives $2F'=f'+g$; similarly $2G'=f'-g$. Integrating,
+$$u(x,t)=\frac{1}{2}\big[f(x+t)+f(x-t)\big]+\frac{1}{2}\int_{x-t}^{x+t}g(y)\,dy, \tag{1.5}$$
+which is d&rsquo;Alembert&rsquo;s formula.</p></div><div class="bi-zh" lang="zh-CN"><p>为了与物理问题连接，先把 $f$ 在 $[-\pi,\pi]$ 上延拓为奇函数、再延拓为 $2\pi$ 周期函数到整个 $\mathbb{R}$；解 $u$ 同样延拓。于是 $F(x)+G(x)=f(x)$，再施加初始速度条件 $\partial_t u(x,0)=g(x)$，得方程组
+$$F(x)+G(x)=f(x),\qquad F'(x)-G'(x)=g(x).$$
+对第一式求导再与第二式相加得 $2F'=f'+g$；同理 $2G'=f'-g$。积分后得到
+$$u(x,t)=\frac{1}{2}\big[f(x+t)+f(x-t)\big]+\frac{1}{2}\int_{x-t}^{x+t}g(y)\,dy, \tag{1.5}$$
+即 d&rsquo;Alembert 公式。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The passage from $t\ge0$ to $t\in\mathbb{R}$ and back exhibits the time-reversal property of the wave equation: if $u$ solves it for $t\ge0$, then $u^{-}(x,t)=u(x,-t)$ solves it for $t&lt;0$. The situation is quite different for the heat equation.</p></div><div class="bi-zh" lang="zh-CN"><p>从 $t\ge0$ 走到 $t\in\mathbb{R}$ 再走回来，展示了波动方程的时间反演性质：若 $u$ 在 $t\ge0$ 上解方程，则 $u^{-}(x,t)=u(x,-t)$ 在 $t&lt;0$ 上解方程。热方程的情形则完全不同。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><em>Superposition of standing waves.</em>  Look for special solutions of the form $\phi(x)\psi(t)$. This is separation of variables, and it constructs solutions called pure tones. Substituting,
+$$\phi(x)\psi''(t)=\phi''(x)\psi(t)\quad\Longrightarrow\quad \frac{\psi''(t)}{\psi(t)}=\frac{\phi''(x)}{\phi(x)} .$$
+The left side depends only on $t$ and the right only on $x$, so both equal a constant $\lambda$:
+$$\psi''(t)-\lambda\psi(t)=0,\qquad \phi''(x)-\lambda\phi(x)=0. \tag{1.3}$$</p></div><div class="bi-zh" lang="zh-CN"><p><em>驻波叠加。</em>  寻找形如 $\phi(x)\psi(t)$ 的特殊解。这就是分离变量法，得到的解称为纯音。代入得
+$$\phi(x)\psi''(t)=\phi''(x)\psi(t)\quad\Longrightarrow\quad \frac{\psi''(t)}{\psi(t)}=\frac{\phi''(x)}{\phi(x)} .$$
+左端只依赖 $t$、右端只依赖 $x$，故两者都等于常数 $\lambda$：
+$$\psi''(t)-\lambda\psi(t)=0,\qquad \phi''(x)-\lambda\phi(x)=0. \tag{1.3}$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Only $\lambda&lt;0$ gives oscillation, so write $\lambda=-m^{2}$; then $\psi(t)=A\cos mt+B\sin mt$ and $\phi(x)=\tilde A\cos mx+\tilde B\sin mx$. The fixed ends give $\phi(0)=\phi(\pi)=0$, hence $\tilde A=0$, and if $\tilde B\ne0$ then $m$ must be an integer. Discarding $m=0$ (the solution vanishes identically) and $m\le-1$ (rename constants), we obtain for each $m\ge1$
+$$u_m(x,t)=(A_m\cos mt+B_m\sin mt)\sin mx,$$
+a standing wave. (In the argument we divided by $\phi$ and $\psi$, which sometimes vanish, so one should check by hand that $u_m$ solves the equation.)</p></div><div class="bi-zh" lang="zh-CN"><p>只有 $\lambda&lt;0$ 才有振荡，故写 $\lambda=-m^{2}$；于是 $\psi(t)=A\cos mt+B\sin mt$、$\phi(x)=\tilde A\cos mx+\tilde B\sin mx$。固定端点给出 $\phi(0)=\phi(\pi)=0$，故 $\tilde A=0$；若 $\tilde B\ne0$，则 $m$ 必须是整数。舍去 $m=0$（解恒为零）与 $m\le-1$（重命名常数），对每个 $m\ge1$ 得到
+$$u_m(x,t)=(A_m\cos mt+B_m\sin mt)\sin mx,$$
+即驻波。（上述论证中除以了 $\phi$ 与 $\psi$，它们有时为零，因此应手工验证 $u_m$ 确实解方程。）</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The terminology comes from the graph of $u_m$ for fixed $t$. The case $m=1$, $u(x,t)=\cos t\sin x$, is the fundamental tone or first harmonic. The case $m=2$, $u(x,t)=\cos 2t\sin 2x$, is the first overtone or second harmonic; here $u(\pi/2,t)=0$ for all $t$. Points that remain motionless are called nodes, points of maximum amplitude anti-nodes. As $m$ increases the frequency increases and the period $2\pi/m$ decreases, so the fundamental tone has lower frequency than the overtones.</p></div><div class="bi-zh" lang="zh-CN"><p>术语来自固定 $t$ 时 $u_m$ 的图像。$m=1$、$u(x,t)=\cos t\sin x$ 是基音（第一谐波）。$m=2$、$u(x,t)=\cos2t\sin2x$ 是第一泛音（第二谐波）；此时 $u(\pi/2,t)=0$ 对一切 $t$ 成立。始终不动的点称为波节，振幅最大的点称为波腹。$m$ 增大时频率增大、周期 $2\pi/m$ 减小，故基音频率低于泛音。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Since the equation is linear, we may superpose the standing waves, which leads to the final guess
+$$u(x,t)=\sum_{m=1}^{\infty}\big(A_m\cos mt+B_m\sin mt\big)\sin mx. \tag{1.4}$$
+The sum is infinite, so questions of convergence arise; since most of the argument is formal, they are set aside for now.</p></div><div class="bi-zh" lang="zh-CN"><p>由于方程是线性的，可以叠加驻波，于是得到最终的猜测
+$$u(x,t)=\sum_{m=1}^{\infty}\big(A_m\cos mt+B_m\sin mt\big)\sin mx. \tag{1.4}$$
+这个和是无穷的，因此出现收敛性问题；由于此前论证大多是形式的，暂不追究。</p></div></div>
+<div class="callout example"><p class="thm-head">例：拨弦 / Example: the plucked string（原书 §1.3）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Take the string on $[0,\pi]$ with $c=1$, plucked to height $h$ at the point $p$, $0&lt;p&lt;\pi$, and released from rest. The initial position is the triangular shape
+$$f(x)=\begin{cases}\dfrac{xh}{p}, &amp; 0\le x\le p,\\[2mm] \dfrac{h(\pi-x)}{\pi-p}, &amp; p\le x\le\pi,\end{cases}$$
+and the initial velocity is $g\equiv0$. Computing the Fourier coefficients (Exercise 9) and assuming a positive answer to the convergence question, one obtains
+$$f(x)=\sum_{m=1}^{\infty}A_m\sin mx,\qquad A_m=\frac{2h}{m^{2}}\cdot\frac{\sin mp}{p(\pi-p)} .$$
+Hence $u(x,t)=\sum_{m\ge1}A_m\cos mt\,\sin mx$, which converges absolutely; equivalently $u(x,t)=\tfrac12[f(x+t)+f(x-t)]$, where $f$ is extended oddly and then periodically.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $[0,\pi]$ 上的弦，$c=1$，在点 $p$（$0&lt;p&lt;\pi$）处拨到高度 $h$ 后静止释放。初始位置是三角形
+$$f(x)=\begin{cases}\dfrac{xh}{p}, &amp; 0\le x\le p,\\[2mm] \dfrac{h(\pi-x)}{\pi-p}, &amp; p\le x\le\pi,\end{cases}$$
+初始速度 $g\equiv0$。算出傅里叶系数（习题 9），并假定收敛性问题的答案是肯定的，就得到
+$$f(x)=\sum_{m=1}^{\infty}A_m\sin mx,\qquad A_m=\frac{2h}{m^{2}}\cdot\frac{\sin mp}{p(\pi-p)} .$$
+于是 $u(x,t)=\sum_{m\ge1}A_m\cos mt\,\sin mx$，该级数绝对收敛；等价地 $u(x,t)=\tfrac12[f(x+t)+f(x-t)]$，其中 $f$ 先作奇延拓再作周期延拓。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">一个令人不安的事实 / An unsatisfactory aspect</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Since the initial data of the plucked string is not twice continuously differentiable, neither is $u$. Hence $u$ is not truly a solution of the wave equation: it represents the position of the string, but it does not satisfy the PDE. This is understood properly only by realizing that $u$ solves the equation in a generalized (weak) sense; a full treatment needs the theory of distributions.</p></div><div class="bi-zh" lang="zh-CN"><p>拨弦的初始数据不是二阶连续可微的，故 $u$ 也不是。于是 $u$ 严格说来不是波动方程的解：它表示弦的位置，却不满足那个偏微分方程。只有认识到 $u$ 在广义（弱）意义下解方程，才能正确理解这一点；完整处理需要分布理论。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">历史注 / Historical note</p>
+<div class="bi"><div class="bi-en" lang="en"><p>D&rsquo;Alembert (1747) first solved the vibrating string by traveling waves; Euler elaborated a year later. In 1753 D. Bernoulli proposed what is for all intents and purposes the Fourier series (1.4), but Euler was not convinced of its generality, since it could hold only if an &ldquo;arbitrary&rdquo; function could be expanded in such a series. D&rsquo;Alembert and others had doubts too. The viewpoint changed with Fourier (1807), whose work on the heat equation eventually led others to a complete proof that a general function can be represented by a Fourier series.</p></div><div class="bi-zh" lang="zh-CN"><p>d&rsquo;Alembert（1747）最先用行波法解弦振动；Euler 一年后加以发展。1753 年 D. Bernoulli 提出了实质上就是 (1.4) 的傅里叶级数，但 Euler 不相信它的普遍性，因为这要求&rdquo;任意&rdquo;函数都能展成这种级数。d&rsquo;Alembert 等人也有疑虑。这一观点因 Fourier（1807）对热方程的研究而改变，他的工作最终引导别人给出了&rdquo;一般函数可由傅里叶级数表示&rdquo;的完整证明。</p></div></div>
+</div>
+<h2 id="21-derivation-of-the-heat-equation">2.1 热方程的推导 / Derivation of the heat equation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider an infinite metal plate modelled as $\mathbb{R}^{2}$, with an initial heat distribution at time $t=0$; let $u(x,y,t)$ be the temperature at $(x,y)$ at time $t$. Take a small square $S$ centred at $(x_0,y_0)$ with sides parallel to the axes and of side length $h$. The amount of heat energy in $S$ at time $t$ is
+$$H(t)=\sigma\iint_{S}u(x,y,t)\,dx\,dy,$$
+where $\sigma&gt;0$ is the specific heat. Hence the heat flow into $S$ is
+$$\frac{\partial H}{\partial t}=\sigma\iint_{S}\frac{\partial u}{\partial t}\,dx\,dy\approx\sigma h^{2}\frac{\partial u}{\partial t}(x_0,y_0,t),$$
+since the area of $S$ is $h^{2}$.</p></div><div class="bi-zh" lang="zh-CN"><p>考虑一块模型化为 $\mathbb{R}^{2}$ 的无限大金属板，$t=0$ 时给定初始热分布；记 $(x,y)$ 处在 $t$ 时刻的温度为 $u(x,y,t)$。取以 $(x_0,y_0)$ 为中心、边平行于坐标轴、边长为 $h$ 的小正方形 $S$。$t$ 时刻 $S$ 中的热量为
+$$H(t)=\sigma\iint_{S}u(x,y,t)\,dx\,dy,$$
+其中 $\sigma&gt;0$ 为比热。于是流入 $S$ 的热流为
+$$\frac{\partial H}{\partial t}=\sigma\iint_{S}\frac{\partial u}{\partial t}\,dx\,dy\approx\sigma h^{2}\frac{\partial u}{\partial t}(x_0,y_0,t),$$
+因为 $S$ 的面积为 $h^{2}$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now apply Newton&rsquo;s law of cooling: heat flows from higher to lower temperature at a rate proportional to the difference, that is, to the gradient. The flow through the right vertical side is $-h\kappa\,\partial_x u(x_0+h/2,y_0,t)$, where $\kappa&gt;0$ is the conductivity. A similar argument for the other sides shows that the total flow through $S$ is
+$$h\kappa\Big[\partial_x u(x_0+\tfrac h2,y_0,t)-\partial_x u(x_0-\tfrac h2,y_0,t)+\partial_y u(x_0,y_0+\tfrac h2,t)-\partial_y u(x_0,y_0-\tfrac h2,t)\Big].$$
+Applying the mean value theorem and letting $h\to0$,
+$$\frac{\sigma}{\kappa}\frac{\partial u}{\partial t}=\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}} . \tag{2.1}$$</p></div><div class="bi-zh" lang="zh-CN"><p>现在用 Newton 冷却定律：热从高温流向低温，速率正比于温差，即正比于梯度。通过右侧竖直边界的热流为 $-h\kappa\,\partial_x u(x_0+h/2,y_0,t)$，其中 $\kappa&gt;0$ 为热导率。对其它三边作类似论证，得通过 $S$ 的总热流为
+$$h\kappa\Big[\partial_x u(x_0+\tfrac h2,y_0,t)-\partial_x u(x_0-\tfrac h2,y_0,t)+\partial_y u(x_0,y_0+\tfrac h2,t)-\partial_y u(x_0,y_0-\tfrac h2,t)\Big].$$
+用中值定理并令 $h\to0$，得
+$$\frac{\sigma}{\kappa}\frac{\partial u}{\partial t}=\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}} . \tag{2.1}$$
+这就是（含时）热方程。</p></div></div>
+<h2 id="22-steady-state-heat-equation-in-the-disc">2.2 圆盘上的稳态热方程 / Steady-state heat equation in the disc</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>After a long time there is no more heat exchange: $\partial u/\partial t=0$, and (2.1) reduces to the steady-state heat equation
+$$\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}}=0 . \tag{2.2}$$
+The operator is abbreviated $\Delta$ and called the Laplace operator or Laplacian, so (2.2) reads $\Delta u=0$, and its solutions are called harmonic functions. On the unit disc $D=\{(x,y):x^{2}+y^{2}&lt;1\}$ with boundary the unit circle $C$, the Dirichlet problem is to solve $\Delta u=0$ in $D$ subject to $u=f$ on $C$: fix a temperature distribution on the circle, wait a long time, and look at the temperature inside.</p></div><div class="bi-zh" lang="zh-CN"><p>很长时间之后不再有热交换，$\partial u/\partial t=0$，(2.1) 化为稳态热方程
+$$\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}}=0 . \tag{2.2}$$
+这个算子简记为 $\Delta$，称为 Laplace 算子，于是 (2.2) 写作 $\Delta u=0$，其解称为调和函数。在单位圆盘 $D=\{(x,y):x^{2}+y^{2}&lt;1\}$ 上（边界为单位圆 $C$），Dirichlet 问题是：在 $D$ 内解 $\Delta u=0$，边界条件为 $u=f$ 于 $C$ 上——即在圆上固定温度分布，等很长时间，再看圆内的温度分布。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Separation of variables is useful for (2.2), but the boundary condition is not easily expressed in rectangular coordinates. In polar coordinates $(r,\theta)$ with $0\le r$, $0\le\theta&lt;2\pi$, the chain rule gives
+$$\Delta u=\frac{\partial^{2}u}{\partial r^{2}}+\frac{1}{r}\frac{\partial u}{\partial r}+\frac{1}{r^{2}}\frac{\partial^{2}u}{\partial\theta^{2}} .$$
+Multiplying by $r^{2}$ and using $\Delta u=0$,
+$$r^{2}\frac{\partial^{2}u}{\partial r^{2}}+r\frac{\partial u}{\partial r}=-\frac{\partial^{2}u}{\partial\theta^{2}} .$$
+Separating with $u(r,\theta)=F(r)G(\theta)$,
+$$\frac{r^{2}F''(r)+rF'(r)}{F(r)}=-\frac{G''(\theta)}{G(\theta)}=\lambda .$$</p></div><div class="bi-zh" lang="zh-CN"><p>分离变量对 (2.2) 有用，但边界条件不易用直角坐标表达。在极坐标 $(r,\theta)$（$0\le r$、$0\le\theta&lt;2\pi$）下，链式法则给出
+$$\Delta u=\frac{\partial^{2}u}{\partial r^{2}}+\frac{1}{r}\frac{\partial u}{\partial r}+\frac{1}{r^{2}}\frac{\partial^{2}u}{\partial\theta^{2}} .$$
+两边乘 $r^{2}$ 并用 $\Delta u=0$，得
+$$r^{2}\frac{\partial^{2}u}{\partial r^{2}}+r\frac{\partial u}{\partial r}=-\frac{\partial^{2}u}{\partial\theta^{2}} .$$
+令 $u(r,\theta)=F(r)G(\theta)$ 分离变量，
+$$\frac{r^{2}F''(r)+rF'(r)}{F(r)}=-\frac{G''(\theta)}{G(\theta)}=\lambda .$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Since $G$ must be $2\pi$-periodic, $\lambda\ge0$ and $\lambda=m^{2}$ for an integer $m$; hence $G(\theta)=\tilde A\cos m\theta+\tilde B\sin m\theta=Ae^{im\theta}+Be^{-im\theta}$. For $m\ne0$ two solutions of the $F$-equation are $F(r)=r^{m}$ and $F(r)=r^{-m}$; for $m=0$ they are $F(r)=1$ and $F(r)=\log r$. Since $r^{-m}$ and $\log r$ blow up at the origin, we reject them, and are left with
+$$u_m(r,\theta)=r^{|m|}e^{im\theta},\qquad m\in\mathbb{Z}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>由于 $G$ 必须是 $2\pi$ 周期的，故 $\lambda\ge0$ 且 $\lambda=m^{2}$（$m$ 为整数）；于是 $G(\theta)=\tilde A\cos m\theta+\tilde B\sin m\theta=Ae^{im\theta}+Be^{-im\theta}$。当 $m\ne0$ 时 $F$ 的两个解是 $F(r)=r^{m}$ 与 $F(r)=r^{-m}$；当 $m=0$ 时是 $F(r)=1$ 与 $F(r)=\log r$。由于 $r^{-m}$ 与 $\log r$ 在原点爆破，将其舍弃，剩下
+$$u_m(r,\theta)=r^{|m|}e^{im\theta},\qquad m\in\mathbb{Z}.$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Equation (2.2) is linear, so we superpose:
+$$u(r,\theta)=\sum_{m=-\infty}^{\infty}a_m r^{|m|}e^{im\theta}.$$
+If this gave all solutions, then for a reasonable $f$ we should have
+$$u(1,\theta)=\sum_{m=-\infty}^{\infty}a_m e^{im\theta}=f(\theta).$$
+We are thus led, again, to ask: given a reasonable $f$ on $[0,2\pi]$ with $f(0)=f(2\pi)$, can we find coefficients $a_m$ with $f(\theta)=\sum_{m}a_me^{im\theta}$?</p></div><div class="bi-zh" lang="zh-CN"><p>方程 (2.2) 是线性的，故叠加：
+$$u(r,\theta)=\sum_{m=-\infty}^{\infty}a_m r^{|m|}e^{im\theta}.$$
+若这给出了全部解，则对合理的 $f$ 应有
+$$u(1,\theta)=\sum_{m=-\infty}^{\infty}a_m e^{im\theta}=f(\theta).$$
+于是我们又一次回到同一个问题：给定 $[0,2\pi]$ 上满足 $f(0)=f(2\pi)$ 的合理函数 $f$，能否找到系数 $a_m$ 使 $f(\theta)=\sum_m a_me^{im\theta}$？</p></div></div>
+<h2 id="23-fourier-coefficients-and-partial-sums">2.3 傅里叶系数与部分和 / Fourier coefficients and partial sums</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f$ is an integrable function given on an interval $[a,b]$ of length $L=b-a$, then the $n$th Fourier coefficient of $f$ is
+$$\hat f(n)=\frac{1}{L}\int_{a}^{b}f(x)e^{-2\pi inx/L}\,dx,\qquad n\in\mathbb{Z},$$
+and the Fourier series of $f$ is given formally by
+$$\sum_{n=-\infty}^{\infty}\hat f(n)e^{2\pi inx/L}.$$
+We write $f(x)\sim\sum_{n}a_ne^{2\pi inx/L}$ to indicate that the series on the right is the Fourier series of $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 是定义在长度为 $L=b-a$ 的区间 $[a,b]$ 上的可积函数，则 $f$ 的第 $n$ 个傅里叶系数为
+$$\hat f(n)=\frac{1}{L}\int_{a}^{b}f(x)e^{-2\pi inx/L}\,dx,\qquad n\in\mathbb{Z},$$
+而 $f$ 的傅里叶级数形式上为
+$$\sum_{n=-\infty}^{\infty}\hat f(n)e^{2\pi inx/L}.$$
+记 $f(x)\sim\sum_{n}a_ne^{2\pi inx/L}$ 表示右端级数是 $f$ 的傅里叶级数（此时不谈收敛）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For $f$ integrable on $[-\pi,\pi]$,
+$$\hat f(n)=a_n=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(\theta)e^{-in\theta}\,d\theta,\qquad n\in\mathbb{Z},$$
+and $f(\theta)\sim\sum_{n}a_ne^{in\theta}$; here $\theta$ is used because we think of it as an angle from $-\pi$ to $\pi$. For $g$ on $[0,1]$, $\hat g(n)=\int_{0}^{1}g(x)e^{-2\pi inx}dx$ and $g(x)\sim\sum_{n}a_ne^{2\pi inx}$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $[-\pi,\pi]$ 上的可积函数 $f$，
+$$\hat f(n)=a_n=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(\theta)e^{-in\theta}\,d\theta,\qquad n\in\mathbb{Z},$$
+且 $f(\theta)\sim\sum_{n}a_ne^{in\theta}$；这里用 $\theta$ 是因为把它看作 $-\pi$ 到 $\pi$ 的角度。对 $[0,1]$ 上的 $g$，则 $\hat g(n)=\int_0^1 g(x)e^{-2\pi inx}dx$、$g(x)\sim\sum_n a_ne^{2\pi inx}$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A function on the circle may be viewed as a $2\pi$-periodic function on $\mathbb{R}$; restricting to any interval of length $2\pi$ and computing coefficients gives the same answer, because the integrals are independent of the chosen interval. So the Fourier coefficients of a function on the circle are well defined.</p></div><div class="bi-zh" lang="zh-CN"><p>圆上的函数可以看作 $\mathbb{R}$ 上 $2\pi$ 周期的函数；限制到任何长度为 $2\pi$ 的区间上算系数都得到同样的结果，因为这些积分与所选区间无关。因此圆上函数的傅里叶系数是良定义的。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Fourier series belong to the larger family of trigonometric series, expressions $\sum_{n=-\infty}^{\infty}c_ne^{2\pi inx/L}$ with $c_n\in\mathbb{C}$. If only finitely many $c_n$ are nonzero, the series is a trigonometric polynomial, whose degree is the largest $|n|$ with $c_n\ne0$. The $N$th partial sum of the Fourier series of $f$ is
+$$S_N(f)(x)=\sum_{n=-N}^{N}\hat f(n)e^{2\pi inx/L}.$$
+The sum is symmetric, $n$ from $-N$ to $N$, a choice natural because of the resulting decomposition into sine and cosine series; convergence of Fourier series is understood as the limit of these symmetric sums.</p></div><div class="bi-zh" lang="zh-CN"><p>傅里叶级数属于更大的三角级数族，即形如 $\sum_{n=-\infty}^{\infty}c_ne^{2\pi inx/L}$（$c_n\in\mathbb{C}$）的表达式。若非零的 $c_n$ 只有有限多个，则称其为三角多项式，其次数为使 $c_n\ne0$ 的最大 $|n|$。$f$ 的傅里叶级数的第 $N$ 个部分和为
+$$S_N(f)(x)=\sum_{n=-N}^{N}\hat f(n)e^{2\pi inx/L}.$$
+这个和是对称的（$n$ 从 $-N$ 到 $N$），这一选择很自然，因为它对应正弦级数与余弦级数的分解；傅里叶级数的收敛就理解为这些对称和当 $N\to\infty$ 的极限。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Using the partial sums, we can reformulate the basic question of Chapter 1: <em>in what sense does $S_N(f)$ converge to $f$ as $N\to\infty$?</em></p></div><div class="bi-zh" lang="zh-CN"><p>用部分和可以把第 1 章的基本问题重新表述为：<strong>当 $N\to\infty$ 时，$S_N(f)$ 在什么意义下收敛到 $f$？</strong></p></div></div>
+<div class="callout definition"><p class="thm-head">定义：Dirichlet 核与 Poisson 核 / Dirichlet and Poisson kernels（原书 §1.1 例 4、例 5）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The trigonometric polynomial
+$$D_N(x)=\sum_{n=-N}^{N}e^{inx}$$
+is called the $N$th Dirichlet kernel. Its Fourier coefficients satisfy $a_n=1$ for $|n|\le N$ and $a_n=0$ otherwise. A closed form is
+$$D_N(x)=\frac{\sin\big((N+\tfrac12)x\big)}{\sin(x/2)} .$$
+The function
+$$P_r(\theta)=\sum_{n=-\infty}^{\infty}r^{|n|}e^{in\theta}=\frac{1-r^{2}}{1-2r\cos\theta+r^{2}},\qquad 0\le r&lt;1,$$
+is called the Poisson kernel.</p></div><div class="bi-zh" lang="zh-CN"><p>三角多项式
+$$D_N(x)=\sum_{n=-N}^{N}e^{inx}$$
+称为第 $N$ 个 Dirichlet 核。其傅里叶系数满足 $|n|\le N$ 时 $a_n=1$、否则 $a_n=0$。闭式为
+$$D_N(x)=\frac{\sin\big((N+\tfrac12)x\big)}{\sin(x/2)} .$$
+函数
+$$P_r(\theta)=\sum_{n=-\infty}^{\infty}r^{|n|}e^{in\theta}=\frac{1-r^{2}}{1-2r\cos\theta+r^{2}},\qquad 0\le r&lt;1,$$
+称为 Poisson 核。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The closed form of $D_N$ follows by summing the two geometric progressions $\sum_{n=0}^{N}\omega^{n}$ and $\sum_{n=-N}^{-1}\omega^{n}$ with $\omega=e^{ix}$, which equal $(1-\omega^{N+1})/(1-\omega)$ and $(\omega^{-N}-1)/(1-\omega)$; their sum is $(\omega^{-N}-\omega^{N+1})/(1-\omega)$, which simplifies to the stated expression. For $P_r$, summing the two geometric series in $r$ and using $1-\omega+(1-\omega)\omega=(1-\omega)^{2}$ together with $1-|\omega|^{2}=1-r^{2}$ and $|1-\omega|^{2}=1-2r\cos\theta+r^{2}$ gives the formula.</p></div><div class="bi-zh" lang="zh-CN"><p>$D_N$ 的闭式由两个等比级数求和得到：取 $\omega=e^{ix}$，$\sum_{n=0}^{N}\omega^{n}=(1-\omega^{N+1})/(1-\omega)$、$\sum_{n=-N}^{-1}\omega^{n}=(\omega^{-N}-1)/(1-\omega)$，两者之和为 $(\omega^{-N}-\omega^{N+1})/(1-\omega)$，化简即得所述表达式。对 $P_r$，把 $r$ 的两个等比级数相加，用 $1-\omega+(1-\omega)\omega=(1-\omega)^{2}$，再配合 $1-|\omega|^{2}=1-r^{2}$ 与 $|1-\omega|^{2}=1-2r\cos\theta+r^{2}$，即得该公式。</p></div></div>
+<div class="callout example"><p class="thm-head">例 1–3：三个基本展开 / Three basic expansions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(1) For $f(\theta)=\theta$ on $-\pi\le\theta\le\pi$, integration by parts gives, for $n\ne0$,
+$$\hat f(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\theta e^{-in\theta}d\theta=\frac{(-1)^{n+1}}{in},\qquad \hat f(0)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\theta\,d\theta=0 .$$
+Hence
+$$f(\theta)\sim\sum_{n\ne0}\frac{(-1)^{n+1}}{in}e^{in\theta}=2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}\sin n\theta}{n}.$$
+(2) For $f(\theta)=(\pi-\theta)^{2}/4$ on $0\le\theta\le2\pi$,
+$$f(\theta)\sim\frac{\pi^{2}}{12}+\sum_{n=1}^{\infty}\frac{\cos n\theta}{n^{2}} .$$
+(3) The Fourier series of $f(\theta)=\dfrac{\pi}{\sin\pi\alpha}e^{i(\pi-\theta)\alpha}$ on $[0,2\pi]$ is $\sum_{n=-\infty}^{\infty}\dfrac{e^{in\theta}}{n+\alpha}$ whenever $\alpha$ is not an integer.</p></div><div class="bi-zh" lang="zh-CN"><p>(1) 对 $-\pi\le\theta\le\pi$ 上的 $f(\theta)=\theta$，分部积分给出（$n\ne0$）
+$$\hat f(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\theta e^{-in\theta}d\theta=\frac{(-1)^{n+1}}{in},\qquad \hat f(0)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\theta\,d\theta=0 .$$
+故
+$$f(\theta)\sim\sum_{n\ne0}\frac{(-1)^{n+1}}{in}e^{in\theta}=2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}\sin n\theta}{n}.$$
+(2) 对 $0\le\theta\le2\pi$ 上的 $f(\theta)=(\pi-\theta)^{2}/4$，
+$$f(\theta)\sim\frac{\pi^{2}}{12}+\sum_{n=1}^{\infty}\frac{\cos n\theta}{n^{2}} .$$
+(3) $[0,2\pi]$ 上 $f(\theta)=\dfrac{\pi}{\sin\pi\alpha}e^{i(\pi-\theta)\alpha}$ 的傅里叶级数为 $\sum_{n=-\infty}^{\infty}\dfrac{e^{in\theta}}{n+\alpha}$，只要 $\alpha$ 不是整数。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For Example 1 it is possible to prove by elementary means that the series converges for every $\theta$, but it is not obvious that it converges <em>to</em> $f(\theta)$; this is proved later. Note the decay rates: the coefficients in Example 1 are $O(1/n)$, those in Example 2 are $O(1/n^{2})$. The function in Example 2 is continuous and piecewise smooth; the one in Example 1 has a jump, and its coefficients decay more slowly.</p></div><div class="bi-zh" lang="zh-CN"><p>对例 1，可以用初等方法证明该级数对每个 $\theta$ 都收敛，但&rdquo;收敛到 $f(\theta)$&rdquo;并不显然，这要在后面证明。注意衰减速率：例 1 的系数是 $O(1/n)$，例 2 的系数是 $O(1/n^{2})$。例 2 中的函数连续且分段光滑；例 1 中的函数有跳跃，其系数衰减更慢。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Bad news first, so that the reader knows what the difficulty is. One cannot hope for pointwise convergence at every $\theta$, since changing an integrable function at a single point does not change its Fourier coefficients at all. For a long time it was believed that continuity plus periodicity would suffice; Du Bois-Reymond showed that there exists a continuous function whose Fourier series diverges at a point. Carleson (1966) finally showed that for integrable $f$, the Fourier series converges to $f$ except possibly on a set of measure $0$.</p></div><div class="bi-zh" lang="zh-CN"><p>先把坏消息说清楚，读者才知道困难在哪。不能指望在每个 $\theta$ 处都逐点收敛，因为改变可积函数在单点处的值根本不会改变它的傅里叶系数。长期以来人们相信连续加周期就足够；Du Bois-Reymond 却证明了存在连续函数，其傅里叶级数在某点发散。Carleson（1966）最终证明：对可积的 $f$，傅里叶级数除一个零测集外处处收敛到 $f$。</p></div></div>
+<h2 id="24-uniqueness-of-fourier-series">2.4 傅里叶系数的唯一性 / Uniqueness of Fourier series</h2>
+<div class="callout theorem"><p class="thm-head">定理 2.1（唯一性 / Uniqueness）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f$ is an integrable function on the circle with $\hat f(n)=0$ for all $n\in\mathbb{Z}$. Then $f(\theta_0)=0$ whenever $f$ is continuous at the point $\theta_0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 是圆上的可积函数，且对一切 $n\in\mathbb{Z}$ 有 $\hat f(n)=0$。则凡 $f$ 在 $\theta_0$ 处连续，就有 $f(\theta_0)=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose first that $f$ is real-valued, and argue by contradiction. Assume $f$ is defined on $[-\pi,\pi]$, that $\theta_0=0$, and that $f(0)&gt;0$. The idea is to construct trigonometric polynomials $p_k$ that &ldquo;peak&rdquo; at $0$ so that $\int p_k(\theta)f(\theta)\,d\theta\to\infty$; this contradicts the assumption that all these integrals vanish.</p></div><div class="bi-zh" lang="zh-CN"><p>先设 $f$ 实值，用反证法。不妨设 $f$ 定义在 $[-\pi,\pi]$ 上、$\theta_0=0$、$f(0)&gt;0$。思路是构造一列在 $0$ 处&rdquo;尖峰&rdquo;的三角多项式 $p_k$，使 $\int p_k(\theta)f(\theta)\,d\theta\to\infty$，与&rdquo;这些积分全为零&rdquo;矛盾。</p></div></div>
+<p>Since $f$ is continuous at $0$, choose $0&lt;\delta\le\pi/2$ with $f(\theta)&gt;f(0)/2$ whenever $|\theta|&lt;\delta$. Let $p(\theta)=\epsilon+\cos\theta$ with $\epsilon&gt;0$ so small that $|p(\theta)|&lt;1-\epsilon/2$ whenever $\delta\le|\theta|\le\pi$. Choose $\eta&lt;\delta$ with $p(\theta)\ge1+\epsilon/2$ for $|\theta|&lt;\eta$. Let $p_k(\theta)=[p(\theta)]^{k}$, and choose $B$ with $|f(\theta)|\le B$ for all $\theta$ (possible since $f$ is integrable, hence bounded).</p>
+<p>因 $f$ 在 $0$ 连续，可取 $0&lt;\delta\le\pi/2$ 使 $|\theta|&lt;\delta$ 时 $f(\theta)&gt;f(0)/2$。令 $p(\theta)=\epsilon+\cos\theta$，$\epsilon&gt;0$ 取得足够小，使 $\delta\le|\theta|\le\pi$ 时 $|p(\theta)|&lt;1-\epsilon/2$。取 $\eta&lt;\delta$ 使 $|\theta|&lt;\eta$ 时 $p(\theta)\ge1+\epsilon/2$。令 $p_k(\theta)=[p(\theta)]^{k}$，并取 $B$ 使 $|f(\theta)|\le B$ 对一切 $\theta$ 成立（可积函数有界，故可做到）。</p>
+<div class="bi"><div class="bi-en" lang="en"><p>By construction each $p_k$ is a trigonometric polynomial, and since $\hat f(n)=0$ for all $n$ we must have $\int_{-\pi}^{\pi}f(\theta)p_k(\theta)\,d\theta=0$ for all $k$. However,
+$$\Big|\int_{\delta\le|\theta|}f(\theta)p_k(\theta)\,d\theta\Big|\le2\pi B(1-\epsilon/2)^{k},$$
+while on $|\theta|&lt;\delta$ both $p$ and $f$ are non-negative, so $\int_{\eta\le|\theta|&lt;\delta}f p_k\ge0$ and
+$$\int_{|\theta|&lt;\eta}f(\theta)p_k(\theta)\,d\theta\ge 2\eta\,\frac{f(0)}{2}\Big(1+\frac{\epsilon}{2}\Big)^{k}.$$
+Therefore $\int p_kf\to\infty$ as $k\to\infty$, a contradiction.</p></div><div class="bi-zh" lang="zh-CN"><p>按构造每个 $p_k$ 都是三角多项式；又因 $\hat f(n)=0$ 对一切 $n$ 成立，故对一切 $k$ 有 $\int_{-\pi}^{\pi}f(\theta)p_k(\theta)\,d\theta=0$。然而
+$$\Big|\int_{\delta\le|\theta|}f(\theta)p_k(\theta)\,d\theta\Big|\le2\pi B(1-\epsilon/2)^{k},$$
+而在 $|\theta|&lt;\delta$ 上 $p$ 与 $f$ 都非负，故 $\int_{\eta\le|\theta|&lt;\delta}f p_k\ge0$，且
+$$\int_{|\theta|&lt;\eta}f(\theta)p_k(\theta)\,d\theta\ge 2\eta\,\frac{f(0)}{2}\Big(1+\frac{\epsilon}{2}\Big)^{k}.$$
+于是 $k\to\infty$ 时 $\int p_kf\to\infty$，矛盾。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For general complex-valued $f$, write $f=u+iv$ with $u,v$ real. If $\overline{f}(\theta)=\overline{f(\theta)}$, then $u=(f+\overline f)/2$ and $v=(f-\overline f)/(2i)$, and since $\widehat{\overline f}(n)=\overline{\hat f(-n)}$, the Fourier coefficients of $u$ and $v$ all vanish, so $f=0$ at its points of continuity. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>对一般的复值 $f$，写 $f=u+iv$，$u,v$ 实值。令 $\overline f(\theta)=\overline{f(\theta)}$，则 $u=(f+\overline f)/2$、$v=(f-\overline f)/(2i)$；又因 $\widehat{\overline f}(n)=\overline{\hat f(-n)}$，$u$ 与 $v$ 的傅里叶系数全为零，故 $f$ 在其连续点处为零。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The idea of constructing a family of functions that peak at the origin, together with other nice properties, plays an important role in the book; such families are taken up in Section 4 in connection with convolution.</p></div><div class="bi-zh" lang="zh-CN"><p>构造一族在原点处取尖峰、并兼具其它良好性质的函数，这个想法在本书中很重要；这类函数族在第 4 节与卷积一起讨论。</p></div></div>
+<div class="callout corollary"><p class="thm-head">推论 2.2 / Corollary 2.2</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f$ is continuous on the circle and $\hat f(n)=0$ for all $n\in\mathbb{Z}$, then $f=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 在圆上连续且对一切 $n\in\mathbb{Z}$ 有 $\hat f(n)=0$，则 $f=0$。</p></div></div>
+</div>
+<div class="callout corollary"><p class="thm-head">推论 2.3 / Corollary 2.3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f$ is continuous on the circle and that its Fourier series is absolutely convergent, $\sum_{n=-\infty}^{\infty}|\hat f(n)|&lt;\infty$. Then the Fourier series converges uniformly to $f$, that is, $\lim_{N\to\infty}S_N(f)(\theta)=f(\theta)$ uniformly in $\theta$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 在圆上连续，且其傅里叶级数绝对收敛，$\sum_{n=-\infty}^{\infty}|\hat f(n)|&lt;\infty$。则傅里叶级数一致收敛到 $f$，即 $\lim_{N\to\infty}S_N(f)(\theta)=f(\theta)$ 关于 $\theta$ 一致。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A uniform limit of continuous functions is continuous. The assumption $\sum|\hat f(n)|&lt;\infty$ implies that the partial sums converge absolutely and uniformly, so
+$$g(\theta)=\sum_{n=-\infty}^{\infty}\hat f(n)e^{in\theta}=\lim_{N\to\infty}\sum_{n=-N}^{N}\hat f(n)e^{in\theta}$$
+is continuous on the circle. Moreover the Fourier coefficients of $g$ are exactly $\hat f(n)$, since the sum may be interchanged with the integral (a consequence of uniform convergence). Applying Corollary 2.2 to $f-g$ gives $f=g$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>连续函数的一致极限仍连续。假设 $\sum|\hat f(n)|&lt;\infty$ 蕴含部分和绝对且一致收敛，故
+$$g(\theta)=\sum_{n=-\infty}^{\infty}\hat f(n)e^{in\theta}=\lim_{N\to\infty}\sum_{n=-N}^{N}\hat f(n)e^{in\theta}$$
+在圆上连续。此外 $g$ 的傅里叶系数恰好是 $\hat f(n)$，因为求和可与积分交换（一致收敛的推论）。对 $f-g$ 用推论 2.2 得 $f=g$。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The smoothness of $f$ is directly related to the decay of its coefficients: the smoother the function, the faster the decay. To state this concisely we use the &ldquo;O&rdquo; notation: $\hat f(n)=O(1/|n|^{2})$ as $|n|\to\infty$ means there is $C&gt;0$ with $|\hat f(n)|\le C/|n|^{2}$ for all large $|n|$.</p></div><div class="bi-zh" lang="zh-CN"><p>$f$ 的光滑程度与系数的衰减直接相关：函数越光滑，衰减越快。为简明陈述，用 &ldquo;$O$&rdquo; 记号：当 $|n|\to\infty$ 时 $\hat f(n)=O(1/|n|^{2})$ 意即存在 $C&gt;0$ 使所有充分大的 $|n|$ 满足 $|\hat f(n)|\le C/|n|^{2}$。</p></div></div>
+<div class="callout corollary"><p class="thm-head">推论 2.4 / Corollary 2.4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f$ is twice continuously differentiable on the circle. Then $\hat f(n)=O(1/|n|^{2})$ as $|n|\to\infty$, so the Fourier series of $f$ converges absolutely and uniformly to $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 在圆上二阶连续可微。则当 $|n|\to\infty$ 时 $\hat f(n)=O(1/|n|^{2})$，从而 $f$ 的傅里叶级数绝对且一致收敛到 $f$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Integrate by parts twice for $n\ne0$:
+$$2\pi\hat f(n)=\int_{0}^{2\pi}f(\theta)e^{-in\theta}d\theta=\frac{1}{in}\int_{0}^{2\pi}f'(\theta)e^{-in\theta}d\theta=-\frac{1}{n^{2}}\int_{0}^{2\pi}f''(\theta)e^{-in\theta}d\theta,$$
+because the boundary terms vanish by periodicity. Hence
+$$2\pi|n|^{2}|\hat f(n)|\le\int_{0}^{2\pi}|f''(\theta)|\,d\theta\le C,$$
+with $C=2\pi B$, $B$ a bound for $f''$. Since $\sum1/n^{2}$ converges, the corollary follows. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>对 $n\ne0$ 分部积分两次：
+$$2\pi\hat f(n)=\int_{0}^{2\pi}f(\theta)e^{-in\theta}d\theta=\frac{1}{in}\int_{0}^{2\pi}f'(\theta)e^{-in\theta}d\theta=-\frac{1}{n^{2}}\int_{0}^{2\pi}f''(\theta)e^{-in\theta}d\theta,$$
+其中边界项因周期性而消失。于是
+$$2\pi|n|^{2}|\hat f(n)|\le\int_{0}^{2\pi}|f''(\theta)|\,d\theta\le C,$$
+取 $C=2\pi B$，$B$ 为 $f''$ 的界。由于 $\sum1/n^{2}$ 收敛，推论得证。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Incidentally we have established the identity $\widehat{f'}(n)=in\hat f(n)$ for all $n$. So if $f\sim\sum a_ne^{in\theta}$ then $f'\sim\sum a_n(in)e^{in\theta}$, and if $f$ is twice continuously differentiable, $f''\sim\sum a_n(in)^{2}e^{in\theta}$. Further smoothness implies better decay. Stronger versions exist: absolute convergence holds if $f$ has one continuous derivative, or more generally if $f$ satisfies a Hölder condition of order $\alpha&gt;1/2$, $\sup_{\theta}|f(\theta+t)-f(\theta)|\le A|t|^{\alpha}$.</p></div><div class="bi-zh" lang="zh-CN"><p>顺带还建立了恒等式 $\widehat{f'}(n)=in\hat f(n)$（对一切 $n$）。所以若 $f\sim\sum a_ne^{in\theta}$，则 $f'\sim\sum a_n(in)e^{in\theta}$；若 $f$ 二阶连续可微，则 $f''\sim\sum a_n(in)^{2}e^{in\theta}$。更光滑则衰减更好。还有更强的版本：只要 $f$ 有一个连续导数，级数就绝对收敛；更一般地，若 $f$ 满足 $\alpha&gt;1/2$ 阶 Hölder 条件 $\sup_{\theta}|f(\theta+t)-f(\theta)|\le A|t|^{\alpha}$，级数也绝对收敛。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We say $f$ belongs to the class $C^{k}$ if $f$ is $k$ times continuously differentiable. Belonging to $C^{k}$ and satisfying a Hölder condition are two ways of describing smoothness.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 是 $k$ 次连续可微的，则称 $f$ 属于类 $C^{k}$。属于 $C^{k}$ 与满足 Hölder 条件，是描述光滑性的两种方式。</p></div></div>
+<h2 id="25-convolutions">2.5 卷积 / Convolutions</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Given two $2\pi$-periodic integrable functions $f$ and $g$ on $\mathbb{R}$, define their convolution on $[-\pi,\pi]$ by
+$$(f*g)(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(y)g(x-y)\,dy. \tag{3.2}$$
+The integral makes sense for each $x$ since the product of two integrable functions is integrable. By periodicity and a change of variables, $(f*g)(x)$ may also be written with the roles of $f$ and $g$ exchanged.</p></div><div class="bi-zh" lang="zh-CN"><p>给定 $\mathbb{R}$ 上两个 $2\pi$ 周期可积函数 $f,g$，在 $[-\pi,\pi]$ 上定义它们的卷积
+$$(f*g)(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(y)g(x-y)\,dy. \tag{3.2}$$
+由于两个可积函数之积仍可积，该积分对每个 $x$ 有意义。由周期性与变量替换，$(f*g)(x)$ 也可写成交换 $f$ 与 $g$ 角色的形式。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Convolution appears naturally here because
+$$S_N(f)(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(y)\Big(\sum_{n=-N}^{N}e^{in(x-y)}\Big)dy=(f*D_N)(x),$$
+where $D_N$ is the $N$th Dirichlet kernel. So understanding $S_N(f)$ reduces to understanding $f*D_N$.</p></div><div class="bi-zh" lang="zh-CN"><p>卷积在此自然出现，因为
+$$S_N(f)(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(y)\Big(\sum_{n=-N}^{N}e^{in(x-y)}\Big)dy=(f*D_N)(x),$$
+其中 $D_N$ 是第 $N$ 个 Dirichlet 核。于是理解 $S_N(f)$ 归结为理解 $f*D_N$。</p></div></div>
+<div class="callout proposition"><p class="thm-head">命题 3.1（卷积的性质 / Properties of convolution）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $f$, $g$, $h$ are $2\pi$-periodic integrable functions. Then:
+(i) $f*(g+h)=(f*g)+(f*h)$;  (ii) $(cf)*g=c(f*g)=f*(cg)$ for $c\in\mathbb{C}$;  (iii) $f*g=g*f$;  (iv) $(f*g)*h=f*(g*h)$;  (v) $f*g$ is continuous;  (vi) $\widehat{f*g}(n)=\hat f(n)\hat g(n)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f,g,h$ 是 $2\pi$ 周期可积函数。则： (i) $f*(g+h)=(f*g)+(f*h)$；(ii) 对 $c\in\mathbb{C}$，$(cf)*g=c(f*g)=f*(cg)$；(iii) $f*g=g*f$；(iv) $(f*g)*h=f*(g*h)$；(v) $f*g$ 连续；(vi) $\widehat{f*g}(n)=\hat f(n)\hat g(n)$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The first four points describe the algebraic properties: linearity, commutativity, associativity. Property (v) exhibits an important principle: the convolution $f*g$ is <em>more regular</em> than $f$ or $g$ — it is continuous while $f$ and $g$ are merely integrable. Finally (vi) is key: in general the Fourier coefficients of the <em>product</em> $fg$ are not the product of the Fourier coefficients, but the relation does hold if the product of functions is replaced by their convolution.</p></div><div class="bi-zh" lang="zh-CN"><p>前四条描述代数性质：线性、交换性、结合性。性质 (v) 展示了一条重要原则：卷积 $f*g$ 比 $f$ 或 $g$ <strong>更正则</strong>——它是连续的，而 $f,g$ 只是可积的。最后 (vi) 是关键：一般说来<strong>乘积</strong> $fg$ 的傅里叶系数并不是两个系数之积，但若把函数乘积换为它们的卷积，这个关系就成立。</p></div></div>
+<div class="callout proof"><p class="thm-head">证明 / Proof（要点）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Properties (i) and (ii) follow at once from linearity of the integral. For continuous $f,g$ one may interchange the order of integration freely; for instance
+$$\widehat{f*g}(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{1}{2\pi}\Big(\int_{-\pi}^{\pi}f(y)g(x-y)dy\Big)e^{-inx}dx=\hat f(n)\hat g(n),$$
+after the substitution $x\mapsto x+y$ in the inner integral. For (iii) one uses that $\int_{-\pi}^{\pi}F(y)\,dy=\int_{-\pi}^{\pi}F(x-y)\,dy$ for continuous $2\pi$-periodic $F$; (iv) follows by interchanging two integral signs.</p></div><div class="bi-zh" lang="zh-CN"><p>性质 (i)(ii) 直接来自积分的线性性。对连续的 $f,g$ 可自由交换积分次序；例如
+$$\widehat{f*g}(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{1}{2\pi}\Big(\int_{-\pi}^{\pi}f(y)g(x-y)dy\Big)e^{-inx}dx=\hat f(n)\hat g(n),$$
+只需在內层积分作替换 $x\mapsto x+y$。(iii) 用到：对连续 $2\pi$ 周期 $F$ 有 $\int_{-\pi}^{\pi}F(y)dy=\int_{-\pi}^{\pi}F(x-y)dy$；(iv) 由交换两个积分号得到。</p></div></div>
+<p>For (v), write $(f*g)(x_1)-(f*g)(x_2)=\frac{1}{2\pi}\int f(y)[g(x_1-y)-g(x_2-y)]dy$. A continuous periodic $g$ is uniformly continuous on $\mathbb{R}$, so $|x_1-x_2|&lt;\delta$ gives $|g(x_1-y)-g(x_2-y)|&lt;\epsilon$ for all $y$, whence $|(f*g)(x_1)-(f*g)(x_2)|\le\frac{\epsilon}{2\pi}\int|f|\le\frac{\epsilon}{2\pi}2\pi B$, with $B$ a bound for $f$.</p>
+<p>For merely integrable $f,g$ one approximates them by continuous $f_k,g_k$ with $\sup|f_k|\le B$ and $\int|f-f_k|\to0$ (Lemma 3.2), uses $f*g-f_k*g_k=(f-f_k)*g+f_k*(g-g_k)$, and lets $k\to\infty$.</p>
+<p>对 (v)，写 $(f*g)(x_1)-(f*g)(x_2)=\frac{1}{2\pi}\int f(y)[g(x_1-y)-g(x_2-y)]dy$。连续周期函数 $g$ 在 $\mathbb{R}$ 上一致连续，故 $|x_1-x_2|&lt;\delta$ 时对一切 $y$ 有 $|g(x_1-y)-g(x_2-y)|&lt;\epsilon$，于是 $|(f*g)(x_1)-(f*g)(x_2)|\le\frac{\epsilon}{2\pi}\int|f|\le\frac{\epsilon}{2\pi}2\pi B$，$B$ 为 $f$ 的界。</p>
+<p>对仅可积的 $f,g$，用连续函数 $f_k,g_k$ 逼近，满足 $\sup|f_k|\le B$、$\int|f-f_k|\to0$（引理 3.2），利用 $f*g-f_k*g_k=(f-f_k)*g+f_k*(g-g_k)$，再令 $k\to\infty$。 $\blacksquare$</p>
+</div>
+<h2 id="26-good-kernels">2.6 好核 / Good kernels</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>In the proof of Theorem 2.1 we constructed trigonometric polynomials $p_k$ peaking at the origin, so as to isolate the behaviour of $f$ at the origin. Here we return to such families in a general setting.</p></div><div class="bi-zh" lang="zh-CN"><p>在定理 2.1 的证明中我们构造了在原点处取尖峰的三角多项式 $p_k$，以便分离出 $f$ 在原点的行为。这里我们在一般框架下回到这类函数族。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义：好核 / Good kernels（原书 §4）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A family of kernels $\{K_n(x)\}_{n=1}^{\infty}$ on the circle is a family of good kernels if: (a) for all $n\ge1$, $\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi}K_n(x)\,dx=1$; (b) there exists $M&gt;0$ such that for all $n\ge1$, $\displaystyle\int_{-\pi}^{\pi}|K_n(x)|\,dx\le M$; (c) for every $\delta&gt;0$, $\displaystyle\int_{\delta\le|x|\le\pi}|K_n(x)|\,dx\to0$ as $n\to\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>圆上的一族核 $\{K_n(x)\}_{n=1}^{\infty}$ 称为好核族，若： (a) 对一切 $n\ge1$，$\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi}K_n(x)\,dx=1$； (b) 存在 $M&gt;0$ 使对一切 $n\ge1$，$\displaystyle\int_{-\pi}^{\pi}|K_n(x)|\,dx\le M$； (c) 对每个 $\delta&gt;0$，当 $n\to\infty$ 时 $\displaystyle\int_{\delta\le|x|\le\pi}|K_n(x)|\,dx\to0$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>In practice we encounter families with $K_n(x)\ge0$, in which case (b) is a consequence of (a). One may interpret $K_n(x)$ as weight distributions on the circle: (a) says $K_n$ assigns unit mass to the whole circle, and (c) says this mass concentrates near the origin as $n$ grows. In the limit a family of good kernels represents the &ldquo;Dirac delta function&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>实践中遇到的核族通常满足 $K_n(x)\ge0$，此时 (b) 是 (a) 的推论。可以把 $K_n(x)$ 看作圆上的权分布：(a) 说 $K_n$ 给整个圆分配单位质量，(c) 说当 $n$ 增大时这份质量集中在原点附近。取极限时，好核族表示&rdquo;Dirac delta 函数&rdquo;。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 4.1（好核的逼近性质 / Approximation to the identity）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\{K_n\}_{n=1}^{\infty}$ be a family of good kernels and $f$ an integrable function on the circle. Then $\lim_{n\to\infty}(f*K_n)(x)=f(x)$ whenever $f$ is continuous at $x$. If $f$ is continuous everywhere, the limit is uniform.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\{K_n\}_{n=1}^{\infty}$ 是好核族，$f$ 是圆上的可积函数。则凡 $f$ 在 $x$ 处连续，就有 $\lim_{n\to\infty}(f*K_n)(x)=f(x)$。若 $f$ 处处连续，则该极限是一致的。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\epsilon&gt;0$ and $f$ is continuous at $x$, choose $\delta$ with $|y|&lt;\delta\Rightarrow|f(x-y)-f(x)|&lt;\epsilon$. Using property (a),
+$$(f*K_n)(x)-f(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}K_n(y)[f(x-y)-f(x)]\,dy .$$
+Hence
+$$|(f*K_n)(x)-f(x)|\le\frac{1}{2\pi}\int_{|y|&lt;\delta}|K_n(y)||f(x-y)-f(x)|dy+\frac{1}{2\pi}\int_{\delta\le|y|\le\pi}|K_n(y)||f(x-y)-f(x)|dy$$
+$$\le\frac{\epsilon}{2\pi}\int_{-\pi}^{\pi}|K_n(y)|\,dy+\frac{2B}{2\pi}\int_{\delta\le|y|\le\pi}|K_n(y)|\,dy,$$
+with $B$ a bound for $f$. The first term is $\le\epsilon M/2\pi$ by (b); by (c) the second is $&lt;\epsilon$ for all large $n$. Thus $|(f*K_n)(x)-f(x)|\le C\epsilon$ for large $n$. If $f$ is continuous everywhere it is uniformly continuous, and $\delta$ can be chosen independent of $x$, giving uniform convergence. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\epsilon&gt;0$ 且 $f$ 在 $x$ 连续，取 $\delta$ 使 $|y|&lt;\delta\Rightarrow|f(x-y)-f(x)|&lt;\epsilon$。由性质 (a)，
+$$(f*K_n)(x)-f(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}K_n(y)[f(x-y)-f(x)]\,dy .$$
+于是
+$$|(f*K_n)(x)-f(x)|\le\frac{1}{2\pi}\int_{|y|&lt;\delta}|K_n(y)||f(x-y)-f(x)|dy+\frac{1}{2\pi}\int_{\delta\le|y|\le\pi}|K_n(y)||f(x-y)-f(x)|dy$$
+$$\le\frac{\epsilon}{2\pi}\int_{-\pi}^{\pi}|K_n(y)|\,dy+\frac{2B}{2\pi}\int_{\delta\le|y|\le\pi}|K_n(y)|\,dy,$$
+$B$ 为 $f$ 的界。第一项由 (b) 不超过 $\epsilon M/2\pi$；第二项由 (c) 对充分大的 $n$ 小于 $\epsilon$。故 $n$ 充分大时 $|(f*K_n)(x)-f(x)|\le C\epsilon$。若 $f$ 处处连续则一致连续，$\delta$ 可取与 $x$ 无关，从而收敛一致。 $\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Convolutions were interpreted as weighted averages; here $(f*K_n)(x)$ is the average of $f(x-y)$ with weights $K_n(y)$, and since the weight distribution concentrates at $y=0$, the value $f(x)$ receives the full mass as $n\to\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>前面把卷积解释为加权平均；这里 $(f*K_n)(x)$ 是 $f(x-y)$ 以 $K_n(y)$ 为权的平均，而权分布集中在 $y=0$，故 $n\to\infty$ 时 $f(x)$ 获得全部质量。</p></div></div>
+<div class="callout warning"><p class="thm-head">Dirichlet 核不是好核 / The Dirichlet kernel is not a good kernel</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Since $S_N(f)=f*D_N$, it is natural to ask whether $D_N$ is a good kernel; if it were, Theorem 4.1 would give pointwise convergence at every continuity point. It is not. An estimate shows that $D_N$ violates property (b): $\int_{-\pi}^{\pi}|D_N(x)|\,dx\ge c\log N$ as $N\to\infty$. On the other hand $\frac{1}{2\pi}\int_{-\pi}^{\pi}D_N=1$, so property (a) does hold. The mean value being $1$ while the integral of the absolute value is large is a result of cancellations: $D_N$ takes positive and negative values and oscillates very rapidly as $N$ grows. This suggests that pointwise convergence of Fourier series is intricate and may fail at points of continuity.</p></div><div class="bi-zh" lang="zh-CN"><p>由于 $S_N(f)=f*D_N$，自然会问 $D_N$ 是否好核；若是，定理 4.1 就会在每个连续点给出逐点收敛。但它不是。估计表明 $D_N$ 违反性质 (b)：当 $N\to\infty$ 时 $\int_{-\pi}^{\pi}|D_N(x)|\,dx\ge c\log N$。另一方面 $\frac{1}{2\pi}\int_{-\pi}^{\pi}D_N=1$，故性质 (a) 确实成立。均值为 $1$ 而绝对值积分很大，是抵消的结果：$D_N$ 取正负值，且随 $N$ 增大振荡得非常快。这暗示傅里叶级数的逐点收敛很微妙，甚至在连续点也可能失败。</p></div></div>
+</div>
+<h2 id="27-cesaro-fejer-cesaro-summability-and-fejers-theorem">2.7 Cesàro 求和与 Fejér 定理 / Cesàro summability and Fejér&rsquo;s theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Since a Fourier series may fail to converge at individual points, we try to interpret $\lim_{N\to\infty}S_N(f)=f$ in a different sense. We begin with ordinary averages of the partial sums. Given $c_0+c_1+\cdots$, with $s_n=\sum_{k=0}^{n}c_k$, define the $N$th Cesàro mean
+$$\sigma_N=\frac{s_0+s_1+\cdots+s_{N-1}}{N}.$$
+For $1-1+1-1+\cdots$ the partial sums are $1,0,1,0,\dots$, which has no limit, yet $\sigma_N\to1/2$; this gives a precise meaning to the suggestion that $1/2$ is the &ldquo;sum&rdquo; of that series.</p></div><div class="bi-zh" lang="zh-CN"><p>由于傅里叶级数可能在个别点不收敛，我们尝试用另一种意义解释 $\lim_{N\to\infty}S_N(f)=f$。先从部分和的普通平均开始。给定 $c_0+c_1+\cdots$，令 $s_n=\sum_{k=0}^{n}c_k$，定义第 $N$ 个 Cesàro 平均
+$$\sigma_N=\frac{s_0+s_1+\cdots+s_{N-1}}{N}.$$
+对 $1-1+1-1+\cdots$，部分和为 $1,0,1,0,\dots$，没有极限，但 $\sigma_N\to1/2$；这就给&rdquo;该级数之和为 $1/2$&rdquo;这一说法赋予了精确含义。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For Fourier series, form the $N$th Cesàro mean
+$$\sigma_N(f)(x)=\frac{S_0(f)(x)+\cdots+S_{N-1}(f)(x)}{N}.$$
+Since $S_n(f)=f*D_n$, we get $\sigma_N(f)(x)=(f*F_N)(x)$ where
+$$F_N(x)=\frac{D_0(x)+\cdots+D_{N-1}(x)}{N}$$
+is the $N$th Fejér kernel.</p></div><div class="bi-zh" lang="zh-CN"><p>对傅里叶级数，作第 $N$ 个 Cesàro 平均
+$$\sigma_N(f)(x)=\frac{S_0(f)(x)+\cdots+S_{N-1}(f)(x)}{N}.$$
+由 $S_n(f)=f*D_n$ 得 $\sigma_N(f)(x)=(f*F_N)(x)$，其中
+$$F_N(x)=\frac{D_0(x)+\cdots+D_{N-1}(x)}{N}$$
+是第 $N$ 个 Fejér 核。</p></div></div>
+<div class="callout lemma"><p class="thm-head">引理 5.1（Fejér 核 / The Fejér kernel）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have
+$$F_N(x)=\frac{1}{N}\cdot\frac{\sin^{2}(Nx/2)}{\sin^{2}(x/2)},$$
+and the Fejér kernel is a good kernel.</p></div><div class="bi-zh" lang="zh-CN"><p>有
+$$F_N(x)=\frac{1}{N}\cdot\frac{\sin^{2}(Nx/2)}{\sin^{2}(x/2)},$$
+且 Fejér 核是好核。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The formula follows from trigonometric identities. For the rest: $F_N\ge0$ and $\frac{1}{2\pi}\int_{-\pi}^{\pi}F_N=1$, because the same identity holds for the $D_n$. But $\sin^{2}(x/2)\ge c_\delta&gt;0$ for $\delta\le|x|\le\pi$, hence $F_N(x)\le1/(Nc_\delta)$, from which $\int_{\delta\le|x|\le\pi}|F_N(x)|dx\to0$ as $N\to\infty$.</p></div><div class="bi-zh" lang="zh-CN"><p>该公式由三角恒等式得到。至于其余部分：$F_N\ge0$ 且 $\frac{1}{2\pi}\int_{-\pi}^{\pi}F_N=1$，因为 $D_n$ 满足同样的恒等式。但当 $\delta\le|x|\le\pi$ 时 $\sin^{2}(x/2)\ge c_\delta&gt;0$，故 $F_N(x)\le1/(Nc_\delta)$，由此当 $N\to\infty$ 时 $\int_{\delta\le|x|\le\pi}|F_N(x)|dx\to0$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 5.2（Fejér）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $f$ is integrable on the circle, then the Fourier series of $f$ is Cesàro summable to $f$ at every point of continuity of $f$. Moreover, if $f$ is continuous on the circle, then the Fourier series of $f$ is uniformly Cesàro summable to $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $f$ 在圆上可积，则 $f$ 的傅里叶级数在 $f$ 的每个连续点处 Cesàro 可和到 $f$。此外，若 $f$ 在圆上连续，则 $f$ 的傅里叶级数一致 Cesàro 可和到 $f$。</p></div></div>
+</div>
+<div class="callout corollary"><p class="thm-head">推论 5.3 / 推论 5.4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>(5.3) If $f$ is integrable on the circle and $\hat f(n)=0$ for all $n$, then $f=0$ at all points of continuity of $f$. (5.4) Continuous functions on the circle can be uniformly approximated by trigonometric polynomials. That is, if $f$ is continuous on $[-\pi,\pi]$ with $f(-\pi)=f(\pi)$ and $\epsilon&gt;0$, there is a trigonometric polynomial $P$ with $|f(x)-P(x)|&lt;\epsilon$ for all $-\pi\le x\le\pi$.</p></div><div class="bi-zh" lang="zh-CN"><p>(5.3) 若 $f$ 在圆上可积且对一切 $n$ 有 $\hat f(n)=0$，则 $f$ 在其所有连续点处为零。(5.4) 圆上的连续函数可被三角多项式一致逼近。即：若 $f$ 在 $[-\pi,\pi]$ 连续、$f(-\pi)=f(\pi)$，且 $\epsilon&gt;0$，则存在三角多项式 $P$ 使对一切 $-\pi\le x\le\pi$ 有 $|f(x)-P(x)|&lt;\epsilon$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The proof of 5.3 is immediate since all partial sums are $0$, hence all Cesàro means are $0$. 5.4 follows since partial sums, hence Cesàro means, are trigonometric polynomials; it is the periodic analogue of the Weierstrass approximation theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>5.3 的证明是直接的：所有部分和为零，故所有 Cesàro 平均为零。5.4 则因部分和（从而 Cesàro 平均）是三角多项式；它是 Weierstrass 逼近定理的周期版本。</p></div></div>
+<h2 id="28-abel-poisson-abel-summability-and-the-poisson-kernel">2.8 Abel 求和与 Poisson 核 / Abel summability and the Poisson kernel</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>A series $\sum_{k=0}^{\infty}c_k$ is Abel summable to $s$ if for every $0\le r&lt;1$ the series $A(r)=\sum_{k=0}^{\infty}c_kr^{k}$ converges and $\lim_{r\to1}A(r)=s$. If a series converges to $s$ it is Abel summable to $s$; moreover Abel summability is stronger than Cesàro summability: Cesàro summable implies Abel summable to the same sum. The series $1-2+3-4+\cdots=\sum_{k}(-1)^{k}(k+1)$ is Abel summable to $1/4$ since $A(r)=1/(1+r)^{2}$, but it is not Cesàro summable.</p></div><div class="bi-zh" lang="zh-CN"><p>若对每个 $0\le r&lt;1$ 级数 $A(r)=\sum_{k=0}^{\infty}c_kr^{k}$ 收敛且 $\lim_{r\to1}A(r)=s$，则称 $\sum_{k=0}^{\infty}c_k$ Abel 可和到 $s$。若级数收敛到 $s$，则它 Abel 可和到 $s$；而且 Abel 可和性比 Cesàro 可和性更强：Cesàro 可和必 Abel 可和到同一和。级数 $1-2+3-4+\cdots=\sum_k(-1)^{k}(k+1)$ 因 $A(r)=1/(1+r)^{2}$ 而 Abel 可和到 $1/4$，但它不是 Cesàro 可和的。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For $f(\theta)\sim\sum_{n}a_ne^{in\theta}$ define the Abel means
+$$A_r(f)(\theta)=\sum_{n=-\infty}^{\infty}r^{|n|}a_ne^{in\theta}.$$
+Since $f$ is integrable, $|a_n|$ is uniformly bounded, so $A_r(f)$ converges absolutely and uniformly for each $0\le r&lt;1$. As with Cesàro means, the key fact is that these are convolutions, $A_r(f)(\theta)=(f*P_r)(\theta)$, with $P_r$ the Poisson kernel $P_r(\theta)=\sum_{n}r^{|n|}e^{in\theta}$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $f(\theta)\sim\sum_n a_ne^{in\theta}$，定义 Abel 平均
+$$A_r(f)(\theta)=\sum_{n=-\infty}^{\infty}r^{|n|}a_ne^{in\theta}.$$
+由于 $f$ 可积，$|a_n|$ 一致有界，故对每个 $0\le r&lt;1$，$A_r(f)$ 绝对且一致收敛。与 Cesàro 平均一样，关键事实是它可以写成卷积 $A_r(f)(\theta)=(f*P_r)(\theta)$，其中 $P_r$ 是 Poisson 核 $P_r(\theta)=\sum_n r^{|n|}e^{in\theta}$。</p></div></div>
+<div class="callout lemma"><p class="thm-head">引理 5.5（Poisson 核 / The Poisson kernel）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $0\le r&lt;1$, then
+$$P_r(\theta)=\frac{1-r^{2}}{1-2r\cos\theta+r^{2}},$$
+and the Poisson kernel is a good kernel as $r\to1$ from below.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $0\le r&lt;1$，则
+$$P_r(\theta)=\frac{1-r^{2}}{1-2r\cos\theta+r^{2}},$$
+且当 $r$ 从下方趋于 $1$ 时 Poisson 核是好核。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The identity was derived in §1.1. Note that $1-2r\cos\theta+r^{2}=(1-r)^{2}+2r(1-\cos\theta)$. Hence if $1/2\le r\le1$ and $\delta\le|\theta|\le\pi$, then $1-2r\cos\theta+r^{2}\ge c_\delta&gt;0$, so $P_r(\theta)\le(1-r^{2})/c_\delta$ there, which is property (c). Clearly $P_r\ge0$, and integrating (4) term by term (justified by absolute convergence) gives $\frac{1}{2\pi}\int_{-\pi}^{\pi}P_r(\theta)d\theta=1$.</p></div><div class="bi-zh" lang="zh-CN"><p>该恒等式在 §1.1 已导出。注意 $1-2r\cos\theta+r^{2}=(1-r)^{2}+2r(1-\cos\theta)$。于是若 $1/2\le r\le1$ 且 $\delta\le|\theta|\le\pi$，则 $1-2r\cos\theta+r^{2}\ge c_\delta&gt;0$，故在该区域 $P_r(\theta)\le(1-r^{2})/c_\delta$，这就是性质 (c)。显然 $P_r\ge0$，且逐项积分（由绝对收敛保证）给出 $\frac{1}{2\pi}\int_{-\pi}^{\pi}P_r(\theta)d\theta=1$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 5.6 / Theorem 5.6</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The Fourier series of an integrable function on the circle is Abel summable to $f$ at every point of continuity. Moreover, if $f$ is continuous on the circle, then the Fourier series of $f$ is uniformly Abel summable to $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>圆上可积函数的傅里叶级数在其每个连续点处 Abel 可和到 $f$。此外，若 $f$ 在圆上连续，则其傅里叶级数一致 Abel 可和到 $f$。</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定理 5.7（圆盘上的 Dirichlet 问题 / Dirichlet problem in the disc）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $f$ be an integrable function on the unit circle. Then the function defined in the unit disc by the Poisson integral
+$$u(r,\theta)=(f*P_r)(\theta) \tag{5.6}$$
+has the properties: (i) $u$ has two continuous derivatives in the disc and satisfies $\Delta u=0$; (ii) if $\theta$ is a point of continuity of $f$ then $\lim_{r\to1}u(r,\theta)=f(\theta)$, and the limit is uniform if $f$ is continuous everywhere; (iii) if $f$ is continuous, $u$ is the unique solution of the steady-state heat equation in the disc satisfying (i) and (ii).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 是单位圆上的可积函数。则由 Poisson 积分
+$$u(r,\theta)=(f*P_r)(\theta) \tag{5.6}$$
+在单位圆盘内定义的函数 $u$ 具有性质：(i) $u$ 在圆盘内有两阶连续导数且满足 $\Delta u=0$；(ii) 若 $\theta$ 是 $f$ 的连续点，则 $\lim_{r\to1}u(r,\theta)=f(\theta)$，且当 $f$ 处处连续时该极限一致；(iii) 若 $f$ 连续，则 $u$ 是圆盘内满足 (i)(ii) 的稳态热方程的唯一解。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For (i): fix $\rho&lt;1$; in each disc of radius $r&lt;\rho&lt;1$ the series for $u$ may be differentiated term by term, the differentiated series converging uniformly and absolutely, so $u$ is twice (indeed infinitely often) differentiable; term-by-term differentiation in polar coordinates gives $\Delta u=0$. For (ii): apply Theorem 5.6. For (iii): if $v$ solves the equation and tends to $f$ uniformly as $r\to1$, expand $v(r,\theta)$ in a Fourier series with coefficients $a_n(r)$; the equation forces the radial behaviour, and the boundary condition identifies the coefficients with those of $f$, giving $v=u$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 (i)：固定 $\rho&lt;1$；在每个半径 $r&lt;\rho&lt;1$ 的圆盘内，$u$ 的级数可逐项求导，且求导后的级数一致绝对收敛，故 $u$ 二阶（实际上无穷次）可微；在极坐标下逐项求导即得 $\Delta u=0$。对 (ii)：用定理 5.6。对 (iii)：若 $v$ 解方程且当 $r\to1$ 时一致趋于 $f$，把 $v(r,\theta)$ 展成傅里叶级数，系数为 $a_n(r)$；方程决定了其径向行为，边界条件把系数与 $f$ 的系数对应起来，于是 $v=u$。</p></div></div>
+<h2 id="29-parseval-parseval-and-mean-square-convergence">2.9 Parseval 恒等式与均方收敛 / Parseval and mean-square convergence</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Beside pointwise, Cesàro and Abel convergence, one may define the limit $\lim_{N}S_N(f)=f$ in the mean-square sense:
+$$\frac{1}{2\pi}\int_{-\pi}^{\pi}|S_N(f)(\theta)-f(\theta)|^{2}\,d\theta\longrightarrow0\qquad(N\to\infty).$$
+This is proved in the next chapter, and it is there that Parseval&rsquo;s identity appears: for integrable $f$,
+$$\sum_{n=-\infty}^{\infty}|\hat f(n)|^{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(\theta)|^{2}\,d\theta .$$
+The identity is the Pythagorean theorem for the orthonormal system $\{e^{in\theta}\}_{n\in\mathbb{Z}}$: the squared norm of $f$ equals the sum of the squared lengths of its projections onto the basis.</p></div><div class="bi-zh" lang="zh-CN"><p>除逐点、Cesàro 与 Abel 收敛之外，还可以用均方意义定义极限 $\lim_N S_N(f)=f$：
+$$\frac{1}{2\pi}\int_{-\pi}^{\pi}|S_N(f)(\theta)-f(\theta)|^{2}\,d\theta\longrightarrow0\qquad(N\to\infty).$$
+这在下一章证明，Parseval 恒等式也在那里出现：对可积的 $f$，
+$$\sum_{n=-\infty}^{\infty}|\hat f(n)|^{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(\theta)|^{2}\,d\theta .$$
+这条恒等式就是正交系 $\{e^{in\theta}\}_{n\in\mathbb{Z}}$ 上的勾股定理：$f$ 的范数平方等于它在各基向量上投影长度平方之和。</p></div></div>
+<div class="callout warning"><p class="thm-head">本节的边界 / Scope of this section</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The mean-square statement and Parseval&rsquo;s identity are announced in Chapter 2 but proved in Chapter 3; no numbering is invented here. What Chapter 2 does establish is the hierarchy: absolute convergence of $\sum|\hat f(n)|$ gives uniform convergence (Corollary 2.3), smoothness gives decay (Corollary 2.4), Cesàro and Abel summation always recover $f$ at continuity points (Theorems 5.2, 5.6), while plain pointwise convergence can fail even for continuous functions.</p></div><div class="bi-zh" lang="zh-CN"><p>均方收敛与 Parseval 恒等式在第 2 章只是预告，证明在第 3 章；此处不编造编号。第 2 章真正建立的是这个层级：$\sum|\hat f(n)|$ 绝对收敛给出一致收敛（推论 2.3）；光滑性给出衰减（推论 2.4）；Cesàro 与 Abel 求和总能在连续点还原 $f$（定理 5.2、5.6）；而纯粹的逐点收敛即使对连续函数也可能失败。</p></div></div>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">1. 卷积 × 核 = 预滤波：mipmap 的真正含义 / Convolution is prefiltering</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Proposition 3.1(vi), $\widehat{f*g}=\hat f\hat g$, is the single most useful line in this chapter for rendering: filtering in the spatial domain <em>is</em> multiplication in the frequency domain. A mipmap level is not &ldquo;the image at half resolution&rdquo;; mathematically it is the image convolved with a box/tent kernel and then resampled, and its spectrum is the original spectrum multiplied by the kernel&rsquo;s transfer function. The Gaussian is the canonical good kernel: $P_r$ and $F_N$ in this chapter are exactly &ldquo;families that converge to a delta&rdquo;, which is what a level-of-detail filter should do as the footprint shrinks to zero.</p></div><div class="bi-zh" lang="zh-CN"><p>命题 3.1(vi) 即 $\widehat{f*g}=\hat f\hat g$，是本章对渲染最有用的一行：空间域的滤波<strong>就是</strong>频域的乘法。mipmap 的一层不是&rdquo;半分辨率的图像&rdquo;；数学上它是图像与 box/tent 核卷积后再重采样，其频谱等于原频谱乘上核的传递函数。Gaussian 是标准的好核：本章的 $P_r$ 与 $F_N$ 正是&rdquo;收敛到 delta 的核族&rdquo;，而这正是 LOD 滤波器在 footprint 趋于零时该做的事。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">2. 系数衰减 = 表示精度：为什么低阶球谐只有低频 / Decay of coefficients = representation budget</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Corollary 2.4 says a $C^{2}$ function has coefficients $O(1/n^{2})$, hence a uniformly convergent series; Example 1 (the sawtooth $\theta$) has a jump and coefficients only $O(1/n)$, and its partial sums overshoot near the jump (the Gibbs phenomenon). The same dichotomy governs spherical harmonics: a smooth environment map is captured by a handful of low-order SH coefficients, while a hard-edged area light needs high orders and still rings. The truncation error you see in SH lighting is exactly the tail $\sum_{|n|&gt;N}\hat f(n)e^{in\theta}$ of this chapter.</p></div><div class="bi-zh" lang="zh-CN"><p>推论 2.4 说 $C^{2}$ 函数的系数是 $O(1/n^{2})$，故级数一致收敛；例 1（锯齿 $\theta$）有跳跃，系数只有 $O(1/n)$，其部分和在跳跃附近过冲（Gibbs 现象）。同一种二分法支配着球谐：光滑的环境贴图用少数低阶 SH 系数就能表示，而硬边面光源需要高阶、并且仍然振铃。SH 光照里看到的截断误差，就是本章的尾巴 $\sum_{|n|&gt;N}\hat f(n)e^{in\theta}$。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3. 三种收敛 = 三种&quot;这个近似够不够用&quot; / Three modes of convergence as three quality claims</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The chapter separates uniform convergence (Corollary 2.3: the approximation is good <em>everywhere</em>, the strongest claim, what you want for a prefiltered texture that must never overshoot), Cesàro/Abel convergence (Theorems 5.2, 5.6: the <em>averages</em> converge, which is what an integral estimator actually delivers), and mean-square convergence (Parseval: the $L^{2}$ error goes to zero, which is what &ldquo;energy&rdquo; arguments in light transport use). Pointwise convergence alone is the weakest and can fail; numerically, a truncated series can look perfect in $L^{2}$ and terrible at one pixel.</p></div><div class="bi-zh" lang="zh-CN"><p>本章区分了一致收敛（推论 2.3：近似在<strong>处处</strong>都好，是最强的断言，也是&rdquo;绝不越界的预滤波纹理&rdquo;所需要的）、Cesàro/Abel 收敛（定理 5.2、5.6：<strong>平均</strong>收敛，这正是积分估计量实际给出的东西）、以及均方收敛（Parseval：$L^{2}$ 误差趋于零，光传输里的&rdquo;能量&rdquo;论证用的就是它）。单纯逐点收敛最弱且可能失败；在数值上，截断级数可以在 $L^{2}$ 意义下完美，却在某一个像素上惨不忍睹。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">4. 好核 = 重建滤波器；Dirichlet 核的振铃 = 双线性放大的振铃 / Good kernels vs the Dirichlet kernel</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem 4.1 is the precise statement of &ldquo;reconstruction by convolution with a kernel that concentrates&rdquo;: as the kernel narrows, $f*K_n\to f$ at every continuity point. The Dirichlet kernel fails property (b) — its $L^{1}$ norm grows like $\log N$ — and that failure is visible: it takes negative values, so it <em>overshoots</em>, producing ringing. A tent or Gaussian reconstruction filter is a good kernel (non-negative, unit mass, concentrating), which is why bilinear/bicubic magnification rings far less than an ideal-sinc truncation of the same support.</p></div><div class="bi-zh" lang="zh-CN"><p>定理 4.1 是&rdquo;用集中核作卷积来重建&rdquo;的精确陈述：核越窄，$f*K_n$ 在每个连续点趋于 $f$。Dirichlet 核违反性质 (b)——其 $L^{1}$ 范数按 $\log N$ 增长——这种违反是看得见的：它取负值，于是<strong>过冲</strong>，产生振铃。tent 或 Gaussian 重建滤波器是好核（非负、单位质量、集中），这就是为什么同等支撑下双线性/双三次放大比理想 sinc 截断振铃小得多。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">5. 分离变量 = 可分离滤波与张量积基 / Separation of variables as tensor-product bases</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Section 2.2 solves $\Delta u=0$ in a disc by writing $u=F(r)G(\theta)$ and discovering the modes $r^{|m|}e^{im\theta}$; the boundary values then <em>define</em> the Fourier coefficients of $f$, and the Poisson integral $u=f*P_r$ is the solution. This is the prototype of every &ldquo;solve in a separable basis&rdquo; technique in rendering: the eigenfunctions of the Laplacian on a domain give the basis, the boundary data give the coefficients, and the kernel (here $P_r$) propagates boundary data inward. On a disc the eigenfunctions are exactly $e^{im\theta}$; on the sphere they are the spherical harmonics, which is the content of <a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>§2.2 通过在圆盘中写 $u=F(r)G(\theta)$ 并发现模态 $r^{|m|}e^{im\theta}$ 来解 $\Delta u=0$；边界值随后<strong>定义</strong>了 $f$ 的傅里叶系数，而 Poisson 积分 $u=f*P_r$ 就是解。这是渲染中一切&rdquo;在可分离基里求解&rdquo;技术的原型：区域上 Laplace 算子的特征函数给出基，边界数据给出系数，核（此处为 $P_r$）把边界数据向内传播。在圆盘上特征函数正是 $e^{im\theta}$；在球面上它们是球谐函数，见 <a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a>。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1：算系数 / Compute coefficients</p>
+<p>对 $[-\pi,\pi]$ 上的 $f(\theta)=|\theta|$，求 $\hat f(n)$，并说明系数的衰减阶。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$f$ 是偶函数，故 $\hat f(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}|\theta|e^{-in\theta}d\theta=\frac{1}{\pi}\int_{0}^{\pi}\theta\cos n\theta\,d\theta$。分部积分（$n\ne0$）得 $\hat f(n)=\frac{(-1)^{n}-1}{\pi n^{2}}$，即 $n$ 偶时为 $0$、$n$ 奇时为 $-\frac{2}{\pi n^{2}}$；$\hat f(0)=\frac{\pi}{2}$。故 $\hat f(n)=O(1/n^{2})$，与推论 2.4 一致（$|\theta|$ 连续、分段 $C^{2}$，跳跃只在导数上）。级数绝对一致收敛。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2：卷积定理 / Convolution theorem</p>
+<p>设 $f$ 可积、$K_n$ 是好核。用命题 3.1 证明 $\widehat{f*K_n}(k)=\hat f(k)\hat K_n(k)$，并解释为什么 $f*K_n$ 一定连续。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>由 (vi) 直接得 $\widehat{f*K_n}(k)=\hat f(k)\hat K_n(k)$。连续性来自 (v)：卷积把两个仅可积的函数变成连续函数。直观理由：$K_n$ 集中在原点，$(f*K_n)(x)$ 主要由 $x$ 附近的值决定，也就是&rdquo;局部平均&rdquo;，而局部平均对 $x$ 连续。</p>
+</div>
+</div>
+<p>::: {.callout .question head=&rdquo;自测 3：为什么 Dirichlet 核不能直接用 / Why not use $D_N$&rdquo;} 若 $D_N$ 是好核，会得到什么结论？它实际违反了哪一条？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>若 $D_N$ 是好核，由定理 4.1 得 $S_N(f)(x)=(f*D_N)(x)\to f(x)$ 在每个连续点成立，即傅里叶级数逐点收敛——与 Du Bois-Reymond 的反例矛盾。它违反的是 (b)：$\int|D_N|\ge c\log N$ 无界。注意 (a) 成立（均值为 $1$），正因为如此&rdquo;均值好、绝对积分坏&rdquo;意味着强烈抵消，也就是振铃。</p>
+</div>
+<p>:::</p>
+<div class="callout question"><p class="thm-head">自测 4：Fejér 与 Cesàro / Fejér vs Dirichlet</p>
+<p>证明 $F_N\ge0$，并说明为什么这一条就足以救回收敛性。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$F_N=\frac{1}{N}\frac{\sin^{2}(Nx/2)}{\sin^{2}(x/2)}\ge0$。非负意味着 (b) 自动成立：$\int|F_N|=\int F_N=2\pi$，无需 $\log N$ 型的抵消。于是定理 4.1 的全部条件满足，得到 Cesàro 平均在每个连续点收敛（定理 5.2）。这一条也解释了为什么 Fejér 核不会振铃：非负核的加权平均不会过冲。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5：Poisson 积分 / Poisson integral</p>
+<p>设 $f(\theta)=\cos\theta$。求 $u(r,\theta)=(f*P_r)(\theta)$，并验证 $u$ 调和、边界值正确。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$f$ 只有一个非零系数：$a_1=a_{-1}=\frac12$。Abel 平均给出 $u(r,\theta)=r\cos\theta$。检查：$\Delta(r\cos\theta)=0$（在极坐标下 $\partial_r^{2}+r^{-1}\partial_r+r^{-2}\partial_\theta^{2}$ 作用在 $r\cos\theta$ 上为 $0-\frac1r\cos\theta\cdot$…逐项算得 $0$），且 $r\to1$ 时 $u\to\cos\theta=f$。这正是定理 5.7 的最简单实例。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6：Gibbs / Gibbs phenomenon</p>
+<p>例 1 的函数 $\theta$ 在 $\theta=\pi$ 处有跳跃。用它解释：为什么用低阶傅里叶截断表示硬边会看到振铃？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>系数 $O(1/n)$ 只保证条件收敛，不保证一致收敛；部分和 $S_N$ 在跳跃点附近必然过冲约 $9\%$ 的跳幅（Gibbs），且过冲不随 $N$ 消失、只向跳跃点收拢。硬边（阶跃）的频谱同样按 $1/n$ 衰减，所以任何有限阶截断（低阶 SH、低分辨率 mip、小支撑滤波）都会在边缘产生同款振铃；消除办法是换非负核（tent/Gaussian）或做预滤波（把阶跃先平滑成 $C^{2}$，让系数按 $1/n^{2}$ 衰减）。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1502-傅里叶变换.html">1502 傅里叶变换</a> —— 把周期 $2\pi$ 换成 $\mathbb{R}$：级数变成积分，$\hat f(n)$ 变成 $\hat f(\xi)$，Fejér/Poisson 核变成热核与 Poisson 核。</li>
+<li><a href="1503-采样定理与重建.html">1503 采样定理与重建</a> —— 本章的&rdquo;部分和 = 与 Dirichlet 核卷积&rdquo;在采样理论里变成&rdquo;采样 = 与冲激串相乘&rdquo;，频域复制由此而来。</li>
+<li><a href="1504-DFT-与-FFT.html">1504 DFT 与 FFT</a> —— 把连续圆上的 $e^{in\theta}$ 离散化成 $W_N^{kn}$，本章的卷积定理变成循环卷积定理。</li>
+<li><a href="1203-内积空间与谱定理.html">1203 内积空间与谱定理</a> —— 傅里叶系数是正交投影，Parseval 是勾股定理；本章的一切&rdquo;展开&rdquo;都是这一条的特例。</li>
+<li><a href="1803-球面几何与球谐.html">1803 球面几何与球谐</a> —— 圆上的 $e^{im\theta}$ 换成球面上的 $Y_l^m$：同一套&rdquo;特征函数展开 + 系数衰减&rdquo;的逻辑，维数升高一维。</li>
+<li><a href="1801-辐射度量学.html">1801 辐射度量学</a> —— 环境光照的频域表示与&rdquo;低频主导&rdquo;的结论，用的就是本章的系数衰减估计。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1403-乘积测度与-Radon–Nikodym.html">← 1403 乘积测度与 Radon–Nikodym</a></span><span><a href="1502-傅里叶变换.html">1502 傅里叶变换 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1502-傅里叶变换.html">1502</a><a class="chip" href="1503-采样定理与重建.html">1503</a><a class="chip" href="1504-DFT-与-FFT.html">1504</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

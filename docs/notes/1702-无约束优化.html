@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无约束优化</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 无约束优化</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1702 · 优化与数值</p><h1>无约束优化 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#numerics">优化与数值方法</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Nocedal &amp; Wright, Numerical Optimization (2nd ed.), Ch.1–3</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-17">优化与数值</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#11-mathematical-formulation-and-convexity">1.1 数学表述与凸性 / Mathematical formulation and convexity</a></li><li><a href="#21-what-is-a-solution">2.1 什么是解？ / What is a solution?</a></li><li><a href="#31-step-length">3.1 步长 / Step length</a></li><li><a href="#32-convergence-of-line-search-methods">3.2 线搜索方法的收敛性 / Convergence of line search methods</a></li><li><a href="#33-rate-of-convergence">3.3 收敛速率 / Rate of convergence</a></li><li><a href="#34-hessian-newtons-method-with-hessian-modification">3.4 Hessian 修正的牛顿法 / Newton’s method with Hessian modification</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This note translates the foundations of unconstrained optimization from Nocedal &amp; Wright: the definition of a solution (global, local, strict, isolated), the first- and second-order optimality conditions (Theorems 2.2–2.4), the role of convexity (Theorem 2.5), and then the line search framework — the Wolfe and Goldstein conditions, Zoutendijk&rsquo;s theorem (Theorem 3.2), and the rates of convergence of steepest descent (Theorems 3.3–3.4), Newton&rsquo;s method (Theorem 3.5) and quasi-Newton methods (Theorems 3.6–3.7), including Newton&rsquo;s method with Hessian modification (Theorem 3.8).</p></div><div class="bi-zh" lang="zh-CN"><p>本篇翻译 Nocedal &amp; Wright 关于无约束优化的基础：解的定义（全局、局部、严格、孤立），一阶与二阶最优性条件（定理 2.2–2.4），凸性的作用（定理 2.5），随后是线搜索框架——Wolfe 与 Goldstein 条件、Zoutendijk 定理（定理 3.2），以及最速下降（定理 3.3–3.4）、牛顿法（定理 3.5）、拟牛顿法（定理 3.6–3.7）的收敛速率，最后是带 Hessian 修正的牛顿法（定理 3.8）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The recurring theme: <em>local</em> information (gradient, Hessian) at a point can certify a local minimum, but only extra structure (convexity, or a controlled angle between the search direction and $-\nabla f$) turns local descent into global convergence. Every guarantee in this note is a statement about that trade.</p></div><div class="bi-zh" lang="zh-CN"><p>贯穿全篇的主题：某点的<strong>局部</strong>信息（梯度、Hessian）能证明该点是局部极小，但只有额外的结构（凸性，或搜索方向与 $-\nabla f$ 之间受控的夹角）才能把&rdquo;局部下降&rdquo;变成&rdquo;全局收敛&rdquo;。本篇的每一条保证都是关于这笔交易的陈述。</p></div></div>
+</div>
+<p>记号：$\nabla f_k=\nabla f(x_k)$，$\nabla^2f_k=\nabla^2f(x_k)$，$f_k=f(x_k)$；向量用粗体仅在必要时，一般写作 $x,p\in\mathbb{R}^n$。</p>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We assume Taylor&rsquo;s theorem in $\mathbb{R}^n$, the notions of positive (semi)definite matrices and eigenvalues, and the definition of a convex function. Nothing else is needed; the whole chapter is Taylor expansions plus bookkeeping.</p></div><div class="bi-zh" lang="zh-CN"><p>假定熟悉 $\mathbb{R}^n$ 上的 Taylor 定理、正（半）定矩阵与特征值、以及凸函数的定义。此外不需要别的：整章就是 Taylor 展开加记账。</p></div></div>
+<ul>
+<li><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a> —— 梯度、Hessian、Taylor 展开（定理 2.1 的内容）。</li>
+<li><a href="1205-矩阵微积分.html">1205 矩阵微积分</a> —— $\nabla^2f$ 的对称性、正定性与特征值；定理 2.3/2.4 的全部语言。</li>
+<li><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a> —— 凸集、凸函数、严格凸（式 (1.4)）；定理 2.5 的前提，也是&rdquo;局部即全局&rdquo;的唯一常见来源。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— 条件数 $\kappa$；它在定理 3.3 与 (3.19) 里直接决定收敛速率。</li>
+</ul>
+<h2 id="11-mathematical-formulation-and-convexity">1.1 数学表述与凸性 / Mathematical formulation and convexity</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Optimization algorithms are iterative. They begin with an initial guess of the variable $x$ and generate a sequence of improved estimates (called &ldquo;iterates&rdquo;) until they terminate, hopefully at a solution. The strategy used to move from one iterate to the next distinguishes one algorithm from another. Most strategies make use of the values of the objective function $f$, the constraint functions $c_i$, and possibly the first and second derivatives of these functions.</p></div><div class="bi-zh" lang="zh-CN"><p>优化算法是迭代的：从变量 $x$ 的一个初始猜测出发，生成一串逐步改进的估计（称为<strong>迭代点</strong>），直到终止——希望终止在解上。从一个迭代点走到下一个迭代点的策略，正是算法之间的区别所在。多数策略会用到目标函数 $f$、约束函数 $c_i$ 的取值，可能还有它们的一阶、二阶导数。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Regardless of these specifics, good algorithms should possess the following properties: <strong>robustness</strong> (they should perform well on a wide variety of problems in their class, for all reasonable values of the starting point), <strong>efficiency</strong> (they should not require excessive computer time or storage), and <strong>accuracy</strong> (they should not be overly sensitive to errors in the data or to numerical errors such as roundoff).</p></div><div class="bi-zh" lang="zh-CN"><p>无论细节如何，好的算法应具备：<strong>稳健性</strong>（在其问题类的各种问题上、对各种合理的初值都表现良好）、<strong>效率</strong>（不需要过多的机时或存储）、<strong>精度</strong>（对数据误差与舍入等数值误差不过分敏感）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The term &ldquo;convex&rdquo; can be applied both to sets and to functions. A set $S\in\mathbb{R}^n$ is a <strong>convex set</strong> if the straight line segment connecting any two points in $S$ lies entirely inside $S$; formally, for any two points $x\in S$ and $y\in S$, we have $\alpha x+(1-\alpha)y\in S$ for all $\alpha\in[0,1]$. The function $f$ is a <strong>convex function</strong> if its domain $S$ is a convex set and if for any two points $x$ and $y$ in $S$,
+$$f(\alpha x+(1-\alpha)y)\le\alpha f(x)+(1-\alpha)f(y)\quad\text{for all }\alpha\in[0,1]. \tag{1.4}$$</p></div><div class="bi-zh" lang="zh-CN"><p>&ldquo;凸&rdquo;这个词既可修饰集合也可修饰函数。集合 $S\in\mathbb{R}^n$ 是<strong>凸集</strong>，若 $S$ 中任意两点间的线段完全落在 $S$ 内；形式上，对任意 $x,y\in S$ 与一切 $\alpha\in[0,1]$ 有 $\alpha x+(1-\alpha)y\in S$。函数 $f$ 是<strong>凸函数</strong>，若其定义域 $S$ 是凸集，且对 $S$ 中任意 $x,y$，
+$$f(\alpha x+(1-\alpha)y)\le\alpha f(x)+(1-\alpha)f(y)\quad\text{对一切 }\alpha\in[0,1].$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Simple instances of convex sets include the unit ball $\{y\in\mathbb{R}^n\mid\|y\|_2\le1\}$ and any polyhedron $\{x\in\mathbb{R}^n\mid Ax=b,\ Cx\le d\}$. Simple instances of convex functions include the linear function $f(x)=c^{\mathsf{T}}x+\alpha$ and the convex quadratic $f(x)=x^{\mathsf{T}}Hx$ with $H$ symmetric positive semidefinite. We say that $f$ is <strong>strictly convex</strong> if the inequality in (1.4) is strict whenever $x\ne y$ and $\alpha\in(0,1)$. A function $f$ is <strong>concave</strong> if $-f$ is convex.</p></div><div class="bi-zh" lang="zh-CN"><p>凸集的简单例子：单位球 $\{y\in\mathbb{R}^n\mid\|y\|_2\le1\}$、以及由线性等式与不等式定义的 polyhedron $\{x\in\mathbb{R}^n\mid Ax=b,\ Cx\le d\}$。凸函数的简单例子：线性函数 $f(x)=c^{\mathsf{T}}x+\alpha$；以及 $H$ 对称半正定时的凸二次函数 $f(x)=x^{\mathsf{T}}Hx$。若 $x\ne y$ 且 $\alpha\in(0,1)$ 时 (1.4) 的不等号严格，则称 $f$ <strong>严格凸</strong>。若 $-f$ 凸，则称 $f$ <strong>凹</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>If the objective function in the optimization problem and the feasible region are both convex, then any local solution of the problem is in fact a global solution. The term <strong>convex programming</strong> describes the special case in which the objective is convex, the equality constraint functions $c_i(\cdot)$, $i\in\mathcal{E}$, are linear, and the inequality constraint functions $c_i(\cdot)$, $i\in\mathcal{I}$, are concave.</p></div><div class="bi-zh" lang="zh-CN"><p>若优化问题的目标函数与可行域都是凸的，则问题的任何局部解实际上就是全局解。<strong>凸规划（convex programming）</strong>指这样的特例：目标函数凸、等式约束函数 $c_i(\cdot)$（$i\in\mathcal{E}$）线性、不等式约束函数 $c_i(\cdot)$（$i\in\mathcal{I}$）凹。</p></div></div>
+<div class="callout warning"><p class="thm-head">这句话是全篇最重要的&quot;免费午餐&quot; / The one free lunch</p>
+<div class="bi"><div class="bi-en" lang="en"><p>&ldquo;Convex objective + convex feasible region $\Rightarrow$ local = global&rdquo; is the only structural fact in this note that removes the need for any angle test, any restart, any global search. Everything else (Zoutendijk, the rate theorems) only gives <em>convergence to a stationary point</em>.</p></div><div class="bi-zh" lang="zh-CN"><p>&ldquo;凸目标 + 凸可行域 $\Rightarrow$ 局部 = 全局&rdquo;是本篇唯一一条能免去角度检验、重启、全局搜索的结构性事实。其余一切（Zoutendijk、各速率定理）都只保证<strong>收敛到驻点</strong>。</p></div></div>
+</div>
+<h2 id="21-what-is-a-solution">2.1 什么是解？ / What is a solution?</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Generally, we would be happiest if we found a <strong>global minimizer</strong> of $f$, a point where the function attains its least value: a point $x^{*}$ is a global minimizer if $f(x^{*})\le f(x)$ for all $x$, where $x$ ranges over all $\mathbb{R}^n$. The global minimizer can be difficult to find, because our knowledge of $f$ is usually only local. Since our algorithm does not visit many points, we usually do not have a good picture of the overall shape of $f$, and we can never be sure that the function does not take a sharp dip in some region that has not been sampled.</p></div><div class="bi-zh" lang="zh-CN"><p>一般而言，最理想的是找到 $f$ 的<strong>全局极小点</strong>——函数取到最小值的点：若对一切 $x\in\mathbb{R}^n$ 有 $f(x^{*})\le f(x)$，则称 $x^{*}$ 是全局极小点。全局极小点很难找到，因为我们对 $f$ 的认识通常只是局部的。算法并不会访问很多点，所以我们往往对 $f$ 的整体形状没有好印象，也永远无法确定函数是否在某个未被采样的区域急坠。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义（局部、严格、孤立极小点）/ Local, strict, isolated minimizers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Most algorithms are able to find only a <strong>local minimizer</strong>, a point that achieves the smallest value of $f$ in its neighborhood: $x^{*}$ is a local minimizer if there is a neighborhood $N$ of $x^{*}$ such that $f(x^{*})\le f(x)$ for all $x\in N$ (a neighborhood of $x^{*}$ is simply an open set that contains $x^{*}$). A point satisfying this definition is sometimes called a <strong>weak</strong> local minimizer, to distinguish it from a <strong>strict</strong> (also called <strong>strong</strong>) local minimizer: there is a neighborhood $N$ of $x^{*}$ such that $f(x^{*})&lt;f(x)$ for all $x\in N$ with $x\ne x^{*}$. A point $x^{*}$ is an <strong>isolated</strong> local minimizer if there is a neighborhood $N$ of $x^{*}$ such that $x^{*}$ is the only local minimizer in $N$.</p></div><div class="bi-zh" lang="zh-CN"><p>多数算法只能找到<strong>局部极小点</strong>，即在某邻域内取到最小值的点：若存在 $x^{*}$ 的邻域 $N$，使对一切 $x\in N$ 有 $f(x^{*})\le f(x)$，则 $x^{*}$ 是局部极小点（$x^{*}$ 的邻域就是一个包含 $x^{*}$ 的开集）。满足此定义的点有时称为<strong>弱</strong>局部极小点，以区别于<strong>严格</strong>（也叫<strong>强</strong>）局部极小点：存在 $x^{*}$ 的邻域 $N$，使对一切 $x\in N$、$x\ne x^{*}$ 有 $f(x^{*})&lt;f(x)$。若存在 $x^{*}$ 的邻域 $N$，使 $x^{*}$ 是 $N$ 中<strong>唯一</strong>的局部极小点，则称 $x^{*}$ 是<strong>孤立</strong>局部极小点。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For the constant function $f(x)\equiv2$, every point $x$ is a weak local minimizer, while $f(x)=(x-2)^4$ has a strict local minimizer at $x=2$. Some strict local minimizers are not isolated: the function
+$$f(x)=x^4\cos(1/x)+2x^4,\qquad f(0)=0,$$
+is twice continuously differentiable and has a strict local minimizer at $x^{*}=0$; however, there are strict local minimizers at many nearby points $x_j$, and we can label these points so that $x_j\to0$ as $j\to\infty$. While strict local minimizers are not always isolated, it is true that <strong>all isolated local minimizers are strict</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>对常函数 $f(x)\equiv2$，每个点都是弱局部极小点；而 $f(x)=(x-2)^4$ 在 $x=2$ 处有严格局部极小点。有些严格局部极小点并不孤立：函数
+$$f(x)=x^4\cos(1/x)+2x^4,\qquad f(0)=0$$
+二次连续可微，在 $x^{*}=0$ 处有严格局部极小点；但在许多邻近点 $x_j$ 处也有严格局部极小点，且可编号使 $x_j\to0$（$j\to\infty$）。严格局部极小点不一定孤立，但<strong>一切孤立局部极小点都是严格的</strong>。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>It is usually difficult to find the global minimizer for functions with many local minimizers, because algorithms tend to be &ldquo;trapped&rdquo; at local minimizers. This example is by no means pathological: in optimization problems associated with the determination of molecular conformation, the potential function to be minimized may have millions of local minima.</p></div><div class="bi-zh" lang="zh-CN"><p>对有许多局部极小点的函数，全局极小通常很难找，因为算法容易&rdquo;被困&rdquo;在局部极小点上。这种情形绝非病态：在确定分子构象的优化问题中，待极小化的势函数可能有上百万个局部极小。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Recognizing a local minimum.</strong> From the definitions above it might seem that the only way to find out whether a point $x^{*}$ is a local minimum is to examine all points in its immediate vicinity. When $f$ is smooth, however, there are more efficient and practical ways: if $f$ is twice continuously differentiable, we may be able to tell that $x^{*}$ is a local minimizer by examining just $\nabla f(x^{*})$ and $\nabla^2f(x^{*})$. The mathematical tool is Taylor&rsquo;s theorem.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>如何识别局部极小。</strong> 从上面的定义看，似乎只有把 $x^{*}$ 附近所有点都检查一遍才能判断它是不是局部极小。但当 $f$ 光滑时，有更高效实用的办法：若 $f$ 二次连续可微，或许只检查 $\nabla f(x^{*})$ 与 $\nabla^2f(x^{*})$ 就能判定 $x^{*}$ 是局部极小（甚至严格局部极小）。所用数学工具是 Taylor 定理。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.1（Taylor 定理）/ Theorem 2.1 (Taylor's Theorem)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f:\mathbb{R}^n\to\mathbb{R}$ is continuously differentiable and that $p\in\mathbb{R}^n$. Then
+$$f(x+p)=f(x)+\nabla f(x+tp)^{\mathsf{T}}p \tag{2.4}$$
+for some $t\in(0,1)$. Moreover, if $f$ is twice continuously differentiable,
+$$\nabla f(x+p)=\nabla f(x)+\int_0^1\nabla^2f(x+tp)p\,dt, \tag{2.5}$$
+and
+$$f(x+p)=f(x)+\nabla f(x)^{\mathsf{T}}p+\tfrac12p^{\mathsf{T}}\nabla^2f(x+tp)p \tag{2.6}$$
+for some $t\in(0,1)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f:\mathbb{R}^n\to\mathbb{R}$ 连续可微，$p\in\mathbb{R}^n$，则存在 $t\in(0,1)$ 使
+$$f(x+p)=f(x)+\nabla f(x+tp)^{\mathsf{T}}p.$$
+进一步，若 $f$ 二次连续可微，则
+$$\nabla f(x+p)=\nabla f(x)+\int_0^1\nabla^2f(x+tp)p\,dt$$
+且存在 $t\in(0,1)$ 使
+$$f(x+p)=f(x)+\nabla f(x)^{\mathsf{T}}p+\tfrac12p^{\mathsf{T}}\nabla^2f(x+tp)p.$$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定理 2.2（一阶必要条件）/ Theorem 2.2 (First-Order Necessary Conditions)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $x^{*}$ is a local minimizer and $f$ is continuously differentiable in an open neighborhood of $x^{*}$, then $\nabla f(x^{*})=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $x^{*}$ 是局部极小点，且 $f$ 在 $x^{*}$ 的某开邻域内连续可微，则 $\nabla f(x^{*})=0$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose for contradiction that $\nabla f(x^{*})\ne0$. Define the vector $p=-\nabla f(x^{*})$ and note that $p^{\mathsf{T}}\nabla f(x^{*})=-\|\nabla f(x^{*})\|^2&lt;0$. Because $\nabla f$ is continuous near $x^{*}$, there is a scalar $T&gt;0$ such that $p^{\mathsf{T}}\nabla f(x^{*}+tp)&lt;0$ for all $t\in[0,T]$. For any $\bar t\in(0,T]$, Taylor&rsquo;s theorem gives $f(x^{*}+\bar tp)=f(x^{*})+\bar tp^{\mathsf{T}}\nabla f(x^{*}+tp)$ for some $t\in(0,\bar t)$. Therefore $f(x^{*}+\bar tp)&lt;f(x^{*})$ for all $\bar t\in(0,T]$. We have found a direction leading away from $x^{*}$ along which $f$ decreases, so $x^{*}$ is not a local minimizer — a contradiction. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>反设 $\nabla f(x^{*})\ne0$。取 $p=-\nabla f(x^{*})$，则 $p^{\mathsf{T}}\nabla f(x^{*})=-\|\nabla f(x^{*})\|^2&lt;0$。因 $\nabla f$ 在 $x^{*}$ 附近连续，存在 $T&gt;0$ 使对一切 $t\in[0,T]$ 有 $p^{\mathsf{T}}\nabla f(x^{*}+tp)&lt;0$。对任意 $\bar t\in(0,T]$，由 Taylor 定理，存在 $t\in(0,\bar t)$ 使 $f(x^{*}+\bar tp)=f(x^{*})+\bar tp^{\mathsf{T}}\nabla f(x^{*}+tp)$。于是对一切 $\bar t\in(0,T]$ 有 $f(x^{*}+\bar tp)&lt;f(x^{*})$。我们找到了从 $x^{*}$ 出发使 $f$ 下降的方向，故 $x^{*}$ 不是局部极小点——矛盾。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>We call $x^{*}$ a <strong>stationary point</strong> if $\nabla f(x^{*})=0$. According to Theorem 2.2, any local minimizer must be a stationary point. Recall that a matrix $B$ is <strong>positive definite</strong> if $p^{\mathsf{T}}Bp&gt;0$ for all $p\ne0$, and <strong>positive semidefinite</strong> if $p^{\mathsf{T}}Bp\ge0$ for all $p$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\nabla f(x^{*})=0$，称 $x^{*}$ 为<strong>驻点</strong>。由定理 2.2，任何局部极小点必是驻点。回忆：矩阵 $B$ <strong>正定</strong>指对一切 $p\ne0$ 有 $p^{\mathsf{T}}Bp&gt;0$；<strong>半正定</strong>指对一切 $p$ 有 $p^{\mathsf{T}}Bp\ge0$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.3（二阶必要条件）/ Theorem 2.3 (Second-Order Necessary Conditions)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $x^{*}$ is a local minimizer of $f$ and $\nabla^2f$ exists and is continuous in an open neighborhood of $x^{*}$, then $\nabla f(x^{*})=0$ and $\nabla^2f(x^{*})$ is positive semidefinite.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $x^{*}$ 是 $f$ 的局部极小点，且 $\nabla^2f$ 在 $x^{*}$ 的某开邻域内存在且连续，则 $\nabla f(x^{*})=0$ 且 $\nabla^2f(x^{*})$ 半正定。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We know from Theorem 2.2 that $\nabla f(x^{*})=0$. For contradiction, assume $\nabla^2f(x^{*})$ is not positive semidefinite. Then we can choose $p$ with $p^{\mathsf{T}}\nabla^2f(x^{*})p&lt;0$, and because $\nabla^2f$ is continuous near $x^{*}$ there is $T&gt;0$ such that $p^{\mathsf{T}}\nabla^2f(x^{*}+tp)p&lt;0$ for all $t\in[0,T]$. Expanding around $x^{*}$, for all $\bar t\in(0,T]$ and some $t\in(0,\bar t)$,
+$$f(x^{*}+\bar tp)=f(x^{*})+\bar tp^{\mathsf{T}}\nabla f(x^{*})+\tfrac12\bar t^2p^{\mathsf{T}}\nabla^2f(x^{*}+tp)p&lt;f(x^{*}).$$
+As in Theorem 2.2 we have found a decreasing direction, so $x^{*}$ is not a local minimizer. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>由定理 2.2 已知 $\nabla f(x^{*})=0$。反设 $\nabla^2f(x^{*})$ 不半正定，则可取 $p$ 使 $p^{\mathsf{T}}\nabla^2f(x^{*})p&lt;0$；因 $\nabla^2f$ 在 $x^{*}$ 附近连续，存在 $T&gt;0$ 使对一切 $t\in[0,T]$ 有 $p^{\mathsf{T}}\nabla^2f(x^{*}+tp)p&lt;0$。在 $x^{*}$ 处展开，对一切 $\bar t\in(0,T]$ 及某 $t\in(0,\bar t)$，
+$$f(x^{*}+\bar tp)=f(x^{*})+\bar tp^{\mathsf{T}}\nabla f(x^{*})+\tfrac12\bar t^2p^{\mathsf{T}}\nabla^2f(x^{*}+tp)p&lt;f(x^{*}).$$
+与定理 2.2 一样，我们找到了下降方向，故 $x^{*}$ 不是局部极小点。$\blacksquare$</p></div></div>
+</div>
+<div class="callout theorem"><p class="thm-head">定理 2.4（二阶充分条件）/ Theorem 2.4 (Second-Order Sufficient Conditions)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $\nabla^2f$ is continuous in an open neighborhood of $x^{*}$ and that $\nabla f(x^{*})=0$ and $\nabla^2f(x^{*})$ is positive definite. Then $x^{*}$ is a strict local minimizer of $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\nabla^2f$ 在 $x^{*}$ 的某开邻域内连续，$\nabla f(x^{*})=0$，且 $\nabla^2f(x^{*})$ 正定，则 $x^{*}$ 是 $f$ 的严格局部极小点。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because the Hessian is continuous and positive definite at $x^{*}$, we can choose a radius $r&gt;0$ so that $\nabla^2f(x)$ remains positive definite for all $x$ in the open ball $D=\{z\mid\|z-x^{*}\|&lt;r\}$. Taking any nonzero $p$ with $\|p\|&lt;r$, we have $x^{*}+p\in D$ and so
+$$f(x^{*}+p)=f(x^{*})+p^{\mathsf{T}}\nabla f(x^{*})+\tfrac12p^{\mathsf{T}}\nabla^2f(z)p=f(x^{*})+\tfrac12p^{\mathsf{T}}\nabla^2f(z)p,$$
+where $z=x^{*}+tp$ for some $t\in(0,1)$. Since $z\in D$, $p^{\mathsf{T}}\nabla^2f(z)p&gt;0$, hence $f(x^{*}+p)&gt;f(x^{*})$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>由于 Hessian 在 $x^{*}$ 处连续且正定，可取半径 $r&gt;0$ 使 $\nabla^2f(x)$ 在开球 $D=\{z\mid\|z-x^{*}\|&lt;r\}$ 上保持正定。取任意非零 $p$ 且 $\|p\|&lt;r$，则 $x^{*}+p\in D$，于是
+$$f(x^{*}+p)=f(x^{*})+p^{\mathsf{T}}\nabla f(x^{*})+\tfrac12p^{\mathsf{T}}\nabla^2f(z)p=f(x^{*})+\tfrac12p^{\mathsf{T}}\nabla^2f(z)p,$$
+其中 $z=x^{*}+tp$，$t\in(0,1)$。因 $z\in D$，有 $p^{\mathsf{T}}\nabla^2f(z)p&gt;0$，故 $f(x^{*}+p)&gt;f(x^{*})$。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that Theorem 2.4 guarantees something stronger than Theorem 2.3: the minimizer is a <em>strict</em> local minimizer. Note too that the second-order sufficient conditions are <strong>not</strong> necessary: a point may be a strict local minimizer and yet fail them. A simple example is $f(x)=x^4$, for which $x^{*}=0$ is a strict local minimizer at which the Hessian vanishes (and is therefore not positive definite).</p></div><div class="bi-zh" lang="zh-CN"><p>注意定理 2.4 的结论比定理 2.3 更强：极小点是<strong>严格</strong>的。也注意二阶充分条件<strong>不是</strong>必要条件：一个点可以是严格局部极小，却不满足它们。简单例子是 $f(x)=x^4$：$x^{*}=0$ 是严格局部极小点，但该处 Hessian 为零（因而不是正定）。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 2.5（凸情形：局部即全局）/ Theorem 2.5</p>
+<div class="bi"><div class="bi-en" lang="en"><p>When $f$ is convex, any local minimizer $x^{*}$ is a global minimizer of $f$. If in addition $f$ is differentiable, then any stationary point $x^{*}$ is a global minimizer of $f$.</p></div><div class="bi-zh" lang="zh-CN"><p>当 $f$ 凸时，任何局部极小点 $x^{*}$ 都是 $f$ 的全局极小点。若再有 $f$ 可微，则任何驻点 $x^{*}$ 都是 $f$ 的全局极小点。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $x^{*}$ is a local but not a global minimizer. Then we can find $z\in\mathbb{R}^n$ with $f(z)&lt;f(x^{*})$. Consider the line segment joining $x^{*}$ to $z$, that is,
+$$x=\lambda z+(1-\lambda)x^{*}\quad\text{for some }\lambda\in(0,1]. \tag{2.7}$$
+By convexity of $f$,
+$$f(x)\le\lambda f(z)+(1-\lambda)f(x^{*})&lt;f(x^{*}). \tag{2.8}$$
+Any neighborhood $N$ of $x^{*}$ contains a piece of the segment (2.7), so there are always points $x\in N$ satisfying (2.8). Hence $x^{*}$ is not a local minimizer. For the second part, suppose $x^{*}$ is not a global minimizer and choose $z$ as above. Then, by convexity,
+$$
+\begin{aligned}
+\nabla f(x^{*})^{\mathsf{T}}(z-x^{*})
+&amp;=\frac{d}{d\lambda}f\big(x^{*}+\lambda(z-x^{*})\big)\Big|_{\lambda=0}\\
+&amp;=\lim_{\lambda\downarrow0}\frac{f(x^{*}+\lambda(z-x^{*}))-f(x^{*})}{\lambda}
+\le\lim_{\lambda\downarrow0}\frac{\lambda f(z)+(1-\lambda)f(x^{*})-f(x^{*})}{\lambda}\\
+&amp;=f(z)-f(x^{*})&lt;0.
+\end{aligned}
+$$
+Therefore $\nabla f(x^{*})\ne0$, so $x^{*}$ is not a stationary point. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>反设 $x^{*}$ 是局部极小但不是全局极小，则可找到 $z\in\mathbb{R}^n$ 使 $f(z)&lt;f(x^{*})$。考虑连接 $x^{*}$ 与 $z$ 的线段
+$$x=\lambda z+(1-\lambda)x^{*},\quad \lambda\in(0,1].$$
+由 $f$ 的凸性，
+$$f(x)\le\lambda f(z)+(1-\lambda)f(x^{*})&lt;f(x^{*}).$$
+$x^{*}$ 的任何邻域 $N$ 都包含该线段的一小段，故总存在满足 (2.8) 的点 $x\in N$。因此 $x^{*}$ 不是局部极小点。 对第二部分，设 $x^{*}$ 不是全局极小点，仍取上述 $z$。由凸性，
+$$
+\begin{aligned}
+\nabla f(x^{*})^{\mathsf{T}}(z-x^{*})
+&amp;=\frac{d}{d\lambda}f\big(x^{*}+\lambda(z-x^{*})\big)\Big|_{\lambda=0}
+=\lim_{\lambda\downarrow0}\frac{f(x^{*}+\lambda(z-x^{*}))-f(x^{*})}{\lambda}\\
+&amp;\le\lim_{\lambda\downarrow0}\frac{\lambda f(z)+(1-\lambda)f(x^{*})-f(x^{*})}{\lambda}=f(z)-f(x^{*})&lt;0 .
+\end{aligned}
+$$
+故 $\nabla f(x^{*})\ne0$，即 $x^{*}$ 不是驻点。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Nonsmooth problems.</strong> This book focuses on smooth functions, by which we generally mean functions whose second derivatives exist and are continuous. There are interesting problems in which the functions involved may be nonsmooth and even discontinuous, but it is not possible in general to identify a minimizer of a general discontinuous function. If the function is continuous everywhere but nondifferentiable at certain points, we can identify a solution by examining the subgradient or generalized gradient. Minimization of such a function (with a jump discontinuity in $f'$ at the minimum) is difficult because the behaviour of $f$ is not predictable near the point of nonsmoothness: information obtained at one point cannot be used to infer anything about neighbouring points, because points of nondifferentiability may intervene.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>非光滑问题。</strong> 本书聚焦光滑函数，一般指二阶导数存在且连续的函数。也存在涉及非光滑甚至不连续函数的有趣问题，但一般不可能识别一个任意不连续函数的极小点。若函数处处连续而在某些点不可微，可通过次梯度（subgradient）或广义梯度来识别解。这类函数的极小化（最小值处 $f'$ 有跳跃间断）很难，因为 $f$ 在非光滑点附近的行为不可预测：在某点获得的信息无法推断邻近点的信息，中间可能隔着不可微的点。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>However, minimization of certain special nondifferentiable functions, such as
+$$f(x)=\|r(x)\|_1,\qquad f(x)=\|r(x)\|_\infty \tag{2.9}$$
+where $r(x)$ is a vector function, can be reformulated as smooth constrained optimization problems. The functions (2.9) are useful in data fitting, where $r(x)$ is the residual vector.</p></div><div class="bi-zh" lang="zh-CN"><p>但某些特殊的不可微函数，例如
+$$f(x)=\|r(x)\|_1,\qquad f(x)=\|r(x)\|_\infty$$
+其中 $r(x)$ 是向量函数，可以重写成光滑的约束优化问题。式 (2.9) 在数据拟合中有用，$r(x)$ 为残差向量。</p></div></div>
+<h2 id="31-step-length">3.1 步长 / Step length</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>In computing the step length $\alpha_k$ we face a tradeoff. We would like $\alpha_k$ to give a substantial reduction of $f$, but at the same time we do not want to spend too much time making the choice. The ideal choice would be the global minimizer of the univariate function
+$$\phi(\alpha)=f(x_k+\alpha p_k),\qquad \alpha&gt;0, \tag{3.3}$$
+but in general it is too expensive to identify this value. To find even a local minimizer of $\phi$ to moderate precision generally requires too many evaluations of $f$ and possibly $\nabla f$. More practical strategies perform an <strong>inexact line search</strong> to identify a step length that achieves adequate reductions in $f$ at minimal cost. Typical line search algorithms try out a sequence of candidate values for $\alpha$, stopping to accept one when certain conditions are satisfied. The search has two stages: a <strong>bracketing</strong> phase finds an interval containing desirable step lengths, and a <strong>bisection or interpolation</strong> phase computes a good step length within this interval.</p></div><div class="bi-zh" lang="zh-CN"><p>计算步长 $\alpha_k$ 时面临权衡：我们希望 $\alpha_k$ 使 $f$ 有实质下降，同时不愿在&rdquo;选步长&rdquo;上花太多时间。理想选择是一元函数
+$$\phi(\alpha)=f(x_k+\alpha p_k),\qquad \alpha&gt;0$$
+的全局极小点，但一般来说求出它太贵。即便只把 $\phi$ 的局部极小算到中等精度，也通常需要太多次 $f$（可能还有 $\nabla f$）的求值。更实用的策略是<strong>非精确线搜索（inexact line search）</strong>：以最小代价找一步长，使 $f$ 获得足够下降。典型线搜索会试一串候选 $\alpha$，在满足某些条件时停下接受。搜索分两阶段：<strong>括区（bracketing）</strong>阶段找出含合格步长的区间，随后<strong>二分或插值</strong>阶段在该区间内算出好步长。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>A simple condition we could impose on $\alpha_k$ is to require a reduction in $f$, that is, $f(x_k+\alpha_kp_k)&lt;f(x_k)$. That this requirement is not enough to produce convergence to $x^{*}$ is illustrated as follows: the minimum function value is $f^{*}=-1$, but a sequence of iterates $\{x_k\}$ for which $f(x_k)=5/k$, $k=0,1,\dots$ yields a decrease at each iteration yet has a limiting function value of zero. The insufficient reduction in $f$ at each step causes it to fail to converge to the minimizer of this convex function. To avoid this behaviour we need to enforce a <strong>sufficient decrease</strong> condition.</p></div><div class="bi-zh" lang="zh-CN"><p>可以对 $\alpha_k$ 施加的简单条件是&rdquo;$f$ 必须下降&rdquo;，即 $f(x_k+\alpha_kp_k)&lt;f(x_k)$。但这个要求不足以保证收敛到 $x^{*}$：设最小函数值为 $f^{*}=-1$，而迭代序列 $\{x_k\}$ 使 $f(x_k)=5/k$（$k=0,1,\dots$）——每次迭代都在下降，极限函数值却是零。每步下降量不足，导致它无法收敛到该凸函数的极小点。为避免这种情形，需要施加<strong>充分下降（sufficient decrease）</strong>条件。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义（Armijo 条件与 Wolfe 条件）/ Armijo and Wolfe conditions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>A popular inexact line search condition stipulates that $\alpha_k$ should first of all give sufficient decrease in the objective function $f$, as measured by
+$$f(x_k+\alpha p_k)\le f(x_k)+c_1\alpha\nabla f_k^{\mathsf{T}}p_k \tag{3.4}$$
+for some constant $c_1\in(0,1)$. In other words, the reduction in $f$ should be proportional to both the step length $\alpha_k$ and the directional derivative $\nabla f_k^{\mathsf{T}}p_k$. Inequality (3.4) is sometimes called the <strong>Armijo condition</strong>. In practice $c_1$ is chosen quite small, say $c_1=10^{-4}$.</p></div><div class="bi-zh" lang="zh-CN"><p>一个流行的非精确线搜索条件要求 $\alpha_k$ 首先使目标函数获得充分下降，衡量标准是
+$$f(x_k+\alpha p_k)\le f(x_k)+c_1\alpha\nabla f_k^{\mathsf{T}}p_k$$
+其中常数 $c_1\in(0,1)$。也就是说，$f$ 的下降量应同时正比于步长 $\alpha$ 与方向导数 $\nabla f_k^{\mathsf{T}}p_k$。式 (3.4) 有时称为 <strong>Armijo 条件</strong>。实践中 $c_1$ 取得相当小，例如 $c_1=10^{-4}$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The right-hand side of (3.4), a linear function, can be denoted $l(\alpha)$. It has negative slope $c_1\nabla f_k^{\mathsf{T}}p_k$, but because $c_1\in(0,1)$ it lies above the graph of $\phi$ for small positive $\alpha$. The sufficient decrease condition states that $\alpha$ is acceptable only if $\phi(\alpha)\le l(\alpha)$.</p></div><div class="bi-zh" lang="zh-CN"><p>(3.4) 的右端是线性函数，记作 $l(\alpha)$。它的斜率是 $c_1\nabla f_k^{\mathsf{T}}p_k&lt;0$；由于 $c_1\in(0,1)$，在 $\alpha$ 小的正値处它位于 $\phi$ 的图像上方。充分下降条件即：只有当 $\phi(\alpha)\le l(\alpha)$ 时 $\alpha$ 才可接受。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The sufficient decrease condition is not enough by itself because it is satisfied for all sufficiently small values of $\alpha$. To rule out unacceptably short steps we introduce a second requirement, the <strong>curvature condition</strong>,
+$$\nabla f(x_k+\alpha_kp_k)^{\mathsf{T}}p_k\ge c_2\nabla f_k^{\mathsf{T}}p_k \tag{3.5}$$
+for some constant $c_2\in(c_1,1)$. The left-hand side is $\phi'(\alpha_k)$, so the curvature condition ensures that the slope of $\phi$ at $\alpha_k$ is greater than $c_2$ times the initial slope $\phi'(0)$. This makes sense: if $\phi'(\alpha)$ is strongly negative we have an indication that we can reduce $f$ significantly by moving further along the chosen direction. If $\phi'(\alpha_k)$ is only slightly negative or even positive, we cannot expect much more decrease in this direction, so it makes sense to terminate the line search. Typical values of $c_2$ are $0.9$ when $p_k$ comes from a Newton or quasi-Newton method, and $0.1$ when $p_k$ comes from a nonlinear conjugate gradient method.</p></div><div class="bi-zh" lang="zh-CN"><p>仅靠充分下降不够，因为它对所有足够小的 $\alpha$ 都成立。为排除过短的步长，引入第二个要求——<strong>曲率条件（curvature condition）</strong>：
+$$\nabla f(x_k+\alpha_kp_k)^{\mathsf{T}}p_k\ge c_2\nabla f_k^{\mathsf{T}}p_k$$
+其中 $c_2\in(c_1,1)$。左端正是 $\phi'(\alpha_k)$，故曲率条件保证 $\phi$ 在 $\alpha_k$ 处的斜率大于初始斜率 $\phi'(0)$ 的 $c_2$ 倍。这很合理：若 $\phi'(\alpha)$ 仍强负，说明沿该方向再走还能显著降低 $f$；若 $\phi'(\alpha_k)$ 只是略负甚至为正，就不该指望这个方向还能下降，终止线搜索是合理的。$c_2$ 的典型取值：$p_k$ 来自牛顿或拟牛顿法时取 $0.9$，来自非线性共轭梯度法时取 $0.1$。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义（Wolfe 条件与强 Wolfe 条件）/ Wolfe and strong Wolfe conditions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The sufficient decrease and curvature conditions are known collectively as the <strong>Wolfe conditions</strong>:
+$$f(x_k+\alpha_kp_k)\le f(x_k)+c_1\alpha_k\nabla f_k^{\mathsf{T}}p_k, \tag{3.6a}$$
+$$\nabla f(x_k+\alpha_kp_k)^{\mathsf{T}}p_k\ge c_2\nabla f_k^{\mathsf{T}}p_k, \tag{3.6b}$$
+with $0&lt;c_1&lt;c_2&lt;1$. A step length may satisfy the Wolfe conditions without being particularly close to a minimizer of $\phi$. We can, however, modify the curvature condition to force $\alpha_k$ to lie in at least a broad neighborhood of a local minimizer or stationary point of $\phi$. The <strong>strong Wolfe conditions</strong> require
+$$f(x_k+\alpha_kp_k)\le f(x_k)+c_1\alpha_k\nabla f_k^{\mathsf{T}}p_k, \tag{3.7a}$$
+$$|\nabla f(x_k+\alpha_kp_k)^{\mathsf{T}}p_k|\le c_2|\nabla f_k^{\mathsf{T}}p_k|, \tag{3.7b}$$
+with $0&lt;c_1&lt;c_2&lt;1$. The only difference is that we no longer allow the derivative $\phi'(\alpha_k)$ to be too positive; hence we exclude points far from stationary points of $\phi$.</p></div><div class="bi-zh" lang="zh-CN"><p>充分下降条件与曲率条件合称 <strong>Wolfe 条件</strong>：
+$$f(x_k+\alpha_kp_k)\le f(x_k)+c_1\alpha_k\nabla f_k^{\mathsf{T}}p_k$$
+$$\nabla f(x_k+\alpha_kp_k)^{\mathsf{T}}p_k\ge c_2\nabla f_k^{\mathsf{T}}p_k$$
+其中 $0&lt;c_1&lt;c_2&lt;1$。满足 Wolfe 条件的步长未必靠近 $\phi$ 的极小点。不过可以修改曲率条件，迫使 $\alpha_k$ 至少落在 $\phi$ 的某个局部极小或驻点的较宽邻域内：<strong>强 Wolfe 条件</strong>要求
+$$f(x_k+\alpha_kp_k)\le f(x_k)+c_1\alpha_k\nabla f_k^{\mathsf{T}}p_k$$
+$$|\nabla f(x_k+\alpha_kp_k)^{\mathsf{T}}p_k|\le c_2|\nabla f_k^{\mathsf{T}}p_k|$$
+其中 $0&lt;c_1&lt;c_2&lt;1$。唯一差别是不再允许 $\phi'(\alpha_k)$ 过于为正，从而排除远离 $\phi$ 驻点的位置。</p></div></div>
+</div>
+<div class="callout lemma"><p class="thm-head">引理 3.1（Wolfe 条件一定有解）/ Lemma 3.1</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f:\mathbb{R}^n\to\mathbb{R}$ is continuously differentiable. Let $p_k$ be a descent direction at $x_k$, and assume that $f$ is bounded below along the ray $\{x_k+\alpha p_k\mid\alpha&gt;0\}$. Then if $0&lt;c_1&lt;c_2&lt;1$, there exist intervals of step lengths satisfying the Wolfe conditions (3.6) and the strong Wolfe conditions (3.7).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f:\mathbb{R}^n\to\mathbb{R}$ 连续可微，$p_k$ 是 $x_k$ 处的下降方向，并设 $f$ 沿射线 $\{x_k+\alpha p_k\mid\alpha&gt;0\}$ 有下界。则当 $0&lt;c_1&lt;c_2&lt;1$ 时，满足 Wolfe 条件 (3.6) 的步长构成区间，满足强 Wolfe 条件 (3.7) 的步长也构成区间。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Note that $\phi(\alpha)=f(x_k+\alpha p_k)$ is bounded below for all $\alpha&gt;0$. Since $0&lt;c_1&lt;1$, the line $l(\alpha)=f(x_k)+\alpha c_1\nabla f_k^{\mathsf{T}}p_k$ is unbounded below and must therefore intersect the graph of $\phi$ at least once. Let $\alpha'&gt;0$ be the smallest intersecting value of $\alpha$, that is,
+$$f(x_k+\alpha'p_k)=f(x_k)+\alpha'c_1\nabla f_k^{\mathsf{T}}p_k. \tag{3.8}$$
+The sufficient decrease condition (3.6a) clearly holds for all step lengths less than $\alpha'$. By the mean value theorem there exists $\alpha''\in(0,\alpha')$ such that
+$$f(x_k+\alpha'p_k)-f(x_k)=\alpha'\nabla f(x_k+\alpha''p_k)^{\mathsf{T}}p_k. \tag{3.9}$$
+Combining (3.8) and (3.9),
+$$\nabla f(x_k+\alpha''p_k)^{\mathsf{T}}p_k=c_1\nabla f_k^{\mathsf{T}}p_k&gt;c_2\nabla f_k^{\mathsf{T}}p_k, \tag{3.10}$$
+since $c_1&lt;c_2$ and $\nabla f_k^{\mathsf{T}}p_k&lt;0$. Therefore $\alpha''$ satisfies the Wolfe conditions (3.6), with strict inequalities in both (3.6a) and (3.6b). Hence, by smoothness of $f$, there is an interval around $\alpha''$ on which the Wolfe conditions hold. Moreover, since the left-hand side of (3.10) is negative, the strong Wolfe conditions (3.7) hold on the same interval. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>注意 $\phi(\alpha)=f(x_k+\alpha p_k)$ 对一切 $\alpha&gt;0$ 有下界。因 $0&lt;c_1&lt;1$，直线 $l(\alpha)=f(x_k)+\alpha c_1\nabla f_k^{\mathsf{T}}p_k$ 无下界，故必与 $\phi$ 的图像至少相交一次。设 $\alpha'&gt;0$ 是最小的交点，即
+$$f(x_k+\alpha'p_k)=f(x_k)+\alpha'c_1\nabla f_k^{\mathsf{T}}p_k.$$
+显然所有小于 $\alpha'$ 的步长都满足充分下降条件 (3.6a)。由中值定理，存在 $\alpha''\in(0,\alpha')$ 使
+$$f(x_k+\alpha'p_k)-f(x_k)=\alpha'\nabla f(x_k+\alpha''p_k)^{\mathsf{T}}p_k.$$
+联立 (3.8) 与 (3.9) 得
+$$\nabla f(x_k+\alpha''p_k)^{\mathsf{T}}p_k=c_1\nabla f_k^{\mathsf{T}}p_k&gt;c_2\nabla f_k^{\mathsf{T}}p_k$$
+这里用了 $c_1&lt;c_2$ 与 $\nabla f_k^{\mathsf{T}}p_k&lt;0$。于是 $\alpha''$ 满足 Wolfe 条件 (3.6)，且 (3.6a)(3.6b) 都是严格不等号。由 $f$ 的光滑性，$\alpha''$ 附近存在一个区间使 Wolfe 条件成立。又因 (3.10) 左端为负，强 Wolfe 条件 (3.7) 在同一区间上也成立。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The Wolfe conditions are scale-invariant in a broad sense: multiplying the objective function by a constant or making an affine change of variables does not alter them. They can be used in most line search methods, and are particularly important in the implementation of quasi-Newton methods.</p></div><div class="bi-zh" lang="zh-CN"><p>Wolfe 条件在宽泛意义下是<strong>尺度不变</strong>的：目标函数乘常数、或作仿射变量替换，都不改变它们。它们可用于多数线搜索方法，在拟牛顿法的实现中尤其重要。</p></div></div>
+<div class="callout definition"><p class="thm-head">定义（Goldstein 条件）/ The Goldstein conditions</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Like the Wolfe conditions, the Goldstein conditions ensure that the step length $\alpha$ achieves sufficient decrease but is not too short:
+$$f(x_k)+(1-c)\alpha_k\nabla f_k^{\mathsf{T}}p_k\le f(x_k+\alpha_kp_k)\le f(x_k)+c\alpha_k\nabla f_k^{\mathsf{T}}p_k \tag{3.11}$$
+with $0&lt;c&lt;1/2$. The second inequality is the sufficient decrease condition (3.4), whereas the first is introduced to control the step length from below. A disadvantage vis-à-vis the Wolfe conditions is that the first inequality in (3.11) may exclude all minimizers of $\phi$. However the Goldstein and Wolfe conditions have much in common, and their convergence theories are quite similar. The Goldstein conditions are often used in Newton-type methods but are not well suited for quasi-Newton methods that maintain a positive definite Hessian approximation.</p></div><div class="bi-zh" lang="zh-CN"><p>与 Wolfe 条件一样，Goldstein 条件保证步长 $\alpha$ 带来充分下降但不过短：
+$$f(x_k)+(1-c)\alpha_k\nabla f_k^{\mathsf{T}}p_k\le f(x_k+\alpha_kp_k)\le f(x_k)+c\alpha_k\nabla f_k^{\mathsf{T}}p_k$$
+其中 $0&lt;c&lt;1/2$。第二个不等式即充分下降条件 (3.4)，第一个则是从下方控制步长。相对 Wolfe 条件的缺点是：(3.11) 的第一个不等式可能把 $\phi$ 的<strong>全部</strong>极小点都排除掉。不过两者共性很多，收敛理论也颇相似。Goldstein 条件常用于牛顿型方法，但不适合维护正定 Hessian 近似的拟牛顿法。</p></div></div>
+</div>
+<div class="callout note"><p class="thm-head">算法 3.1（回溯线搜索）/ Algorithm 3.1 (Backtracking Line Search)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If the line search chooses its candidates by a <strong>backtracking</strong> approach, we can dispense with the curvature condition (3.6b) and use just sufficient decrease. Choose $\bar\alpha&gt;0$, $\rho\in(0,1)$, $c\in(0,1)$; set $\alpha\leftarrow\bar\alpha$; repeat until $f(x_k+\alpha p_k)\le f(x_k)+c\alpha\nabla f_k^{\mathsf{T}}p_k$: set $\alpha\leftarrow\rho\alpha$; terminate with $\alpha_k=\alpha$. The initial step $\bar\alpha$ is chosen to be $1$ in Newton and quasi-Newton methods, but can differ for steepest descent or conjugate gradient. An acceptable step is found after finitely many trials, because $\alpha_k$ eventually becomes small enough that sufficient decrease holds. In practice the contraction factor $\rho$ is often allowed to vary at each iteration (e.g. by safeguarded interpolation); we need only ensure $\rho\in[\rho_{\text{lo}},\rho_{\text{hi}}]$ for fixed $0&lt;\rho_{\text{lo}}&lt;\rho_{\text{hi}}&lt;1$.</p></div><div class="bi-zh" lang="zh-CN"><p>若线搜索用<strong>回溯（backtracking）</strong>方式挑候选步长，就可以丢掉曲率条件 (3.6b)，只用充分下降。取 $\bar\alpha&gt;0$、$\rho\in(0,1)$、$c\in(0,1)$；令 $\alpha\leftarrow\bar\alpha$；重复&rdquo;若 $f(x_k+\alpha p_k)&gt;f(x_k)+c\alpha\nabla f_k^{\mathsf{T}}p_k$ 则 $\alpha\leftarrow\rho\alpha$&rdquo;，直到条件成立；以 $\alpha_k=\alpha$ 终止。 初始步长 $\bar\alpha$ 在牛顿与拟牛顿法中取 $1$，在梯度法或共轭梯度法中可取别的值。有限次试验后必能找到合格步长，因为 $\alpha_k$ 终将小到使充分下降成立。实践中收缩因子 $\rho$ 常在每次迭代中变化（例如用带保护的插值）；只需保证 $\rho\in[\rho_{\text{lo}},\rho_{\text{hi}}]$，其中 $0&lt;\rho_{\text{lo}}&lt;\rho_{\text{hi}}&lt;1$ 固定。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The backtracking approach ensures either that the selected step length $\alpha_k$ is the initial choice $\bar\alpha$, or else that it is short enough to satisfy sufficient decrease but not too short. The latter holds because the accepted value $\alpha_k$ is within a factor $\rho$ of the previous trial value $\alpha_k/\rho$, which was rejected for violating sufficient decrease — that is, for being too long. This simple and popular strategy is well suited for Newton methods but is less appropriate for quasi-Newton and conjugate gradient methods.</p></div><div class="bi-zh" lang="zh-CN"><p>回溯法保证：选中的 $\alpha_k$ 要么就是初始值 $\bar\alpha$，要么&rdquo;足够短但不至于太短&rdquo;。后者成立是因为被接受的值 $\alpha_k$ 与上一个被拒绝的试探值 $\alpha_k/\rho$ 只差一个因子 $\rho$，而那个试探值之所以被拒，正因为它违反了充分下降——也就是&rdquo;太长&rdquo;。这个简单而流行的策略很适合牛顿法，但对拟牛顿法与共轭梯度法不太合适。</p></div></div>
+<h2 id="32-convergence-of-line-search-methods">3.2 线搜索方法的收敛性 / Convergence of line search methods</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>To obtain global convergence we must not only have well chosen step lengths but also well chosen search directions $p_k$. We focus on one key property: the angle $\theta_k$ between $p_k$ and the steepest descent direction $-\nabla f_k$, defined by
+$$\cos\theta_k=\frac{-\nabla f_k^{\mathsf{T}}p_k}{\|\nabla f_k\|\,\|p_k\|}. \tag{3.12}$$</p></div><div class="bi-zh" lang="zh-CN"><p>要获得全局收敛，不仅步长要选好，搜索方向 $p_k$ 也要选好。我们聚焦一个关键量：$p_k$ 与最速下降方向 $-\nabla f_k$ 之间的夹角 $\theta_k$，定义为
+$$\cos\theta_k=\frac{-\nabla f_k^{\mathsf{T}}p_k}{\|\nabla f_k\|\,\|p_k\|}.$$</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.2（Zoutendijk 定理）/ Theorem 3.2 (Zoutendijk)</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider any iteration of the form $x_{k+1}=x_k+\alpha_kp_k$, where $p_k$ is a descent direction and $\alpha_k$ satisfies the Wolfe conditions (3.6). Suppose that $f$ is bounded below in $\mathbb{R}^n$ and that $f$ is continuously differentiable in an open set $\mathcal{N}$ containing the level set $\mathcal{L}\overset{\text{def}}{=}\{x:f(x)\le f(x_0)\}$, where $x_0$ is the starting point of the iteration. Assume also that the gradient $\nabla f$ is Lipschitz continuous on $\mathcal{N}$, that is, there exists a constant $L&gt;0$ such that
+$$\|\nabla f(x)-\nabla f(\tilde x)\|\le L\|x-\tilde x\|\qquad\text{for all }x,\tilde x\in\mathcal{N}. \tag{3.13}$$
+Then
+$$\sum_{k\ge0}\cos^2\theta_k\,\|\nabla f_k\|^2&lt;\infty. \tag{3.14}$$</p></div><div class="bi-zh" lang="zh-CN"><p>考虑形如 $x_{k+1}=x_k+\alpha_kp_k$ 的任意迭代，其中 $p_k$ 是下降方向、$\alpha_k$ 满足 Wolfe 条件 (3.6)。设 $f$ 在 $\mathbb{R}^n$ 上有下界，且在包含水平集 $\mathcal{L}\overset{\text{def}}{=}\{x:f(x)\le f(x_0)\}$ 的开集 $\mathcal{N}$ 上连续可微（$x_0$ 为迭代起点）。再设梯度 $\nabla f$ 在 $\mathcal{N}$ 上 Lipschitz 连续，即存在常数 $L&gt;0$ 使
+$$\|\nabla f(x)-\nabla f(\tilde x)\|\le L\|x-\tilde x\|\qquad\text{对一切 }x,\tilde x\in\mathcal{N}.$$
+则
+$$\sum_{k\ge0}\cos^2\theta_k\,\|\nabla f_k\|^2&lt;\infty.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>From (3.6b) and the iteration we have
+$$(\nabla f_{k+1}-\nabla f_k)^{\mathsf{T}}p_k\ge(c_2-1)\nabla f_k^{\mathsf{T}}p_k,$$
+while the Lipschitz condition (3.13) implies
+$$(\nabla f_{k+1}-\nabla f_k)^{\mathsf{T}}p_k\le\alpha_kL\|p_k\|^2.$$
+Combining these two relations,
+$$\alpha_k\ge\frac{c_2-1}{L}\,\frac{\nabla f_k^{\mathsf{T}}p_k}{\|p_k\|^2}.$$
+Substituting this inequality into the first Wolfe condition (3.6a),
+$$f_{k+1}\le f_k-c_1\frac{1-c_2}{L}\frac{(\nabla f_k^{\mathsf{T}}p_k)^2}{\|p_k\|^2}.$$
+Using the definition (3.12), we can write this as $f_{k+1}\le f_k-c\cos^2\theta_k\|\nabla f_k\|^2$, where $c=c_1(1-c_2)/L$. Summing over all indices up to $k$,
+$$f_{k+1}\le f_0-c\sum_{j=0}^{k}\cos^2\theta_j\|\nabla f_j\|^2. \tag{3.15}$$
+Since $f$ is bounded below, $f_0-f_{k+1}$ is less than some positive constant for all $k$. Taking limits in (3.15) gives $\sum_{k\ge0}\cos^2\theta_k\|\nabla f_k\|^2&lt;\infty$. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>由 (3.6b) 与迭代式，
+$$(\nabla f_{k+1}-\nabla f_k)^{\mathsf{T}}p_k\ge(c_2-1)\nabla f_k^{\mathsf{T}}p_k,$$
+而 Lipschitz 条件 (3.13) 给出
+$$(\nabla f_{k+1}-\nabla f_k)^{\mathsf{T}}p_k\le\alpha_kL\|p_k\|^2.$$
+联立两式得
+$$\alpha_k\ge\frac{c_2-1}{L}\,\frac{\nabla f_k^{\mathsf{T}}p_k}{\|p_k\|^2}.$$
+把它代入第一个 Wolfe 条件 (3.6a)，
+$$f_{k+1}\le f_k-c_1\frac{1-c_2}{L}\frac{(\nabla f_k^{\mathsf{T}}p_k)^2}{\|p_k\|^2}.$$
+用定义 (3.12) 可写成 $f_{k+1}\le f_k-c\cos^2\theta_k\|\nabla f_k\|^2$，其中 $c=c_1(1-c_2)/L$。对不超过 $k$ 的所有下标求和：
+$$f_{k+1}\le f_0-c\sum_{j=0}^{k}\cos^2\theta_j\|\nabla f_j\|^2.$$
+因 $f$ 有下界，$f_0-f_{k+1}$ 对一切 $k$ 小于某正常数。在 (3.15) 中取极限即得 $\sum_{k\ge0}\cos^2\theta_k\|\nabla f_k\|^2&lt;\infty$。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Similar results hold when the Goldstein conditions (3.11) or the strong Wolfe conditions (3.7) are used in place of the Wolfe conditions. For all these strategies, the step length selection implies inequality (3.14), which we call the <strong>Zoutendijk condition</strong>. Note that the assumptions of Theorem 3.2 are not too restrictive. If $f$ were not bounded below, the optimization problem would not be well defined. The smoothness assumption — Lipschitz continuity of the gradient — is implied by many of the smoothness conditions used in local convergence theorems and is often satisfied in practice.</p></div><div class="bi-zh" lang="zh-CN"><p>若用 Goldstein 条件 (3.11) 或强 Wolfe 条件 (3.7) 代替 Wolfe 条件，结论类似。对这些策略，步长选择都蕴含不等式 (3.14)，我们称之为 <strong>Zoutendijk 条件</strong>。定理 3.2 的假设并不过分：若 $f$ 无下界，优化问题本身就不良定义；而光滑性假设（梯度 Lipschitz 连续）被局部收敛定理里许多光滑性条件所蕴含，实践中也常满足。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The Zoutendijk condition (3.14) implies
+$$\cos^2\theta_k\|\nabla f_k\|^2\to0. \tag{3.16}$$
+If our method for choosing $p_k$ ensures that $\theta_k$ is bounded away from $90^{\circ}$, there is a positive constant $\delta$ such that
+$$\cos\theta_k\ge\delta&gt;0\quad\text{for all }k. \tag{3.17}$$
+It follows immediately from (3.16) that
+$$\lim_{k\to\infty}\|\nabla f_k\|=0. \tag{3.18}$$
+In other words, we can be sure that the gradient norms converge to zero, provided the search directions are never too close to orthogonality with the gradient. In particular, the method of steepest descent produces a gradient sequence converging to zero, provided it uses a line search satisfying the Wolfe or Goldstein conditions.</p></div><div class="bi-zh" lang="zh-CN"><p>Zoutendijk 条件 (3.14) 蕴含
+$$\cos^2\theta_k\|\nabla f_k\|^2\to0.$$
+若选 $p_k$ 的方法保证 $\theta_k$ 一致远离 $90^{\circ}$，即存在 $\delta&gt;0$ 使
+$$\cos\theta_k\ge\delta&gt;0\quad\text{对一切 }k$$
+则由 (3.16) 立刻得到
+$$\lim_{k\to\infty}\|\nabla f_k\|=0.$$
+也就是说，只要搜索方向从不与梯度过于接近正交，梯度范数就收敛到零。特别地，最速下降法（其 $p_k$ 平行于负梯度）只要线搜索满足 Wolfe 或 Goldstein 条件，梯度序列就收敛到零。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>We use the term <strong>globally convergent</strong> to refer to algorithms for which (3.18) holds, but note that this term is sometimes used elsewhere to mean different things. For line search methods of the general form above, (3.18) is the strongest global convergence result that can be obtained: we cannot guarantee that the method converges to a minimizer, but only that it is attracted by stationary points. Only by making additional requirements on $p_k$ — by introducing negative curvature information from $\nabla^2f(x_k)$, for example — can we strengthen these results to include convergence to a local minimum.</p></div><div class="bi-zh" lang="zh-CN"><p>我们用<strong>全局收敛（globally convergent）</strong>指满足 (3.18) 的算法；但要注意这个词在别处有时含义不同。对上述一般形式的线搜索方法，(3.18) 已是能拿到的最强全局收敛结论：我们无法保证方法收敛到极小点，只能保证它被驻点吸引。只有对 $p_k$ 追加要求——例如引入 $\nabla^2f(x_k)$ 的负曲率信息——才能把结论加强到&rdquo;收敛到局部极小&rdquo;。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider now the Newton-like method and assume that the matrices $B_k$ are positive definite with a uniformly bounded condition number, that is, there is a constant $M$ such that
+$$\|B_k\|\,\|B_k^{-1}\|\le M\quad\text{for all }k.$$
+It is easy to show from (3.12) that
+$$\cos\theta_k\ge1/M. \tag{3.19}$$
+Combining this bound with (3.16) gives
+$$\lim_{k\to\infty}\|\nabla f_k\|=0. \tag{3.20}$$
+Therefore Newton and quasi-Newton methods are globally convergent if the matrices $B_k$ are positive definite with bounded condition number (positive definiteness ensures $p_k$ is a descent direction) and the step lengths satisfy the Wolfe conditions.</p></div><div class="bi-zh" lang="zh-CN"><p>现在考虑牛顿型方法，设矩阵 $B_k$ 正定且条件数一致有界，即存在常数 $M$ 使
+$$\|B_k\|\,\|B_k^{-1}\|\le M\quad\text{对一切 }k.$$
+由 (3.12) 容易证明
+$$\cos\theta_k\ge1/M.$$
+把它与 (3.16) 结合，得
+$$\lim_{k\to\infty}\|\nabla f_k\|=0.$$
+因此：若 $B_k$ 正定且条件数有界（正定性保证 $p_k$ 是下降方向）、步长满足 Wolfe 条件，则牛顿法与拟牛顿法全局收敛。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>For some algorithms, such as conjugate gradient methods, we will be able to prove only the weaker result
+$$\liminf_{k\to\infty}\|\nabla f_k\|=0. \tag{3.21}$$
+That is, just a subsequence of the gradient norms converges to zero rather than the whole sequence. This too can be proved from Zoutendijk&rsquo;s condition (3.14), by contradiction: suppose (3.21) does not hold, so the gradients remain bounded away from zero, i.e. there exists $\gamma&gt;0$ with $\|\nabla f_k\|\ge\gamma$ for all $k$ sufficiently large. Then from (3.16) we conclude $\cos\theta_k\to0$, i.e. the whole sequence $\{\cos\theta_k\}$ converges to $0$. To establish (3.21) it is therefore enough to show that a subsequence $\{\cos\theta_{k_j}\}$ is bounded away from zero.</p></div><div class="bi-zh" lang="zh-CN"><p>对某些算法（如共轭梯度法），只能证明较弱的结论
+$$\liminf_{k\to\infty}\|\nabla f_k\|=0.$$
+即只有梯度范数的一个子列收敛到零，而非整列。这同样可由 Zoutendijk 条件 (3.14) 用反证法得到：若 (3.21) 不成立，则梯度一致远离零，即存在 $\gamma&gt;0$ 使充分大的 $k$ 都有 $\|\nabla f_k\|\ge\gamma$。于是由 (3.16) 得 $\cos\theta_k\to0$，即整列 $\{\cos\theta_k\}$ 趋于 $0$。因此要证 (3.21)，只要证某个子列 $\{\cos\theta_{k_j}\}$ 一致远离零。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>By applying this proof technique we can prove global convergence in the sense of (3.20) or (3.21) for a general class of algorithms. Consider any algorithm for which (i) every iteration produces a decrease in the objective function, and (ii) every $m$th iteration is a steepest descent step with step length chosen to satisfy the Wolfe or Goldstein conditions. Then, since $\cos\theta_k=1$ for the steepest descent steps, the result (3.21) holds. The occasional steepest descent steps may not make much progress, but they at least guarantee overall global convergence.</p></div><div class="bi-zh" lang="zh-CN"><p>用这套证明技巧，可对一大类算法证明 (3.20) 或 (3.21) 意义下的全局收敛。考虑任何满足以下两条的算法：(i) 每次迭代都使目标函数下降；(ii) 每 $m$ 次迭代中有一次是最速下降步，其步长满足 Wolfe 或 Goldstein 条件。则因最速下降步上 $\cos\theta_k=1$，结论 (3.21) 成立。偶尔的最速下降步也许推进不大，但至少保证了整体全局收敛。</p></div></div>
+<h2 id="33-rate-of-convergence">3.3 收敛速率 / Rate of convergence</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>It would seem that designing optimization algorithms with good convergence properties is easy, since all we need is that $p_k$ does not tend to become orthogonal to $\nabla f_k$, or that steepest descent steps are taken regularly. We could simply compute $\cos\theta_k$ at every iteration and turn $p_k$ toward $-\nabla f_k$ if $\cos\theta_k$ is smaller than some preselected $\delta&gt;0$. Angle tests of this type ensure global convergence, but they are undesirable for two reasons. First, they may impede a fast rate of convergence, because for problems with an ill-conditioned Hessian it may be necessary to produce search directions that are almost orthogonal to the gradient, and an inappropriate choice of $\delta$ may cause such steps to be rejected. Second, angle tests destroy the invariance properties of quasi-Newton methods.</p></div><div class="bi-zh" lang="zh-CN"><p>看起来设计具有良好收敛性质的优化算法很容易：只需 $p_k$ 不趋于与 $\nabla f_k$ 正交，或定期迈出最速下降步。我们完全可以在每次迭代算出 $\cos\theta_k$，一旦它小于某个预设的 $\delta&gt;0$ 就把 $p_k$ 转向 $-\nabla f_k$。这类<strong>角度检验</strong>确实保证全局收敛，但并不可取，原因有二：其一，它可能妨碍快速收敛——对 Hessian 病态的问题，恰恰<strong>需要</strong>产生几乎与梯度正交的搜索方向，不恰当的 $\delta$ 会把这类好步拒掉；其二，角度检验破坏拟牛顿法的仿射不变性。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Algorithmic strategies that achieve rapid convergence can sometimes conflict with the requirements of global convergence, and vice versa. For example, the steepest descent method is the quintessential globally convergent algorithm, but it is quite slow in practice. On the other hand, the pure Newton iteration converges rapidly when started close enough to a solution, but its steps may not even be descent directions away from the solution. The challenge is to design algorithms that incorporate both properties.</p></div><div class="bi-zh" lang="zh-CN"><p>追求快速收敛的策略有时与全局收敛的要求冲突，反之亦然。例如最速下降法是全局收敛的典型，但实践中很慢；而纯牛顿迭代在离解足够近时收敛极快，但远离解时其步长甚至可能不是下降方向。难点在于设计兼具两种性质的算法。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Convergence rate of steepest descent.</strong> We can learn much about steepest descent by considering the ideal case in which the objective is quadratic and the line searches are exact:
+$$f(x)=\tfrac12x^{\mathsf{T}}Qx-b^{\mathsf{T}}x, \tag{3.24}$$
+where $Q$ is symmetric and positive definite. The gradient is $\nabla f(x)=Qx-b$ and the minimizer $x^{*}$ is the unique solution of $Qx=b$. It is easy to compute the step length $\alpha_k$ that minimizes $f(x_k-\alpha\nabla f_k)$: differentiating $f(x_k-\alpha\nabla f_k)$ with respect to $\alpha$ and setting the derivative to zero gives
+$$\alpha_k=\frac{\nabla f_k^{\mathsf{T}}\nabla f_k}{\nabla f_k^{\mathsf{T}}Q\nabla f_k}. \tag{3.25}$$
+With this exact minimizer, the steepest descent iteration is
+$$x_{k+1}=x_k-\Big(\frac{\nabla f_k^{\mathsf{T}}\nabla f_k}{\nabla f_k^{\mathsf{T}}Q\nabla f_k}\Big)\nabla f_k. \tag{3.26}$$</p></div><div class="bi-zh" lang="zh-CN"><p><strong>最速下降的收敛速率。</strong> 考察理想情形——目标是二次函数、线搜索精确——可学到很多：
+$$f(x)=\tfrac12x^{\mathsf{T}}Qx-b^{\mathsf{T}}x$$
+其中 $Q$ 对称正定。梯度为 $\nabla f(x)=Qx-b$，极小点 $x^{*}$ 是 $Qx=b$ 的唯一解。使 $f(x_k-\alpha\nabla f_k)$ 最小的步长 $\alpha_k$ 容易算出：对 $f(x_k-\alpha\nabla f_k)$ 关于 $\alpha$ 求导并令其为零，得
+$$\alpha_k=\frac{\nabla f_k^{\mathsf{T}}\nabla f_k}{\nabla f_k^{\mathsf{T}}Q\nabla f_k}.$$
+用这个精确极小步长，最速下降迭代为
+$$x_{k+1}=x_k-\Big(\frac{\nabla f_k^{\mathsf{T}}\nabla f_k}{\nabla f_k^{\mathsf{T}}Q\nabla f_k}\Big)\nabla f_k.$$</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In the plane, the contours of $f$ are ellipsoids whose axes lie along the orthogonal eigenvectors of $Q$; the iterates zigzag toward the solution. To quantify the rate, introduce the weighted norm $\|x\|_Q^2=x^{\mathsf{T}}Qx$. Using $Qx^{*}=b$ one can show that
+$$\tfrac12\|x-x^{*}\|_Q^2=f(x)-f(x^{*}), \tag{3.27}$$
+so this norm measures the difference between the current objective value and the optimal value. Using (3.26) and $\nabla f_k=Q(x_k-x^{*})$ one derives
+$$\|x_{k+1}-x^{*}\|_Q^2=\Big[1-\frac{(\nabla f_k^{\mathsf{T}}\nabla f_k)^2}{(\nabla f_k^{\mathsf{T}}Q\nabla f_k)(\nabla f_k^{\mathsf{T}}Q^{-1}\nabla f_k)}\Big]\|x_k-x^{*}\|_Q^2. \tag{3.28}$$
+This describes the exact decrease at each iteration, but the term in brackets is difficult to interpret; it is more useful to bound it in terms of the condition number.</p></div><div class="bi-zh" lang="zh-CN"><p>在平面上，$f$ 的等值线是椭球，其轴沿 $Q$ 的正交特征向量；迭代点<strong>之字形</strong>逼近解。为量化速率，引入加权范数 $\|x\|_Q^2=x^{\mathsf{T}}Qx$。利用 $Qx^{*}=b$ 可证
+$$\tfrac12\|x-x^{*}\|_Q^2=f(x)-f(x^{*})$$
+故该范数度量当前目标值与最优值之差。用 (3.26) 与 $\nabla f_k=Q(x_k-x^{*})$ 可推出
+$$\|x_{k+1}-x^{*}\|_Q^2=\Big[1-\frac{(\nabla f_k^{\mathsf{T}}\nabla f_k)^2}{(\nabla f_k^{\mathsf{T}}Q\nabla f_k)(\nabla f_k^{\mathsf{T}}Q^{-1}\nabla f_k)}\Big]\|x_k-x^{*}\|_Q^2.$$
+这是每步的精确下降量，但括号内的项难以解读；用条件数给它一个界更有用。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.3（最速下降在二次函数上的速率）/ Theorem 3.3</p>
+<div class="bi"><div class="bi-en" lang="en"><p>When the steepest descent method with exact line searches (3.26) is applied to the strongly convex quadratic function (3.24), the error norm (3.27) satisfies
+$$\|x_{k+1}-x^{*}\|_Q^2\le\Big(\frac{\lambda_n-\lambda_1}{\lambda_n+\lambda_1}\Big)^2\|x_k-x^{*}\|_Q^2, \tag{3.29}$$
+where $0&lt;\lambda_1\le\lambda_2\le\dots\le\lambda_n$ are the eigenvalues of $Q$.</p></div><div class="bi-zh" lang="zh-CN"><p>把带精确线搜索的最速下降法 (3.26) 用于强凸二次函数 (3.24) 时，误差范数 (3.27) 满足
+$$\|x_{k+1}-x^{*}\|_Q^2\le\Big(\frac{\lambda_n-\lambda_1}{\lambda_n+\lambda_1}\Big)^2\|x_k-x^{*}\|_Q^2$$
+其中 $0&lt;\lambda_1\le\lambda_2\le\dots\le\lambda_n$ 是 $Q$ 的特征值。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>(The proof of this result is given by Luenberger [195].) Inequalities (3.29) and (3.27) show that the function values $f_k$ converge to the minimum $f^{*}$ at a <strong>linear</strong> rate. As a special case, convergence is achieved in one iteration if all the eigenvalues are equal: then $Q$ is a multiple of the identity, the contours are circles, and the steepest descent direction always points at the solution. In general, as the condition number $\kappa(Q)=\lambda_n/\lambda_1$ increases, the contours become more elongated, the zigzagging becomes more pronounced, and (3.29) implies that convergence degrades. Even though (3.29) is a worst-case bound, it gives an accurate indication of the behaviour of the algorithm when $n&gt;2$.</p></div><div class="bi-zh" lang="zh-CN"><p>（该结果的证明见 Luenberger [195]。）不等式 (3.29) 与 (3.27) 表明函数值 $f_k$ 以<strong>线性</strong>速率收敛到最小值 $f^{*}$。特例：若所有特征值相等，则一次迭代即收敛——此时 $Q$ 是单位矩阵的倍数、等值线是圆、最速下降方向总指向解。一般地，条件数 $\kappa(Q)=\lambda_n/\lambda_1$ 增大时，等值线更狭长、之字形更明显，(3.29) 表明收敛变差。虽然 (3.29) 是<strong>最坏情形</strong>界，但当 $n&gt;2$ 时它相当准确地反映了算法行为。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.4（非线性目标上的最速下降）/ Theorem 3.4</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f:\mathbb{R}^n\to\mathbb{R}$ is twice continuously differentiable, and that the iterates generated by the steepest-descent method with exact line searches converge to a point $x^{*}$ at which the Hessian $\nabla^2f(x^{*})$ is positive definite. Let $r$ be any scalar satisfying
+$$r\in\Big(\frac{\lambda_n-\lambda_1}{\lambda_n+\lambda_1},\,1\Big),$$
+where $\lambda_1\le\lambda_2\le\dots\le\lambda_n$ are the eigenvalues of $\nabla^2f(x^{*})$. Then for all $k$ sufficiently large,
+$$f(x_{k+1})-f(x^{*})\le r^2\big[f(x_k)-f(x^{*})\big].$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f:\mathbb{R}^n\to\mathbb{R}$ 二次连续可微，且带精确线搜索的最速下降法产生的迭代点收敛到 $x^{*}$，该处 Hessian $\nabla^2f(x^{*})$ 正定。取任意标量
+$$r\in\Big(\frac{\lambda_n-\lambda_1}{\lambda_n+\lambda_1},\,1\Big),$$
+其中 $\lambda_1\le\dots\le\lambda_n$ 是 $\nabla^2f(x^{*})$ 的特征值。则对充分大的 $k$，
+$$f(x_{k+1})-f(x^{*})\le r^2\big[f(x_k)-f(x^{*})\big].$$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>In general we cannot expect the rate to improve if an inexact line search is used. Theorem 3.4 therefore shows that steepest descent can have an unacceptably slow rate of convergence even when the Hessian is reasonably well conditioned. For example, if $\kappa(Q)=800$, $f(x_1)=1$ and $f(x^{*})=0$, Theorem 3.4 suggests that the function value will still be about $0.08$ after one thousand iterations of steepest descent with exact line search.</p></div><div class="bi-zh" lang="zh-CN"><p>一般地，改用非精确线搜索不会改善速率。因此定理 3.4 表明：即便 Hessian 条件数尚可，最速下降的收敛也可能慢到不可接受。例如 $\kappa(Q)=800$、$f(x_1)=1$、$f(x^{*})=0$ 时，定理 3.4 提示：用精确线搜索跑一千次迭代，函数值仍约为 $0.08$。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Newton&rsquo;s method.</strong> The Newton search direction is
+$$p_k^{N}=-\nabla^2f_k^{-1}\nabla f_k. \tag{3.30}$$
+Since $\nabla^2f_k$ may not be positive definite, $p_k^{N}$ may not be a descent direction, and many ideas discussed so far no longer apply. Two approaches recover global convergence: a line search approach in which $\nabla^2f_k$ is modified, if necessary, to make it positive definite and thereby yield descent (§3.4), and a trust region approach. Here we discuss only the local rate of convergence: for all $x$ near a solution $x^{*}$ with $\nabla^2f(x^{*})$ positive definite, $\nabla^2f(x)$ is also positive definite, Newton&rsquo;s method is well defined, and it converges quadratically provided the step lengths $\alpha_k$ are eventually always $1$.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>牛顿法。</strong> 牛顿方向为
+$$p_k^{N}=-\nabla^2f_k^{-1}\nabla f_k.$$
+由于 $\nabla^2f_k$ 未必正定，$p_k^{N}$ 未必是下降方向，前面许多讨论不再适用。有两种途径恢复全局收敛：线搜索途径——必要时修正 $\nabla^2f_k$ 使其正定、从而保证下降（§3.4）；以及信赖域途径。此处只讨论局部收敛速率：在解 $x^{*}$ 附近（$\nabla^2f(x^{*})$ 正定），$\nabla^2f(x)$ 也正定，牛顿法有定义；只要步长 $\alpha_k$ 最终恒为 $1$，它就以二次速率收敛。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.5（牛顿法的局部收敛）/ Theorem 3.5</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f$ is twice differentiable and that the Hessian $\nabla^2f(x)$ is Lipschitz continuous in a neighborhood of a solution $x^{*}$ at which the sufficient conditions (Theorem 2.4) are satisfied. Consider the iteration $x_{k+1}=x_k+p_k$, where $p_k$ is given by (3.30). Then (i) if the starting point $x_0$ is sufficiently close to $x^{*}$, the sequence of iterates converges to $x^{*}$; (ii) the rate of convergence of $\{x_k\}$ is quadratic; and (iii) the sequence of gradient norms $\{\|\nabla f_k\|\}$ converges quadratically to zero.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 二次可微，Hessian $\nabla^2f(x)$ 在解 $x^{*}$ 的某邻域内 Lipschitz 连续，且 $x^{*}$ 满足充分条件（定理 2.4）。考虑迭代 $x_{k+1}=x_k+p_k$，$p_k$ 由 (3.30) 给出。则 (i) 若初值 $x_0$ 离 $x^{*}$ 足够近，迭代序列收敛到 $x^{*}$；(ii) $\{x_k\}$ 的收敛是二次的；(iii) 梯度范数序列 $\{\|\nabla f_k\|\}$ 二次收敛到零。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>From the definition of the Newton step and $\nabla f^{*}=0$,
+$$x_k+p_k^{N}-x^{*}=x_k-x^{*}-\nabla^2f_k^{-1}\nabla f_k=\nabla^2f_k^{-1}\Big[\nabla^2f_k(x_k-x^{*})-(\nabla f_k-\nabla f^{*})\Big]. \tag{3.31}$$
+Taylor&rsquo;s theorem gives $\nabla f_k-\nabla f^{*}=\int_0^1\nabla^2f(x_k+t(x^{*}-x_k))(x_k-x^{*})\,dt$, hence
+$$
+\begin{aligned}
+\big\|\nabla^2f(x_k)(x_k-x^{*})-(\nabla f_k-\nabla f(x^{*}))\big\|
+&amp;=\Big\|\int_0^1\big[\nabla^2f(x_k)-\nabla^2f(x_k+t(x^{*}-x_k))\big](x_k-x^{*})\,dt\Big\|\\
+&amp;\le\int_0^1\|\nabla^2f(x_k)-\nabla^2f(x_k+t(x^{*}-x_k))\|\,\|x_k-x^{*}\|\,dt\\
+&amp;\le\|x_k-x^{*}\|^2\int_0^1Lt\,dt=\tfrac12L\|x_k-x^{*}\|^2, \tag{3.32}
+\end{aligned}
+$$
+where $L$ is the Lipschitz constant of $\nabla^2f$ near $x^{*}$. Since $\nabla^2f(x^{*})$ is nonsingular, there is $r&gt;0$ such that $\|\nabla^2f_k^{-1}\|\le2\|\nabla^2f(x^{*})^{-1}\|$ for all $x_k$ with $\|x_k-x^{*}\|\le r$. Substituting into (3.31) and (3.32),
+$$\|x_k+p_k^{N}-x^{*}\|\le L\|\nabla^2f(x^{*})^{-1}\|\,\|x_k-x^{*}\|^2=\tilde L\|x_k-x^{*}\|^2, \tag{3.33}$$
+with $\tilde L=L\|\nabla^2f(x^{*})^{-1}\|$. Choosing $x_0$ with $\|x_0-x^{*}\|\le\min(r,1/(2\tilde L))$ and using (3.33) inductively gives convergence with a quadratic rate. For the gradient, using $x_{k+1}-x_k=p_k^{N}$ and $\nabla f_k+\nabla^2f_kp_k^{N}=0$,
+$$\|\nabla f(x_{k+1})\|\le\int_0^1\|\nabla^2f(x_k+tp_k^{N})-\nabla^2f(x_k)\|\,\|p_k^{N}\|\,dt\le\tfrac12L\|p_k^{N}\|^2\le2L\|\nabla^2f(x^{*})^{-1}\|^2\|\nabla f_k\|^2,$$
+proving that the gradient norms converge to zero quadratically. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>由牛顿步的定义与 $\nabla f^{*}=0$，
+$$x_k+p_k^{N}-x^{*}=x_k-x^{*}-\nabla^2f_k^{-1}\nabla f_k=\nabla^2f_k^{-1}\Big[\nabla^2f_k(x_k-x^{*})-(\nabla f_k-\nabla f^{*})\Big].$$
+Taylor 定理给出 $\nabla f_k-\nabla f^{*}=\int_0^1\nabla^2f(x_k+t(x^{*}-x_k))(x_k-x^{*})\,dt$，于是
+$$
+\begin{aligned}
+&amp;\big\|\nabla^2f(x_k)(x_k-x^{*})-(\nabla f_k-\nabla f(x^{*}))\big\|\\
+&amp;\quad=\Big\|\int_0^1\big[\nabla^2f(x_k)-\nabla^2f(x_k+t(x^{*}-x_k))\big](x_k-x^{*})\,dt\Big\|\\
+&amp;\quad\le\|x_k-x^{*}\|^2\int_0^1Lt\,dt=\tfrac12L\|x_k-x^{*}\|^2
+\end{aligned}
+$$
+其中 $L$ 为 $\nabla^2f$ 在 $x^{*}$ 附近的 Lipschitz 常数。因 $\nabla^2f(x^{*})$ 非奇异，存在 $r&gt;0$ 使凡 $\|x_k-x^{*}\|\le r$ 有 $\|\nabla^2f_k^{-1}\|\le2\|\nabla^2f(x^{*})^{-1}\|$。代入 (3.31)(3.32) 得
+$$\|x_k+p_k^{N}-x^{*}\|\le L\|\nabla^2f(x^{*})^{-1}\|\,\|x_k-x^{*}\|^2=\tilde L\|x_k-x^{*}\|^2$$
+其中 $\tilde L=L\|\nabla^2f(x^{*})^{-1}\|$。取 $x_0$ 满足 $\|x_0-x^{*}\|\le\min(r,1/(2\tilde L))$，对 (3.33) 作归纳即得收敛性与二次速率。对梯度，利用 $x_{k+1}-x_k=p_k^{N}$ 与 $\nabla f_k+\nabla^2f_kp_k^{N}=0$，
+$$\|\nabla f(x_{k+1})\|\le\int_0^1\|\nabla^2f(x_k+tp_k^{N})-\nabla^2f(x_k)\|\,\|p_k^{N}\|\,dt\le\tfrac12L\|p_k^{N}\|^2\le2L\|\nabla^2f(x^{*})^{-1}\|^2\|\nabla f_k\|^2,$$
+即梯度范数二次收敛到零。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>As the iterates generated by Newton&rsquo;s method approach the solution, the Wolfe (or Goldstein) conditions will accept the step length $\alpha_k=1$ for all large $k$ (this follows from Theorem 3.6 below; for the Newton direction the ratio (3.35) is zero for all $k$). Implementations that always try the unit step first will therefore set $\alpha_k=1$ for all large $k$ and attain a local quadratic rate.</p></div><div class="bi-zh" lang="zh-CN"><p>牛顿法的迭代点趋于解时，Wolfe（或 Goldstein）条件会对所有充分大的 $k$ 接受 $\alpha_k=1$（这由下面的定理 3.6 推出；对牛顿方向，比值 (3.35) 对一切 $k$ 都是零）。因此&rdquo;总是先试单位步长&rdquo;的实现会在充分大的 $k$ 上取 $\alpha_k=1$，从而获得局部二次速率。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Quasi-Newton methods.</strong> Suppose the search direction has the form
+$$p_k=-B_k^{-1}\nabla f_k, \tag{3.34}$$
+where the symmetric positive definite matrix $B_k$ is updated at every iteration by a quasi-Newton formula (e.g. BFGS). Assume the step length is computed by an inexact line search satisfying the Wolfe or strong Wolfe conditions, and that the line search always tries $\alpha=1$ first, accepting it if the Wolfe conditions hold. This implementation detail turns out to be crucial for a fast rate.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>拟牛顿法。</strong> 设搜索方向为
+$$p_k=-B_k^{-1}\nabla f_k$$
+其中对称正定矩阵 $B_k$ 每次迭代按某个拟牛顿公式（如 BFGS）更新。设步长由满足 Wolfe 或强 Wolfe 条件的非精确线搜索算出，并设线搜索总是先试 $\alpha=1$、若满足 Wolfe 条件就接受。这个实现细节对获得快速收敛至关重要。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.6（单位步长可接受性与超线性收敛）/ Theorem 3.6</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f:\mathbb{R}^n\to\mathbb{R}$ is twice continuously differentiable. Consider the iteration $x_{k+1}=x_k+\alpha_kp_k$, where $p_k$ is a descent direction and $\alpha_k$ satisfies the Wolfe conditions (3.6) with $c_1\le1/2$. If the sequence $\{x_k\}$ converges to a point $x^{*}$ such that $\nabla f(x^{*})=0$ and $\nabla^2f(x^{*})$ is positive definite, and if the search direction satisfies
+$$\lim_{k\to\infty}\frac{\|\nabla f_k+\nabla^2f_kp_k\|}{\|p_k\|}=0, \tag{3.35}$$
+then (i) the step length $\alpha_k=1$ is admissible for all $k$ greater than a certain index $k_0$; and (ii) if $\alpha_k=1$ for all $k&gt;k_0$, $\{x_k\}$ converges to $x^{*}$ superlinearly.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f:\mathbb{R}^n\to\mathbb{R}$ 二次连续可微，考虑迭代 $x_{k+1}=x_k+\alpha_kp_k$，其中 $p_k$ 是下降方向、$\alpha_k$ 满足 $c_1\le1/2$ 的 Wolfe 条件 (3.6)。若序列 $\{x_k\}$ 收敛到 $x^{*}$，且 $\nabla f(x^{*})=0$、$\nabla^2f(x^{*})$ 正定，并设搜索方向满足
+$$\lim_{k\to\infty}\frac{\|\nabla f_k+\nabla^2f_kp_k\|}{\|p_k\|}=0$$
+则 (i) 存在下标 $k_0$，使所有 $k&gt;k_0$ 的步长 $\alpha_k=1$ 都可接受；(ii) 若对所有 $k&gt;k_0$ 有 $\alpha_k=1$，则 $\{x_k\}$ 超线性收敛到 $x^{*}$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>It is easy to see that if $c_1&gt;1/2$, the line search would exclude the minimizer of a quadratic and unit step lengths may not be admissible. If $p_k$ is a quasi-Newton direction of the form (3.34), then (3.35) is equivalent to
+$$\lim_{k\to\infty}\frac{\|(B_k-\nabla^2f(x^{*}))p_k\|}{\|p_k\|}=0. \tag{3.36}$$
+Hence we have the surprising and delightful result that a superlinear rate can be attained even if the sequence $B_k$ does not converge to $\nabla^2f(x^{*})$; it suffices that the $B_k$ become increasingly accurate approximations <em>along the search directions</em> $p_k$. Importantly, (3.36) is both necessary and sufficient for superlinear convergence of quasi-Newton methods.</p></div><div class="bi-zh" lang="zh-CN"><p>容易看出，若 $c_1&gt;1/2$，线搜索会把二次函数的极小点排除在外，单位步长可能不可接受。若 $p_k$ 是形如 (3.34) 的拟牛顿方向，则 (3.35) 等价于
+$$\lim_{k\to\infty}\frac{\|(B_k-\nabla^2f(x^{*}))p_k\|}{\|p_k\|}=0.$$
+于是得到一个既出人意料又令人愉快的结果：<strong>即使 $B_k$ 不收敛到 $\nabla^2f(x^{*})$，也能获得超线性收敛</strong>；只需 $B_k$ 沿搜索方向 $p_k$ 越来越准。更重要的是，(3.36) 是拟牛顿法超线性收敛的<strong>充要</strong>条件。</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.7（超线性收敛的充要条件）/ Theorem 3.7</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose that $f:\mathbb{R}^n\to\mathbb{R}$ is twice continuously differentiable. Consider the iteration $x_{k+1}=x_k+p_k$ (that is, $\alpha_k$ is uniformly $1$) with $p_k$ given by (3.34). Assume also that $\{x_k\}$ converges to a point $x^{*}$ such that $\nabla f(x^{*})=0$ and $\nabla^2f(x^{*})$ is positive definite. Then $\{x_k\}$ converges superlinearly if and only if (3.36) holds.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f:\mathbb{R}^n\to\mathbb{R}$ 二次连续可微，考虑迭代 $x_{k+1}=x_k+p_k$（即步长恒为 $1$），$p_k$ 由 (3.34) 给出。再设 $\{x_k\}$ 收敛到 $x^{*}$，且 $\nabla f(x^{*})=0$、$\nabla^2f(x^{*})$ 正定。则 $\{x_k\}$ 超线性收敛<strong>当且仅当</strong> (3.36) 成立。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">证明 / Proof</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We first show that (3.36) is equivalent to
+$$p_k-p_k^{N}=o(\|p_k\|), \tag{3.37}$$
+where $p_k^{N}=-\nabla^2f_k^{-1}\nabla f_k$ is the Newton step. Assuming (3.36),
+$$p_k-p_k^{N}=\nabla^2f_k^{-1}(\nabla^2f_kp_k+\nabla f_k)=\nabla^2f_k^{-1}(\nabla^2f_k-B_k)p_k=O(\|(\nabla^2f_k-B_k)p_k\|)=o(\|p_k\|),$$
+using that $\|\nabla^2f_k^{-1}\|$ is bounded above for $x_k$ sufficiently close to $x^{*}$, since the limiting Hessian is positive definite. The converse follows by multiplying both sides of (3.37) by $\nabla^2f_k$ and recalling (3.34).
+Combining (3.33) and (3.37),
+$$\|x_k+p_k-x^{*}\|\le\|x_k+p_k^{N}-x^{*}\|+\|p_k-p_k^{N}\|=O(\|x_k-x^{*}\|^2)+o(\|p_k\|).$$
+A simple manipulation reveals that $\|p_k\|=O(\|x_k-x^{*}\|)$, hence $\|x_k+p_k-x^{*}\|\le o(\|x_k-x^{*}\|)$, giving superlinear convergence. $\blacksquare$</p></div><div class="bi-zh" lang="zh-CN"><p>先证 (3.36) 等价于
+$$p_k-p_k^{N}=o(\|p_k\|)$$
+其中 $p_k^{N}=-\nabla^2f_k^{-1}\nabla f_k$ 是牛顿步。设 (3.36) 成立，则
+$$p_k-p_k^{N}=\nabla^2f_k^{-1}(\nabla^2f_kp_k+\nabla f_k)=\nabla^2f_k^{-1}(\nabla^2f_k-B_k)p_k=O(\|(\nabla^2f_k-B_k)p_k\|)=o(\|p_k\|),$$
+这里用了：因极限 Hessian 正定，$\|\nabla^2f_k^{-1}\|$ 在 $x_k$ 足够接近 $x^{*}$ 时有上界。反向只需把 (3.37) 两边左乘 $\nabla^2f_k$ 并回忆 (3.34)。
+结合 (3.33) 与 (3.37)，
+$$\|x_k+p_k-x^{*}\|\le\|x_k+p_k^{N}-x^{*}\|+\|p_k-p_k^{N}\|=O(\|x_k-x^{*}\|^2)+o(\|p_k\|).$$
+简单整理可得 $\|p_k\|=O(\|x_k-x^{*}\|)$，故 $\|x_k+p_k-x^{*}\|\le o(\|x_k-x^{*}\|)$，即超线性收敛。$\blacksquare$</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>We will see that quasi-Newton methods normally satisfy condition (3.36) and are therefore superlinearly convergent.</p></div><div class="bi-zh" lang="zh-CN"><p>后面会看到，拟牛顿法通常满足条件 (3.36)，因而超线性收敛。</p></div></div>
+<h2 id="34-hessian-newtons-method-with-hessian-modification">3.4 Hessian 修正的牛顿法 / Newton&rsquo;s method with Hessian modification</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Away from the solution, $\nabla^2f(x)$ may not be positive definite, so the Newton direction $p_k^{N}$ defined by
+$$\nabla^2f(x_k)p_k^{N}=-\nabla f(x_k) \tag{3.38}$$
+may not be a descent direction. We now describe an approach that overcomes this when a direct linear algebra technique, such as Gaussian elimination, is used to solve (3.38): obtain $p_k$ from a linear system identical to (3.38) except that the coefficient matrix is replaced by a positive definite approximation, formed before or during the solution process. The modified Hessian is obtained by adding either a positive diagonal matrix or a full matrix to the true Hessian.</p></div><div class="bi-zh" lang="zh-CN"><p>远离解时 $\nabla^2f(x)$ 未必正定，于是由
+$$\nabla^2f(x_k)p_k^{N}=-\nabla f(x_k)$$
+定义的牛顿方向 $p_k^{N}$ 未必是下降方向。若用高斯消元这类直接线性代数方法解 (3.38)，可用如下办法克服：把 (3.38) 的系数矩阵换成某个正定近似（在求解之前或求解过程中形成），再解出 $p_k$。修正后的 Hessian 由真 Hessian 加上一个正对角矩阵或一个满矩阵得到。</p></div></div>
+<div class="callout note"><p class="thm-head">算法 3.2（带修正的线搜索牛顿法）/ Algorithm 3.2</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Given initial point $x_0$; for $k=0,1,2,\dots$: factorize $B_k=\nabla^2f(x_k)+E_k$, where $E_k=0$ if $\nabla^2f(x_k)$ is sufficiently positive definite, otherwise $E_k$ is chosen to ensure $B_k$ is sufficiently positive definite; solve $B_kp_k=-\nabla f(x_k)$; set $x_{k+1}\leftarrow x_k+\alpha_kp_k$, where $\alpha_k$ satisfies the Wolfe, Goldstein, or Armijo backtracking conditions. Some approaches do not compute $E_k$ explicitly but introduce extra steps and tests into standard factorization procedures, modifying them &ldquo;on the fly&rdquo; so that the computed factors are the factors of a positive definite matrix.</p></div><div class="bi-zh" lang="zh-CN"><p>给定初值 $x_0$；对 $k=0,1,2,\dots$：分解矩阵 $B_k=\nabla^2f(x_k)+E_k$，其中若 $\nabla^2f(x_k)$ 足够正定则取 $E_k=0$，否则选取 $E_k$ 使 $B_k$ 足够正定；解 $B_kp_k=-\nabla f(x_k)$；令 $x_{k+1}\leftarrow x_k+\alpha_kp_k$，其中 $\alpha_k$ 满足 Wolfe、Goldstein 或 Armijo 回溯条件。 有些做法不显式算出 $E_k$，而是在标准分解过程中插入额外步骤与检验，&rdquo;边算边改&rdquo;，使算出的因子恰为某个正定矩阵的因子（例如修改 Cholesky 分解、或修改对称不定分解）。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Algorithm 3.2 is a practical Newton method that can be applied from any starting point. We can establish fairly satisfactory global convergence results for it, provided the strategy for choosing $E_k$ (and hence $B_k$) satisfies the <strong>bounded modified factorization property</strong>: the matrices in the sequence $\{B_k\}$ have bounded condition number whenever the sequence of Hessians $\{\nabla^2f(x_k)\}$ is bounded; that is,
+$$\kappa(B_k)=\|B_k\|\,\|B_k^{-1}\|\le C,\qquad\text{some }C&gt;0\text{ and all }k=0,1,2,\dots \tag{3.39}$$</p></div><div class="bi-zh" lang="zh-CN"><p>算法 3.2 是实用的牛顿法，可从任意初值启动。只要选 $E_k$（从而 $B_k$）的策略满足<strong>有界修正分解性质（bounded modified factorization property）</strong>，就能建立相当令人满意的全局收敛结果。该性质是：只要 Hessian 序列 $\{\nabla^2f(x_k)\}$ 有界，矩阵序列 $\{B_k\}$ 的条件数就有界，即
+$$\kappa(B_k)=\|B_k\|\,\|B_k^{-1}\|\le C,\qquad\text{某 }C&gt;0\text{ 及一切 }k=0,1,2,\dots$$</p></div></div>
+<div class="callout theorem"><p class="thm-head">定理 3.8（修正牛顿法的全局收敛）/ Theorem 3.8</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $f$ be twice continuously differentiable on an open set $D$, and assume that the starting point $x_0$ of Algorithm 3.2 is such that the level set $\mathcal{L}=\{x\in D:f(x)\le f(x_0)\}$ is compact. Then if the bounded modified factorization property holds,
+$$\lim_{k\to\infty}\nabla f(x_k)=0.$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $f$ 在开集 $D$ 上二次连续可微，并设算法 3.2 的初值 $x_0$ 使水平集 $\mathcal{L}=\{x\in D:f(x)\le f(x_0)\}$ 紧。则若有界修正分解性质成立，
+$$\lim_{k\to\infty}\nabla f(x_k)=0.$$
+证明见 [215]。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now consider the convergence rate of Algorithm 3.2. Suppose the iterates converge to $x^{*}$ where $\nabla^2f(x^{*})$ is sufficiently positive definite, in the sense that the modification strategy returns $E_k=0$ for all sufficiently large $k$. By Theorem 3.6, $\alpha_k=1$ for all sufficiently large $k$, so Algorithm 3.2 reduces to a pure Newton method and the rate is <strong>quadratic</strong>. For problems in which $\nabla^2f^{*}$ is close to singular there is no guarantee that $E_k$ eventually vanishes, and the rate may be only <strong>linear</strong>. Besides requiring $B_k$ to be well conditioned (so that Theorem 3.8 holds), we would like the modification to be as small as possible, so that the second-order information is preserved as far as possible — and computable at moderate cost.</p></div><div class="bi-zh" lang="zh-CN"><p>再看算法 3.2 的收敛速率。设迭代点收敛到 $x^{*}$，且该处 $\nabla^2f(x^{*})$ 足够正定——即修正策略对充分大的 $k$ 返回 $E_k=0$。由定理 3.6，充分大的 $k$ 上 $\alpha_k=1$，算法 3.2 退化为纯牛顿法，速率为<strong>二次</strong>。若 $\nabla^2f^{*}$ 接近奇异，则无法保证 $E_k$ 最终消失，速率可能只有<strong>线性</strong>。除了要求 $B_k$ 良态（使定理 3.8 成立），我们还希望修正尽可能小，以尽量保留二阶信息——同时希望修正分解的计算代价适中。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p><strong>Eigenvalue modification.</strong> Consider a problem in which, at the current iterate $x_k$, $\nabla f(x_k)=(1,-3,2)^{\mathsf{T}}$ and $\nabla^2f(x_k)=\operatorname{diag}(10,3,-1)$, which is clearly indefinite. By the spectral decomposition theorem we can write $\nabla^2f(x_k)=Q\Lambda Q^{\mathsf{T}}$ with $Q=I$ and $\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$. The natural modification replaces the negative eigenvalue by a small positive number, giving $\Lambda+\tau I$ with $\tau&gt;0$, i.e. $B_k=\nabla^2f(x_k)+\tau I$; then $p_k=-B_k^{-1}\nabla f_k$ is a descent direction because $B_k$ is positive definite.</p></div><div class="bi-zh" lang="zh-CN"><p><strong>特征值修正。</strong> 考察这样的问题：在当前迭代点 $x_k$ 处 $\nabla f(x_k)=(1,-3,2)^{\mathsf{T}}$、$\nabla^2f(x_k)=\operatorname{diag}(10,3,-1)$，显然不定。由谱分解定理可写 $\nabla^2f(x_k)=Q\Lambda Q^{\mathsf{T}}$，此处 $Q=I$、$\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$。自然的修正把负特征值换成一个小正数，即取 $\Lambda+\tau I$（$\tau&gt;0$），从而 $B_k=\nabla^2f(x_k)+\tau I$；此时 $p_k=-B_k^{-1}\nabla f_k$ 是下降方向，因为 $B_k$ 正定。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This illustrates the design tension of §3.4: a modification large enough to guarantee positive definiteness is a modification large enough to destroy the curvature information that made Newton&rsquo;s method fast. The practical strategies (Cholesky with added diagonal, symmetric indefinite factorization with bounded pivots) all aim at the smallest modification that satisfies (3.39).</p></div><div class="bi-zh" lang="zh-CN"><p>这正好说明 §3.4 的设计张力：<strong>大到足以保证正定性的修正，也大到足以破坏让牛顿法变快的曲率信息</strong>。实用策略（加对角元的 Cholesky、带界主元的对称不定分解）都力图取满足 (3.39) 的<strong>最小</strong>修正。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">1. 隐式时间积分就是一个无约束优化问题 / Implicit time stepping *is* unconstrained optimization</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Backward Euler for a deformable body with positions $x$, mass matrix $M$, step $h$ and elastic potential $V$ asks for the minimizer of the <strong>incremental potential</strong>
+$$E(x)=\frac{1}{2h^2}(x-x_k)^{\mathsf{T}}M(x-x_k)+V(x).$$
+Its gradient and Hessian are
+$$\nabla E(x)=\frac{1}{h^2}M(x-x_k)+\nabla V(x),\qquad \nabla^2E(x)=\frac{1}{h^2}M+\nabla^2V(x).$$
+This is exactly the setting of §2.1 and §3.4. Note what the inertial term does: $M/h^2$ is positive definite, so <strong>for small enough $h$ the Hessian is positive definite even when $\nabla^2V$ is indefinite</strong>. Theorem 2.4 then certifies a strict local minimum, and the Newton step of (3.30) is a descent direction. In the language of Algorithm 3.2, the inertial term <em>is</em> the Hessian modification $E_k=M/h^2$ — the modification is not a numerical hack but the physics of inertia.</p></div><div class="bi-zh" lang="zh-CN"><p>对位置 $x$、质量矩阵 $M$、步长 $h$、弹性势 $V$ 的形变体，后向 Euler 要求极小化<strong>增量势（incremental potential）</strong>
+$$E(x)=\frac{1}{2h^2}(x-x_k)^{\mathsf{T}}M(x-x_k)+V(x).$$
+其梯度与 Hessian 为
+$$\nabla E(x)=\frac{1}{h^2}M(x-x_k)+\nabla V(x),\qquad \nabla^2E(x)=\frac{1}{h^2}M+\nabla^2V(x).$$
+这正是 §2.1 与 §3.4 的框架。注意惯性项做了什么：$M/h^2$ 正定，所以<strong>只要 $h$ 足够小，即使 $\nabla^2V$ 不定，Hessian 也正定</strong>。于是定理 2.4 保证存在严格局部极小，(3.30) 的牛顿步是下降方向。用算法 3.2 的语言说：惯性项<strong>就是</strong> Hessian 修正 $E_k=M/h^2$——这个修正不是数值 hack，而是惯性的物理。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">2. 牛顿法在物理仿真中的稳定性 / Why Newton is stable in simulation — and when it is not</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem 3.5 is the promise: near a solution with positive definite Hessian and Lipschitz $\nabla^2f$, Newton converges quadratically, and by Theorem 3.6 the unit step length becomes admissible, so the line search stops interfering. That is why production solvers &ldquo;try $\alpha=1$ first&rdquo; (Algorithm 3.1 with $\bar\alpha=1$): near convergence they get the pure quadratic rate for free, while far away the backtracking phase keeps them safe.</p></div><div class="bi-zh" lang="zh-CN"><p>定理 3.5 给出承诺：在 Hessian 正定、$\nabla^2f$ Lipschitz 的解附近，牛顿法二次收敛；且由定理 3.6，单位步长终将可接受，线搜索不再干扰。这正是生产级求解器&rdquo;先试 $\alpha=1$&rdquo;（算法 3.1 取 $\bar\alpha=1$）的理由：靠近收敛时白拿纯二次速率，远离时靠回溯阶段保命。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The failure modes are equally precise. (i) If an element inverts, $\nabla^2V$ acquires a negative eigenvalue and $\nabla^2E$ may lose positive definiteness when $h$ is not small; then $p_k^N$ is not a descent direction and §3.4 applies. (ii) If the material law or the contact set makes $\nabla^2f$ discontinuous (contact activation, friction cone switching), the Lipschitz hypothesis of Theorem 3.5 fails and the observed rate degrades to linear — this is exactly the &ldquo;rate may be only linear&rdquo; caveat after Theorem 3.8. (iii) If the level set is not compact (a body that can fly away), Theorem 3.8&rsquo;s hypothesis fails and the iterates may diverge rather than converge to a stationary point.</p></div><div class="bi-zh" lang="zh-CN"><p>失败模式同样精确。(i) 若单元翻转，$\nabla^2V$ 出现负特征值，$h$ 不够小时 $\nabla^2E$ 可能失去正定性，此时 $p_k^N$ 不是下降方向，需用 §3.4。(ii) 若材料律或接触集使 $\nabla^2f$ 不连续（接触激活、摩擦锥切换），定理 3.5 的 Lipschitz 假设失效，观测到的速率退化为线性——这正是定理 3.8 之后那句&rdquo;速率可能只有线性&rdquo;。(iii) 若水平集不紧（物体可以飞走），定理 3.8 的假设失效，迭代可能发散而非收敛到驻点。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">3. 线搜索与步长：为什么&quot;下降&quot;不够 / Why &quot;descent&quot; is not enough</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The counterexample in §3.1 is the practical warning: requiring only $f(x_k+\alpha p_k)&lt;f(x_k)$ permits the pathological $f(x_k)=5/k$ behaviour, i.e. an algorithm that decreases forever and converges to nothing. The Armijo condition (3.4) with $c_1=10^{-4}$ forbids exactly this, and the curvature condition (3.6b) forbids steps that stop while the slope is still strongly negative. In a renderer-shaped optimisation (fit a BRDF, solve for light positions), the same two conditions are what separate &ldquo;the error went down this iteration&rdquo; from &ldquo;the error goes to zero&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>§3.1 的反例就是实践警告：只要求 $f(x_k+\alpha p_k)&lt;f(x_k)$，就允许 $f(x_k)=5/k$ 这种病态——一个永远下降却什么都不收敛的算法。取 $c_1=10^{-4}$ 的 Armijo 条件 (3.4) 恰好禁止这件事；曲率条件 (3.6b) 则禁止&rdquo;斜率仍强负就停下&rdquo;的步长。在渲染形态的优化里（拟合 BRDF、求解光源位置），这两条正是&rdquo;这一步误差降了&rdquo;与&rdquo;误差趋于零&rdquo;的分界线。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Geometry supplies its own upper bound on $\alpha$: collision-free stepping uses continuous collision detection to cap $\alpha$ so that no primitive penetrates, which is a <em>hard</em> constraint on the line search rather than a sufficient-decrease test. The right way to combine them is: first cap $\alpha$ geometrically, then backtrack on Armijo. The theory still applies, because a smaller admissible interval only makes sufficient decrease easier to satisfy.</p></div><div class="bi-zh" lang="zh-CN"><p>几何本身给出 $\alpha$ 的上界：无碰撞步进用连续碰撞检测（CCD）把 $\alpha$ 卡住，使任何图元都不穿透——这是线搜索上的<strong>硬约束</strong>，而非充分下降检验。正确的组合方式是：先用几何条件给 $\alpha$ 封顶，再对它做 Armijo 回溯。理论依然适用，因为可接受区间变小只会让充分下降更容易满足。</p></div></div>
+</div>
+<div class="callout tip"><p class="thm-head">4. 非凸形变的局部极小 / Local minima in non-convex deformation</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Theorem 2.5 is the only result in this note that converts a local minimum into a global one, and it needs convexity. Large-deformation elasticity is not convex: $V$ has multiple local minima corresponding to folded, twisted or inverted configurations, exactly the &ldquo;millions of local minima&rdquo; picture of §2.1. Consequently every guarantee we have is a guarantee about <strong>stationary points</strong>, not about the rest pose: (3.18) says $\|\nabla f_k\|\to0$, and §3.2 says explicitly that we cannot guarantee convergence to a minimizer.</p></div><div class="bi-zh" lang="zh-CN"><p>定理 2.5 是本篇唯一把局部极小变成全局极小的结果，而它需要凸性。大形变弹性并不凸：$V$ 有多个局部极小，对应折叠、扭转、翻转的构型，正是 §2.1 那幅&rdquo;上百万个局部极小&rdquo;的图景。因此我们手里的每条保证都是关于<strong>驻点</strong>的保证，而不是关于静止姿态的保证：(3.18) 只说 $\|\nabla f_k\|\to0$，§3.2 明确说无法保证收敛到极小点。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>This is why practical solvers add structure rather than rely on the theorems: a majorizer (local-global / projective dynamics) replaces $V$ by a convex surrogate that is tangent at the current iterate, which makes each subproblem convex — so Theorem 2.5 applies to the subproblem — while the outer iteration only guarantees monotone decrease. The honest statement of what such a method delivers is &ldquo;monotone descent to a stationary point of the surrogate sequence&rdquo;, not &ldquo;the global minimum of $V$&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>这就是为什么实用求解器添加的是<strong>结构</strong>而不是依赖定理：用一个 majorizer（local-global / projective dynamics）把 $V$ 换成在当前迭代点相切的凸替代，使每个子问题凸——于是定理 2.5 对子问题成立——而外层迭代只保证单调下降。诚实的说法是：这类方法给出的是&rdquo;到替代序列驻点的单调下降&rdquo;，而不是&rdquo;$V$ 的全局极小&rdquo;。</p></div></div>
+</div>
+<div class="callout warning"><p class="thm-head">一句话总结 / One-line summary</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Local conditions (Theorems 2.2–2.4) certify a point; convexity (Theorem 2.5) upgrades local to global; the angle condition (3.17) upgrades descent to $\|\nabla f_k\|\to0$; and the Hessian&rsquo;s conditioning (3.19), (3.29) decides how fast. Every practical difficulty in simulation is one of these four hypotheses failing.</p></div><div class="bi-zh" lang="zh-CN"><p>局部条件（定理 2.2–2.4）认证一个点；凸性（定理 2.5）把局部升级为全局；角度条件 (3.17) 把&rdquo;下降&rdquo;升级为 $\|\nabla f_k\|\to0$；而 Hessian 的条件数（(3.19)、(3.29)）决定有多快。仿真中的每个实际困难，都是这四条假设中的某一条失效。</p></div></div>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1（必要条件不充分）/ Q1: necessary is not sufficient</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $f(x)=x^3$ at $x^{*}=0$: which of Theorems 2.2/2.3/2.4 hold, and is $x^{*}$ a minimizer?</p></div><div class="bi-zh" lang="zh-CN"><p>对 $f(x)=x^3$ 与 $x^{*}=0$：定理 2.2/2.3/2.4 各自成立吗？$x^{*}$ 是极小点吗？</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$\nabla f(0)=0$ ✓（定理 2.2 的前件满足，结论也满足）；$\nabla^2f(0)=0$ 半正定 ✓（定理 2.3 成立）。但 $x^{*}=0$ <strong>不是</strong>极小点：$x&lt;0$ 时 $f&lt;0$。定理 2.4 的前提（Hessian 正定）不成立，因而无法判定。<strong>教训：必要条件只能排除，不能确认；确认要靠充分条件，而充分条件只是充分。</strong></p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2（Armijo 手算）/ Q2: Armijo by hand</p>
+<div class="bi"><div class="bi-en" lang="en"><p>$f(x)=x^2$, $x_k=1$, $p_k=-1$, $c_1=10^{-4}$. Is $\alpha=1$ accepted by (3.4)? What about $\alpha=0.5$?</p></div><div class="bi-zh" lang="zh-CN"><p>$f(x)=x^2$、$x_k=1$、$p_k=-1$、$c_1=10^{-4}$。$\alpha=1$ 会被 (3.4) 接受吗？$\alpha=0.5$ 呢？</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$\nabla f_k=2$，$\nabla f_k^{\mathsf{T}}p_k=-2$。$\alpha=1$：左端 $f(0)=0$，右端 $f(1)+10^{-4}\cdot1\cdot(-2)=1-2\times10^{-4}$。$0\le0.9998$ ✓ 接受。 $\alpha=0.5$：左端 $f(0.5)=0.25$，右端 $1-10^{-4}=0.9999$ ✓ 也接受。
+<strong>注意</strong>：Armijo 对足够小的所有 $\alpha$ 都成立（这正是它需要曲率条件或回溯来配套的原因）。回溯法从这里出发会直接接受 $\alpha=1$，一步到最优。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3（最速下降有多慢）/ Q3: how slow is steepest descent</p>
+<div class="bi"><div class="bi-en" lang="en"><p>With $\kappa(Q)=100$, use (3.29) to estimate how many iterations are needed to reduce $\|x_k-x^{*}\|_Q^2$ by $10^{6}$.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $\kappa(Q)=100$，用 (3.29) 估计把 $\|x_k-x^{*}\|_Q^2$ 缩小 $10^{6}$ 倍需要多少次迭代。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>收敛因子 $\big(\frac{\kappa-1}{\kappa+1}\big)^2=\big(\frac{99}{101}\big)^2\approx0.9608$。需 $0.9608^k\le10^{-6}$，即 $k\ge\frac{\ln10^{-6}}{\ln0.9608}=\frac{-13.8}{-0.04}\approx345$。
+<strong>条件数 100（相当温和）就需要三百多次迭代</strong>；若 $\kappa=800$（定理 3.4 后的例子），一千次迭代后误差仍有 $0.08$。这就是为什么仿真里必须用牛顿/拟牛顿而不是梯度下降。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4（$c_1\le1/2$ 的来历）/ Q4: where $c_1\le1/2$ comes from</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Why does Theorem 3.6 require $c_1\le1/2$?</p></div><div class="bi-zh" lang="zh-CN"><p>定理 3.6 为什么要求 $c_1\le1/2$？</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>考虑一维二次函数 $\phi(\alpha)$，其极小点在 $\alpha^{*}=1$。若 $c_1&gt;1/2$，则充分下降直线 $l(\alpha)=f_k+c_1\alpha\nabla f_k^{\mathsf{T}}p_k$ 在 $\alpha=1$ 处降到 $\phi(1)$ 之下（对标准二次情形可验证 $l(1)&lt;\phi(1)$），于是单位步长被<strong>排除</strong>，牛顿法的二次速率无从谈起。$c_1\le1/2$ 恰好保证二次函数的极小点不被排除。原文：&rdquo;若 $c_1&gt;1/2$，线搜索会把二次函数的极小点排除在外。&rdquo;</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5（牛顿一步到位）/ Q5: Newton in one step</p>
+<div class="bi"><div class="bi-en" lang="en"><p>For $f(x)=\frac12x^{\mathsf{T}}Qx-b^{\mathsf{T}}x$ with $Q=\operatorname{diag}(2,8)$, show that one Newton step from any $x_0$ reaches $x^{*}$.</p></div><div class="bi-zh" lang="zh-CN"><p>对 $f(x)=\frac12x^{\mathsf{T}}Qx-b^{\mathsf{T}}x$、$Q=\operatorname{diag}(2,8)$，证明从任意 $x_0$ 出发一次牛顿步即到 $x^{*}$。</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$x_1=x_0-\nabla^2f^{-1}\nabla f=x_0-Q^{-1}(Qx_0-b)=x_0-x_0+Q^{-1}b=Q^{-1}b=x^{*}$。$\blacksquare$ 一般二次函数上牛顿法一步收敛（这正是定理 3.5 二次速率的&rdquo;极限情形&rdquo;），而最速下降在同一个问题上要几百步——差别完全来自 $Q^{-1}$ 这个&rdquo;精确曲率&rdquo;。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6（修正的代价）/ Q6: the price of modification</p>
+<div class="bi"><div class="bi-en" lang="en"><p>In the implicit-Euler Hessian $\nabla^2E=M/h^2+\nabla^2V$, suppose $\lambda_{\min}(\nabla^2V)=-10^{4}$ and $\lambda_{\max}(M/h^2)=10^{2}$. Is $\nabla^2E$ positive definite? What does this predict about the solver?</p></div><div class="bi-zh" lang="zh-CN"><p>在隐式 Euler 的 Hessian $\nabla^2E=M/h^2+\nabla^2V$ 中，设 $\lambda_{\min}(\nabla^2V)=-10^{4}$、$\lambda_{\max}(M/h^2)=10^{2}$。$\nabla^2E$ 正定吗？这对求解器意味着什么？</p></div></div>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>不正定：$\lambda_{\min}(\nabla^2E)\le-10^4+10^2&lt;0$。此时牛顿方向可能不是下降方向（定理 2.4 前提不满足），需按 §3.4 加修正 $E_k=\tau I$ 使 $\tau&gt;10^4-10^2$；或减小 $h$ 使 $M/h^2$ 主导。 但注意代价：一旦 $\tau\approx10^4$，修正后的 Hessian 与真 Hessian 相差巨大，二阶信息被破坏，速率从二次退化——正是&rdquo;大到足以保证正定性的修正也大到足以毁掉曲率信息&rdquo;。实践中更常见的做法是减小步长 $h$ 或改用 majorizer。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1701-凸集与凸函数.html">1701 凸集与凸函数</a> —— 凸集、凸函数、严格凸（式 (1.4)）；定理 2.5 与&rdquo;局部即全局&rdquo;的全部前提都在那里。</li>
+<li><a href="1104-多元微分与反函数定理.html">1104 多元微分与反函数定理</a> —— 梯度、Hessian、Taylor 展开（定理 2.1）、$\nabla^2f$ 的 Lipschitz 连续性（(3.13)）。</li>
+<li><a href="1205-矩阵微积分.html">1205 矩阵微积分</a> —— $\nabla^2f$ 的对称性、特征值、谱分解；§3.4 的特征值修正直接依赖它。</li>
+<li><a href="1204-QR-最小二乘与条件数.html">1204 QR 最小二乘与条件数</a> —— 条件数 $\kappa$；它在 (3.19) 中给出 $\cos\theta_k\ge1/M$，在 (3.29) 中给出最速下降的收敛因子。</li>
+<li><a href="1303-方差缩减.html">1303 方差缩减</a> —— 那里的&rdquo;效率 = 方差比 × 代价比&rdquo;与这里的&rdquo;速率 × 每步代价&rdquo;是同一笔账；随机优化（SGD）可看作&rdquo;用噪声换掉精确梯度&rdquo;的版本。</li>
+<li><a href="1801-辐射度量学.html">1801 辐射度量学</a>、<a href="1805-光传输与路径积分.html">1805 光传输与路径积分</a> —— 渲染里的&rdquo;能量最小化&rdquo;与路径求解；本篇的隐式积分视角是物理仿真的入口。</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="1701-凸集与凸函数.html">← 1701 凸集与凸函数</a></span><span><a href="1703-数值积分与快速变换.html">1703 数值积分与快速变换 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1701-凸集与凸函数.html">1701</a><a class="chip" href="1703-数值积分与快速变换.html">1703</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重要性采样与测度变换</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 重要性采样与测度变换</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 702 · 应用</p><h1>重要性采样与测度变换 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#measure-theory">测度论与积分</a><a class="chip" href="../topics/index.html#applications">测度论 · 应用</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">本库自写应用文（配 Axler §3A–3B、§4，Folland §1–3）</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-7">从测度论到渲染</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#1-one-integral-two-measures">1. 同一积分，两套测度 / One integral, two measures</a></li><li><a href="#2-math42-the-continuous-case-the-weight-is-math43">2. 连续情形：权重就是 $p/q$ / The continuous case: the weight is $p/q$</a></li><li><a href="#3-rn-discrete-and-mixed-rn-derivatives-against-counting-measure">3. 离散与混合：对计数测度的 RN 导数 / Discrete and mixed: RN derivatives against counting measure</a></li><li><a href="#4-area-measure-to-solid-angle-measure">4. 面积测度 → 立体角测度 / Area measure to solid angle measure</a></li><li><a href="#5-mis-mis-a-partition-of-the-weight">5. MIS：权重的划分 / MIS: a partition of the weight</a></li><li><a href="#6-pdf-why-any-pdf-will-do-is-false">6. 为什么”pdf 可以随便换”是错的 / Why “any pdf will do” is false</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li></ol></div><div class="callout abstract"><p class="thm-head">这一篇做什么 / What this note does</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Tutorials write importance sampling as &ldquo;multiply by the ratio of pdfs&rdquo;, but its real identity is <strong>the Radon–Nikodym derivative between two measures</strong>. This note reduces the weight $p/q$, the $\cos\theta/r^2$ of light sampling, and the MIS balance heuristic to change of measure, and gives a rigorous proof of unbiasedness.</p></div><div class="bi-zh" lang="zh-CN"><p>重要性采样在教程里常写成&rdquo;乘上 pdf 的比值&rdquo;，但它真正的身份是<strong>两个测度之间的 Radon–Nikodym 导数</strong>。这一篇把权重 $p/q$、光源采样里的 $\cos\theta/r^2$、MIS 的平衡启发式全部还原成测度变换，并给出无偏性的严格证明。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>
+<p><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>: existence and properties of $d\nu/d\mu$.</p>
+</li>
+<li>
+<p><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>: swapping integrals, change of variables.</p>
+</li>
+<li>
+<p><a href="701-期望就是积分.html">701 期望就是积分</a>: estimator = measurable function.</p>
+</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>
+<p><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a>：$d\nu/d\mu$ 的存在性与性质。</p>
+</li>
+<li>
+<p><a href="403-Tonelli-与-Fubini.html">403 Tonelli 与 Fubini</a>：换序、换元。</p>
+</li>
+<li>
+<p><a href="701-期望就是积分.html">701 期望就是积分</a>：估计量 = 可测函数。</p>
+</li>
+</ul></div></div>
+<h2 id="1-one-integral-two-measures">1. 同一积分，两套测度 / One integral, two measures</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We want to compute $\int_X f\,d\mu$ on a measure space $(X,\mathcal{A},\mu)$, but the only sampling device available is a different measure $\nu$ (the one that is &ldquo;easy to sample&rdquo;). If $\mu \ll \nu$, <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> provides $w = \dfrac{d\mu}{d\nu}$, and then
+$$
+\int_X f\,d\mu = \int_X f\,\frac{d\mu}{d\nu}\,d\nu .
+\tag{1.1}
+$$</p>
+<p>That is the whole content of importance sampling: <strong>change the measure, multiply by the RN derivative</strong>.</p></div><div class="bi-zh" lang="zh-CN"><p>要在测度空间 $(X,\mathcal{A},\mu)$ 上算 $\int_X f\,d\mu$。手上只有从另一个测度 $\nu$ 采样的能力（$\nu$ 是&rdquo;容易采&rdquo;的测度）。若 $\mu \ll \nu$，由 <a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> 存在 $w = \dfrac{d\mu}{d\nu}$，于是得到上式 (1.1)。</p>
+<p>这就是重要性采样的全部内容：<strong>换测度，乘 RN 导数</strong>。</p></div></div>
+<div class="callout warning"><p class="thm-head">条件不能省 / The hypothesis cannot be dropped</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>$\mu \ll \nu$: every $\nu$-null set must also be $\mu$-null. In sampling language: &ldquo;wherever $q&gt;0$ fails, $f\ne 0$ must fail too&rdquo;.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>$\mu \ll \nu$：$\nu$-零测集必须也是 $\mu$-零测集。换成采样语言就是&rdquo;$q&gt;0$ 的地方必须覆盖 $f\ne 0$ 的地方&rdquo;。</li>
+</ul></div></div>
+<ul>
+<li>
+<p>If $\mu \ll \nu$ fails (for instance $q$ vanishes on a region where $f$ does not), the right side of the integral identity silently loses that region&rsquo;s contribution and the estimator becomes biased.</p>
+</li>
+<li>
+<p>若只要求 $\mu \ll \nu$ 不成立（例如 $q$ 在某个区域为 0 而 $f$ 不为 0），积分等式右边丢掉了那块贡献，估计量有偏。</p>
+</li>
+</ul>
+</div>
+<h2 id="2-math42-the-continuous-case-the-weight-is-math43">2. 连续情形：权重就是 $p/q$ / The continuous case: the weight is $p/q$</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $\mu$ be given by a density $p$ and $\nu$ by a density $q$, both absolutely continuous with respect to Lebesgue measure. Then, $\nu$-a.e.,
+$$
+d\mu = p\,d\lambda,\qquad d\nu = q\,d\lambda
+\quad\Longrightarrow\quad
+\frac{d\mu}{d\nu} = \frac{p}{q}.
+\tag{2.1}
+$$</p>
+<p>Consequently
+$$
+\int f(x)p(x)\,dx = \int f(x)\,\frac{p(x)}{q(x)}\,q(x)\,dx
+= \mathbb{E}_{X\sim q}\!\left[\frac{f(X)p(X)}{q(X)}\right],
+\tag{2.2}
+$$</p>
+<p>and the estimator $\widehat F = \frac1N\sum_i \frac{f(X_i)p(X_i)}{q(X_i)}$ is unbiased with variance
+$$
+\operatorname{Var}[\widehat F]=\frac1N\left(\int \frac{f^2p^2}{q}\,dx-\Big(\int fp\,dx\Big)^2\right),
+\tag{2.3}
+$$</p>
+<p>which vanishes when $q \propto |f|p$ — the measure-theoretic statement of the &ldquo;optimal importance sampling density&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>取 $\mu$ 由密度 $p$ 给出、$\nu$ 由密度 $q$ 给出，两者都关于 Lebesgue 测度绝对连续，于是 $d\mu/d\nu=p/q$（$\nu$-a.e.），即上式 (2.1)。</p>
+<p>于是积分变成 (2.2)：$\int f(x)p(x)\,dx = \int f(x)\,\frac{p(x)}{q(x)}\,q(x)\,dx = \mathbb{E}_{X\sim q}[f(X)p(X)/q(X)]$。</p>
+<p>估计量 $\widehat F = \frac1N\sum_i \frac{f(X_i)p(X_i)}{q(X_i)}$ 无偏，方差为 (2.3)。当 $q \propto |f|p$ 时方差为 0——这就是&rdquo;最优重要性采样密度&rdquo;的测度论表述。</p></div></div>
+<h2 id="3-rn-discrete-and-mixed-rn-derivatives-against-counting-measure">3. 离散与混合：对计数测度的 RN 导数 / Discrete and mixed: RN derivatives against counting measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Choosing a light source is a discrete distribution: $P(i)=p_i$. Its RN derivative with respect to counting measure $\#$ is $p_i$ itself. In the mixed case (choose a light, then sample a direction) the measure is
+$$
+\nu = \sum_i p_i\,\nu_i ,
+\tag{3.1}
+$$</p>
+<p>whose density is $p_i$ with respect to $\#$, and $p_i q_i(\omega)$ with respect to the direction measure. <strong>This is why &ldquo;selection probability $\times$ direction pdf&rdquo; must be multiplied</strong>: the two measures form a product measure, see <a href="402-乘积测度.html">402 乘积测度</a>.</p></div><div class="bi-zh" lang="zh-CN"><p>光源选择是离散分布：$P(i)=p_i$。它对计数测度 $\#$ 的 RN 导数就是 $p_i$ 本身。混合情形（先选光源再采样方向）的测度为上式 (3.1)：$\nu = \sum_i p_i\,\nu_i$。</p>
+<p>其密度对 $\#$ 是 $p_i$，对方向测度是 $p_i q_i(\omega)$。<strong>这就是&rdquo;选择概率 × 方向 pdf&rdquo;必须相乘</strong>的原因：两个测度是乘积测度，见 <a href="402-乘积测度.html">402 乘积测度</a>。</p></div></div>
+<h2 id="4-area-measure-to-solid-angle-measure">4. 面积测度 → 立体角测度 / Area measure to solid angle measure</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Light sampling draws points on the surface of a light by area, whereas the shading point needs an integral over directions. Let the shading point be $x$ and the light point $y$, and consider the map $y\mapsto \omega = \dfrac{y-x}{\|y-x\|}$. The relation between the area element and the solid angle element is
+$$
+d\omega = \frac{\cos\theta_y}{\|x-y\|^2}\,dA(y),
+\tag{4.1}
+$$</p>
+<p>where $\theta_y$ is the angle between the light&rsquo;s normal at $y$ and $y-x$. Hence the pdf transforms as
+$$
+p_\omega(\omega) = p_A(y)\,\frac{\|x-y\|^2}{\cos\theta_y}.
+\tag{4.2}
+$$</p></div><div class="bi-zh" lang="zh-CN"><p>光源采样在光源表面按面积采样，着色点需要的是方向上的积分。设着色点 $x$、光源点 $y$，映射 $y\mapsto \omega = \dfrac{y-x}{\|y-x\|}$。面积元与立体角元的关系是上式 (4.1)。</p>
+<p>其中 $\theta_y$ 是光源法线与 $y-x$ 的夹角。于是 pdf 的变换为上式 (4.2)：$p_\omega(\omega) = p_A(y)\,\dfrac{\|x-y\|^2}{\cos\theta_y}$。</p></div></div>
+<div class="callout warning"><p class="thm-head">易错点 / A common slip</p>
+<div class="bi"><div class="bi-en" lang="en"><p>This Jacobian is <strong>two-way</strong>: connecting light sampling to path tracing multiplies by $\dfrac{\cos\theta_y}{\|x-y\|^2}$; converting a direction pdf to an area pdf multiplies by its reciprocal. Writing it backwards does not make the image collapse at once — it only darkens or brightens at grazing angles, which is exactly why the bug is so hard to spot.</p></div><div class="bi-zh" lang="zh-CN"><p>这个 Jacobian 是<strong>双向</strong>的：把光源采样接到路径追踪时要乘 $\dfrac{\cos\theta_y}{\|x-y\|^2}$；反过来把方向 pdf 转成面积 pdf 时要乘倒数。写反了画面不会立刻崩，只会在掠射角处偏暗或偏亮——这正是它难以察觉的原因。</p></div></div>
+</div>
+<h2 id="5-mis-mis-a-partition-of-the-weight">5. MIS：权重的划分 / MIS: a partition of the weight</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>With several sampling strategies $p_1,\dots,p_n$, each producing the estimator $\dfrac{f(X_i)}{p_i(X_i)}$, the MIS estimator is
+$$
+F = \sum_{i=1}^{n} w_i(X_i)\,\frac{f(X_i)}{p_i(X_i)},
+\qquad \sum_{i=1}^{n} w_i(x) = 1 \ \ \text{a.e.}
+\tag{5.1}
+$$</p>
+<p>and unbiasedness is one line:
+$$
+\mathbb{E}[F]=\sum_i \int w_i(x)\frac{f(x)}{p_i(x)}\,p_i(x)\,dx
+=\int f(x)\sum_i w_i(x)\,dx=\int f(x)\,dx .
+\tag{5.2}
+$$</p>
+<p>The balance heuristic takes $w_i(x)=\dfrac{p_i(x)}{\sum_{j=1}^{n}p_j(x)}$, in which case $F=\dfrac{f(x)}{\sum_j p_j(x)}$ — equivalent to &ldquo;sampling from the mixture density&rdquo;, which explains why MIS variance is never much worse than the best single strategy.</p></div><div class="bi-zh" lang="zh-CN"><p>多采样策略 $p_1,\dots,p_n$，各自产生估计量 $\dfrac{f(X_i)}{p_i(X_i)}$。MIS 估计量如上式 (5.1)，其中权重几乎处处满足 $\sum_i w_i(x) = 1$。</p>
+<p>无偏性是一行，即上式 (5.2)：$\mathbb{E}[F]=\sum_i\int w_i(x)\frac{f(x)}{p_i(x)}p_i(x)\,dx=\int f(x)\sum_i w_i(x)\,dx=\int f(x)\,dx$。</p>
+<p>平衡启发式取 $w_i(x)=\dfrac{p_i(x)}{\sum_{j=1}^{n}p_j(x)}$，此时 $F=\dfrac{f(x)}{\sum_j p_j(x)}$，等价于&rdquo;从混合密度采样&rdquo;——这解释了为什么 MIS 的方差不会比最好的单策略差太多。</p></div></div>
+<div class="callout tip"><p class="thm-head">图形学视角 / The graphics reading</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The balance heuristic is not a heuristic at all but the direct consequence of &ldquo;treat the sum of $n$ measures as one new measure&rdquo;: $\nu=\sum_i p_i/n$, whose RN derivative is exactly $\sum_i p_i$.</p></div><div class="bi-zh" lang="zh-CN"><p>平衡启发式不是启发式，而是&rdquo;把 $n$ 个测度之和当作一个新测度&rdquo;的直接结果：$\nu=\sum_i p_i/n$，其 RN 导数正是 $\sum_i p_i$。</p></div></div>
+</div>
+<h2 id="6-pdf-why-any-pdf-will-do-is-false">6. 为什么&rdquo;pdf 可以随便换&rdquo;是错的 / Why &ldquo;any pdf will do&rdquo; is false</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Change of measure is allowed only in the <strong>absolutely continuous</strong> direction. Three standard failures:</p>
+<ol>
+<li>
+<p><strong>Support not covering</strong>: $q$ vanishes on some solid angle where $f$ does not $\to$ biased.</p>
+</li>
+<li>
+<p><strong>Weight blow-up</strong>: $q$ tiny while $f$ is not $\to$ infinite variance, fireflies on screen.</p>
+</li>
+<li>
+<p><strong>Missing Jacobian</strong>: treating area sampling as direction sampling $\to$ energy not conserved.</p>
+</li>
+</ol>
+<p>All three are, in the sense of <a href="101-外测度.html">101 外测度</a>, &ldquo;using the wrong measure&rdquo;.</p></div><div class="bi-zh" lang="zh-CN"><p>测度变换只允许在<strong>绝对连续</strong>的方向上做。三个常见崩法：</p>
+<ol>
+<li>
+<p><strong>支撑不覆盖</strong>：$q$ 在某个立体角为 0，但 $f$ 不为 0 → 有偏。</p>
+</li>
+<li>
+<p><strong>权重爆炸</strong>：$q$ 很小但 $f$ 不小 → 方差无穷，画面出现萤火虫。</p>
+</li>
+<li>
+<p><strong>Jacobian 漏乘</strong>：面积采样直接当方向采样用 → 能量不守恒。</p>
+</li>
+</ol>
+<p>这三条在 <a href="101-外测度.html">101 外测度</a> 的意义上都是&rdquo;用错了测度&rdquo;。</p></div></div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="callout tip"><p class="thm-head">三条落地规则 / Three rules for the code base</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>For any &ldquo;multiply by a pdf, divide by a pdf&rdquo; line, first ask: the RN derivative of <em>which</em> measure with respect to <em>which</em> other measure?</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>任何&rdquo;乘 pdf 除 pdf&rdquo;的代码，先问：这是哪个测度对哪个测度的 RN 导数？</li>
+</ul></div></div>
+<ul>
+<li>
+<p>Light sampling feeding NEE: multiply by $\cos\theta_y/\|x-y\|^2$ (area $\to$ solid angle).</p>
+</li>
+<li>
+<p>MIS: the weights must sum to exactly $1$, and each sample must evaluate the pdf of <strong>all</strong> strategies.</p>
+</li>
+<li>
+<p>光源采样接 NEE：乘 $\cos\theta_y/\|x-y\|^2$（面积→立体角）。</p>
+</li>
+<li>
+<p>MIS：权重之和必须恒为 1，且在每个采样点上用<strong>所有</strong>策略的 pdf 求值。</p>
+</li>
+</ul>
+</div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">1. 证明平衡启发式下 $F=f/\sum_j p_j$。/ Prove that the balance heuristic gives $F=f/\sum_j p_j$.</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Substituting $w_i=p_i/\sum_j p_j$ gives $w_i f/p_i = f/\sum_j p_j$, and summing over $i$ leaves it unchanged.</p></div><div class="bi-zh" lang="zh-CN"><p>代入 $w_i=p_i/\sum_j p_j$，得 $w_i f/p_i = f/\sum_j p_j$，对 $i$ 求和仍是它。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">2. 若 $q$ 的支撑严格包含 $p$ 的支撑，估计量一定无偏吗？ / If the support of $q$ strictly contains that of $p$, is the estimator unbiased?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Unbiasedness holds, but the variance may be infinite; being unbiased is not the same as being a good estimator.</p></div><div class="bi-zh" lang="zh-CN"><p>无偏性成立，但方差可能无穷；无偏不等于是好估计量。</p></div></div>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">3. 面积 pdf 与方向 pdf 的换算为什么要乘 $\|x-y\|^2$？ / Why does the conversion multiply by $\|x-y\|^{2}$?</p>
+<div class="callout success"><p class="thm-head">答案 / Answer</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because $d\omega = \cos\theta_y\,dA/\|x-y\|^2$, and densities transform by the reciprocal of the measure change.</p></div><div class="bi-zh" lang="zh-CN"><p>因为 $d\omega = \cos\theta_y\,dA/\|x-y\|^2$，密度按测度变换取倒数。</p></div></div>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="503-Radon–Nikodym-定理.html">503 Radon–Nikodym 定理</a> —— 权重的存在性 / existence of the weight.</li>
+<li><a href="701-期望就是积分.html">701 期望就是积分</a> —— 无偏性与方差 / unbiasedness and variance.</li>
+<li><a href="703-立体角与半球测度.html">703 立体角与半球测度</a> —— $\cos\theta$ 与 $r^2$ 的几何来源 / the geometry behind $\cos\theta$ and $r^{2}$.</li>
+<li><a href="705-从测度论到路径追踪.html">705 从测度论到路径追踪</a> —— 总映射 / the overall map to path tracing.</li>
+</ul><div class="note-foot"><div class="pager"><span><a href="701-期望就是积分.html">← 701 期望就是积分</a></span><span><a href="703-立体角与半球测度.html">703 立体角与半球测度 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="701-期望就是积分.html">701</a><a class="chip" href="703-立体角与半球测度.html">703</a><a class="chip" href="704-L2-空间与球谐投影.html">704</a><a class="chip" href="705-从测度论到路径追踪.html">705</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

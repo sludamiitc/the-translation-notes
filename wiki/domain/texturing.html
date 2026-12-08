@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纹理与几何细节 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>纹理与几何细节</span></div>
+<p class="kicker">渲染与光传输 · Texturing &amp; Geometric Detail</p>
+<h1>纹理与几何细节</h1>
+<p class="lede">纹理与几何细节研究如何用图像、程序与压缩表示把表面细节贴到几何上：从纹理坐标与映射、mipmap 与各向异性滤波、纹理压缩与虚拟纹理，到法线/位移/视差与程序化纹理。它是实时渲染中带宽、内存与画质博弈最激烈的环节，也是任何外观真实感的地基。</p>
+<p class="meta-line">90 篇论文 · 28 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>90</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">信号处理与采样理论</span><span class="chip">图像处理基础</span><span class="chip">GPU 纹理管线</span></div>
+<div class="callout quote">先读纹理映射综述与 Heckbert 教程建立坐标、重采样与滤波的术语，再按“滤波 → 压缩 → 虚拟纹理 → 凹凸/位移”四条线逐条精读。建议实现一个 mipmap + 各向异性采样器和一个 BC/ASTC 解码器，用摩尔纹、接缝与显存占用检验自己是否真正理解。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">7 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1986%20-%20Survey%20of%20Texture%20Mapping%20%28IEEE%29.pdf" target="_blank" rel="noopener">Survey of Texture Mapping</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>1986</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">纹理映射的经典综述：坐标生成、滤波、反走样与映射类型一网打尽；先建立领域地图，后面论文才知道插在哪一支。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1989%20-%20Fundamentals%20of%20Texture%20Mapping%20and%20Image%20Warping%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Fundamentals of Texture Mapping and Image Warping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1989</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">Heckbert 的纹理映射与图像变形教程，把参数化、重采样与滤波讲透；是读后续所有滤波/各向异性论文的数学基础。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2002%20-%20Texturing%20and%20Modeling-%20A%20Procedural%20Approach%2C%20Third%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Texturing and Modeling- A Procedural Approach, Third Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2002</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">过程化纹理的经典教材（Ebert 等）：噪声、砖块、大理石等函数与抗锯齿技巧；程序化纹理与程序化材质的工具箱。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2010%20-%20State%20of%20the%20Art%20in%20Procedural%20Noise%20Functions%20%28Eurographics%29.pdf" target="_blank" rel="noopener">State of the Art in Procedural Noise Functions</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2010</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">过程化噪声函数综述（Perlin/Worley/Gabor 等），讲清频谱与带限；想自己写噪声库或程序化纹理时当参考手册。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1978%20-%20Simulation%20of%20Wrinkled%20Surfaces%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Simulation of Wrinkled Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1978</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Blinn 的凹凸映射原始论文：扰动法线而非位移几何来表现皱纹；理解 bump/normal mapping 的起点与光照近似。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1983%20-%20Pyramidal%20Parametrics%20%28Computer%20Graphics%29.pdf" target="_blank" rel="noopener">Pyramidal Parametrics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1983</span><span>·</span><span>Computer Graphics</span></p>
+    <p class="entry-note">Williams 提出 mipmap 金字塔与三线性插值；读它理解 LOD 选择、过度模糊与纹理走样的根源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1985%20-%20An%20Image%20Synthesizer%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">An Image Synthesizer</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1985</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Perlin 噪声与过程化纹理的开山之作；注意其频带控制与抗锯齿思想如何塑造后来的 procedural shading。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1996%20-%20Rendering%20from%20Compressed%20Textures%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Rendering from Compressed Textures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1996</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">早期纹理压缩（矢量量化等）与直接从压缩域采样的思路；理解压缩-采样耦合与重建误差的来源。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1998%20-%20The%20Clipmap-%20A%20Virtual%20Mipmap%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">The Clipmap- A Virtual Mipmap</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把 mipmap 做成可裁剪的虚拟纹理用于大规模地形；虚拟纹理的直系祖先，重点看 clipmap 更新与边界处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1999%20-%20Feline-%20Fast%20Elliptical%20Lines%20for%20Anisotropic%20Texture%20Mapping%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Feline- Fast Elliptical Lines for Anisotropic Texture Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">各向异性过滤的经典实现（椭圆/线采样），解决斜视角下的过度模糊；对照 GPU 硬件各向异性看近似取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Detailed%20Shape%20Representation%20with%20Parallax%20Mapping%20%28ICAT%29.pdf" target="_blank" rel="noopener">Detailed Shape Representation with Parallax Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>ICAT</span></p>
+    <p class="entry-note">用高度图偏移纹理坐标做视差近似，几乎零成本地增加表面深度感；读它的假设与失效情形（大视角、高频高度）。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20Parallax%20Mapping%20with%20Offset%20Limiting-%20A%20Per-Pixel%20Approximation%20of%20Uneven%20Surfaces%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Parallax Mapping with Offset Limiting- A Per-Pixel Approximation of Uneven Surfaces</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">带偏移限制的视差映射，缓解坐标越界与拉伸；实现细节多，适合作为第一个能跑起来的视差版本。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20iPACKMAN-%20High-Quality%2C%20Low-Complexity%20Texture%20Compression%20for%20Mobile%20Phones%20%28Eurographics%29.pdf" target="_blank" rel="noopener">iPACKMAN- High-Quality, Low-Complexity Texture Compression for Mobile Phones</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">移动端 ETC 系列压缩的前身：固定码率、硬件友好；理解块划分与端点/索引编码，为读 ASTC 铺路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2007%20-%20Frequency%20Domain%20Normal%20Map%20Filtering%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Frequency Domain Normal Map Filtering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">在频域滤波法线贴图，解决远距离高光闪烁；NDF 预滤波的代表作，与后面的 LEAN mapping 对照读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Displacement%20Mapping%20on%20the%20GPU--State%20of%20the%20Art%20%28CGF%29.pdf" target="_blank" rel="noopener">Displacement Mapping on the GPU--State of the Art</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2008</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">GPU 位移映射综述：从几何位移到视差/浮雕的谱系与质量-性能权衡；一篇把凹凸/位移族谱理清的地图。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Ptex-%20Per-Face%20Texture%20Mapping%20for%20Production%20Rendering%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Ptex- Per-Face Texture Mapping for Production Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">per-face 纹理与无需 UV 展开的生产级纹理管线，解决接缝与重复展开；理解电影级纹理资产的组织方式。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2010%20-%20LEAN%20Mapping%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">LEAN Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2010</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用线性滤波近似法线分布来抗高光走样；实时法线贴图滤波的标准方案之一，注意其各向同性假设与限制。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Adaptive%20Scalable%20Texture%20Compression%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Adaptive Scalable Texture Compression</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">ASTC 自适应可扩展纹理压缩：可变块尺寸与多种端点模式，移动/主机通用；读它理解现代纹理压缩的设计空间。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Software%20Virtual%20Textures%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Software Virtual Textures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">软件虚拟纹理实现：页表、反馈与流式加载；想搞懂虚拟纹理的工程细节与 CPU/GPU 协作就读这篇。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">9 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Towards%20Automatic%20Band-Limited%20Procedural%20Shaders%20%28CGF%29.pdf" target="_blank" rel="noopener">Towards Automatic Band-Limited Procedural Shaders</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">自动把过程化着色器带限化以抗走样；程序化纹理进入实时管线的实用抗锯齿方案，注意其频谱分析思路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Infinite%20Resolution%20Textures%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Infinite Resolution Textures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把纹理细节推到“无限分辨率”的虚拟/程序化混合表示；前沿纹理表示与滤波的结合点，适合作为研究方向入口。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Texel%20Shading%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Texel Shading</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">纹理空间着色：把着色搬到纹理空间再采样，减少走样与重复计算；与 TAA、光线追踪结合时值得重读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Mesh%20Color%20Textures%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Mesh Color Textures</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">mesh colors 的纹理表示与滤波，避免 UV 接缝与参数化问题；是生产资产中 UV 纹理的替代方案。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2019%20-%20Texture%20Level-of-Detail%20Strategies%20for%20Real-Time%20Ray%20Tracing%20%28Ray%20Tracing%20Gems%29.pdf" target="_blank" rel="noopener">Texture Level-of-Detail Strategies for Real-Time Ray Tracing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>Ray Tracing Gems</span></p>
+    <p class="entry-note">光追中的纹理 LOD：ray differential、采样与缓存；实时光线追踪纹理系统的必读工程总结。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2020%20-%20Deep%20Relightable%20Textures%20Volumetric%20Performance%20Capture%20with%20Neural%20R%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Deep Relightable Textures Volumetric Performance Capture with Neural R</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2020</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">神经可重光照纹理：用网络表示被捕捉表面的外观细节；神经纹理表示的开端之一，注意捕获与推理成本。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20ShaDDR%20Real-Time%20Example-Based%20Geometry%20and%20Texture%20Generation%20via%203D%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">ShaDDR Real-Time Example-Based Geometry and Texture Generation via 3D</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">示例驱动的几何 + 纹理联合生成，把纹理合成与几何细节一起做；示例式纹理合成在深度学习时代的新形态。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2025%20-%20Neural%20Texture%20Splatting%20Expressive%203D%20Gaussian%20Splatting%20for%20View%20Syn%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Neural Texture Splatting Expressive 3D Gaussian Splatting for View Syn</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2025</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">把神经纹理与 3D 高斯泼溅结合表达视角相关外观；纹理表示与神经渲染融合的最新方向。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2026%20-%20Bridging%20Gaussian%20Splatting%20and%20Texture%20Mapping%20for%20Relightable%20and%20Ed%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Bridging Gaussian Splatting and Texture Mapping for Relightable and Ed</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2026</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">打通高斯泼溅与传统纹理映射，得到可重光照、可编辑的表示；读它思考传统纹理管线在神经表示时代的位置。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/13-texturing.html">
+  <span class="card-num">Category</span>
+  <h3>纹理与纹理压缩</h3>
+  <p class="card-en">01-real-time-rendering/13-texturing</p>
+  <p class="card-desc">纹理映射/过滤、mipmap、纹理压缩（BC/DXT/ASTC/PVRTC）、虚拟纹理、程序化纹理。</p>
+  <p class="card-meta"><span><b>90</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=texturing">在论文库中检索本领域全部 90 篇论文</a></p>
+<div class="entry-nav"><a href="sampling-denoising.html"><span class="dir">上一领域</span>← 采样、蒙特卡洛与去噪</a><a href="antialiasing-postfx.html" style="text-align:right"><span class="dir">下一领域</span>抗锯齿与图像空间效果 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

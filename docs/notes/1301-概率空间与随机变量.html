@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率空间与随机变量</title>
+<link rel="stylesheet" href="../../web/style.css">
+<link rel="stylesheet" href="../../web/vendor/katex/katex.min.css">
+<script src="../../web/vendor/katex/katex.min.js"></script>
+<script src="../../web/vendor/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [{left: "$$", right: "$$", display: true},
+                 {left: "$", right: "$", display: false}],
+    macros: {"\\sinc": "\\operatorname{sinc}", "\\sgn": "\\operatorname{sgn}", "\\tr": "\\operatorname{tr}", "\\diag": "\\operatorname{diag}", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}", "\\argmin": "\\operatorname*{arg\\,min}", "\\argmax": "\\operatorname*{arg\\,max}"},
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+});
+</script>
+</head>
+<body>
+<header class="portal">
+  <div class="inner">
+    <h1><a href="../../index.html" style="color:inherit;text-decoration:none">Paper 知识库</a> / <a href="../../docs/index.html" style="color:inherit;text-decoration:none">docs</a> / 概率空间与随机变量</h1>
+    <nav><a href="../../docs/index.html">首页</a><a href="../../docs/map.html">地图</a><a href="../../docs/catalogue.html">目录</a><a href="../../docs/topics/index.html">主题</a><a href="../../docs/sources/index.html">文献</a><a href="../../docs/theorems/index.html">定理</a><a href="../../docs/search.html">搜索</a><a href="../../wiki/index.html">wiki</a></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><p class="kicker">笔记 1301 · 概率与蒙特卡洛</p><h1>概率空间与随机变量 <span class="badge wip">译完</span></h1><div class="chips"><span class="chip-label">主题</span><a class="chip" href="../topics/index.html#probability">概率 / 随机场 / 采样分析</a></div><div class="chips"><span class="chip-label">原文</span><span class="chip">Axler, Measure, Integration &amp; Real Analysis, Ch.12 (§12.1–12.39), p.380–399</span></div><div class="chips"><span class="chip-label">章节段</span><a class="chip" href="../catalogue.html#part-13">概率与蒙特卡洛</a></div></div><div class="toc"><div class="toc-title">本文目录</div><ol><li><a href="#0-prerequisites">0. 前置 / Prerequisites</a></li><li><a href="#121-probability-spaces">12.1 概率空间 / Probability Spaces</a></li><li><a href="#122-independent-events-and-independent-random-variables">12.2 独立事件与独立随机变量 / Independent Events and Independent Random Variables</a></li><li><a href="#123-variance-and-standard-deviation">12.3 方差与标准差 / Variance and Standard Deviation</a></li><li><a href="#124-bayes-conditional-probability-and-bayes-theorem">12.4 条件概率与 Bayes 定理 / Conditional Probability and Bayes’ Theorem</a></li><li><a href="#125-distribution-and-density-functions">12.5 分布函数与密度函数 / Distribution and Density Functions</a></li><li><a href="#126-weak-law-of-large-numbers">12.6 弱大数定律 / Weak Law of Large Numbers</a></li><li><a href="#why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</a></li><li><a href="#self-check">自测 / Self-check</a></li><li><a href="#see-also">关联 / See also</a></li><li><a href="#exercises-in-the-source">习题 / Exercises in the source</a></li></ol></div><div class="callout abstract"><p class="thm-head">本篇讲什么 / What this note covers</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Chapter 12 of Axler recasts probability as a special case of measure theory — a measure with total mass $1$ — and then adds the notions measure theory does not have: independence, conditioning, distribution and density functions, and the weak law of large numbers. Every result below is quoted from the chapter and translated paragraph by paragraph.</p></div><div class="bi-zh" lang="zh-CN"><p>Axler 第 12 章把概率重新表述为测度的特例——总质量为 $1$ 的测度——再补上测度论里没有的东西：独立性、条件化、分布函数与密度函数、弱大数定律。下面每条结果都取自该章，逐段对照翻译。</p></div></div>
+</div>
+<h2 id="0-prerequisites">0. 前置 / Prerequisites</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>A probability measure is a measure with $P(\Omega)=1$, so everything about $\sigma$-algebras, measurability and integration is assumed. The Borel–Cantelli lemma uses the Monotone Convergence Theorem; the density-function discussion uses the Lebesgue Differentiation Theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>概率测度就是满足 $P(\Omega)=1$ 的测度，因此 $\sigma$-代数、可测性与积分理论全部默认已备。Borel–Cantelli 引理用到单调收敛定理；密度函数的讨论用到 Lebesgue 微分定理。</p></div></div>
+<ul>
+<li><a href="1401-测度与可测函数.html">1401 测度与可测函数</a> —— 测度、可测集、可测函数的定义；本篇把 $X$ 改称 $\Omega$、$\mathcal{S}$ 改称 $\mathcal{F}$、$\mu$ 改称 $P$。</li>
+<li><a href="1402-积分与收敛定理.html">1402 积分与收敛定理</a> —— $\int X\,dP$ 就是期望；单调收敛与控制收敛在两处证明里直接用上。</li>
+<li><a href="1020-符号与约定.html">1020 符号与约定</a> —— 全库记号；本篇指示函数统一写 $\mathbf{1}_A$（原书写 $1_A$）。</li>
+</ul>
+<p>记号声明：向量一律用粗体 $\mathbf{v}$；本篇几乎不涉及向量，概率空间写作 $(\Omega,\mathcal{F},P)$，样本点写作小写 $\omega$（这是概率论的传统：小写 $\omega$ 对应大写 $\Omega$）。</p>
+<h2 id="121-probability-spaces">12.1 概率空间 / Probability Spaces</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>We begin with an intuitive and nonrigorous motivation. Suppose we pick a real number at random from the interval $(0,1)$, with each real number having an equal probability of being chosen (whatever that means). What is the probability that the chosen number is in the interval $(\tfrac{9}{10},1)$? The only reasonable answer to this question is $\tfrac{1}{10}$. More generally, if $I_{1},I_{2},\dots$ is a disjoint sequence of open intervals contained in $(0,1)$, then the probability that our randomly chosen real number is in $\bigcup_{n=1}^{\infty}I_{n}$ should be $\sum_{n=1}^{\infty}\ell(I_{n})$, where $\ell(I)$ denotes the length of an interval $I$. Still more generally, if $A$ is a Borel subset of $(0,1)$, then the probability that our random number is in $A$ should be the Lebesgue measure of $A$.</p></div><div class="bi-zh" lang="zh-CN"><p>先给一个直观而非严格的动机。设想从区间 $(0,1)$ 中随机取一个实数，每个实数被取到的概率相同（不管这句话到底什么意思）。取到的数落在区间 $(\tfrac{9}{10},1)$ 里的概率是多少？唯一合理的答案是 $\tfrac{1}{10}$。更一般地，若 $I_{1},I_{2},\dots$ 是含于 $(0,1)$ 的一列不交开区间，则随机取到的数落在 $\bigcup_{n=1}^{\infty}I_{n}$ 中的概率应当是 $\sum_{n=1}^{\infty}\ell(I_{n})$，其中 $\ell(I)$ 表示区间 $I$ 的长度。再一般地，若 $A$ 是 $(0,1)$ 的 Borel 子集，则随机数落在 $A$ 中的概率应当是 $A$ 的 Lebesgue 测度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>With the paragraph above as motivation, we are now ready to define a probability measure. We will use the notation and terminology common in probability theory instead of the conventions of measure theory. In particular, the set in which everything takes place is now called $\Omega$ instead of the usual $X$ in measure theory. The $\sigma$-algebra on $\Omega$ is called $\mathcal{F}$ instead of $\mathcal{S}$, which we have used in previous chapters. Our measure is now called $P$ instead of $\mu$. This new notation and terminology can be disorienting when first encountered. However, reading this chapter should help you become comfortable with this notation and terminology, which are standard in probability theory.</p></div><div class="bi-zh" lang="zh-CN"><p>以上一段为动机，现在可以定义概率测度了。我们将采用概率论惯用的记号与术语，而不用测度论的约定。具体说来：一切发生的那个集合现在叫 $\Omega$，而测度论里通常叫 $X$；$\Omega$ 上的 $\sigma$-代数叫 $\mathcal{F}$，而前几章用的是 $\mathcal{S}$；测度现在叫 $P$，而不用 $\mu$。初遇这套新记号与新术语会让人不适；但读完本章应当就能习惯——它们都是概率论的标准写法。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.1（概率测度 / probability measure）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\mathcal{F}$ is a $\sigma$-algebra on a set $\Omega$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\mathcal{F}$ 是集合 $\Omega$ 上的 $\sigma$-代数。</p></div></div>
+<ul>
+<li>A <strong>probability measure</strong> on $(\Omega,\mathcal{F})$ is a measure $P$ on $(\Omega,\mathcal{F})$ such that $P(\Omega)=1$.</li>
+<li>$\Omega$ is called the <strong>sample space</strong>.</li>
+<li>An <strong>event</strong> is an element of $\mathcal{F}$ ($\mathcal{F}$ need not be mentioned if it is clear from the context).</li>
+<li>If $A$ is an event, then $P(A)$ is called the <strong>probability</strong> of $A$.</li>
+<li>
+<p>If $P$ is a probability measure on $(\Omega,\mathcal{F})$, then the triple $(\Omega,\mathcal{F},P)$ is called a <strong>probability space</strong>.</p>
+</li>
+<li>
+<p>$(\Omega,\mathcal{F})$ 上的<strong>概率测度</strong>是 $(\Omega,\mathcal{F})$ 上满足 $P(\Omega)=1$ 的测度 $P$。</p>
+</li>
+<li>$\Omega$ 称为<strong>样本空间</strong>。</li>
+<li><strong>事件</strong>是 $\mathcal{F}$ 的元素（若上下文清楚，可以不提 $\mathcal{F}$）。</li>
+<li>若 $A$ 是事件，则 $P(A)$ 称为 $A$ 的<strong>概率</strong>。</li>
+<li>若 $P$ 是 $(\Omega,\mathcal{F})$ 上的概率测度，则三元组 $(\Omega,\mathcal{F},P)$ 称为<strong>概率空间</strong>。</li>
+</ul>
+</div>
+<div class="callout example"><p class="thm-head">Example 12.2（概率测度的例子 / probability measures）</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>Suppose $n\in\mathbb{Z}^{+}$ and $\Omega$ is a set containing exactly $n$ elements. Let $\mathcal{F}$ denote the collection of all subsets of $\Omega$. Then $(\text{counting measure on }\Omega)/n$ is a probability measure on $(\Omega,\mathcal{F})$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>设 $n\in\mathbb{Z}^{+}$，$\Omega$ 是恰含 $n$ 个元素的集合，$\mathcal{F}$ 是 $\Omega$ 的全部子集。则（$\Omega$ 上的计数测度）$/n$ 是 $(\Omega,\mathcal{F})$ 上的概率测度。</li>
+</ul></div></div>
+<ul>
+<li>As a more specific example of the previous item, suppose that $\Omega=\{40,41,\dots,49\}$ and $P=(\text{counting measure on }\Omega)/10$. Let $A=\{\omega\in\Omega:\omega\text{ is even}\}$ and $B=\{\omega\in\Omega:\omega\text{ is prime}\}$. Then $P(A)$ (the probability that an element of this sample space $\Omega$ is even) is $\tfrac{1}{2}$ and $P(B)$ (the probability that an element of this sample space $\Omega$ is prime) is $\tfrac{3}{10}$.</li>
+<li>Let $\lambda$ denote Lebesgue measure on the interval $[0,1]$. Then $\lambda$ is a probability measure on $([0,1],\mathcal{B})$, where $\mathcal{B}$ denotes the $\sigma$-algebra of Borel subsets of $[0,1]$.</li>
+<li>
+<p>Let $\lambda$ denote Lebesgue measure on $\mathbb{R}$, and let $\mathcal{B}$ denote the $\sigma$-algebra of Borel subsets of $\mathbb{R}$. Define $h:\mathbb{R}\to(0,\infty)$ by $h(x)=\frac{1}{\sqrt{2\pi}}e^{-x^{2}/2}$. Then $h\,d\lambda$ is a probability measure on $(\mathbb{R},\mathcal{B})$.</p>
+</li>
+<li>
+<p>上一项的一个更具体的例子：设 $\Omega=\{40,41,\dots,49\}$，$P=(\Omega\text{ 上的计数测度})/10$。令 $A=\{\omega\in\Omega:\omega\text{ 是偶数}\}$、$B=\{\omega\in\Omega:\omega\text{ 是素数}\}$。则 $P(A)$（样本空间 $\Omega$ 的元素为偶数的概率）为 $\tfrac{1}{2}$，$P(B)$（元素为素数的概率）为 $\tfrac{3}{10}$。</p>
+</li>
+<li>设 $\lambda$ 是区间 $[0,1]$ 上的 Lebesgue 测度，则 $\lambda$ 是 $([0,1],\mathcal{B})$ 上的概率测度，其中 $\mathcal{B}$ 是 $[0,1]$ 的 Borel 子集构成的 $\sigma$-代数。</li>
+<li>设 $\lambda$ 是 $\mathbb{R}$ 上的 Lebesgue 测度，$\mathcal{B}$ 是 $\mathbb{R}$ 的 Borel 子集构成的 $\sigma$-代数，$h:\mathbb{R}\to(0,\infty)$ 定义为 $h(x)=\frac{1}{\sqrt{2\pi}}e^{-x^{2}/2}$。则 $h\,d\lambda$ 是 $(\mathbb{R},\mathcal{B})$ 上的概率测度。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>In measure theory, we used the notation $\chi_{A}$ to denote the characteristic function of a set $A$. In probability theory, this function has a different name and different notation, as we see in the next definition.</p></div><div class="bi-zh" lang="zh-CN"><p>测度论里我们用 $\chi_{A}$ 表示集合 $A$ 的特征函数。概率论里这个函数换了名字也换了记号，见下一条定义。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.3（指示函数；$\mathbf{1}_{A}$ / indicator function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\Omega$ is a set and $A\subset\Omega$, then the <strong>indicator function</strong> of $A$ is the function $\mathbf{1}_{A}:\Omega\to\mathbb{R}$ defined by $\mathbf{1}_{A}(\omega)=1$ if $\omega\in A$ and $\mathbf{1}_{A}(\omega)=0$ if $\omega\notin A$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\Omega$ 是集合、$A\subset\Omega$，则 $A$ 的<strong>指示函数</strong>是 $\mathbf{1}_{A}:\Omega\to\mathbb{R}$，定义为：$\omega\in A$ 时 $\mathbf{1}_{A}(\omega)=1$，$\omega\notin A$ 时 $\mathbf{1}_{A}(\omega)=0$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next definition gives the replacement in probability theory for measure theory&rsquo;s phrase <em>almost every</em>.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条定义给出概率论中对测度论&rdquo;几乎每个&rdquo;（almost every）一词的替换说法。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.4（几乎必然 / almost surely）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space. An event $A$ is said to happen <strong>almost surely</strong> if the probability of $A$ is $1$, or equivalently if $P(\Omega\setminus A)=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间。若事件 $A$ 的概率为 $1$，等价地若 $P(\Omega\setminus A)=0$，则称 $A$ <strong>几乎必然</strong>发生。</p></div></div>
+</div>
+<div class="callout example"><p class="thm-head">Example 12.5（几乎必然 / almost surely）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $P$ denote Lebesgue measure on the interval $[0,1]$. If $\omega\in[0,1]$, then $\omega$ is almost surely an irrational number (because the set of rational numbers has Lebesgue measure $0$). This example shows that an event having probability $1$ (equivalent to happening almost surely) does not mean that the event definitely happens. Conversely, an event having probability $0$ does not mean that the event is impossible. Specifically, if a real number is chosen at random from $[0,1]$ using Lebesgue measure as the probability, then the probability that the number is rational is $0$, but that event can still happen.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $P$ 是区间 $[0,1]$ 上的 Lebesgue 测度。若 $\omega\in[0,1]$，则 $\omega$ 几乎必然是无理数（因为有理数集的 Lebesgue 测度为 $0$）。这个例子说明：概率为 $1$（等价于几乎必然发生）并不等于一定发生。反过来，概率为 $0$ 的事件也不等于不可能事件。具体地说，若以 Lebesgue 测度为概率从 $[0,1]$ 中随机取一个实数，则取到有理数的概率为 $0$，但该事件仍可能发生。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The following result is frequently useful in probability theory. A careful reading of the proof of this result, as our first proof in this chapter, should give you good practice using some of the notation and terminology commonly used in probability theory. This proof also illustrates the point that having a good understanding of measure theory and integration can often be extremely useful in probability theory — here we use the Monotone Convergence Theorem.</p></div><div class="bi-zh" lang="zh-CN"><p>下面这个结果在概率论里经常有用。把它作为本章的第一个证明仔细读一遍，是熟悉概率论常用记号与术语的好练习。这个证明还说明了另一点：把测度论与积分学扎实掌握，在概率论里往往极其有用——此处用的就是单调收敛定理。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.6（Borel–Cantelli 引理 / Borel–Cantelli Lemma）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A_{1},A_{2},\dots$ is a sequence of events such that $\sum_{n=1}^{\infty}P(A_{n})&lt;\infty$. Then
+$$P\left(\left\{\omega\in\Omega:\omega\in A_{n}\text{ for infinitely many }n\in\mathbb{Z}^{+}\right\}\right)=0 .$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A_{1},A_{2},\dots$ 是一列事件，满足 $\sum_{n=1}^{\infty}P(A_{n})&lt;\infty$。则
+$$P\left(\left\{\omega\in\Omega:\omega\in A_{n}\text{ 对无穷多个 }n\in\mathbb{Z}^{+}\right\}\right)=0 .$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.6）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $A=\{\omega\in\Omega:\omega\in A_{n}\text{ for infinitely many }n\in\mathbb{Z}^{+}\}$. Then
+$$A=\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}A_{n}.$$
+Thus $A\in\mathcal{F}$, and hence $P(A)$ makes sense. The Monotone Convergence Theorem (3.11) implies that
+$$\int_{\Omega}\left(\sum_{n=1}^{\infty}\mathbf{1}_{A_{n}}\right)dP=\sum_{n=1}^{\infty}\int_{\Omega}\mathbf{1}_{A_{n}}\,dP=\sum_{n=1}^{\infty}P(A_{n})&lt;\infty .$$
+Thus $\sum_{n=1}^{\infty}\mathbf{1}_{A_{n}}$ is almost surely finite. Hence $P(A)=0$.</p></div><div class="bi-zh" lang="zh-CN"><p>令 $A=\{\omega\in\Omega:\omega\in A_{n}\text{ 对无穷多个 }n\in\mathbb{Z}^{+}\}$。则
+$$A=\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}A_{n}.$$
+故 $A\in\mathcal{F}$，从而 $P(A)$ 有意义。由单调收敛定理（3.11），
+$$\int_{\Omega}\left(\sum_{n=1}^{\infty}\mathbf{1}_{A_{n}}\right)dP=\sum_{n=1}^{\infty}\int_{\Omega}\mathbf{1}_{A_{n}}\,dP=\sum_{n=1}^{\infty}P(A_{n})&lt;\infty .$$
+于是 $\sum_{n=1}^{\infty}\mathbf{1}_{A_{n}}$ 几乎必然有限。故 $P(A)=0$。</p></div></div>
+<p>$\blacksquare$</p>
+<p>说明：$A$ 正是&rdquo;无穷多个 $A_n$ 发生&rdquo;这件事，即 $\limsup_{n}A_{n}$；而 $\sum_{n}\mathbf{1}_{A_{n}}(\omega)$ 正是 $\omega$ 落进的 $A_{n}$ 的个数（含重数）。两者互为翻译：$\omega\in A\iff\sum_{n}\mathbf{1}_{A_{n}}(\omega)=\infty$。证明的全部内容是&rdquo;可积 $\Rightarrow$ 几乎处处有限&rdquo;这一句。</p>
+</div>
+<h2 id="122-independent-events-and-independent-random-variables">12.2 独立事件与独立随机变量 / Independent Events and Independent Random Variables</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The notion of independent events, which we now define, is one of the key concepts that distinguishes probability theory from measure theory.</p></div><div class="bi-zh" lang="zh-CN"><p>接下来要定义的独立事件，是把概率论与测度论区分开来的关键概念之一。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.7（独立事件 / independent events）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间。</p></div></div>
+<ul>
+<li>Two events $A$ and $B$ are called <strong>independent</strong> if $P(A\cap B)=P(A)\cdot P(B)$.</li>
+<li>
+<p>More generally, a family of events $\{A_{k}\}_{k\in\Gamma}$ is called <strong>independent</strong> if $P(A_{k_{1}}\cap\cdots\cap A_{k_{n}})=P(A_{k_{1}})\cdots P(A_{k_{n}})$ whenever $k_{1},\dots,k_{n}$ are distinct elements of $\Gamma$.</p>
+</li>
+<li>
+<p>两个事件 $A,B$ 称为<strong>独立</strong>，若 $P(A\cap B)=P(A)\cdot P(B)$。</p>
+</li>
+<li>更一般地，事件族 $\{A_{k}\}_{k\in\Gamma}$ 称为<strong>独立</strong>，若对 $\Gamma$ 中任意互不相同的 $k_{1},\dots,k_{n}$ 都有 $P(A_{k_{1}}\cap\cdots\cap A_{k_{n}})=P(A_{k_{1}})\cdots P(A_{k_{n}})$。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next two examples should help develop your intuition about independent events.</p></div><div class="bi-zh" lang="zh-CN"><p>下面两个例子有助于建立对独立事件的直觉。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 12.8（独立事件：抛硬币 / independent events: coin tossing）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $\Omega=\{H,T\}^{4}$, where $H$ and $T$ are symbols that you can think of as denoting &ldquo;heads&rdquo; and &ldquo;tails&rdquo;. Thus elements of $\Omega$ are 4-tuples of the form $\omega=(\omega_{1},\omega_{2},\omega_{3},\omega_{4})$, where each $\omega_{j}$ is $H$ or $T$. Let $\mathcal{F}$ be the collection of all subsets of $\Omega$, and let $P=(\text{counting measure on }\Omega)/16$, as we expect from a fair coin toss. Let $A=\{\omega\in\Omega:\omega_{1}=\omega_{2}=\omega_{3}=H\}$ and $B=\{\omega\in\Omega:\omega_{4}=H\}$. Then $A$ contains two elements and thus $P(A)=\tfrac{1}{8}$, corresponding to probability $\tfrac{1}{8}$ that the first three coin tosses are all heads. Also, $B$ contains eight elements and thus $P(B)=\tfrac{1}{2}$, corresponding to probability $\tfrac{1}{2}$ that the fourth coin toss is heads. Now
+$$P(A\cap B)=\frac{1}{16}=P(A)\cdot P(B),$$
+where the first equality holds because $A\cap B$ consists of only the one element $(H,H,H,H)$ and the second equality holds because $P(A)=\tfrac{1}{8}$ and $P(B)=\tfrac{1}{2}$. The equation above shows that $A$ and $B$ are independent events.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $\Omega=\{H,T\}^{4}$，其中 $H,T$ 可理解为&rdquo;正面&rdquo;&ldquo;反面&rdquo;。于是 $\Omega$ 的元素是形如 $\omega=(\omega_{1},\omega_{2},\omega_{3},\omega_{4})$ 的四元组，每个 $\omega_{j}$ 取 $H$ 或 $T$。令 $\mathcal{F}$ 为 $\Omega$ 的全部子集，$P=(\Omega\text{ 上的计数测度})/16$，这正是公平抛硬币应有的概率。令 $A=\{\omega\in\Omega:\omega_{1}=\omega_{2}=\omega_{3}=H\}$、$B=\{\omega\in\Omega:\omega_{4}=H\}$。则 $A$ 含两个元素，故 $P(A)=\tfrac{1}{8}$，对应&rdquo;前三次都是正面&rdquo;的概率为 $\tfrac{1}{8}$；$B$ 含八个元素，故 $P(B)=\tfrac{1}{2}$，对应&rdquo;第四次是正面&rdquo;的概率为 $\tfrac{1}{2}$。于是
+$$P(A\cap B)=\frac{1}{16}=P(A)\cdot P(B),$$
+第一处等号成立是因为 $A\cap B$ 只含一个元素 $(H,H,H,H)$，第二处等号成立是因为 $P(A)=\tfrac{1}{8}$、$P(B)=\tfrac{1}{2}$。上式说明 $A$ 与 $B$ 是独立事件。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>If we toss a fair coin many times, we expect that about half the time it will be heads. Thus some people mistakenly believe that if the first three tosses of a fair coin are heads, then the fourth toss should have a higher probability of being tails, to balance out the previous heads. However, the coin cannot remember that it had three heads in a row, and thus the fourth coin toss has probability $\tfrac{1}{2}$ of being heads regardless of the results of the three previous coin tosses. The independence of the events $A$ and $B$ above captures the notion that the results of a fair coin toss do not depend upon previous results.</p></div><div class="bi-zh" lang="zh-CN"><p>若多次抛公平硬币，我们预期大约一半是正面。于是有人误以为：若前三次都是正面，第四次就应有更高的概率是反面，以&rdquo;平衡&rdquo;前面的正面。可是硬币记不住自己连开三次正面，因此第四次为正面的概率仍是 $\tfrac{1}{2}$，与前三次结果无关。上面 $A$ 与 $B$ 的独立性刻画的正是&rdquo;公平抛硬币的结果不依赖先前结果&rdquo;这一点。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 12.9（独立事件：乘积概率空间 / independent events: product probability space）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega_{1},\mathcal{F}_{1},P_{1})$ and $(\Omega_{2},\mathcal{F}_{2},P_{2})$ are probability spaces. Then $(\Omega_{1}\times\Omega_{2},\mathcal{F}_{1}\otimes\mathcal{F}_{2},P_{1}\times P_{2})$, as defined in Chapter 5, is also a probability space. If $A\in\mathcal{F}_{1}$ and $B\in\mathcal{F}_{2}$, then $(A\times\Omega_{2})\cap(\Omega_{1}\times B)=A\times B$. Thus
+$$\begin{aligned}(P_{1}\times P_{2})\big((A\times\Omega_{2})\cap(\Omega_{1}\times B)\big)&amp;=(P_{1}\times P_{2})(A\times B)\\&amp;=P_{1}(A)\cdot P_{2}(B)\\&amp;=(P_{1}\times P_{2})(A\times\Omega_{2})\cdot(P_{1}\times P_{2})(\Omega_{1}\times B),\end{aligned}$$
+where the second equality follows from the definition of the product measure, and the third equality holds because of the definition of the product measure and because $P_{1}$ and $P_{2}$ are probability measures. The equation above shows that the events $A\times\Omega_{2}$ and $\Omega_{1}\times B$ are independent events in $\mathcal{F}_{1}\otimes\mathcal{F}_{2}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega_{1},\mathcal{F}_{1},P_{1})$ 与 $(\Omega_{2},\mathcal{F}_{2},P_{2})$ 是概率空间。则由第 5 章定义的 $(\Omega_{1}\times\Omega_{2},\mathcal{F}_{1}\otimes\mathcal{F}_{2},P_{1}\times P_{2})$ 也是概率空间。若 $A\in\mathcal{F}_{1}$、$B\in\mathcal{F}_{2}$，则 $(A\times\Omega_{2})\cap(\Omega_{1}\times B)=A\times B$。于是
+$$\begin{aligned}(P_{1}\times P_{2})\big((A\times\Omega_{2})\cap(\Omega_{1}\times B)\big)&amp;=(P_{1}\times P_{2})(A\times B)\\&amp;=P_{1}(A)\cdot P_{2}(B)\\&amp;=(P_{1}\times P_{2})(A\times\Omega_{2})\cdot(P_{1}\times P_{2})(\Omega_{1}\times B),\end{aligned}$$
+第二处等号来自乘积测度的定义，第三处等号同样来自乘积测度的定义并用上 $P_{1},P_{2}$ 是概率测度。上式说明 $A\times\Omega_{2}$ 与 $\Omega_{1}\times B$ 是 $\mathcal{F}_{1}\otimes\mathcal{F}_{2}$ 中的独立事件。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Compare the next result to the Borel–Cantelli Lemma (12.6).</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果可与 Borel–Cantelli 引理（12.6）对照。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.10（Borel–Cantelli 的亲属 / relative of Borel–Cantelli Lemma）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $\{A_{n}\}_{n\in\mathbb{Z}^{+}}$ is an independent family of events such that $\sum_{n=1}^{\infty}P(A_{n})=\infty$. Then
+$$P\left(\left\{\omega\in\Omega:\omega\in A_{n}\text{ for infinitely many }n\in\mathbb{Z}^{+}\right\}\right)=1 .$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{A_{n}\}_{n\in\mathbb{Z}^{+}}$ 是独立事件族，且 $\sum_{n=1}^{\infty}P(A_{n})=\infty$。则
+$$P\left(\left\{\omega\in\Omega:\omega\in A_{n}\text{ 对无穷多个 }n\in\mathbb{Z}^{+}\right\}\right)=1 .$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.10）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Let $A=\{\omega\in\Omega:\omega\in A_{n}\text{ for infinitely many }n\in\mathbb{Z}^{+}\}$. Then
+$$\Omega\setminus A=\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}(\Omega\setminus A_{n}). \tag{12.11}$$
+If $m,M\in\mathbb{Z}^{+}$ are such that $m\le M$, then
+$$P\left(\bigcap_{n=m}^{M}(\Omega\setminus A_{n})\right)=\prod_{n=m}^{M}P(\Omega\setminus A_{n})=\prod_{n=m}^{M}\left(1-P(A_{n})\right)\le e^{-\sum_{n=m}^{M}P(A_{n})}, \tag{12.12}$$
+where the first line holds because the family $\{\Omega\setminus A_{n}\}_{n\in\mathbb{Z}^{+}}$ is independent and the third line holds because $1-t\le e^{-t}$ for all $t\ge0$. Because $\sum_{n=1}^{\infty}P(A_{n})=\infty$, by choosing $M$ large we can make the right side of 12.12 as close to $0$ as we wish. Thus
+$$P\left(\bigcap_{n=m}^{\infty}(\Omega\setminus A_{n})\right)=0$$
+for all $m\in\mathbb{Z}^{+}$. Now 12.11 implies that $P(\Omega\setminus A)=0$. Thus $P(A)=1$, as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>令 $A=\{\omega\in\Omega:\omega\in A_{n}\text{ 对无穷多个 }n\in\mathbb{Z}^{+}\}$。则
+$$\Omega\setminus A=\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}(\Omega\setminus A_{n}). \tag{12.11}$$
+若 $m,M\in\mathbb{Z}^{+}$ 且 $m\le M$，则
+$$P\left(\bigcap_{n=m}^{M}(\Omega\setminus A_{n})\right)=\prod_{n=m}^{M}P(\Omega\setminus A_{n})=\prod_{n=m}^{M}\left(1-P(A_{n})\right)\le e^{-\sum_{n=m}^{M}P(A_{n})}, \tag{12.12}$$
+第一行成立是因为族 $\{\Omega\setminus A_{n}\}_{n\in\mathbb{Z}^{+}}$ 独立，第三行成立是因为 $1-t\le e^{-t}$ 对一切 $t\ge0$ 成立。由于 $\sum_{n=1}^{\infty}P(A_{n})=\infty$，取 $M$ 充分大就可以让 12.12 的右端任意接近 $0$。于是对一切 $m\in\mathbb{Z}^{+}$ 有
+$$P\left(\bigcap_{n=m}^{\infty}(\Omega\setminus A_{n})\right)=0 .$$
+再由 12.11 得 $P(\Omega\setminus A)=0$。故 $P(A)=1$，即所求。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>For the rest of this chapter, assume that $\mathbb{F}=\mathbb{R}$. Thus, for example, if $(\Omega,\mathcal{F},P)$ is a probability space, then $L^{1}(P)$ will always refer to the vector space of real-valued $\mathcal{F}$-measurable functions on $\Omega$ such that $\int_{\Omega}|f|\,dP&lt;\infty$.</p>
+<!-- 原文抽取有损，公式按上下文重建：原书此处写"assume that F = R"，指标量域 $\mathbb{F}=\mathbb{R}$ --></div><div class="bi-zh" lang="zh-CN"><p>本章余下部分假定标量域 $\mathbb{F}=\mathbb{R}$。于是，若 $(\Omega,\mathcal{F},P)$ 是概率空间，则 $L^{1}(P)$ 一律指 $\Omega$ 上满足 $\int_{\Omega}|f|\,dP&lt;\infty$ 的实值 $\mathcal{F}$-可测函数构成的向量空间。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.13（随机变量；期望；$EX$ / random variable; expectation; $EX$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间。</p></div></div>
+<ul>
+<li>A <strong>random variable</strong> on $(\Omega,\mathcal{F})$ is a measurable function from $\Omega$ to $\mathbb{R}$.</li>
+<li>
+<p>If $X\in L^{1}(P)$, then the <strong>expectation</strong> (sometimes called the expected value) of the random variable $X$ is denoted $EX$ and is defined by
+$$EX=\int_{\Omega}X\,dP .$$</p>
+</li>
+<li>
+<p>$(\Omega,\mathcal{F})$ 上的<strong>随机变量</strong>是从 $\Omega$ 到 $\mathbb{R}$ 的可测函数。</p>
+</li>
+<li>若 $X\in L^{1}(P)$，则随机变量 $X$ 的<strong>期望</strong>（有时称期望值）记作 $EX$，定义为
+$$EX=\int_{\Omega}X\,dP .$$</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $\mathcal{F}$ is clear from the context, the phrase &ldquo;random variable on $\Omega$&rdquo; can be used instead of the more precise phrase &ldquo;random variable on $(\Omega,\mathcal{F})$&rdquo;. If both $\Omega$ and $\mathcal{F}$ are clear from the context, then the phrase &ldquo;random variable&rdquo; has no ambiguity and is often used. Because $P(\Omega)=1$, the expectation $EX$ of a random variable $X\in L^{1}(P)$ can be thought of as the average or mean value of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $\mathcal{F}$ 在上下文中清楚，可以说&rdquo;$\Omega$ 上的随机变量&rdquo;而省去更精确的&rdquo;$(\Omega,\mathcal{F})$ 上的随机变量&rdquo;。若 $\Omega$ 与 $\mathcal{F}$ 都清楚，则&rdquo;随机变量&rdquo;一词没有歧义，常直接用。由于 $P(\Omega)=1$，$X\in L^{1}(P)$ 的期望 $EX$ 可以看作 $X$ 的平均值或均值。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next definition illustrates a convention often used in probability theory: the variable is often omitted when describing a set. Thus, for example, $\{X\in U\}$ means $\{\omega\in\Omega:X(\omega)\in U\}$, where $U$ is a subset of $\mathbb{R}$. Also, probabilists often also omit the set brackets, as we do for the first time in the second bullet point below, when appropriate parentheses are nearby.</p></div><div class="bi-zh" lang="zh-CN"><p>下一条定义体现了概率论常用的一个约定：描述集合时常常省略变量。例如 $\{X\in U\}$ 指 $\{\omega\in\Omega:X(\omega)\in U\}$，其中 $U$ 是 $\mathbb{R}$ 的子集。此外，概率论者还常省略集合括号——下面第二项就是第一次这样写，因为旁边已有合适的括号。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.14（独立随机变量 / independent random variables）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间。</p></div></div>
+<ul>
+<li>Two random variables $X$ and $Y$ are called <strong>independent</strong> if $\{X\in U\}$ and $\{Y\in V\}$ are independent events for all Borel sets $U,V$ in $\mathbb{R}$.</li>
+<li>
+<p>More generally, a family of random variables $\{X_{k}\}_{k\in\Gamma}$ is called <strong>independent</strong> if $\{X_{k}\in U_{k}\}_{k\in\Gamma}$ is independent for all families of Borel sets $\{U_{k}\}_{k\in\Gamma}$ in $\mathbb{R}$.</p>
+</li>
+<li>
+<p>两个随机变量 $X,Y$ 称为<strong>独立</strong>，若对 $\mathbb{R}$ 中一切 Borel 集 $U,V$，事件 $\{X\in U\}$ 与 $\{Y\in V\}$ 独立。</p>
+</li>
+<li>更一般地，随机变量族 $\{X_{k}\}_{k\in\Gamma}$ 称为<strong>独立</strong>，若对 $\mathbb{R}$ 中一切 Borel 集族 $\{U_{k}\}_{k\in\Gamma}$，族 $\{X_{k}\in U_{k}\}_{k\in\Gamma}$ 独立。</li>
+</ul>
+</div>
+<div class="callout example"><p class="thm-head">Example 12.15（独立随机变量 / independent random variables）</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A,B\in\mathcal{F}$. Then $\mathbf{1}_{A}$ and $\mathbf{1}_{B}$ are independent random variables if and only if $A$ and $B$ are independent events, as you should verify.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A,B\in\mathcal{F}$。则 $\mathbf{1}_{A}$ 与 $\mathbf{1}_{B}$ 是独立随机变量当且仅当 $A$ 与 $B$ 是独立事件（应自行验证）。</li>
+</ul></div></div>
+<ul>
+<li>Suppose $\Omega=\{H,T\}^{4}$ is the sample space of four coin tosses, with $\Omega$ and $P$ as in Example 12.8. Define random variables $X$ and $Y$ by $X(\omega_{1},\omega_{2},\omega_{3},\omega_{4})=$ number of $\omega_{1},\omega_{2},\omega_{3}$ that equal $H$ and $Y(\omega_{1},\omega_{2},\omega_{3},\omega_{4})=$ number of $\omega_{3},\omega_{4}$ that equal $H$. Then $X$ and $Y$ are not independent random variables because $P(X=3)=\tfrac{1}{8}$ and $P(Y=0)=\tfrac{1}{4}$ but $P(\{X=3\}\cap\{Y=0\})=P(\varnothing)=0\ne\tfrac{1}{8}\cdot\tfrac{1}{4}$.</li>
+<li>
+<p>Suppose $(\Omega_{1},\mathcal{F}_{1},P_{1})$ and $(\Omega_{2},\mathcal{F}_{2},P_{2})$ are probability spaces, $Z_{1}$ is a random variable on $\Omega_{1}$, and $Z_{2}$ is a random variable on $\Omega_{2}$. Define random variables $X$ and $Y$ on $\Omega_{1}\times\Omega_{2}$ by $X(\omega_{1},\omega_{2})=Z_{1}(\omega_{1})$ and $Y(\omega_{1},\omega_{2})=Z_{2}(\omega_{2})$. Then $X$ and $Y$ are independent random variables on $\Omega_{1}\times\Omega_{2}$ (with respect to $P_{1}\times P_{2}$), as you should verify.</p>
+</li>
+<li>
+<p>设 $\Omega=\{H,T\}^{4}$ 是四次抛硬币的样本空间，$\Omega$ 与 $P$ 如例 12.8。定义随机变量 $X(\omega_{1},\omega_{2},\omega_{3},\omega_{4})=$ $\omega_{1},\omega_{2},\omega_{3}$ 中等于 $H$ 的个数，$Y(\omega_{1},\omega_{2},\omega_{3},\omega_{4})=$ $\omega_{3},\omega_{4}$ 中等于 $H$ 的个数。则 $X$ 与 $Y$ 不是独立随机变量，因为 $P(X=3)=\tfrac{1}{8}$、$P(Y=0)=\tfrac{1}{4}$，但 $P(\{X=3\}\cap\{Y=0\})=P(\varnothing)=0\ne\tfrac{1}{8}\cdot\tfrac{1}{4}$。</p>
+</li>
+<li>设 $(\Omega_{1},\mathcal{F}_{1},P_{1})$ 与 $(\Omega_{2},\mathcal{F}_{2},P_{2})$ 是概率空间，$Z_{1}$ 是 $\Omega_{1}$ 上的随机变量，$Z_{2}$ 是 $\Omega_{2}$ 上的随机变量。在 $\Omega_{1}\times\Omega_{2}$ 上定义 $X(\omega_{1},\omega_{2})=Z_{1}(\omega_{1})$、$Y(\omega_{1},\omega_{2})=Z_{2}(\omega_{2})$。则 $X$ 与 $Y$ 在 $\Omega_{1}\times\Omega_{2}$ 上（关于 $P_{1}\times P_{2}$）是独立随机变量（应自行验证）。</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $X$ is a random variable and $f:\mathbb{R}\to\mathbb{R}$ is Borel measurable, then $f\circ X$ is a random variable (by 2.44). For example, if $X$ is a random variable, then $X^{2}$ and $e^{X}$ are random variables. The next result states that compositions preserve independence.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $X$ 是随机变量、$f:\mathbb{R}\to\mathbb{R}$ 是 Borel 可测，则 $f\circ X$ 是随机变量（由 2.44）。例如 $X$ 是随机变量时 $X^{2}$ 与 $e^{X}$ 也是随机变量。下一个结果说：复合保持独立性。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.16（独立随机变量的函数仍独立 / functions of independent random variables are independent）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space, $X$ and $Y$ are independent random variables, and $f,g:\mathbb{R}\to\mathbb{R}$ are Borel measurable. Then $f\circ X$ and $g\circ Y$ are independent random variables.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X,Y$ 是独立随机变量，$f,g:\mathbb{R}\to\mathbb{R}$ 是 Borel 可测函数。则 $f\circ X$ 与 $g\circ Y$ 是独立随机变量。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.16）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $U,V$ are Borel subsets of $\mathbb{R}$. Then
+$$\begin{aligned}P\big(\{f\circ X\in U\}\cap\{g\circ Y\in V\}\big)&amp;=P\big(\{X\in f^{-1}(U)\}\cap\{Y\in g^{-1}(V)\}\big)\\&amp;=P\big(X\in f^{-1}(U)\big)\cdot P\big(Y\in g^{-1}(V)\big)\\&amp;=P(f\circ X\in U)\cdot P(g\circ Y\in V),\end{aligned}$$
+where the second equality holds because $X$ and $Y$ are independent random variables. The equation above shows that $f\circ X$ and $g\circ Y$ are independent random variables.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $U,V$ 是 $\mathbb{R}$ 的 Borel 子集。则
+$$\begin{aligned}P\big(\{f\circ X\in U\}\cap\{g\circ Y\in V\}\big)&amp;=P\big(\{X\in f^{-1}(U)\}\cap\{Y\in g^{-1}(V)\}\big)\\&amp;=P\big(X\in f^{-1}(U)\big)\cdot P\big(Y\in g^{-1}(V)\big)\\&amp;=P(f\circ X\in U)\cdot P(g\circ Y\in V),\end{aligned}$$
+第二处等号成立是因为 $X$ 与 $Y$ 独立。上式说明 $f\circ X$ 与 $g\circ Y$ 是独立随机变量。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>If $X,Y\in L^{1}(P)$, then clearly $E(X+Y)=E(X)+E(Y)$. The next result gives a nice formula for the expectation of $XY$ when $X$ and $Y$ are independent. This formula has sometimes been called the dream equation of calculus students.</p></div><div class="bi-zh" lang="zh-CN"><p>若 $X,Y\in L^{1}(P)$，显然 $E(X+Y)=E(X)+E(Y)$。下一个结果给出 $X$ 与 $Y$ 独立时 $E(XY)$ 的漂亮公式；它有时被称为&rdquo;微积分学生的梦想方程&rdquo;。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.17（独立随机变量之积的期望 / expectation of product of independent random variables）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X$ and $Y$ are independent random variables in $L^{2}(P)$. Then $E(XY)=EX\cdot EY$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X,Y$ 是 $L^{2}(P)$ 中的独立随机变量。则 $E(XY)=EX\cdot EY$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.17）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>First consider the case where $X$ and $Y$ are each simple functions, taking on only finitely many values. Thus there are distinct numbers $a_{1},\dots,a_{M}\in\mathbb{R}$ and distinct numbers $b_{1},\dots,b_{N}\in\mathbb{R}$ such that
+$$X=a_{1}\mathbf{1}_{\{X=a_{1}\}}+\cdots+a_{M}\mathbf{1}_{\{X=a_{M}\}}\quad\text{and}\quad Y=b_{1}\mathbf{1}_{\{Y=b_{1}\}}+\cdots+b_{N}\mathbf{1}_{\{Y=b_{N}\}} .$$
+Now
+$$XY=\sum_{j=1}^{M}\sum_{k=1}^{N}a_{j}b_{k}\mathbf{1}_{\{X=a_{j}\}}\mathbf{1}_{\{Y=b_{k}\}}=\sum_{j=1}^{M}\sum_{k=1}^{N}a_{j}b_{k}\mathbf{1}_{\{X=a_{j}\}\cap\{Y=b_{k}\}} .$$
+Thus
+$$E(XY)=\sum_{j=1}^{M}\sum_{k=1}^{N}a_{j}b_{k}P\big(\{X=a_{j}\}\cap\{Y=b_{k}\}\big)=\left(\sum_{j=1}^{M}a_{j}P(X=a_{j})\right)\left(\sum_{k=1}^{N}b_{k}P(Y=b_{k})\right)=EX\cdot EY,$$
+where the second equality above comes from the independence of $X$ and $Y$. The last equation gives the desired conclusion in the case where $X$ and $Y$ are simple functions.</p></div><div class="bi-zh" lang="zh-CN"><p>先考虑 $X$ 与 $Y$ 都是简单函数（只取有限多个值）的情形。于是存在互不相同的 $a_{1},\dots,a_{M}\in\mathbb{R}$ 与互不相同的 $b_{1},\dots,b_{N}\in\mathbb{R}$，使
+$$X=a_{1}\mathbf{1}_{\{X=a_{1}\}}+\cdots+a_{M}\mathbf{1}_{\{X=a_{M}\}},\qquad Y=b_{1}\mathbf{1}_{\{Y=b_{1}\}}+\cdots+b_{N}\mathbf{1}_{\{Y=b_{N}\}} .$$
+于是
+$$XY=\sum_{j=1}^{M}\sum_{k=1}^{N}a_{j}b_{k}\mathbf{1}_{\{X=a_{j}\}}\mathbf{1}_{\{Y=b_{k}\}}=\sum_{j=1}^{M}\sum_{k=1}^{N}a_{j}b_{k}\mathbf{1}_{\{X=a_{j}\}\cap\{Y=b_{k}\}} .$$
+故
+$$E(XY)=\sum_{j=1}^{M}\sum_{k=1}^{N}a_{j}b_{k}P\big(\{X=a_{j}\}\cap\{Y=b_{k}\}\big)=\left(\sum_{j=1}^{M}a_{j}P(X=a_{j})\right)\left(\sum_{k=1}^{N}b_{k}P(Y=b_{k})\right)=EX\cdot EY,$$
+第二处等号来自 $X$ 与 $Y$ 的独立性。最后一式给出简单函数情形的结论。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now consider arbitrary independent random variables $X$ and $Y$ in $L^{2}(P)$. Let $f_{1},f_{2},\dots$ be a sequence of Borel measurable simple functions from $\mathbb{R}$ to $\mathbb{R}$ that approximate the identity function on $\mathbb{R}$ (the function $t\mapsto t$) in the sense that $\lim_{n\to\infty}f_{n}(t)=t$ for every $t\in\mathbb{R}$ and $|f_{n}(t)|\le t$ for all $t\in\mathbb{R}$ and all $n\in\mathbb{Z}^{+}$. The random variables $f_{n}\circ X$ and $f_{n}\circ Y$ are independent (by 12.16). Thus the result in the first paragraph of this proof shows that
+$$E\big((f_{n}\circ X)(f_{n}\circ Y)\big)=E(f_{n}\circ X)\cdot E(f_{n}\circ Y)$$
+for each $n\in\mathbb{Z}^{+}$. The limit as $n\to\infty$ of the right side of the equation above equals $EX\cdot EY$ (by the Dominated Convergence Theorem (3.31)). The limit as $n\to\infty$ of the left side of the equation above equals $E(XY)$ (use Hölder&rsquo;s inequality (7.9)). Thus the equation above implies that $E(XY)=EX\cdot EY$.</p></div><div class="bi-zh" lang="zh-CN"><p>现在考虑 $L^{2}(P)$ 中任意两个独立随机变量 $X,Y$。取一列 Borel 可测简单函数 $f_{1},f_{2},\dots:\mathbb{R}\to\mathbb{R}$ 逼近 $\mathbb{R}$ 上的恒等函数（即 $t\mapsto t$），意思是：对每个 $t\in\mathbb{R}$ 有 $\lim_{n\to\infty}f_{n}(t)=t$，且对一切 $t\in\mathbb{R}$ 与 $n\in\mathbb{Z}^{+}$ 有 $|f_{n}(t)|\le t$。随机变量 $f_{n}\circ X$ 与 $f_{n}\circ Y$ 独立（由 12.16）。于是本证明第一段的结论给出：对每个 $n\in\mathbb{Z}^{+}$，
+$$E\big((f_{n}\circ X)(f_{n}\circ Y)\big)=E(f_{n}\circ X)\cdot E(f_{n}\circ Y).$$
+上式右端当 $n\to\infty$ 时的极限等于 $EX\cdot EY$（由控制收敛定理 3.31）；左端当 $n\to\infty$ 时的极限等于 $E(XY)$（用 Hölder 不等式 7.9）。故上式蕴含 $E(XY)=EX\cdot EY$。</p></div></div>
+<p>$\blacksquare$</p>
+<p>注：原文此处写作 $|f_n(t)|\le t$；严格说是 $|f_n(t)|\le|t|$（控制函数取 $|t|$，因为 $t$ 可取负值），控制收敛定理正是用 $|t|$ 作控制函数（$X,Y\in L^{2}$ 保证 $|X|,|Y|$ 的乘积可积）。</p>
+</div>
+<h2 id="123-variance-and-standard-deviation">12.3 方差与标准差 / Variance and Standard Deviation</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The variance and standard deviation of a random variable, defined below, measure how much a random variable differs from its expectation.</p></div><div class="bi-zh" lang="zh-CN"><p>下面定义的方差与标准差衡量随机变量偏离其期望的程度。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.18（方差；标准差；$\sigma(X)$ / variance; standard deviation; $\sigma(X)$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X\in L^{2}(P)$ is a random variable.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X\in L^{2}(P)$ 是随机变量。</p></div></div>
+<ul>
+<li>The <strong>variance</strong> of $X$ is defined to be $E\big((X-EX)^{2}\big)$.</li>
+<li>The <strong>standard deviation</strong> of $X$ is denoted $\sigma(X)$ and is defined by $\sigma(X)=\sqrt{E\big((X-EX)^{2}\big)}$.</li>
+</ul>
+<p>In other words, the standard deviation of $X$ is the square root of the variance of $X$. The notation $\sigma^{2}(X)$ means $\big(\sigma(X)\big)^{2}$. Thus $\sigma^{2}(X)$ is the variance of $X$.</p>
+<ul>
+<li>$X$ 的<strong>方差</strong>定义为 $E\big((X-EX)^{2}\big)$。</li>
+<li>$X$ 的<strong>标准差</strong>记作 $\sigma(X)$，定义为 $\sigma(X)=\sqrt{E\big((X-EX)^{2}\big)}$。</li>
+</ul>
+<p>换言之，$X$ 的标准差是 $X$ 的方差的平方根。记号 $\sigma^{2}(X)$ 表示 $\big(\sigma(X)\big)^{2}$，因此 $\sigma^{2}(X)$ 就是 $X$ 的方差。</p>
+</div>
+<div class="callout example"><p class="thm-head">Example 12.19（指示函数的方差与标准差 / variance and standard deviation of an indicator function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A\in\mathcal{F}$ is an event. Then
+$$\sigma^{2}(\mathbf{1}_{A})=E\big((\mathbf{1}_{A}-E\mathbf{1}_{A})^{2}\big)=E\big((\mathbf{1}_{A}-P(A))^{2}\big)=E\big(\mathbf{1}_{A}-2P(A)\cdot\mathbf{1}_{A}+P(A)^{2}\big)=P(A)-2P(A)^{2}+P(A)^{2}=P(A)\cdot\big(1-P(A)\big).$$
+Thus $\sigma(\mathbf{1}_{A})=\sqrt{P(A)\cdot\big(1-P(A)\big)}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$ 是事件。则
+$$\sigma^{2}(\mathbf{1}_{A})=E\big((\mathbf{1}_{A}-E\mathbf{1}_{A})^{2}\big)=E\big((\mathbf{1}_{A}-P(A))^{2}\big)=E\big(\mathbf{1}_{A}-2P(A)\cdot\mathbf{1}_{A}+P(A)^{2}\big)=P(A)-2P(A)^{2}+P(A)^{2}=P(A)\cdot\big(1-P(A)\big).$$
+故 $\sigma(\mathbf{1}_{A})=\sqrt{P(A)\cdot\big(1-P(A)\big)}$。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result gives a formula for the variance of a random variable. This formula is often more convenient to use than the formula that defines the variance.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果给出方差的一个公式，它往往比定义式更好用。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.20（方差公式 / variance formula）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X\in L^{2}(P)$ is a random variable. Then $\sigma^{2}(X)=E(X^{2})-(EX)^{2}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X\in L^{2}(P)$ 是随机变量。则 $\sigma^{2}(X)=E(X^{2})-(EX)^{2}$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.20）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have
+$$\sigma^{2}(X)=E\big((X-EX)^{2}\big)=E\big(X^{2}-2(EX)X+(EX)^{2}\big)=E(X^{2})-2(EX)^{2}+(EX)^{2}=E(X^{2})-(EX)^{2},$$
+as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>计算如下：
+$$\sigma^{2}(X)=E\big((X-EX)^{2}\big)=E\big(X^{2}-2(EX)X+(EX)^{2}\big)=E(X^{2})-2(EX)^{2}+(EX)^{2}=E(X^{2})-(EX)^{2},$$
+即所求。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Our next result is called Chebyshev&rsquo;s inequality. It states, for example (take $t=2$ below) that the probability that a random variable $X$ differs from its average by more than twice its standard deviation is at most $\tfrac{1}{4}$. Note that $P\big(|X-EX|\ge t\sigma(X)\big)$ is shorthand for $P\big(\{\omega\in\Omega:|X(\omega)-EX|\ge t\sigma(X)\}\big)$.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果称为 Chebyshev 不等式。例如（下式取 $t=2$）它断言：随机变量 $X$ 偏离其均值超过两倍标准差的概率至多为 $\tfrac{1}{4}$。注意 $P\big(|X-EX|\ge t\sigma(X)\big)$ 是 $P\big(\{\omega\in\Omega:|X(\omega)-EX|\ge t\sigma(X)\}\big)$ 的简写。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.21（Chebyshev 不等式 / Chebyshev's inequality）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X\in L^{2}(P)$ is a random variable. Then $P\big(|X-EX|\ge t\sigma(X)\big)\le\dfrac{1}{t^{2}}$ for all $t&gt;0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X\in L^{2}(P)$ 是随机变量。则对一切 $t&gt;0$ 有 $P\big(|X-EX|\ge t\sigma(X)\big)\le\dfrac{1}{t^{2}}$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.21）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $t&gt;0$. Then
+$$P\big(|X-EX|\ge t\sigma(X)\big)=P\big(|X-EX|^{2}\ge t^{2}\sigma^{2}(X)\big)\le\frac{1}{t^{2}\sigma^{2}(X)}E\big((X-EX)^{2}\big)=\frac{1}{t^{2}},$$
+where the second line above comes from applying Markov&rsquo;s inequality (4.1) with $h=|X-EX|^{2}$ and $c=t^{2}\sigma^{2}(X)$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $t&gt;0$。则
+$$P\big(|X-EX|\ge t\sigma(X)\big)=P\big(|X-EX|^{2}\ge t^{2}\sigma^{2}(X)\big)\le\frac{1}{t^{2}\sigma^{2}(X)}E\big((X-EX)^{2}\big)=\frac{1}{t^{2}},$$
+第二行来自把 Markov 不等式（4.1）用于 $h=|X-EX|^{2}$、$c=t^{2}\sigma^{2}(X)$。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result gives a beautiful formula for the variance of the sum of independent random variables.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果给出独立随机变量之和的方差的漂亮公式。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.22（独立随机变量之和的方差 / variance of sum of independent random variables）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X_{1},\dots,X_{n}\in L^{2}(P)$ are independent random variables. Then $\sigma^{2}(X_{1}+\cdots+X_{n})=\sigma^{2}(X_{1})+\cdots+\sigma^{2}(X_{n})$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X_{1},\dots,X_{n}\in L^{2}(P)$ 是独立随机变量。则 $\sigma^{2}(X_{1}+\cdots+X_{n})=\sigma^{2}(X_{1})+\cdots+\sigma^{2}(X_{n})$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.22）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Using the variance formula given by 12.20, we have
+$$\begin{aligned}\sigma^{2}\left(\sum_{k=1}^{n}X_{k}\right)&amp;=E\left(\left(\sum_{k=1}^{n}X_{k}\right)^{2}\right)-\left(E\left(\sum_{k=1}^{n}X_{k}\right)\right)^{2}\\&amp;=E\left(\sum_{k=1}^{n}X_{k}^{2}\right)+2E\left(\sum_{1\le j&lt;k\le n}X_{j}X_{k}\right)-\left(\sum_{k=1}^{n}EX_{k}\right)^{2}\\&amp;=\sum_{k=1}^{n}E(X_{k}^{2})-\sum_{k=1}^{n}(EX_{k})^{2}+2\left(\sum_{1\le j&lt;k\le n}E(X_{j}X_{k})\right)-2\left(\sum_{1\le j&lt;k\le n}EX_{j}\cdot EX_{k}\right)\\&amp;=\sum_{k=1}^{n}\sigma^{2}(X_{k}),\end{aligned}$$
+where the last equality uses 12.20, 12.17, and the hypothesis that $X_{1},\dots,X_{n}$ are independent random variables.</p></div><div class="bi-zh" lang="zh-CN"><p>由 12.20 的方差公式，
+$$\begin{aligned}\sigma^{2}\left(\sum_{k=1}^{n}X_{k}\right)&amp;=E\left(\left(\sum_{k=1}^{n}X_{k}\right)^{2}\right)-\left(E\left(\sum_{k=1}^{n}X_{k}\right)\right)^{2}\\&amp;=E\left(\sum_{k=1}^{n}X_{k}^{2}\right)+2E\left(\sum_{1\le j&lt;k\le n}X_{j}X_{k}\right)-\left(\sum_{k=1}^{n}EX_{k}\right)^{2}\\&amp;=\sum_{k=1}^{n}E(X_{k}^{2})-\sum_{k=1}^{n}(EX_{k})^{2}+2\left(\sum_{1\le j&lt;k\le n}E(X_{j}X_{k})\right)-2\left(\sum_{1\le j&lt;k\le n}EX_{j}\cdot EX_{k}\right)\\&amp;=\sum_{k=1}^{n}\sigma^{2}(X_{k}),\end{aligned}$$
+最后一处等号用到 12.20、12.17 以及 $X_{1},\dots,X_{n}$ 独立的假设。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<h2 id="124-bayes-conditional-probability-and-bayes-theorem">12.4 条件概率与 Bayes 定理 / Conditional Probability and Bayes&rsquo; Theorem</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>The conditional probability $P_{B}(A)$ that we are about to define should be interpreted to mean the probability that $\omega$ will be in $A$ given that $\omega\in B$. Because $\omega$ is in $A\cap B$ if and only if $\omega\in B$ and $\omega\in A$, and because we expect probabilities to multiply, it is reasonable to expect that $P(B)\cdot P_{B}(A)=P(A\cap B)$. Thus we are led to the following definition.</p></div><div class="bi-zh" lang="zh-CN"><p>即将定义的条件概率 $P_{B}(A)$ 应理解为：已知 $\omega\in B$ 时 $\omega$ 落在 $A$ 中的概率。由于 $\omega\in A\cap B$ 等价于 $\omega\in B$ 且 $\omega\in A$，又由于我们期待概率相乘，因此有理由期待 $P(B)\cdot P_{B}(A)=P(A\cap B)$。这就引出下面的定义。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.23（条件概率；$P_{B}$ / conditional probability; $P_{B}$）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $B$ is an event with $P(B)&gt;0$. Define $P_{B}:\mathcal{F}\to[0,1]$ by
+$$P_{B}(A)=\frac{P(A\cap B)}{P(B)} .$$
+If $A\in\mathcal{F}$, then $P_{B}(A)$ is called the <strong>conditional probability</strong> of $A$ given $B$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$B$ 是满足 $P(B)&gt;0$ 的事件。定义 $P_{B}:\mathcal{F}\to[0,1]$ 为
+$$P_{B}(A)=\frac{P(A\cap B)}{P(B)} .$$
+若 $A\in\mathcal{F}$，则 $P_{B}(A)$ 称为<strong>给定 $B$ 时 $A$ 的条件概率</strong>。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>You should verify that with $B$ as above, $P_{B}$ is a probability measure on $(\Omega,\mathcal{F})$. If $A\in\mathcal{F}$, then $P_{B}(A)=P(A)$ if and only if $A$ and $B$ are independent events. We now present two versions of what is called Bayes&rsquo; Theorem. You should do a web search and read about the many uses of these results, including some controversial applications.</p></div><div class="bi-zh" lang="zh-CN"><p>应自行验证：对上述 $B$，$P_{B}$ 是 $(\Omega,\mathcal{F})$ 上的概率测度。若 $A\in\mathcal{F}$，则 $P_{B}(A)=P(A)$ 当且仅当 $A$ 与 $B$ 是独立事件。下面给出所谓 Bayes 定理的两个版本。（原文建议读者自行检索这些结果的众多应用，包括一些有争议的应用。）</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.24（Bayes 定理，第一版 / Bayes' Theorem, first version）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A,B$ are events with positive probability. Then
+$$P_{B}(A)=\frac{P_{A}(B)\cdot P(A)}{P(B)} .$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A,B$ 是概率为正的事件。则
+$$P_{B}(A)=\frac{P_{A}(B)\cdot P(A)}{P(B)} .$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.24）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>We have
+$$P_{B}(A)=\frac{P(A\cap B)}{P(B)}=\frac{P(A\cap B)\cdot P(A)}{P(A)\cdot P(B)}=\frac{P_{A}(B)\cdot P(A)}{P(B)} .$$</p></div><div class="bi-zh" lang="zh-CN"><p>计算如下：
+$$P_{B}(A)=\frac{P(A\cap B)}{P(B)}=\frac{P(A\cap B)\cdot P(A)}{P(A)\cdot P(B)}=\frac{P_{A}(B)\cdot P(A)}{P(B)} .$$</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.25（Bayes 定理，第二版 / Bayes' Theorem, second version）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space, $B$ is an event with positive probability, and $A_{1},\dots,A_{n}$ are pairwise disjoint events, each with positive probability, such that $A_{1}\cup\cdots\cup A_{n}=\Omega$. Then
+$$P_{B}(A_{k})=\frac{P_{A_{k}}(B)\cdot P(A_{k})}{\sum_{j=1}^{n}P_{A_{j}}(B)\cdot P(A_{j})}$$
+for each $k\in\{1,\dots,n\}$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$B$ 是概率为正的事件，$A_{1},\dots,A_{n}$ 是两两不交、各自概率为正的事件，且 $A_{1}\cup\cdots\cup A_{n}=\Omega$。则对每个 $k\in\{1,\dots,n\}$ 有
+$$P_{B}(A_{k})=\frac{P_{A_{k}}(B)\cdot P(A_{k})}{\sum_{j=1}^{n}P_{A_{j}}(B)\cdot P(A_{j})} .$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.25）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider the denominator of the expression above. We have
+$$\sum_{j=1}^{n}P_{A_{j}}(B)\cdot P(A_{j})=\sum_{j=1}^{n}P(A_{j}\cap B)=P(B). \tag{12.26}$$
+Now suppose $k\in\{1,\dots,n\}$. Then
+$$P_{B}(A_{k})=\frac{P_{A_{k}}(B)\cdot P(A_{k})}{P(B)}=\frac{P_{A_{k}}(B)\cdot P(A_{k})}{\sum_{j=1}^{n}P_{A_{j}}(B)\cdot P(A_{j})},$$
+where the first equality comes from the first version of Bayes&rsquo; Theorem (12.24) and the second equality comes from 12.26.</p></div><div class="bi-zh" lang="zh-CN"><p>先看上式中的分母。有
+$$\sum_{j=1}^{n}P_{A_{j}}(B)\cdot P(A_{j})=\sum_{j=1}^{n}P(A_{j}\cap B)=P(B). \tag{12.26}$$
+现在设 $k\in\{1,\dots,n\}$。则
+$$P_{B}(A_{k})=\frac{P_{A_{k}}(B)\cdot P(A_{k})}{P(B)}=\frac{P_{A_{k}}(B)\cdot P(A_{k})}{\sum_{j=1}^{n}P_{A_{j}}(B)\cdot P(A_{j})},$$
+第一处等号来自 Bayes 定理第一版（12.24），第二处等号来自 12.26。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<h2 id="125-distribution-and-density-functions">12.5 分布函数与密度函数 / Distribution and Density Functions</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>For the rest of this chapter, let $\mathcal{B}$ denote the $\sigma$-algebra of Borel subsets of $\mathbb{R}$. Each random variable $X$ determines a probability measure $P_{X}$ on $(\mathbb{R},\mathcal{B})$ and a function $\widetilde{X}:\mathbb{R}\to[0,1]$ as in the next definition.</p></div><div class="bi-zh" lang="zh-CN"><p>本章余下部分令 $\mathcal{B}$ 表示 $\mathbb{R}$ 的 Borel 子集构成的 $\sigma$-代数。每个随机变量 $X$ 都如下一条定义所述，决定 $(\mathbb{R},\mathcal{B})$ 上的一个概率测度 $P_{X}$ 以及一个函数 $\widetilde{X}:\mathbb{R}\to[0,1]$。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.27（概率分布与分布函数；$P_{X}$；$\widetilde{X}$ / probability distribution and distribution function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $X$ is a random variable.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$X$ 是随机变量。</p></div></div>
+<ul>
+<li>The <strong>probability distribution</strong> of $X$ is the probability measure $P_{X}$ defined on $(\mathbb{R},\mathcal{B})$ by
+$$P_{X}(B)=P(X\in B)=P\big(X^{-1}(B)\big).$$</li>
+<li>
+<p>The <strong>distribution function</strong> of $X$ is the function $\widetilde{X}:\mathbb{R}\to[0,1]$ defined by
+$$\widetilde{X}(s)=P_{X}\big((-\infty,s]\big)=P(X\le s).$$</p>
+</li>
+<li>
+<p>$X$ 的<strong>概率分布</strong>是定义在 $(\mathbb{R},\mathcal{B})$ 上的概率测度 $P_{X}$：
+$$P_{X}(B)=P(X\in B)=P\big(X^{-1}(B)\big).$$</p>
+</li>
+<li>$X$ 的<strong>分布函数</strong>是函数 $\widetilde{X}:\mathbb{R}\to[0,1]$：
+$$\widetilde{X}(s)=P_{X}\big((-\infty,s]\big)=P(X\le s).$$</li>
+</ul>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>You should verify that the probability distribution $P_{X}$ as defined above is indeed a probability measure on $(\mathbb{R},\mathcal{B})$. Note that the distribution function $\widetilde{X}$ depends upon the probability measure $P$ as well as the random variable $X$, even though $P$ is not included in the notation $\widetilde{X}$ (because $P$ is usually clear from the context).</p></div><div class="bi-zh" lang="zh-CN"><p>应自行验证上面定义的 $P_{X}$ 确实是 $(\mathbb{R},\mathcal{B})$ 上的概率测度。注意分布函数 $\widetilde{X}$ 既依赖随机变量 $X$，也依赖概率测度 $P$，尽管记号 $\widetilde{X}$ 里没有写出 $P$（因为 $P$ 通常由上下文决定）。</p></div></div>
+<div class="callout example"><p class="thm-head">Example 12.28（指示函数的分布与分布函数 / probability distribution and distribution function of an indicator function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $A\in\mathcal{F}$ is an event. Then you should verify that
+$$P_{\mathbf{1}_{A}}=\big(1-P(A)\big)\delta_{0}+P(A)\delta_{1},$$
+where for $t\in\mathbb{R}$ the measure $\delta_{t}$ on $(\mathbb{R},\mathcal{B})$ is defined by $\delta_{t}(B)=1$ if $t\in B$ and $\delta_{t}(B)=0$ if $t\notin B$. The distribution function of $\mathbf{1}_{A}$ is the function $\widetilde{(\mathbf{1}_{A})}:\mathbb{R}\to[0,1]$ given by
+$$\widetilde{(\mathbf{1}_{A})}(s)=\begin{cases}0 &amp; \text{if }s&lt;0,\\ 1-P(A) &amp; \text{if }0\le s&lt;1,\\ 1 &amp; \text{if }s\ge1,\end{cases}$$
+as you should verify.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$A\in\mathcal{F}$ 是事件。应自行验证
+$$P_{\mathbf{1}_{A}}=\big(1-P(A)\big)\delta_{0}+P(A)\delta_{1},$$
+其中对 $t\in\mathbb{R}$，$(\mathbb{R},\mathcal{B})$ 上的测度 $\delta_{t}$ 定义为：$t\in B$ 时 $\delta_{t}(B)=1$，$t\notin B$ 时 $\delta_{t}(B)=0$。$\mathbf{1}_{A}$ 的分布函数是 $\widetilde{(\mathbf{1}_{A})}:\mathbb{R}\to[0,1]$：
+$$\widetilde{(\mathbf{1}_{A})}(s)=\begin{cases}0, &amp; s&lt;0,\\ 1-P(A), &amp; 0\le s&lt;1,\\ 1, &amp; s\ge1,\end{cases}$$
+应自行验证。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>One direction of the next result states that every probability distribution is a right-continuous increasing function, with limit $0$ at $-\infty$ and limit $1$ at $\infty$. The other direction of the next result states that every function with those properties is the distribution function of some random variable on some probability space. The proof shows that we can take the sample space to be $(0,1)$, the $\sigma$-algebra to be the Borel subsets of $(0,1)$, and the probability measure to be Lebesgue measure on $(0,1)$.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果的一个方向说：每个分布函数都是右连续的递增函数，在 $-\infty$ 处极限为 $0$、在 $\infty$ 处极限为 $1$。另一个方向说：任何具备这些性质的函数，都是某个概率空间上某个随机变量的分布函数。证明还表明样本空间可以取 $(0,1)$、$\sigma$-代数取 $(0,1)$ 的 Borel 子集、概率测度取 $(0,1)$ 上的 Lebesgue 测度。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Your understanding of the proof of the next result should be enhanced by Exercise 13, which asserts that if the function $H:\mathbb{R}\to(0,1)$ appearing in the next result is continuous and injective, then the random variable $X:(0,1)\to\mathbb{R}$ in the proof is the inverse function of $H$.</p></div><div class="bi-zh" lang="zh-CN"><p>习题 13 有助于理解下一个结果的证明：它断言若下个结果中的函数 $H:\mathbb{R}\to(0,1)$ 连续且单射，则证明里构造的随机变量 $X:(0,1)\to\mathbb{R}$ 就是 $H$ 的反函数。这条正是 <a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a> 中逆变换采样（inverse transform sampling）的理论依据。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.29（分布函数的刻画 / characterization of distribution functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $H:\mathbb{R}\to[0,1]$ is a function. Then there exists a probability space $(\Omega,\mathcal{F},P)$ and a random variable $X$ on $(\Omega,\mathcal{F})$ such that $H=\widetilde{X}$ if and only if the following conditions are all satisfied: (a) $s&lt;t\Rightarrow H(s)\le H(t)$ (in other words, $H$ is an increasing function); (b) $\lim_{t\to-\infty}H(t)=0$; (c) $\lim_{t\to\infty}H(t)=1$; (d) $\lim_{t\downarrow s}H(t)=H(s)$ for every $s\in\mathbb{R}$ (in other words, $H$ is right continuous).</p></div><div class="bi-zh" lang="zh-CN"><p>设 $H:\mathbb{R}\to[0,1]$ 是函数。则存在概率空间 $(\Omega,\mathcal{F},P)$ 与 $(\Omega,\mathcal{F})$ 上的随机变量 $X$ 使 $H=\widetilde{X}$，当且仅当下列条件全部成立： (a) $s&lt;t\Rightarrow H(s)\le H(t)$（即 $H$ 递增）； (b) $\lim_{t\to-\infty}H(t)=0$； (c) $\lim_{t\to\infty}H(t)=1$； (d) 对每个 $s\in\mathbb{R}$ 有 $\lim_{t\downarrow s}H(t)=H(s)$（即 $H$ 右连续）。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.29）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>First suppose $H=\widetilde{X}$ for some probability space $(\Omega,\mathcal{F},P)$ and some random variable $X$ on $(\Omega,\mathcal{F})$. Then (a) holds because $s&lt;t$ implies $(-\infty,s]\subset(-\infty,t]$. Also, (b) and (d) follow from 2.60. Furthermore, (c) follows from 2.59, completing the proof in this direction.</p></div><div class="bi-zh" lang="zh-CN"><p>先设对某个概率空间 $(\Omega,\mathcal{F},P)$ 与其上的随机变量 $X$ 有 $H=\widetilde{X}$。则 (a) 成立，因为 $s&lt;t$ 蕴含 $(-\infty,s]\subset(-\infty,t]$。(b) 与 (d) 由 2.60（递减交的测度等于测度的极限）推出；(c) 由 2.59（递增并的测度等于测度的极限）推出。这一方向证毕。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>To prove the other direction, now suppose that $H$ satisfies (a) through (d). Let $\Omega=(0,1)$, let $\mathcal{F}$ be the collection of Borel subsets of the interval $(0,1)$, and let $P$ be Lebesgue measure on $\mathcal{F}$. Define a random variable $X$ by
+$$X(\omega)=\sup\{t\in\mathbb{R}:H(t)&lt;\omega\} \tag{12.30}$$
+for $\omega\in(0,1)$. Clearly $X$ is an increasing function and thus is measurable (in other words, $X$ is indeed a random variable).</p></div><div class="bi-zh" lang="zh-CN"><p>再证另一方向：设 $H$ 满足 (a)–(d)。令 $\Omega=(0,1)$，$\mathcal{F}$ 为区间 $(0,1)$ 的 Borel 子集全体，$P$ 为 $\mathcal{F}$ 上的 Lebesgue 测度。定义随机变量
+$$X(\omega)=\sup\{t\in\mathbb{R}:H(t)&lt;\omega\},\qquad \omega\in(0,1). \tag{12.30}$$
+显然 $X$ 递增，因而可测（即 $X$ 确实是随机变量）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $s\in\mathbb{R}$. If $\omega\in\big(0,H(s)\big]$, then
+$$X(\omega)\le X\big(H(s)\big)=\sup\{t\in\mathbb{R}:H(t)&lt;H(s)\}\le s,$$
+where the first inequality holds because $X$ is an increasing function and the last inequality holds because $H$ is an increasing function. Hence
+$$\big(0,H(s)\big]\subset\{X\le s\}. \tag{12.31}$$
+If $\omega\in(0,1)$ and $X(\omega)\le s$, then $H(t)\ge\omega$ for all $t&gt;s$ (by 12.30). Thus
+$$H(s)=\lim_{t\downarrow s}H(t)\ge\omega,$$
+where the equality above comes from (d). Rewriting the inequality above, we have $\omega\in\big(0,H(s)\big]$. Thus we have shown that $\{X\le s\}\subset\big(0,H(s)\big]$, which when combined with 12.31 shows that $\{X\le s\}=\big(0,H(s)\big]$. Hence
+$$\widetilde{X}(s)=P(X\le s)=P\big((0,H(s)]\big)=H(s),$$
+as desired.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $s\in\mathbb{R}$。若 $\omega\in\big(0,H(s)\big]$，则
+$$X(\omega)\le X\big(H(s)\big)=\sup\{t\in\mathbb{R}:H(t)&lt;H(s)\}\le s,$$
+第一个不等号成立是因为 $X$ 递增，最后一个不等号成立是因为 $H$ 递增。于是
+$$\big(0,H(s)\big]\subset\{X\le s\}. \tag{12.31}$$
+若 $\omega\in(0,1)$ 且 $X(\omega)\le s$，则由 12.30 对一切 $t&gt;s$ 有 $H(t)\ge\omega$。故
+$$H(s)=\lim_{t\downarrow s}H(t)\ge\omega,$$
+等号来自 (d)（右连续性）。把上式改写即得 $\omega\in\big(0,H(s)\big]$。于是 $\{X\le s\}\subset\big(0,H(s)\big]$，结合 12.31 得 $\{X\le s\}=\big(0,H(s)\big]$。因此
+$$\widetilde{X}(s)=P(X\le s)=P\big((0,H(s)]\big)=H(s),$$
+即所求。</p></div></div>
+<p>$\blacksquare$</p>
+<p>注：这条证明就是&rdquo;逆变换采样&rdquo;的严格版本——给定想要的分布函数 $H$，把 $\omega$ 解释为分位数，取 $X(\omega)=H^{-1}(\omega)$（这里是右连续意义下的广义逆 12.30）。<a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a> 会把它写成可执行的算法。</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>In the definition below and in the following discussion, $\lambda$ denotes Lebesgue measure on $\mathbb{R}$, as usual.</p></div><div class="bi-zh" lang="zh-CN"><p>下面这条定义及随后的讨论中，$\lambda$ 照常表示 $\mathbb{R}$ 上的 Lebesgue 测度。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.32（密度函数 / density function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $X$ is a random variable on some probability space. If there exists $h\in L^{1}(\mathbb{R})$ such that
+$$\widetilde{X}(s)=\int_{-\infty}^{s}h\,d\lambda$$
+for all $s\in\mathbb{R}$, then $h$ is called the <strong>density function</strong> of $X$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $X$ 是某个概率空间上的随机变量。若存在 $h\in L^{1}(\mathbb{R})$ 使对一切 $s\in\mathbb{R}$ 有
+$$\widetilde{X}(s)=\int_{-\infty}^{s}h\,d\lambda,$$
+则称 $h$ 是 $X$ 的<strong>密度函数</strong>。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>If there is a density function of a random variable $X$, then it is unique (up to changes on sets of Lebesgue measure $0$, which is already taken into account because we are thinking of density functions as elements of $L^{1}(\mathbb{R})$ instead of elements of $L^{1}(\mathbb{R})$); see Exercise 6 in Chapter 4. If $X$ is a random variable that has a density function $h$, then the distribution function $\widetilde{X}$ is differentiable almost everywhere (with respect to Lebesgue measure) and $\widetilde{X}'(s)=h(s)$ for almost every $s\in\mathbb{R}$ (by the second version of the Lebesgue Differentiation Theorem; see 4.19). Because $\widetilde{X}$ is an increasing function, this implies that $h(s)\ge0$ for almost every $s\in\mathbb{R}$. In other words, we can assume that a density function is nonnegative.</p></div><div class="bi-zh" lang="zh-CN"><p>若随机变量 $X$ 有密度函数，则它在&rdquo;Lebesgue 零测集上改值&rdquo;的意义下唯一（这一点已被自动处理，因为我们把密度函数看作 $L^{1}(\mathbb{R})$ 的元素而不是函数本身）；见第 4 章习题 6。若 $X$ 有密度函数 $h$，则分布函数 $\widetilde{X}$ 关于 Lebesgue 测度几乎处处可微，且 $\widetilde{X}'(s)=h(s)$ 对几乎每个 $s\in\mathbb{R}$ 成立（由 Lebesgue 微分定理第二形式，见 4.19）。由于 $\widetilde{X}$ 递增，这蕴含 $h(s)\ge0$ 对几乎每个 $s$ 成立。换言之，可以假定密度函数非负。 <!-- 原文抽取有损，公式按上下文重建：原文"elements of L1(R) instead of elements of L1(R)"重复，应为"$L^{1}(\mathbb{R})$ 的元素而不是函数的元素" --></p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>In the definition above of a density function, we started with a probability space and a random variable on it. Often in probability theory, the procedure goes in the other direction. Specifically, we can start with a nonnegative function $h\in L^{1}(\mathbb{R})$ such that $\int_{-\infty}^{\infty}h\,d\lambda=1$. We use $h$ to define a probability measure on $(\mathbb{R},\mathcal{B})$ and then consider the identity random variable $X$ on $\mathbb{R}$. The function $h$ that we started with is then the density function of $X$. The following result formalizes this procedure and gives formulas for the mean and standard deviation in terms of the density function $h$.</p></div><div class="bi-zh" lang="zh-CN"><p>上面定义密度函数时，我们从概率空间及其上的随机变量出发。概率论里常常反过来做：先取非负函数 $h\in L^{1}(\mathbb{R})$ 使 $\int_{-\infty}^{\infty}h\,d\lambda=1$，用 $h$ 在 $(\mathbb{R},\mathcal{B})$ 上定义概率测度，再考虑 $\mathbb{R}$ 上的恒等随机变量 $X$。这时最初给定的 $h$ 就是 $X$ 的密度函数。下一个结果把这一流程形式化，并给出用密度函数 $h$ 表达的均值与标准差公式。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.33（由密度函数生成的随机变量的均值与方差 / mean and variance of random variable generated by density function）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $h\in L^{1}(\mathbb{R})$ is such that $\int_{-\infty}^{\infty}h\,d\lambda=1$ and $h(x)\ge0$ for almost every $x\in\mathbb{R}$. Let $P$ be the probability measure on $(\mathbb{R},\mathcal{B})$ defined by $P(B)=\int_{B}h\,d\lambda$. Let $X$ be the random variable on $(\mathbb{R},\mathcal{B})$ defined by $X(x)=x$ for each $x\in\mathbb{R}$. Then $h$ is the density function of $X$. Furthermore, if $X\in L^{1}(P)$ then
+$$EX=\int_{-\infty}^{\infty}xh(x)\,d\lambda(x),$$
+and if $X\in L^{2}(P)$ then
+$$\sigma^{2}(X)=\int_{-\infty}^{\infty}x^{2}h(x)\,d\lambda(x)-\left(\int_{-\infty}^{\infty}xh(x)\,d\lambda(x)\right)^{2}.$$</p></div><div class="bi-zh" lang="zh-CN"><p>设 $h\in L^{1}(\mathbb{R})$ 满足 $\int_{-\infty}^{\infty}h\,d\lambda=1$，且 $h(x)\ge0$ 对几乎每个 $x\in\mathbb{R}$ 成立。令 $P$ 是 $(\mathbb{R},\mathcal{B})$ 上由 $P(B)=\int_{B}h\,d\lambda$ 定义的概率测度，$X$ 是 $(\mathbb{R},\mathcal{B})$ 上由 $X(x)=x$ 定义的随机变量。则 $h$ 是 $X$ 的密度函数。此外，若 $X\in L^{1}(P)$，则
+$$EX=\int_{-\infty}^{\infty}xh(x)\,d\lambda(x);$$
+若 $X\in L^{2}(P)$，则
+$$\sigma^{2}(X)=\int_{-\infty}^{\infty}x^{2}h(x)\,d\lambda(x)-\left(\int_{-\infty}^{\infty}xh(x)\,d\lambda(x)\right)^{2}.$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.33）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>The equation $\widetilde{X}(s)=\int_{-\infty}^{s}h\,d\lambda$ holds by the definitions of $\widetilde{X}$ and $P$. Thus $h$ is the density function of $X$. Our definition of $P$ to equal $h\,d\lambda$ implies that $\int_{-\infty}^{\infty}f\,dP=\int_{-\infty}^{\infty}fh\,d\lambda$ for all $f\in L^{1}(P)$. Thus the formula for the mean $EX$ follows immediately from the definition of $EX$, and the formula for the variance $\sigma^{2}(X)$ follows from 12.20.</p></div><div class="bi-zh" lang="zh-CN"><p>由 $\widetilde{X}$ 与 $P$ 的定义，$\widetilde{X}(s)=\int_{-\infty}^{s}h\,d\lambda$ 成立，故 $h$ 是 $X$ 的密度函数。我们把 $P$ 定义为 $h\,d\lambda$，这蕴含对一切 $f\in L^{1}(P)$ 有 $\int_{-\infty}^{\infty}f\,dP=\int_{-\infty}^{\infty}fh\,d\lambda$。于是 $EX$ 的公式立即由 $EX$ 的定义得出，而方差 $\sigma^{2}(X)$ 的公式由 12.20 得出。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="callout example"><p class="thm-head">Example 12.34（密度函数 / density functions）</p>
+<div class="bi"><div class="bi-en" lang="en"><ul>
+<li>Suppose $h=\mathbf{1}_{[0,1]}$. This density function is called the <strong>uniform density</strong> on $[0,1]$. In this case, $P(B)=\lambda(B\cap[0,1])$ for each Borel set $B\subset\mathbb{R}$. For the corresponding random variable $X(x)=x$ for $x\in\mathbb{R}$, the distribution function $\widetilde{X}$ is given by the formula
+$$\widetilde{X}(s)=\begin{cases}0 &amp; \text{if }s\le0,\\ s &amp; \text{if }0&lt;s&lt;1,\\ 1 &amp; \text{if }s\ge1.\end{cases}$$
+The formulas in 12.33 show that $EX=\tfrac{1}{2}$ and $\sigma(X)=\tfrac{1}{2\sqrt{3}}$.</li>
+</ul></div><div class="bi-zh" lang="zh-CN"><ul>
+<li>取 $h=\mathbf{1}_{[0,1]}$。这个密度函数称为 $[0,1]$ 上的<strong>均匀密度</strong>。此时对每个 Borel 集 $B\subset\mathbb{R}$ 有 $P(B)=\lambda(B\cap[0,1])$。对相应的随机变量 $X(x)=x$，分布函数为
+$$\widetilde{X}(s)=\begin{cases}0, &amp; s\le0,\\ s, &amp; 0&lt;s&lt;1,\\ 1, &amp; s\ge1.\end{cases}$$
+由 12.33 的公式得 $EX=\tfrac{1}{2}$、$\sigma(X)=\tfrac{1}{2\sqrt{3}}$。</li>
+</ul></div></div>
+<ul>
+<li>Suppose $\alpha&gt;0$ and
+$$h(x)=\begin{cases}0 &amp; \text{if }x&lt;0,\\ \alpha e^{-\alpha x} &amp; \text{if }x\ge0.\end{cases}$$
+This density function is called the <strong>exponential density</strong> on $[0,\infty)$. For the corresponding random variable $X(x)=x$, the distribution function is
+$$\widetilde{X}(s)=\begin{cases}0 &amp; \text{if }s&lt;0,\\ 1-e^{-\alpha s} &amp; \text{if }s\ge0.\end{cases}$$
+The formulas in 12.33 show that $EX=\tfrac{1}{\alpha}$ and $\sigma(X)=\tfrac{1}{\alpha}$.</li>
+<li>
+<p>Suppose $h(x)=\frac{1}{\sqrt{2\pi}}e^{-x^{2}/2}$ for $x\in\mathbb{R}$. This density function is called the <strong>standard normal density</strong>. For the corresponding random variable $X(x)=x$, we have $\widetilde{X}(0)=\tfrac{1}{2}$. For general $s\in\mathbb{R}$, no formula exists for $\widetilde{X}(s)$ in terms of elementary functions. However, the formulas in 12.33 show that $EX=0$ and (with the help of some calculus) $\sigma(X)=1$.</p>
+</li>
+<li>
+<p>设 $\alpha&gt;0$，
+$$h(x)=\begin{cases}0, &amp; x&lt;0,\\ \alpha e^{-\alpha x}, &amp; x\ge0.\end{cases}$$
+这个密度函数称为 $[0,\infty)$ 上的<strong>指数密度</strong>。对相应的随机变量 $X(x)=x$，分布函数为
+$$\widetilde{X}(s)=\begin{cases}0, &amp; s&lt;0,\\ 1-e^{-\alpha s}, &amp; s\ge0.\end{cases}$$
+由 12.33 的公式得 $EX=\tfrac{1}{\alpha}$、$\sigma(X)=\tfrac{1}{\alpha}$。</p>
+</li>
+<li>设 $h(x)=\frac{1}{\sqrt{2\pi}}e^{-x^{2}/2}$（$x\in\mathbb{R}$）。这个密度函数称为<strong>标准正态密度</strong>。对相应的随机变量 $X(x)=x$，有 $\widetilde{X}(0)=\tfrac{1}{2}$。对一般的 $s\in\mathbb{R}$，$\widetilde{X}(s)$ 没有初等函数表达式。不过由 12.33 的公式（并用一些微积分）可得 $EX=0$、$\sigma(X)=1$。</li>
+</ul>
+</div>
+<h2 id="126-weak-law-of-large-numbers">12.6 弱大数定律 / Weak Law of Large Numbers</h2>
+<div class="bi"><div class="bi-en" lang="en"><p>Families of random variables all of which look the same in terms of their distribution functions get a special name, as we see in the next definition.</p></div><div class="bi-zh" lang="zh-CN"><p>若一族随机变量的分布函数全都相同，则它们有个专门的名称，见下一条定义。</p></div></div>
+<div class="callout definition"><p class="thm-head">Definition 12.35（同分布；i.i.d. / identically distributed; i.i.d.）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间。</p></div></div>
+<ul>
+<li>A family of random variables on $(\Omega,\mathcal{F})$ is called <strong>identically distributed</strong> if all the random variables in the family have the same distribution function.</li>
+<li>More specifically, a family $\{X_{k}\}_{k\in\Gamma}$ of random variables on $(\Omega,\mathcal{F})$ is called identically distributed if $P(X_{j}\le s)=P(X_{k}\le s)$ for all $j,k\in\Gamma$.</li>
+<li>
+<p>A family of random variables that is independent and identically distributed is said to be <strong>independent identically distributed</strong>, often abbreviated as <strong>i.i.d.</strong></p>
+</li>
+<li>
+<p>$(\Omega,\mathcal{F})$ 上的一族随机变量称为<strong>同分布</strong>，若族中所有随机变量有相同的分布函数。</p>
+</li>
+<li>更具体地，$(\Omega,\mathcal{F})$ 上的随机变量族 $\{X_{k}\}_{k\in\Gamma}$ 称为同分布，若对一切 $j,k\in\Gamma$ 有 $P(X_{j}\le s)=P(X_{k}\le s)$。</li>
+<li>既独立又同分布的随机变量族称为<strong>独立同分布</strong>，常缩写为 <strong>i.i.d.</strong>。</li>
+</ul>
+</div>
+<div class="callout example"><p class="thm-head">Example 12.36（十进制数字族是 i.i.d. / family of random variables for decimal digits is i.i.d.）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Consider the probability space $([0,1],\mathcal{B},P)$, where $\mathcal{B}$ is the collection of Borel subsets of the interval $[0,1]$ and $P$ is Lebesgue measure on $([0,1],\mathcal{B})$. For $k\in\mathbb{Z}^{+}$, define a random variable $X_{k}:[0,1]\to\mathbb{R}$ by $X_{k}(\omega)=k$th digit in decimal expansion of $\omega$, where for those numbers $\omega$ that have two different decimal expansions we use the one that does not end in an infinite string of $9$s. Notice that $P(X_{k}\le\pi)=0.4$ for every $k\in\mathbb{Z}^{+}$. More generally, the family $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ is identically distributed, as you should verify. The family $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ is also independent, as you should verify. Thus $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ is an i.i.d. family of random variables.</p></div><div class="bi-zh" lang="zh-CN"><p>考虑概率空间 $([0,1],\mathcal{B},P)$，其中 $\mathcal{B}$ 是区间 $[0,1]$ 的 Borel 子集全体，$P$ 是 $([0,1],\mathcal{B})$ 上的 Lebesgue 测度。对 $k\in\mathbb{Z}^{+}$ 定义随机变量 $X_{k}:[0,1]\to\mathbb{R}$ 为：$X_{k}(\omega)=$ $\omega$ 的十进制展开的第 $k$ 位数字；对有两个不同十进制展开的 $\omega$，采用不以无穷多个 $9$ 结尾的那个展开。注意对每个 $k\in\mathbb{Z}^{+}$ 有 $P(X_{k}\le\pi)=0.4$。更一般地，族 $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ 是同分布的（应自行验证），也是独立的（应自行验证）。故 $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ 是 i.i.d. 随机变量族。</p></div></div>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>Identically distributed random variables have the same expectation and the same standard deviation, as the next result shows.</p></div><div class="bi-zh" lang="zh-CN"><p>同分布随机变量有相同的期望与相同的标准差，见下一个结果。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.37（同分布随机变量有相同的均值与方差 / identically distributed random variables have same mean and variance）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $\{X_{k}\}_{k\in\Gamma}$ is an identically distributed family of random variables in $L^{2}(P)$. Then $EX_{j}=EX_{k}$ and $\sigma(X_{j})=\sigma(X_{k})$ for all $j,k\in\Gamma$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{X_{k}\}_{k\in\Gamma}$ 是 $L^{2}(P)$ 中的同分布随机变量族。则对一切 $j,k\in\Gamma$ 有 $EX_{j}=EX_{k}$ 与 $\sigma(X_{j})=\sigma(X_{k})$。</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.37）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $j\in\mathbb{Z}^{+}$. Let $f_{1},f_{2},\dots$ be the sequence of simple functions converging pointwise to $X_{j}$ as constructed in the proof of 2.89. The Dominated Convergence Theorem (3.31) implies that $EX_{j}=\lim_{n\to\infty}Ef_{n}$. Because of how each $f_{n}$ is constructed, each $Ef_{n}$ depends only on $n$ and the numbers $P(c\le X_{j}&lt;d)$ for $c&lt;d$. However,
+$$P(c\le X_{j}&lt;d)=\lim_{m\to\infty}\left(P\left(X_{j}\le d-\frac{1}{m}\right)-P\left(X_{j}\le c-\frac{1}{m}\right)\right)$$
+for $c&lt;d$. Because $\{X_{k}\}_{k\in\Gamma}$ is an identically distributed family, the numbers above on the right are independent of $j$. Thus $EX_{j}=EX_{k}$ for all $j,k\in\mathbb{Z}^{+}$. Apply the result from the paragraph above to the identically distributed family $\{X_{k}^{2}\}_{k\in\Gamma}$ and use 12.20 to conclude that $\sigma(X_{j})=\sigma(X_{k})$ for all $j,k\in\Gamma$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $j\in\mathbb{Z}^{+}$。取 2.89 证明中构造的、逐点收敛到 $X_{j}$ 的简单函数列 $f_{1},f_{2},\dots$。由控制收敛定理（3.31），$EX_{j}=\lim_{n\to\infty}Ef_{n}$。由于每个 $f_{n}$ 的构造方式，$Ef_{n}$ 只依赖 $n$ 与那些数 $P(c\le X_{j}&lt;d)$（$c&lt;d$）。而对 $c&lt;d$ 有
+$$P(c\le X_{j}&lt;d)=\lim_{m\to\infty}\left(P\left(X_{j}\le d-\frac{1}{m}\right)-P\left(X_{j}\le c-\frac{1}{m}\right)\right).$$
+由于 $\{X_{k}\}_{k\in\Gamma}$ 同分布，上式右端与 $j$ 无关。故对一切 $j,k\in\mathbb{Z}^{+}$ 有 $EX_{j}=EX_{k}$。再把上一段的结论用于同分布族 $\{X_{k}^{2}\}_{k\in\Gamma}$，并用 12.20，即得 $\sigma(X_{j})=\sigma(X_{k})$ 对一切 $j,k\in\Gamma$ 成立。</p></div></div>
+<p>$\blacksquare$</p>
+</div>
+<div class="bi"><div class="bi-en" lang="en"><p>The next result has the nicely intuitive interpretation that if we repeat a random process many times, then the probability that the average of our results differs from our expected average by more than any fixed positive number $\varepsilon$ has limit $0$ as we increase the number of repetitions of the process.</p></div><div class="bi-zh" lang="zh-CN"><p>下一个结果有一个很直观的解释：若把一个随机过程重复很多次，则&rdquo;结果的平均值与期望平均值之差超过任一固定正数 $\varepsilon$&rdquo;的概率，随重复次数增加而趋于 $0$。</p></div></div>
+<div class="callout theorem"><p class="thm-head">Theorem 12.38（弱大数定律 / Weak Law of Large Numbers）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Suppose $(\Omega,\mathcal{F},P)$ is a probability space and $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ is an i.i.d. family of random variables in $L^{2}(P)$, each with expectation $\mu$. Then
+$$\lim_{n\to\infty}P\left(\left|\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)-\mu\right|\ge\varepsilon\right)=0$$
+for all $\varepsilon&gt;0$.</p></div><div class="bi-zh" lang="zh-CN"><p>设 $(\Omega,\mathcal{F},P)$ 是概率空间，$\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ 是 $L^{2}(P)$ 中的 i.i.d. 随机变量族，每个的期望都是 $\mu$。则对一切 $\varepsilon&gt;0$，
+$$\lim_{n\to\infty}P\left(\left|\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)-\mu\right|\ge\varepsilon\right)=0 .$$</p></div></div>
+</div>
+<div class="callout proof"><p class="thm-head">Proof / 证明（12.38）</p>
+<div class="bi"><div class="bi-en" lang="en"><p>Because the random variables $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ all have the same expectation and same standard deviation, by 12.37 there exist $\mu\in\mathbb{R}$ and $s\in[0,\infty)$ such that $EX_{k}=\mu$ and $\sigma(X_{k})=s$ for all $k\in\mathbb{Z}^{+}$. Thus
+$$E\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)=\mu\qquad\text{and}\qquad\sigma^{2}\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)=\frac{1}{n^{2}}\sigma^{2}\left(\sum_{k=1}^{n}X_{k}\right)=\frac{s^{2}}{n}, \tag{12.39}$$
+where the last equality follows from 12.22 (this is where we use the independent part of the hypothesis).</p></div><div class="bi-zh" lang="zh-CN"><p>由于 $\{X_{k}\}_{k\in\mathbb{Z}^{+}}$ 有相同的期望与相同的标准差，由 12.37 存在 $\mu\in\mathbb{R}$ 与 $s\in[0,\infty)$ 使对一切 $k\in\mathbb{Z}^{+}$ 有 $EX_{k}=\mu$、$\sigma(X_{k})=s$。于是
+$$E\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)=\mu,\qquad \sigma^{2}\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)=\frac{1}{n^{2}}\sigma^{2}\left(\sum_{k=1}^{n}X_{k}\right)=\frac{s^{2}}{n}, \tag{12.39}$$
+最后一处等号来自 12.22（这里用到假设中&rdquo;独立&rdquo;那一半）。</p></div></div>
+<div class="bi"><div class="bi-en" lang="en"><p>Now suppose $\varepsilon&gt;0$. In the special case where $s=0$, all the $X_{k}$ are almost surely equal to the same constant function and the desired result clearly holds. Thus we assume $s&gt;0$. Let $t=\sqrt{n}\varepsilon/s$ and apply Chebyshev&rsquo;s inequality (12.21) with this value of $t$ to the random variable $\frac{1}{n}\sum_{k=1}^{n}X_{k}$, using 12.39 to get
+$$P\left(\left|\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)-\mu\right|\ge\varepsilon\right)\le\frac{s^{2}}{n\varepsilon^{2}} .$$
+Taking the limit as $n\to\infty$ of both sides of the inequality above gives the desired result.</p></div><div class="bi-zh" lang="zh-CN"><p>现在设 $\varepsilon&gt;0$。在 $s=0$ 的特殊情形，所有 $X_{k}$ 几乎必然等于同一个常数函数，结论显然成立。故设 $s&gt;0$。取 $t=\sqrt{n}\varepsilon/s$，对随机变量 $\frac{1}{n}\sum_{k=1}^{n}X_{k}$ 用 Chebyshev 不等式（12.21），并代入 12.39，得
+$$P\left(\left|\left(\frac{1}{n}\sum_{k=1}^{n}X_{k}\right)-\mu\right|\ge\varepsilon\right)\le\frac{s^{2}}{n\varepsilon^{2}} .$$
+对上式两端取 $n\to\infty$ 的极限即得结论。</p></div></div>
+<p>$\blacksquare$</p>
+<p>注意这条界的形式：误差 $\varepsilon$ 固定时，概率以 $O(1/n)$ 衰减，即标准差按 $1/\sqrt{n}$ 缩小。这正是蒙特卡洛积分的收敛速率（见 <a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a>）：样本数翻四倍，标准差减半。</p>
+</div>
+<h2 id="why-it-matters-for-graphics">图形学联系 / Why it matters for graphics</h2>
+<div class="bi"><div class="bi-en" lang="en"><ol>
+<li><strong>Expectation is the pixel value.</strong> A rendered pixel is an estimator of an integral; by 12.13 that integral is an expectation $E[X]$ over the path space, so &ldquo;converged pixel&rdquo; literally means &ldquo;the sample mean of a random variable&rdquo;.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol>
+<li><strong>期望就是像素值。</strong> 渲染出的像素是某个积分的估计量；由 12.13，这个积分就是路径空间上的期望 $E[X]$，因此&rdquo;收敛的像素&rdquo;字面意思就是&rdquo;某随机变量的样本均值&rdquo;。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="2">
+<li><strong>Variance controls noise, and 12.22 says variances add.</strong> For $n$ independent samples the variance of the mean is $\sigma^{2}/n$ (12.39), so standard deviation falls like $1/\sqrt{n}$: four times the samples buys a factor two in noise.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="2">
+<li><strong>方差控制噪声，而 12.22 说方差可加。</strong> 对 $n$ 个独立样本，均值的方差是 $\sigma^{2}/n$（12.39），故标准差按 $1/\sqrt{n}$ 下降：样本数翻四倍，噪声只降一半。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="3">
+<li><strong>Independence is what makes the estimator&rsquo;s variance computable.</strong> Without independence, $\sigma^{2}(X+Y)$ carries a covariance term and 12.22 fails; that is exactly why stratified or correlated sampling needs the machinery of <a href="1303-方差缩减.html">1303 方差缩减</a> rather than the naive $1/\sqrt{n}$ rate.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="3">
+<li><strong>独立性是方差可算的前提。</strong> 没有独立性，$\sigma^{2}(X+Y)$ 会多出协方差项，12.22 不再成立；这正是分层采样、相关采样必须借助 <a href="1303-方差缩减.html">1303 方差缩减</a> 的机器、而不能套用朴素 $1/\sqrt{n}$ 速率的原因。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="4">
+<li><strong>Distribution functions index light sources and BRDFs.</strong> A sampling routine is specified by the distribution function $\widetilde{X}$ it realizes (12.29 says any right-continuous increasing $H$ with the right limits is realizable), and the density $h$ of 12.32 is exactly the pdf $p(\omega)$ used in the estimator $f/p$. See <a href="1804-采样与积分估计.html">1804 采样与积分估计</a>.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="4">
+<li><strong>分布函数给光源与 BRDF 编号。</strong> 一个采样例程由它实现的分布函数 $\widetilde{X}$ 刻画（12.29 说任何右连续、递增且两端极限正确的 $H$ 都可实现），而 12.32 的密度 $h$ 正是估计量 $f/p$ 里的 pdf $p(\omega)$。见 <a href="1804-采样与积分估计.html">1804 采样与积分估计</a>。</li>
+</ol></div></div>
+<div class="bi"><div class="bi-en" lang="en"><ol start="5">
+<li><strong>Almost surely is the right word for &ldquo;safe&rdquo; code.</strong> A division by a pdf that vanishes on a null set is fine almost surely (12.4) but will still crash on the measure-zero event; runtime guards are the implementation of &ldquo;except on a null set&rdquo;.</li>
+</ol></div><div class="bi-zh" lang="zh-CN"><ol start="5">
+<li><strong>&ldquo;几乎必然&rdquo;才是&rdquo;安全代码&rdquo;的正确说法。</strong> 除以一个只在零测集上为零的 pdf，在几乎必然意义下没问题（12.4），但在那个零测事件上依然会崩；运行时的保护分支正是&rdquo;除零测集外&rdquo;这一限定在代码里的实现。</li>
+</ol></div></div>
+<h2 id="self-check">自测 / Self-check</h2>
+<div class="callout question"><p class="thm-head">自测 1 / Self-check 1</p>
+<p>用 12.6 与 12.10 说明：若 $A_{n}$ 独立且 $P(A_{n})=1/n$，则&rdquo;无穷多个 $A_{n}$ 发生&rdquo;的概率为 $1$；若 $P(A_{n})=1/n^{2}$，则为 $0$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$P(A_{n})=1/n$ 时 $\sum_{n}P(A_{n})=\infty$，由 12.10（需独立性）得概率为 $1$。$P(A_{n})=1/n^{2}$ 时 $\sum_{n}P(A_{n})=\pi^{2}/6&lt;\infty$，由 12.6（不需独立性）得概率为 $0$。两条引理的分界线正是 $\sum P(A_{n})$ 收敛与否；12.6 只要可和，12.10 只要发散<strong>加独立</strong>。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 2 / Self-check 2</p>
+<p>为什么 12.17 要求 $X,Y\in L^{2}(P)$ 而不是 $L^{1}(P)$？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>证明的后半段用 $f_{n}\circ X\to X$ 并要求 $E\big((f_{n}\circ X)(f_{n}\circ Y)\big)\to E(XY)$，这需要 $\{f_{n}\circ X\cdot f_{n}\circ Y\}$ 被一个可积函数控制。$X,Y\in L^{2}$ 时由 Cauchy–Schwarz（Hölder 取 $p=q=2$）有 $XY\in L^{1}$，且 $|f_{n}(t)|\le|t|$ 给出控制函数 $|XY|$。若只有 $L^{1}$，$XY$ 可能不可积，$E(XY)$ 根本没定义。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 3 / Self-check 3</p>
+<p>用 12.21 证明：若 $X\in L^{2}(P)$ 且 $\sigma(X)=0$，则 $X=EX$ 几乎必然。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>对任意 $t&gt;0$，$P(|X-EX|\ge t\cdot0)=P(|X-EX|\ge0)\le1/t^{2}$。令 $t\to\infty$ 得 $P(|X-EX|\ge0)=0$，即 $P(|X-EX|&gt;0)=0$，故 $X=EX$ a.s.。</p>
+<p>这正是 12.38 证明里 $s=0$ 情形所引用的结论。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 4 / Self-check 4</p>
+<p>12.29 的构造 $X(\omega)=\sup\{t:H(t)&lt;\omega\}$ 与&rdquo;取反函数&rdquo;差在哪里？为什么必须用 $\sup$ 而不能直接用 $H^{-1}$？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$H$ 只需右连续、递增，可以有空隙（跳跃）和平坦段，此时 $H^{-1}$ 作为函数不存在。$\sup\{t:H(t)&lt;\omega\}$ 是右连续意义下的广义逆：在 $H$ 连续且严格递增时它确实等于 $H^{-1}$（习题 12.13），而在跳跃处它取跳跃点的左极限位置，保证 $\{X\le s\}=(0,H(s)]$ 这一关键等式仍成立。若改用 $\inf\{t:H(t)\ge\omega\}$，得到的是另一种广义逆，$\{X\le s\}$ 会变成 $(0,H(s))$ 之类的集合，测度仍是 $H(s)$ 但边界处理不同。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 5 / Self-check 5</p>
+<p>由 12.33 验证：指数密度 $h(x)=\alpha e^{-\alpha x}$（$x\ge0$）给出 $EX=1/\alpha$、$\sigma(X)=1/\alpha$。</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>$EX=\int_{0}^{\infty}x\alpha e^{-\alpha x}dx$。分部积分：$=\big[-xe^{-\alpha x}\big]_{0}^{\infty}+\int_{0}^{\infty}e^{-\alpha x}dx=0+\frac{1}{\alpha}=\frac{1}{\alpha}$。 $E(X^{2})=\int_{0}^{\infty}x^{2}\alpha e^{-\alpha x}dx=\frac{2}{\alpha^{2}}$（两次分部积分，用 $\Gamma(3)=2$）。故 $\sigma^{2}=\frac{2}{\alpha^{2}}-\frac{1}{\alpha^{2}}=\frac{1}{\alpha^{2}}$，$\sigma=\frac{1}{\alpha}$。</p>
+</div>
+</div>
+<div class="callout question"><p class="thm-head">自测 6 / Self-check 6</p>
+<p>12.38 的证明中，哪一步用到&rdquo;独立&rdquo;、哪一步用到&rdquo;同分布&rdquo;？</p>
+<div class="callout success"><p class="thm-head">答案</p>
+<p>&ldquo;同分布&rdquo;用在开头：由 12.37 才能断言所有 $X_{k}$ 共享同一个 $\mu$ 与同一个 $s$。&rdquo;独立&rdquo;用在 12.39 的方差计算：$\sigma^{2}(\sum_{k}X_{k})=\sum_{k}\sigma^{2}(X_{k})=ns^{2}$，这一步正是 12.22，而 12.22 需要独立。若只同分布不独立，方差可能达到 $n^{2}s^{2}$ 量级，Chebyshev 给出的界不再趋于 $0$。</p>
+</div>
+</div>
+<h2 id="see-also">关联 / See also</h2>
+<ul>
+<li><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础</a> —— 把 12.29 的广义逆写成算法（逆变换采样），并补上拒绝采样与 Box–Muller。</li>
+<li><a href="1303-方差缩减.html">1303 方差缩减</a> —— 12.22 与 12.39 的直接工程化：分层、对偶、控制变量都在改方差而非改期望。</li>
+<li><a href="1304-重要性采样.html">1304 重要性采样</a> —— 12.32 的密度 $h$ 就是重要性采样的 pdf；换测度公式依赖 Radon–Nikodym 导数（见 <a href="1403-乘积测度与-Radon–Nikodym.html">1403 乘积测度与 Radon–Nikodym</a>）。</li>
+<li><a href="1401-测度与可测函数.html">1401 测度与可测函数</a> —— 本篇的 $\sigma$-代数、可测性、$L^{1}(P)$ 全部来自那里；概率论只是把名字换了一遍。</li>
+<li><a href="1804-采样与积分估计.html">1804 采样与积分估计</a> —— 像素 = 估计量、噪声 = 标准差，本篇的 $1/\sqrt{n}$ 是那一篇所有误差条的来源。</li>
+<li><a href="1901-术语表.html">1901 术语表</a> —— pdf、CDF、i.i.d.、estimator 等术语的中英对照。</li>
+</ul>
+<h2 id="exercises-in-the-source">习题 / Exercises in the source</h2>
+<p>原章末习题 12.1–12.17（p.398–399）未逐题翻译。其中与本篇正文直接相关的是：12.4（独立族的补族仍独立，12.10 的证明用到）、12.6（两两独立不等于整体独立）、12.9（条件概率的连锁公式）、12.13（12.29 中的 $X$ 是 $H$ 的反函数）、12.14（分布函数连续 $\iff$ 无原子）。</p><div class="note-foot"><div class="pager"><span><a href="1205-矩阵微积分.html">← 1205 矩阵微积分</a></span><span><a href="1302-蒙特卡洛基础.html">1302 蒙特卡洛基础 →</a></span></div><p class="chips"><span class="chip-label">同主题</span><a class="chip" href="1302-蒙特卡洛基础.html">1302</a><a class="chip" href="1303-方差缩减.html">1303</a><a class="chip" href="1304-重要性采样.html">1304</a><a class="chip" href="1905-唯一性定理的五种证明.html">1905</a></p><p class="chips"><span class="chip-label">索引</span><a class="chip" href="../catalogue.html">总目录</a><a class="chip" href="../map.html">领域地图</a><a class="chip" href="../theorems/index.html">定理索引</a><a class="chip" href="index.html">按编号</a></p></div>
+</main>
+<footer>docs · 由 <code>test/build/build_docs.py</code> 生成，勿手改</footer>
+
+</body>
+</html>

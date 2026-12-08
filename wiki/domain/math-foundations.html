@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图形学数学与数值方法 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>图形学数学与数值方法</span></div>
+<p class="kicker">基础与工具 · Mathematical &amp; Numerical Foundations</p>
+<h1>图形学数学与数值方法</h1>
+<p class="lede">图形学数学与数值方法研究表示和操作几何、变换的数学工具，以及这些工具在有限精度下的可靠实现：向量与矩阵、齐次坐标与投影、四元数与旋转插值、样条与重心坐标等插值方案、程序化噪声函数，以及浮点误差分析和数值稳定性。它决定渲染与仿真的正确性、性能与鲁棒性，是几乎所有图形算法的共同底座。</p>
+<p class="meta-line">34 篇论文 · 28 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>34</b><span>本领域论文（库内）</span></div><div class="fig"><b>28</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">高等数学</span><span class="chip">线性代数</span><span class="chip">基础编程</span></div>
+<div class="callout quote">先读一本面向图形的数学教材，建立向量、矩阵、旋转与曲线的统一语言，再按四元数、插值与样条、噪声、浮点精度四条线读经典短文。强烈建议边读边写小代码验证公式（如 slerp、正交基构造、噪声实现），并用数值实验观察误差；能用可复现实验说明某方法的精度与稳定性，即算掌握。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">6 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Mathematics%20for%203D%20Game%20Programming%20and%20Computer%20Graphics%2C%20Third%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Mathematics for 3D Game Programming and Computer Graphics, Third Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">面向图形与游戏开发的数学教材，覆盖向量、矩阵、变换、四元数、曲线与可见性，作为整个领域的地图最合适。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2019%20-%20Linear%20Algebra%2C%205th%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Linear Algebra, 5th Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2019</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">系统的线性代数教材，把向量空间、特征分解、正交性与最小二乘打牢；后续读 PCA、球谐与数值方法都靠它。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%20Visualizing%20Quaternions%20%28Book%29.pdf" target="_blank" rel="noopener">Visualizing Quaternions</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2006</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Hanson 用几何直觉讲四元数与旋转，配大量可视化；先建立四元数是旋转的球面表示的直观，再看代数细节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1985%20-%20Animating%20Rotation%20with%20Quaternion%20Curves%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Animating Rotation with Quaternion Curves</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1985</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Shoemake 把四元数与 slerp 引入图形学动画的经典论文，理解为何旋转插值需要球面插值而不是逐分量线性插值。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2002%20-%20Improving%20Noise%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Improving Noise</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Perlin 对原始噪声的改进版（改进梯度与置换表），是程序化纹理与采样的基础；重点看噪声的连续性与频谱。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1990%20-%20Matrices%20and%20Transformations%20%28Graphics%20Gems%29.pdf" target="_blank" rel="noopener">Matrices and Transformations</a></h4>
+    <p class="entry-meta"><span class="badge collection">合集</span><span>1990</span><span>·</span><span>Graphics Gems</span></p>
+    <p class="entry-note">Graphics Gems 中的变换速查章节，讲清行向量与列向量约定、齐次坐标与合成顺序，适合动手实现时对照查阅。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">12 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1984%20-%20Interpolating%20Splines%20with%20Local%20Tension%2C%20Continuity%2C%20and%20Bias%20Control%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Interpolating Splines with Local Tension, Continuity, and Bias Control</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1984</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Kochanek-Bartels 样条，用张力、连续性、偏置三个参数局部控制插值曲线；是理解参数化插值自由度的经典读物。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1989%20-%20Quaternion%20Calculus%20as%20a%20Basic%20Tool%20in%20Computer%20Graphics%20%28TVC%29.pdf" target="_blank" rel="noopener">Quaternion Calculus as a Basic Tool in Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1989</span><span>·</span><span>TVC</span></p>
+    <p class="entry-note">系统介绍四元数微积分及其在图形学中的用法，把四元数从插值技巧提升为可求导、可积分的通用工具。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1998%20-%20Quaternions%2C%20Interpolation%20and%20Animation%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">Quaternions, Interpolation and Animation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1998</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">技术报告，完整推导 slerp、squad 与旋转插值性质；作为四元数插值的参考手册，读时对照自己的实现。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1999%20-%20Building%20an%20Orthonormal%20Basis%20from%20a%20Unit%20Vector%20%28JGT%29.pdf" target="_blank" rel="noopener">Building an Orthonormal Basis from a Unit Vector</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">从法线构造切线空间的经典 JGT 技巧，理解分支选择与数值稳定性；几乎所有法线贴图实现都用它的变体。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1999%20-%20Weights%20for%20Computing%20Vertex%20Normals%20from%20Facet%20Normals%20%28JGT%29.pdf" target="_blank" rel="noopener">Weights for Computing Vertex Normals from Facet Normals</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1999</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">用角度加权平均面法线得到顶点法线，解释权重选择对光滑着色与几何算子的影响；短小但非常实用。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2001%20-%20Fast%20Extraction%20of%20Viewing%20Frustum%20Planes%20from%20the%20World-View-Projection%20Matrix%20%28Paper%29.pdf" target="_blank" rel="noopener">Fast Extraction of Viewing Frustum Planes from the World-View-Projection Matrix</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">从 MVP 矩阵直接提取视锥平面，是投影几何与裁剪系统结合的经典技巧；注意矩阵约定与平面归一化的细节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2005%20-%20Wavelet%20Noise%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Wavelet Noise</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">用小波构造带限噪声，解决 Perlin 噪声的走样与频谱问题；理解它如何用多级系数合成无混叠细节并控制开销。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2007%20-%20iSlerp-%20An%20Incremental%20Approach%20of%20Slerp%20%28JGT%29.pdf" target="_blank" rel="noopener">iSlerp- An Incremental Approach of Slerp</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2007</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">增量式 slerp 的递推实现，避免每步反三角函数；做动画与逐帧旋转更新时很实用，注意累积误差的处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2010%20-%20State%20of%20the%20Art%20in%20Procedural%20Noise%20Functions%20%28Eurographics%29.pdf" target="_blank" rel="noopener">State of the Art in Procedural Noise Functions</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2010</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">程序化噪声的系统综述，按构造方式与频谱分类；读完能把 Perlin、Worley、Gabor 与谱方法放进同一框架。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Tightening%20the%20Precision%20of%20Perspective%20Rendering%20%28JGT%29.pdf" target="_blank" rel="noopener">Tightening the Precision of Perspective Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>JGT</span></p>
+    <p class="entry-note">分析透视投影与光栅化中的浮点误差来源并给出改进公式；理解深度精度与透视正确插值的数值陷阱。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2014%20-%20A%20Survey%20of%20Efficient%20Representations%20for%20Independent%20Unit%20Vectors%20%28JCGT%29.pdf" target="_blank" rel="noopener">A Survey of Efficient Representations for Independent Unit Vectors</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2014</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">系统比较单位向量的各种压缩编码（八面体、球面等）及其误差；做 G-Buffer 与法线压缩时的必读综述。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">12</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20Building%20an%20Orthonormal%20Basis%2C%20Revisited%20%28JCGT%29.pdf" target="_blank" rel="noopener">Building an Orthonormal Basis, Revisited</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">给出高精度、无分支的正交基构造改进，修正经典 Duff 方法的误差；读它体会同一公式不同实现的数值差异。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">10 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Matrix%20Computations%2C%20Fourth%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Matrix Computations, Fourth Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2012</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Golub 与 Van Loan 的数值线性代数权威教材，覆盖分解、特征值与最小二乘；遇到大规模线性系统与稳定性问题时的标准参考。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1992%20-%20Numerical%20Recipes%20in%20C%20%28Book%29.pdf" target="_blank" rel="noopener">Numerical Recipes in C</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1992</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">经典数值方法工具书，涵盖求根、积分、随机数与线性代数；作为查公式与算法的案头参考，注意其历史实现风格。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20Improved%20Accuracy%20When%20Building%20an%20Orthonormal%20Basis%20%28JCGT%29.pdf" target="_blank" rel="noopener">Improved Accuracy When Building an Orthonormal Basis</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">进一步改进正交基构造的舍入误差分析，与 Revisited 一文对照读，可建立公式正确不等于数值正确的判断力。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2013%20-%202D%20Polyhedral%20Bounds%20of%20a%20Clipped%2C%20Perspective-Projected%203D%20Sphere%20%28JCGT%29.pdf" target="_blank" rel="noopener">2D Polyhedral Bounds of a Clipped, Perspective-Projected 3D Sphere</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">推导透视投影下球体的二维凸包边界，涉及齐次坐标与裁剪奇点；实现精确阴影与剔除时的关键数学。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2010%20-%20On%20Floating-Point%20Normal%20Vectors%20%28CGF%29.pdf" target="_blank" rel="noopener">On Floating-Point Normal Vectors</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2010</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">分析浮点法线编码的误差与最优量化方案；做法线压缩与 G-Buffer 精度设计时的必读，注意其误差模型。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2005%20-%20Optimal%20Bounding%20Cones%20of%20Vectors%20in%20Three%20Dimensions%20%28Paper%29.pdf" target="_blank" rel="noopener">Optimal Bounding Cones of Vectors in Three Dimensions</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">向量集合的最优包围锥计算，是光照与可见性裁剪中的几何数值问题；读它的推导可迁移到其他包围体构造。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%20Mean%20Value%20Coordinates%20for%20Arbitrary%20Planar%20Polygons%20%28ACM%29.pdf" target="_blank" rel="noopener">Mean Value Coordinates for Arbitrary Planar Polygons</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2006</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">把重心坐标推广到任意平面多边形（均值坐标），是插值与形变的重要数学工具；注意其负权重与凸性条件。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20A%20Fast%20and%20Accurate%20Algorithm%20for%20Computing%20SLERP%20%28Paper%29.pdf" target="_blank" rel="noopener">A Fast and Accurate Algorithm for Computing SLERP</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2011</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">高精度 slerp 的数值实现，处理小角度与边界情形；可与 iSlerp 对照，理解效率与精度的工程权衡。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2022%20-%20Recursive%20analytic%20spherical%20harmonics%20gradient%20for%20spherical%20lights%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Recursive analytic spherical harmonics gradient for spherical lights</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2022</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">推导球谐梯度的递推解析式，是球面基函数数值计算的近期进展；读它理解解析梯度对光照与优化问题的价值。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Spin-Weighted%20Spherical%20Harmonics%20for%20Polarized%20Light%20Transport%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Spin-Weighted Spherical Harmonics for Polarized Light Transport</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">把旋量球谐引入偏振光传输，展示球面调和数学的前沿扩展；作为数学如何驱动新渲染模型的范例阅读。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/04-other/04-math-foundations.html">
+  <span class="card-num">Category</span>
+  <h3>数学基础与变换</h3>
+  <p class="card-en">04-other/04-math-foundations</p>
+  <p class="card-desc">线性代数、四元数、坐标变换、数值精度、插值、噪声与通用数值方法。</p>
+  <p class="card-meta"><span><b>34</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=math-foundations">在论文库中检索本领域全部 34 篇论文</a></p>
+<div class="entry-nav"><span></span><a href="real-time-shadows.html" style="text-align:right"><span class="dir">下一领域</span>实时阴影 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

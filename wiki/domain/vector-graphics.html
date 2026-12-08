@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲线、字体与矢量图形 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>曲线、字体与矢量图形</span></div>
+<p class="kicker">几何与内容创作 · Curves, Fonts &amp; Vector Graphics</p>
+<h1>曲线、字体与矢量图形</h1>
+<p class="lede">本领域研究曲线与曲面的数学表示、光栅化，以及字体与矢量图形的 GPU 渲染；核心问题是如何在任意分辨率下精确、抗锯齿地画出参数曲线、三角 Bézier 面片与字形轮廓，并用点、面元这类非三角图元高效表达细节。它连接 CAGD 造型、硬件镶嵌与视差、排版与 UI 字体渲染，也决定了矢量地图、文字与点云可视化能达到的质量上限。</p>
+<p class="meta-line">34 篇论文 · 26 条推荐 · 0 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>34</b><span>本领域论文（库内）</span></div><div class="fig"><b>26</b><span>推荐阅读条目</span></div><div class="fig"><b>0</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">样条与曲线数学</span><span class="chip">光栅化基础</span><span class="chip">字体与排版基础</span></div>
+<div class="callout quote">先读 Farin 的 CAGD 教材与 NURBS 参考书，把 Bernstein 基、控制点、连续性与有理表示弄熟，手写 de Casteljau 与 B 样条求值；再实现 Loop-Blinn 式的解析曲线光栅化，以及一个多通道 SDF 字体 demo。检验标准：能解释解析曲线渲染为何比细分更省填充率，并能说清多通道 SDF 如何处理字形尖角与细小笔画。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">6 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1996%20-%20Interactive%20Curves%20and%20Surfaces-%20A%20Multimedia%20Tutorial%20on%20CAGD%20%28Book%29.pdf" target="_blank" rel="noopener">Interactive Curves and Surfaces- A Multimedia Tutorial on CAGD</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1996</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">交互式 CAGD 多媒体教程，用可视化方式讲 Bézier 与 B 样条的控制点、拼接与细分；入门时边看边动手调控制点，先把几何直觉建立起来。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2002%20-%20Curves%20and%20Surfaces%20for%20Computer%20Aided%20Geometric%20Design--A%20Practical%20Guide%2C%20Fifth%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Curves and Surfaces for Computer Aided Geometric Design--A Practical Guide, Fifth Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2002</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Farin 的经典教材，覆盖 Bézier、B 样条、有理曲线与张量积曲面；本领域的标准入门书，配套习题建议全部做一遍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/1997%20-%20The%20NURBS%20Book%2C%20Second%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">The NURBS Book, Second Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>1997</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Piegl &amp; Tiller 的 NURBS 权威参考，算法伪码完整；当工具书用，重点读有理基函数、求值与求导几章。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1985%20-%20The%20Use%20of%20Points%20as%20a%20Display%20Primitive%20%28Technical%20Report%29.pdf" target="_blank" rel="noopener">The Use of Points as a Display Primitive</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1985</span><span>·</span><span>Technical Report</span></p>
+    <p class="entry-note">把点当作显示图元的早期技术报告，提出用点云快速展示复杂模型；点渲染一脉的思想起点，读它是为了理解图元选择的动机。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20A%20Survey%20of%20Point-Based%20Techniques%20in%20Computer%20Graphics%20%28Computers%20%26%20Graphics%29.pdf" target="_blank" rel="noopener">A Survey of Point-Based Techniques in Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge survey">综述</span> <span class="badge paper">论文</span><span>2004</span><span>·</span><span>Computers &amp; Graphics</span></p>
+    <p class="entry-note">点渲染技术的综述，系统比较点、面元与采样密度的处理方式；进入点渲染专题前先读它，建立全局分类与术语。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1974%20-%20An%20Algorithm%20for%20High%20Speed%20Curve%20Generation%20%28Paper%29.pdf" target="_blank" rel="noopener">An Algorithm for High Speed Curve Generation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1974</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">早期曲线快速生成的经典算法，讨论增量式求值与光栅化；读它是理解解析曲线如何落到像素上的历史起点。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/1993%20-%20The%20Cone%20of%20Normals%20Technique%20for%20Fast%20Processing%20of%20Curved%20Patches%20%28CGF%29.pdf" target="_blank" rel="noopener">The Cone of Normals Technique for Fast Processing of Curved Patches</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>1993</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">用拼接法线锥做曲面补丁的快速剔除与自适应细分；理解曲面渲染的几何误差控制，是后来硬件镶嵌方案的先声。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Curved%20PN%20Triangles%20%28ACM%29.pdf" target="_blank" rel="noopener">Curved PN Triangles</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">Vlachos 等的 PN 三角形，用顶点与法线在硬件内插出光滑曲面；把三角网格当成曲面来工程化，是细分着色器的前身。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Watertight%20Tessellation%20Using%20Forward%20Differencing%20%28Eurographics%29.pdf" target="_blank" rel="noopener">Watertight Tessellation Using Forward Differencing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">用前向差分做无裂缝的自适应镶嵌，解决相邻补丁细分密度不一致的问题；自己实现自适应细分时必读的工程细节。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20Resolution%20Independent%20Curve%20Rendering%20using%20Programmable%20Graphics%20Har%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Resolution Independent Curve Rendering using Programmable Graphics Har</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Loop &amp; Blinn 的解析曲线渲染，直接在片元着色器里解 Bézier 隐式方程；矢量图形 GPU 化的里程碑，务必逐行理解其求交与半平面裁剪。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Real-Time%20GPU%20Silhouette%20Refinement%20Using%20Adaptively%20Blended%20B%C3%A9zier%20Patches%20%28CGF%29.pdf" target="_blank" rel="noopener">Real-Time GPU Silhouette Refinement Using Adaptively Blended Bézier Patches</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">用自适应混合 Bézier 面片在 GPU 上细化轮廓，兼顾精度与实时；把解析曲线曲面与轮廓质量直接联系起来的一篇。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20Fractional%20Reyes-Style%20Adaptive%20Tessellation%20for%20Continuous%20Level%20of%20Detail%20%28CGF%29.pdf" target="_blank" rel="noopener">Fractional Reyes-Style Adaptive Tessellation for Continuous Level of Detail</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">把 Reyes 管线的分数级自适应细分带到 GPU，实现连续 LOD；读它理解细分密度与屏幕空间误差之间的映射关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2000%20-%20QSplat-%20A%20Multiresolution%20Point%20Rendering%20System%20for%20Large%20Meshes%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">QSplat- A Multiresolution Point Rendering System for Large Meshes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2000</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">多分辨率点渲染系统，用层次包围球与点尺寸做 LOD；点渲染从能画走向能交互的关键论文，注意其可见性剔除设计。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20Efficient%20High%20Quality%20Rendering%20of%20Point%20Sampled%20Geometry%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Efficient High Quality Rendering of Point Sampled Geometry</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Zwicker 等的 EWA 面元渲染，用椭圆加权平均正确滤波点采样表面；点渲染正确抗锯齿的理论基础，推导值得细读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20High-Quality%20Surface%20Splatting%20on%20Today%27s%20GPUs%20%28Eurographics%29.pdf" target="_blank" rel="noopener">High-Quality Surface Splatting on Today&#x27;s GPUs</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>Eurographics</span></p>
+    <p class="entry-note">把 surface splatting 完整搬到 GPU，处理混合、排序与性能；点渲染工程化的重要参考，适合作为实现起点。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Shader-Based%20Antialiased%2C%20Dashed%2C%20Stroked%20Polylines%20%28JCGT%29.pdf" target="_blank" rel="noopener">Shader-Based Antialiased, Dashed, Stroked Polylines</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">在着色器里对折线做抗锯齿、虚线、描边与端点样式；矢量图形与制图应用的实用技术，细节完整，几乎可以直接照抄。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2013%20-%20Higher%20Quality%202D%20Text%20Rendering%20%28JCGT%29.pdf" target="_blank" rel="noopener">Higher Quality 2D Text Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2013</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">系统比较字形光栅化的采样、gamma 与滤波问题并给出改进口径；从文字渲染入门走向实用的关键一篇，注意其量化分析。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">9 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Shape%20Decomposition%20for%20Multi-channel%20Distance%20Fields%20%28Paper%29.pdf" target="_blank" rel="noopener">Shape Decomposition for Multi-channel Distance Fields</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">多通道 SDF 用于字形渲染，在保留尖角的同时保持可缩放；现代字体与矢量图标渲染的核心技术，重点看形状分解算法。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Practical%20Analytic%202D%20Signed%20Distance%20Field%20Generation%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Practical Analytic 2D Signed Distance Field Generation</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">在 GPU 上解析地生成二维 SDF，避免预计算纹理的精度与存储问题；与 MSDF 路线互补，读它的解析求距与裁剪处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20GPU-Friendly%20Font%20Rendering%20Directly%20from%20Glyph%20Outlines%20%28JCGT%29.pdf" target="_blank" rel="noopener">GPU-Friendly Font Rendering Directly from Glyph Outlines</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>JCGT</span></p>
+    <p class="entry-note">直接从字形轮廓在 GPU 上渲染文字，兼顾质量与内存；字体渲染 GPU 化的近年完整方案，适合作为实现模板来拆解。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Interactions%20with%20Gigantic%20Point%20Clouds%20%28PhD%20thesis%29.pdf" target="_blank" rel="noopener">Interactions with Gigantic Point Clouds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>PhD thesis</span></p>
+    <p class="entry-note">超大点云交互可视化的博士论文，系统整理 LOD、流式加载与 GPU 渲染；点云系统的集大成参考，可当工程手册读。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2018%20-%20Soft%20Transparency%20for%20Point%20Cloud%20Rendering%20%28EGSR%29.pdf" target="_blank" rel="noopener">Soft Transparency for Point Cloud Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2018</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">点云渲染中的软透明处理，解决面元重叠与顺序问题；画质提升的关键细节，注意它的滤波与混合方案如何配合 LOD。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2019%20-%20Differentiable%20Surface%20Splatting%20for%20Point-based%20Geometry%20Processing%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Differentiable Surface Splatting for Point-based Geometry Processing</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2019</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">可微的面元渲染，把点图元接进几何处理与学习管线；点渲染与可微渲染交叉的代表工作，关注其对梯度的处理。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2021%20-%20Rendering%20Point%20Clouds%20with%20Compute%20Shaders%20and%20Vertex%20Order%20Optimizat%20%28EGSR%29.pdf" target="_blank" rel="noopener">Rendering Point Clouds with Compute Shaders and Vertex Order Optimizat</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2021</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">用 compute shader 重写点云渲染并优化顶点顺序，显著提升吞吐；现代 GPU 点渲染的工程范式，性能数据很有参考价值。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20GPU-Accelerated%20LOD%20Generation%20for%20Point%20Clouds%20%28HPG%29.pdf" target="_blank" rel="noopener">GPU-Accelerated LOD Generation for Point Clouds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">在 GPU 上生成点云 LOD，打通海量点云实时可视化的预处理瓶颈；做大规模点云系统必读，注意其层级构建的并行策略。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Real-Time%20Decompression%20and%20Rasterization%20of%20Massive%20Point%20Clouds%20%28HPG%29.pdf" target="_blank" rel="noopener">Real-Time Decompression and Rasterization of Massive Point Clouds</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>HPG</span></p>
+    <p class="entry-note">压缩点云的实时解压与光栅化一体化方案，代表当前海量点云渲染的前沿；关注它的带宽优化与解压布局设计。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/10-curves-points.html">
+  <span class="card-num">Category</span>
+  <h3>曲线、字体与点渲染</h3>
+  <p class="card-en">01-real-time-rendering/10-curves-points</p>
+  <p class="card-desc">曲线/曲面渲染、解析曲线、点云与 splatting 渲染、字体与矢量图形。</p>
+  <p class="card-meta"><span><b>34</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=vector-graphics">在论文库中检索本领域全部 34 篇论文</a></p>
+<div class="entry-nav"><a href="geometry-processing.html"><span class="dir">上一领域</span>← 几何处理与建模</a><a href="neural-rendering.html" style="text-align:right"><span class="dir">下一领域</span>神经渲染与生成 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>

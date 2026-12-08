@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>颜色科学与视觉感知 · 计算机知识库 Wiki</title>
+<meta name="description" content="计算机知识库 Wiki：21 个细分领域的从入门到精通阅读清单与 2480 篇论文目录。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1813'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23c0a26d' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">
+    <span class="seal">CG</span>
+    <span class="brand-text"><b>计算机知识库</b><span>Papers Wiki</span></span>
+  </a>
+  <nav class="main"><a class="" href="../index.html">首页</a><a class="active" href="../domains.html">领域地图</a><a class="" href="../reading-list.html">专家阅读清单</a><a class="" href="../papers.html">论文库</a><a class="" href="../books.html">书籍</a><a class="" href="../venues.html">会议</a><a class="" href="../years.html">年份</a><a class="" href="../sources.html">关于</a></nav>
+  <form class="topsearch" action="../papers.html" method="get">
+    <input type="search" name="q" placeholder="搜索论文标题…" aria-label="搜索论文">
+  </form>
+</div></header>
+<main class="container page">
+<div class="page-head">
+<div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><a href="../domains.html">领域地图</a><span class="sep">/</span><span>颜色科学与视觉感知</span></div>
+<p class="kicker">感知、交互与工程 · Color Science &amp; Visual Perception</p>
+<h1>颜色科学与视觉感知</h1>
+<p class="lede">颜色科学与视觉感知研究光、眼睛、显示与算法之间的映射关系：线性光如何被三刺激值表征，白点与色域如何定义，高动态范围场景如何经色调映射与显示编码呈现到有限动态范围的屏幕上，以及人眼的亮度适应、对比敏感度与色适应等特性如何影响最终观感。它决定渲染与游戏画面是否看起来正确，也是 HDR、宽色域与感知驱动渲染的理论基础。</p>
+<p class="meta-line">31 篇论文 · 25 条推荐 · 2 篇 2020 年后</p>
+</div>
+<div class="figures four"><div class="fig"><b>31</b><span>本领域论文（库内）</span></div><div class="fig"><b>25</b><span>推荐阅读条目</span></div><div class="fig"><b>2</b><span>2020 年后论文</span></div><div class="fig"><b>1</b><span>覆盖子类</span></div></div>
+<div class="chips"><span class="chip-label">Prerequisites · 前置知识</span><span class="chip">线性代数</span><span class="chip">光度学与色度学基础</span><span class="chip">显示与成像基础</span></div>
+<div class="callout quote">先读 HDR 成像教材与《The Reproduction of Colour》建立光度学、色度学与显示链路概念，再沿色调映射（Reinhard→Durand→Drago）与 HDR 标准（PQ、ICtCp）两条线读论文。建议动手复现一个简单算子并画出色调曲线，用色卡与 HDR 图像做对比；能解释 gamma、色域映射与感知均匀性之间的取舍，即算掌握。</div>
+
+<div class="section-head"><h2>阅读路线：从入门到精通</h2><span class="sec-en">Reading path</span><span class="rule"></span></div>
+<div class="stage stage-beg">
+  <div class="stage-head">
+    <span class="stage-label">入门</span>
+    <span class="stage-en">BEGINNER</span>
+    <span class="stage-count">6 篇</span>
+    <span class="stage-desc">建立概念与全貌，能读懂后续论文</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2006%20-%20High%20Dynamic%20Range%20Imaging-%20Acquisition%2C%20Display%2C%20and%20Image-Based%20Lighting%20%28Book%29.pdf" target="_blank" rel="noopener">High Dynamic Range Imaging- Acquisition, Display, and Image-Based Lighting</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2006</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">HDR 领域的标准教材，覆盖采集、色调映射、显示与图像照明；先读前几章建立动态范围、线性光与显示链路的整体框架。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2004%20-%20The%20Reproduction%20of%20Colour%2C%20Sixth%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">The Reproduction of Colour, Sixth Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2004</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Hunt 的经典教材，系统讲人眼特性、色度学、加色与减色以及彩色复制，是理解颜色如何被复现的根基读物。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2001%20-%20Elements%20of%20Early%20Vision%20for%20Computer%20Graphics%20%28IEEE%29.pdf" target="_blank" rel="noopener">Elements of Early Vision for Computer Graphics</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2001</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">面向图形学的视觉入门，讲视网膜、光感受器、对比敏感度与亮度适应，为后续感知驱动算法提供生理依据。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20Representing%20Colors%20as%20Three%20Numbers%20%28IEEE%29.pdf" target="_blank" rel="noopener">Representing Colors as Three Numbers</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">Stone 解释为何颜色可用三个数表示、三刺激值与色度图如何定义，是理解颜色空间与设备无关色彩的关键短文。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2005%20-%20What%20Is%20a%20Pixel%20%28IEEE%29.pdf" target="_blank" rel="noopener">What Is a Pixel</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2005</span><span>·</span><span>IEEE</span></p>
+    <p class="entry-note">Smith 澄清像素是采样与重建的单位而非小方块，串起成像、滤波、量化与显示；读它可避免很多颜色管线误解。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2010%20-%20From%20Scene%20to%20Screen%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">From Scene to Screen</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2010</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程，按场景线性光到显示编码的完整链路讲色彩管理、gamma 与输出，是建立工程直觉的入门讲义。</p>
+  </div>
+</div>
+</div><div class="stage stage-mid">
+  <div class="stage-head">
+    <span class="stage-label">进阶</span>
+    <span class="stage-en">INTERMEDIATE</span>
+    <span class="stage-count">11 篇</span>
+    <span class="stage-desc">掌握核心技术族谱，按技术演进排序</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20Photographic%20Tone%20Reproduction%20for%20Digital%20Images%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Photographic Tone Reproduction for Digital Images</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Reinhard 等的摄影式色调映射，用亮度统计与局部 dodging 控制对比；重点看 key value、自动曝光与局部算子的关系。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2002%20-%20Fast%20Bilateral%20Filtering%20for%20the%20Display%20of%20High-Dynamic-Range%20Images%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">Fast Bilateral Filtering for the Display of High-Dynamic-Range Images</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2002</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">Durand 用双边滤波把图像分成基础层与细节层分别压缩动态范围，是保边分解思路的源头；注意梯度反转伪影。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2003%20-%20Adaptive%20Logarithmic%20Mapping%20for%20Displaying%20High%20Contrast%20Scenes%20%28CGF%29.pdf" target="_blank" rel="noopener">Adaptive Logarithmic Mapping for Displaying High Contrast Scenes</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2003</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">Drago 的自适应对数算子，用对数压缩与亮度自适应覆盖宽动态范围；对比 Reinhard 看曲线形状与暗部细节的取舍。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2004%20-%20High%20Dynamic%20Range%20Display%20Systems%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">High Dynamic Range Display Systems</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2004</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">HDR 显示硬件的奠基论文（LED 背光加 LCD 调制），理解显示端动态范围如何实现，才能判断色调映射的目标与限制。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Color%20Gamut%20Mapping%20%28Paper%29.pdf" target="_blank" rel="noopener">Color Gamut Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">系统讲色域映射的裁剪、压缩与感知目标；在宽色域显示与印刷之间做转换时，这篇给出算法分类与评价标准。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2012%20-%20Cinematic%20Color%20From%20Your%20Monitor%20to%20the%20Big%20Screen%20%28Whitepaper%29.pdf" target="_blank" rel="noopener">Cinematic Color From Your Monitor to the Big Screen</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2012</span><span>·</span><span>Whitepaper</span></p>
+    <p class="entry-note">电影工业的完整色彩管线白皮书：采集、ACES 式变换、显示与影院输出；读它把单点算法放回真实生产链路。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2014%20-%20A%20Perceptual%20EOTF%20for%20Extended%20Dynamic%20Range%20Imagery%20%28SMPTE%29.pdf" target="_blank" rel="noopener">A Perceptual EOTF for Extended Dynamic Range Imagery</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2014</span><span>·</span><span>SMPTE</span></p>
+    <p class="entry-note">提出基于人眼感知的 PQ 电光转换函数，是 HDR10 与 Dolby Vision 的编码基础；重点理解绝对亮度与感知量化步长。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2015%20-%20Physically%20Meaningful%20Rendering%20Using%20Tristimulus%20Colours%20%28CGF%29.pdf" target="_blank" rel="noopener">Physically Meaningful Rendering Using Tristimulus Colours</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2015</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">讨论三刺激值渲染在什么条件下物理有意义、与光谱渲染的关系，澄清 RGB 渲染的适用边界与颜色匹配假设。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">09</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Perceptually%20Uniform%20Color%20Space%20for%20Image%20Signals%20Including%20High%20Dynamic%20Range%20and%20Wide%20Gamut%20%28Paper%29.pdf" target="_blank" rel="noopener">Perceptually Uniform Color Space for Image Signals Including High Dynamic Range and Wide Gamut</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>Paper</span></p>
+    <p class="entry-note">Dolby 的 ICtCp 感知均匀颜色空间，用于 HDR 与宽色域信号编码；对比 CIELAB 看其在亮度与色度均匀性上的改进。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">10</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2013%20-%20Color%20Appearance%20Models%20%28Book%29.pdf" target="_blank" rel="noopener">Color Appearance Models</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2013</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Fairchild 的色貌模型专著，系统讲 CIECAM 系列、适应与外观属性；做感知一致的颜色处理时作为工具书查阅。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">11</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2012%20-%20Digital%20Video%20and%20HD-%20Algorithms%20and%20Interfaces%2C%20Second%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Digital Video and HD- Algorithms and Interfaces, Second Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2012</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">Poynton 的视频与高清色彩工程手册，把 gamma、色度采样、BT.709/2020 与显示接口讲透，是工程实现的可靠参考。</p>
+  </div>
+</div>
+</div><div class="stage stage-exp">
+  <div class="stage-head">
+    <span class="stage-label">精通</span>
+    <span class="stage-en">ADVANCED</span>
+    <span class="stage-count">8 篇</span>
+    <span class="stage-desc">前沿与专题，具备研究与解决前沿问题的能力</span>
+  </div>
+  <div class="entry">
+  <div class="entry-num">01</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2017%20-%20Perception-Driven%20Accelerated%20Rendering%20%28CGF%29.pdf" target="_blank" rel="noopener">Perception-Driven Accelerated Rendering</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2017</span><span>·</span><span>CGF</span></p>
+    <p class="entry-note">系统性综述如何用视觉感知模型指导渲染加速与质量分配；读它建立感知误差到计算预算的研究框架。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">02</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2008%20-%20Brightness%20of%20the%20Glare%20Illusion%20%28ACM%29.pdf" target="_blank" rel="noopener">Brightness of the Glare Illusion</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2008</span><span>·</span><span>ACM</span></p>
+    <p class="entry-note">研究眩光错觉如何改变亮度感知，提醒色调映射与 HDR 显示不能只依赖物理亮度；可作为感知实验方法范例。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">03</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2017%20-%20SIGGRAPH%20Applications%20of%20Visual%20Perception%20to%20Virtual%20Reality%20course%20%28SIGGRAPH%29.pdf" target="_blank" rel="noopener">SIGGRAPH Applications of Visual Perception to Virtual Reality course</a></h4>
+    <p class="entry-meta"><span class="badge course">课程</span><span>2017</span><span>·</span><span>SIGGRAPH</span></p>
+    <p class="entry-note">SIGGRAPH 课程，讲 VR 中的视觉感知限制与利用（注视、分辨率、延迟），把颜色与亮度感知放进头显场景。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">04</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2016%20-%20Advanced%20Techniques%20and%20Optimization%20of%20-HDR-%20VDR%20Color%20Pipelines%20%28GDC%29.pdf" target="_blank" rel="noopener">Advanced Techniques and Optimization of -HDR- VDR Color Pipelines</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span><span>2016</span><span>·</span><span>GDC</span></p>
+    <p class="entry-note">游戏工业的 HDR 与 VDR 管线实践，讲宽色域、显示映射与性能权衡；读它了解标准之外的工程细节与常见坑。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">05</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/04-other/2011%20-%20Measuring%20Colour%2C%20Fourth%20Edition%20%28Book%29.pdf" target="_blank" rel="noopener">Measuring Colour, Fourth Edition</a></h4>
+    <p class="entry-meta"><span class="badge book">书</span><span>2011</span><span>·</span><span>Book</span></p>
+    <p class="entry-note">色度学测量专著，讲分光光度计、色差公式与测量不确定度；做颜色校准与验证时作为严谨的工具书。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">06</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2023%20-%20Perceptually%20Adaptive%20Real-Time%20Tone%20Mapping%20%28SIGGRAPH%20Asia%29.pdf" target="_blank" rel="noopener">Perceptually Adaptive Real-Time Tone Mapping</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>SIGGRAPH Asia</span></p>
+    <p class="entry-note">近期把感知模型用于实时自适应色调映射的工作，代表 2020 年后 HDR 显示的活跃方向；注意其用户实验与落地约束。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">07</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/01-real-time-rendering/2024%20-%20Constrained%20Spectral%20Uplifting%20for%20HDR%20Environment%20Maps%20%28EGSR%29.pdf" target="_blank" rel="noopener">Constrained Spectral Uplifting for HDR Environment Maps</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2024</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">研究如何把 RGB 环境贴图提升为满足约束的光谱表示，是宽色域与光谱渲染的前沿问题；注意约束优化与颜色保真。</p>
+  </div>
+</div><div class="entry">
+  <div class="entry-num">08</div>
+  <div class="entry-body">
+    <h4><a href="../../library/papers/03-geometry/2023%20-%20One-to-Many%20Spectral%20Upsampling%20of%20Reflectances%20and%20Transmittances%20%28EGSR%29.pdf" target="_blank" rel="noopener">One-to-Many Spectral Upsampling of Reflectances and Transmittances</a></h4>
+    <p class="entry-meta"><span class="badge paper">论文</span> <span class="badge recent">2020+</span><span>2023</span><span>·</span><span>EGSR</span></p>
+    <p class="entry-note">反射率的光谱上采样存在多解，本文给出候选解集与选择准则；理解它可衔接 RGB 渲染与光谱渲染之间的鸿沟。</p>
+  </div>
+</div>
+</div>
+<div class="section-head"><h2>本领域的分类入口</h2><span class="sec-en">Categories</span><span class="rule"></span></div>
+<div class="cards"><a class="card" href="../library/01-real-time-rendering/11-tonemapping-hdr.html">
+  <span class="card-num">Category</span>
+  <h3>颜色 / 色调映射 / HDR / 感知</h3>
+  <p class="card-en">01-real-time-rendering/11-tonemapping-hdr</p>
+  <p class="card-desc">色调映射、HDR 采集与显示、颜色空间与色彩科学、视觉感知、显示与 gamma。</p>
+  <p class="card-meta"><span><b>31</b> 篇论文</span></p>
+</a></div>
+<p style="margin-top:36px"><a class="btn ink" href="../papers.html?d=color-perception">在论文库中检索本领域全部 31 篇论文</a></p>
+<div class="entry-nav"><a href="npr.html"><span class="dir">上一领域</span>← 非真实感渲染与风格化</a><a href="gpu-architecture.html" style="text-align:right"><span class="dir">下一领域</span>GPU 架构与图形管线 →</a></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="foot-brand">
+    <span class="seal">CG</span>
+    <div><b>计算机知识库</b><span>A Graphics Papers Wiki</span></div>
+  </div>
+  <div class="foot-meta">
+    2,480 篇文献 · 23.27 GB · 21 个细分领域 · 600 条阅读推荐<br>
+    建于 2026 年 11 月 06 日
+  </div>
+  <div class="foot-links">
+    <a href="../reading-list.html">阅读清单</a>
+    <a href="../papers.html">论文库</a>
+    <a href="../sources.html">关于</a>
+  </div>
+</div>
+<div class="container foot-line"><span>计算机知识库 · Web Wiki</span>
+<span>Real-Time Rendering · Geometry · Simulation · Neural Rendering</span></div>
+</footer>
+</body>
+</html>
